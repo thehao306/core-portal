@@ -1,0 +1,48 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.SildeControl.Areas.Controls.Models.SlideConfigModel
+
+@Html.AntiForgeryToken()
+
+<div id="Control">
+    @Html.HiddenFor(model => model.PanelId)
+    @Html.HiddenFor(model => model.ControlId)
+
+    <div class="form-group row">
+        @Html.TitleFor(model => model.SlideTitle, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.SlideTitle, new { @class = "form-control col-sm-10 col-md-9", placeholder = "Tiêu đề tiếng Việt" })
+            @Html.ValidationMessageFor(model => model.SlideTitle, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.SlideTitleEN, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.SlideTitleEN, new { @class = "form-control col-sm-10 col-md-9", placeholder = "Tiêu đề tiếng Anh" })
+            @Html.ValidationMessageFor(model => model.SlideTitleEN, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group row">
+        @Html.TitleFor(model => model.AlbumId, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.DropDownListFor(model => model.AlbumId, new SelectList(Model.ListAlbums, "Value", "Text"), "", new { @class = "form-control col-sm-10 col-md-9", placeholder = AppProcessor.Messagor.GetMessage("Banner_Banner") })
+            @Html.ValidationMessageFor(model => model.AlbumId, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.MaxHeight, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.MaxHeight, new { @class = "form-control col-sm-5 col-md-4", placeholder = AppProcessor.Messagor.GetMessage("Slide_Height") })
+            @Html.ValidationMessageFor(model => model.MaxHeight, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold"></label>
+        <div class="col-md-9">
+            <label class="col-md-4">
+                @Html.CheckBoxFor(model => model.IsShowTitle)
+                @Html.DisplayNameFor(model => model.IsShowTitle)
+            </label>
+        </div>
+    </div>
+</div>

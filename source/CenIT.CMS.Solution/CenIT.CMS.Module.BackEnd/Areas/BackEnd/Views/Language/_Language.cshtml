@@ -1,0 +1,54 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls.LanguageText
+
+@Html.AntiForgeryToken()
+
+@{
+    var id = string.Empty;
+    var isReadonly = string.Empty;
+    if (Model != null)
+    {
+        if (!string.IsNullOrEmpty(Model.Vi) && !string.IsNullOrEmpty(Model.Key) && !string.IsNullOrEmpty(Model.En))
+        {
+            isReadonly = "readonly";
+        }
+    }
+}
+
+<div id="Language">
+    <div class="form-group row">
+        @Html.TitleFor(model => model.Key, new { @class = "col-md-2 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(model => model.Key, new { @class = "form-control col-md-12", placeholder = AppProcessor.Messagor.GetMessage("Message_Label_AppKey") })
+            @Html.ValidationMessageFor(model => model.Key, "", new { @class = "text-danger" })
+        </div>
+
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.Vi, new { @class = "col-md-2 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(model => model.Vi, new { @class = "form-control col-md-12", placeholder = AppProcessor.Messagor.GetMessage("Message_Label_AppValue") })
+            @Html.ValidationMessageFor(model => model.Vi, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group row">
+        @Html.TitleFor(model => model.En, new { @class = "col-md-2 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(model => model.En, new { @class = "form-control col-md-12", placeholder = AppProcessor.Messagor.GetMessage("Message_Label_AppValue") })
+            @Html.ValidationMessageFor(model => model.En, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    $(function () {
+        var readonly = "@isReadonly";
+
+        if (readonly.length > 0) {
+            //$("input[type='text'][id$='AppValue']").attr(readonly, "readonly");
+            $("input[type='text'][id$='Key']").attr(readonly, "readonly");
+        }
+    });
+</script>

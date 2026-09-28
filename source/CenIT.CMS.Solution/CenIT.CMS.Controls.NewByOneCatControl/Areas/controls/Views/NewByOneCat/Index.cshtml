@@ -1,0 +1,89 @@
+﻿@model CenIT.CMS.Controls.NewByOneCatControl.Areas.Controls.Models.NewByOneCatConfigModel
+@using TSFramework.Core.Utils
+
+@functions {
+    public static string GetHighResImage(string url)
+    {
+        if (string.IsNullOrEmpty(url)) return url;
+        var filename = System.IO.Path.GetFileName(url);
+        if (filename.StartsWith("200_"))
+        {
+            var folder = url.Substring(0, url.Length - filename.Length);
+            return folder + "400_" + filename.Substring(4);
+        }
+        return url;
+    }
+}
+
+@{
+    var controlId = $"NewByOneCatControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? CenIT.CMS.Core.Helper.CultureHelper.GetCurrentCulture();
+    var isEnglish = culture.StartsWith("en", StringComparison.OrdinalIgnoreCase);
+    var title = isEnglish ? Model.CatTitleEN : Model.CatTitleVN;
+    var seeMore = isEnglish ? "See more" : "Xem thêm";
+}
+
+<link href="~/Contents/Controls/NewByOneCat/NewsByOneCat.min.css" rel="stylesheet" />
+@{
+    if (Model.SelectedNew != null && Model.SelectedNew.Count > 0)
+    {
+        var urlCat = $"/{culture}/chuyen-muc/" + Model.CatID;
+        <div class="card border-0 no-footer box-article">
+            <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+                <a href="@urlCat" class="ml-4 card-title text-95 no-underline" style="line-height: inherit">@title</a>
+                <div class="card-toolbar align-self-center mr-3">
+                    <a href="@urlCat" class="card-toolbar-btn text-dark-m2 text-75 no-underline">
+                        @seeMore <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body px-0 py-2">
+                <!-----------------------Hình lớn---------------->
+                @{
+                    var firstNews = Model.SelectedNew[0];
+                    var headlineName = EString.ConvertToUnSign(firstNews.Headline.Replace(" ", "-"));
+                    var linkNews = $"/{culture}/tin-bai/{Model.CatID}/{headlineName}-{firstNews.ID}";
+                    var highResImg = GetHighResImage(firstNews.ImageUrl);
+
+                    <div class="nboc-first-news" id="firstNew">
+                        <div class="nboc-thumb-box">
+                            <a href="@linkNews" title="@firstNews.Headline" class="nboc-thumb-link">
+                                <img class="nboc-img"
+                                     alt="@firstNews.Headline"
+                                     src="@highResImg"
+                                     data-fallback="@firstNews.ImageUrl"
+                                     onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; }" />
+                            </a>
+                        </div>
+                        <div class="nboc-content-box" id="Mota">
+                            <h6 class="nboc-title"><a class="font-bolder" href="@linkNews" title="@firstNews.Headline">@firstNews.Headline</a></h6>
+                            @if (!string.IsNullOrWhiteSpace(firstNews.DescriptionSub))
+                            {
+                                <p class="nboc-desc">@firstNews.DescriptionSub</p>
+                            }
+                        </div>
+                    </div>
+                    if (Model.SelectedNew.Count > 1)
+                    {
+                        <div class="col-12 px-0">
+                            <hr class="border-dashed my-2" />
+                            <ul class="nboc-sub-list">
+                                @for (int i = 1; i < Model.SelectedNew.Count; i++)
+                                {
+                                    var subNews = Model.SelectedNew[i];
+                                    var subHeadlineName = EString.ConvertToUnSign(subNews.Headline.Replace(" ", "-"));
+                                    var subLinkNews = $"/{culture}/tin-bai/{Model.CatID}/{subHeadlineName}-{subNews.ID}";
+                                    <li>
+                                        <a href="@subLinkNews" data-toggle="tooltip" title="@subNews.Headline">
+                                            <h6 class="nboc-sub-title"><i class="fa fa-angle-right" aria-hidden="true"></i> @subNews.Headline</h6>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    }
+}

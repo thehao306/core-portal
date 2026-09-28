@@ -1,0 +1,1980 @@
+﻿html {
+    --slidetop-height: 121px; /*laptop*/
+    --navbar-height: 40px; /*mobile*/
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    color: var(--black);
+    background-color: var(--white);
+    overflow-x: hidden;
+    margin: 0;
+    font-size: 15px;
+}
+
+    body.no-scroll {
+        overflow: visible !important; /* Cho phép cuộn lại */
+        height: auto !important; /* Trả lại chiều cao tự động */
+        position: static !important; /* Bỏ cố định */
+        width: auto !important;
+    }
+/*a, a:link, a:active, a:visited {
+    color: var(--black);
+}*/
+a:hover {
+    color: var(--main);
+    text-decoration: none;
+}
+
+a.more {
+    color: var(--info);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+#tieu_de_tin_bai, .card-title {
+    color: #333;
+}
+
+.bgc-primary-tp1 {
+    background-color: var(--info) !important;
+}
+
+nav.navbar {
+    height: var(--slidetop-height); /*The slide show height*/
+}
+
+.navbar-inner {
+    background: #0768D5;
+    background: linear-gradient(32deg,rgba(7, 104, 213, 1) 0%, rgba(72, 219, 214, 1) 50%, rgba(7, 104, 213, 1) 100%);
+}
+
+.navbar-white .navbar-inner {
+    /*border-bottom: 2px solid #ff0000;*/
+    border-bottom: unset;
+    min-height: 47px;
+}
+
+.banner {
+    position: absolute;
+    z-index: 999;
+    left: 0;
+    top: 0px;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+    .banner img {
+        object-position: center;
+        width: 100%;
+        height: auto;
+        display: block;
+        max-width: 100%;
+        max-height: 106px;
+    }
+
+.navbar-intro {
+    position: relative;
+    margin: 0;
+    padding: 5px 5px;
+    width: 25%;
+    z-index: 9999;
+}
+
+    .navbar-intro a.navbar-brand > img {
+        height: auto;
+        width: 60%;
+        margin-left: 40px;
+    }
+
+.slidetop {
+    width: 50%;
+    height: var(--slidetop-height);
+    float: right;
+}
+
+    .slidetop .logo {
+        cursor: pointer;
+        font-size: 0;
+        right: 0;
+        overflow: hidden;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-52%);
+    }
+
+    .slidetop .logo {
+        height: var(--slidetop-height);
+        margin-left: 5px;
+        width: 300px;
+    }
+
+        .slidetop .logo::after {
+            animation-duration: 3s;
+            animation-fill-mode: forwards;
+            animation-iteration-count: infinite;
+            animation-name: placeHolderShimmer;
+            animation-timing-function: linear;
+            background: rgba(0, 0, 0, 0) linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 40%, var(--white) 60%, rgba(255, 255, 255, 0) 100%) no-repeat scroll 0 0;
+            border-radius: 80%;
+            content: "";
+            height: 210%;
+            left: -5px;
+            opacity: 0.3;
+            position: absolute;
+            top: 0;
+            transform: rotate(30deg);
+            width: 180%;
+            z-index: 2;
+        }
+
+.slideshow {
+    position: relative; /*Make the slideshow container  position:relative and make the sub elements absolute to position the sub element absolute to the container*/
+    height: var(--slidetop-height); /*The slide show height*/
+    overflow: hidden;
+}
+
+    .slideshow div {
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        z-index: 8;
+    }
+
+        .slideshow div.active {
+            z-index: 10;
+        }
+
+        .slideshow div.lastactive {
+            z-index: 9;
+        }
+
+        .slideshow div img {
+            width: 532px; /*The image slide show width*/
+            height: var(--slidetop-height); /*The image slide show height*/
+        }
+
+.box-icon-body > ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .box-icon-body > ul > li img {
+        margin: 4px 15px 0 0;
+    }
+
+.box-icon-body > ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/*-----------------Video---------------*/
+.video-other img {
+    width: 120px;
+    float: left;
+    padding: 0px 10px 10px 0;
+}
+
+.page-content {
+    padding: 0 6px !important;
+}
+
+.menunavgreen > div > div > img {
+    float: left;
+    width: 50px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+}
+
+.col-lg-4 {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+}
+
+.container {
+    max-width: 1280px !important;
+}
+
+.chuyenmuc .cat_imgin {
+    width: 190px !important;
+    height: 150px !important;
+}
+
+#NewsViaCat .text-95 {
+    font-size: 15px !important;
+    max-height: 64px;
+    overflow: hidden;
+}
+
+.chuyenmuc .cat_img {
+    width: 200px !important;
+    height: 160px !important;
+}
+
+.menunavgreen {
+    margin-bottom: 15px;
+}
+
+    .menunavgreen > div > div > a {
+        font-family: 'Quicksand', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 36px;
+        background-color: #0c93d3;
+        border-radius: 5px;
+        display: block;
+        color: #fff;
+        text-align: left;
+        padding-left: 33px;
+        margin-top: 6px;
+        margin-left: 20px;
+        text-transform: uppercase;
+        color: #fff !important;
+    }
+
+    .menunavgreen > .hasnote > div > a span {
+        display: block;
+        font-family: 'Roboto';
+        font-size: 9px;
+        line-height: 9px;
+        font-weight: normal;
+        padding-bottom: 4px;
+        padding-top: 2px;
+    }
+
+#NewDocs marquee {
+    height: 350px;
+}
+/*@media screen and (max-width: 1200px) {
+    .container {
+        width: 1180px;
+    }
+}*/
+
+@media screen and (max-width: 1023.98px) {
+    .tintucnoibat .item-tinmoi p {
+        /*font-size: 13px;*/
+    }
+
+    #NewDocs marquee {
+        height: 350px;
+    }
+
+    body {
+        font-size: 13px;
+    }
+
+    #newsviacat p {
+        font-size: 13px;
+        display: none;
+    }
+
+    #firstNew img {
+        /*min-height: 130px;*/
+    }
+
+    #NewsViaCat img {
+        /*height: 100px !important;*/
+    }
+
+    #NewsViaCat .text-95 {
+        display: none;
+    }
+
+    #NewsViaCat .dcard {
+        min-height: 60px !important;
+        /*height: 100px !important*/
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    .banner img {
+        height: 90px;
+    }
+
+    nav.navbar {
+        height: var(--slidetop-height);
+    }
+
+    .slideshow div img {
+        width: 340px;
+        height: 90px;
+    }
+
+    .menunavgreen > div > div > a {
+        font-size: 11px;
+    }
+
+    .box-icon-titles-vb, .box-icon-titles {
+        font-size: 15px !important;
+    }
+
+    .photoslide {
+        height: 200px;
+    }
+
+    .hidden-ctrl {
+        display: none;
+    }
+}
+
+
+
+@media (max-width: 1023.98px) {
+    .banner {
+        z-index: 100;
+    }
+
+    .navbar-intro a.navbar-brand > img {
+        width: 100%;
+        height: var(--navbar-height);
+        margin-left: 0px;
+    }
+
+    nav .navbar-brand {
+        font-size: unset;
+        margin: unset;
+        display: inherit;
+        padding: unset;
+    }
+
+    nav.navbar {
+        height: var(--navbar-height);
+    }
+
+    .navbar-intro {
+        position: absolute;
+        top: 0;
+        left: 0px;
+        height: var(--navbar-height);
+        max-width: 18%;
+    }
+
+        .navbar-intro .logo img, .navbar-intro .logo object {
+            max-height: 36px;
+            width: auto;
+            margin: 3px 0px 0px -3px;
+            border-radius: 16px;
+        }
+}
+
+@media (min-width: 992px) {
+    .body-container > .navbar-white .navbar-intro {
+        width: 22% !important;
+    }
+}
+
+@media screen and (min-width: 0px) and (max-width: 1023.98px) {
+    button[data-toggle-mobile="sidebar"] {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 999;
+    }
+}
+
+@media (min-width: 768px) {
+    .col-md-10 {
+        -ms-flex: 0 0 80%;
+        flex: 0 0 80%;
+        max-width: 80%;
+    }
+
+    .col-md-2 {
+        -ms-flex: 0 0 20%;
+        flex: 0 0 20%;
+        max-width: 20%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        width: 100%;
+    }
+
+    .tintucnoibat .tinmoi-new img {
+        display: none;
+    }
+
+    .slick-slide img {
+        height: 330px !important;
+    }
+
+    .tintucnoibat .h4-color {
+        font-size: 16px !important;
+    }
+
+    /*#firstNew img {
+        min-height: 80px !important;
+    }
+
+    #firstNew p {
+        display: none;
+    }*/
+
+    .box-icon-titles {
+        font-size: 15px;
+    }
+
+    .box-icon-titles {
+        letter-spacing: 0;
+        background-size: 17px;
+    }
+
+    .ml-5, .mx-5 {
+        margin-left: 2rem !important;
+    }
+
+    .card-toolbar-btn {
+        margin-left: 0rem !important;
+    }
+
+    .pl-4, .px-4 {
+        padding-left: 0.5rem !important;
+    }
+
+    .pr-4, .px-4 {
+        padding-right: 0.5rem !important;
+    }
+
+    .btn {
+        padding: 0;
+    }
+
+    .hidden768 {
+        display: none;
+    }
+
+    #NewDocs marquee {
+        height: 220px;
+    }
+}
+
+.color-tile-chuyenmuc {
+}
+
+#Content .panel {
+    display: block !important;
+}
+
+.card-toolbar a {
+    text-decoration: none !important;
+}
+
+@media screen and (max-width: 480px) {
+    #NewsViaCat img {
+        /*height: 94px !important;*/
+    }
+}
+
+.site-name-gov {
+    position: absolute;
+    top: 6px;
+    right: 54px;
+    z-index: 999;
+    width: 88%;
+    min-width: 300px;
+    padding: 3px;
+    text-align: right;
+}
+
+    .site-name-gov div.sn {
+        font-family: UTM Netsite;
+        font-size: 1rem;
+        color: white;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        text-shadow: -3px 2px 4px #000000;
+    }
+
+    .site-name-gov div.sd {
+        font-family: UTM Netsite;
+        font-size: 0.75rem;
+        color: white;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        text-shadow: -3px 2px 4px #000000;
+    }
+
+@media screen and (max-width: 767px) {
+    .hiddenInMobile {
+        display: none;
+    }
+
+    .page-content {
+        padding: 0 0px !important;
+    }
+}
+/*trich dan 4 dong*/
+/*.p-trichDan16 {
+    max-height: 90px;
+    overflow: hidden;
+    font-size: 16px !important;
+    line-height: 23px;
+}
+*/
+/*trich dan 3 dong*/
+.p-trichDan16 {
+    max-height: 70px;
+    overflow: hidden;
+    font-size: 16px !important;
+    line-height: 23px;
+}
+
+.headline18 {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    line-height: 25px;
+}
+
+.headline15 {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 20px;
+}
+
+.video-other {
+    margin: .25rem;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: .25rem;
+}
+
+.img-thumbnail {
+    width: 100%;
+    max-height: 146px;
+    object-fit: contain;
+}
+
+@media screen and (max-width: 480px) {
+    .img-thumbnail {
+        max-height: 100%;
+    }
+}
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    --main: #4792d3;
+    --bright-yellow: #4792d3;
+    /*    --primary-gold: #a6866b;*/
+    /*    --primary-gold: linear-gradient(135deg, #a22221 0%, #010044 100%);*/
+    --primary-gold: #4792d3;
+    --dark-brown: #8c6546;
+    --light-yellow: #fffbd5;
+    --deep-blue: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --text-color: #333;
+    --text-light: #666;
+    --nav-height: 80px;
+}
+
+/* =========================================
+   2. HERO SECTION & SLIDER
+   ========================================= */
+.language-header {
+    padding: 5px 50px;
+    background: var(--primary-gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-sizing: border-box;
+}
+
+.hero-section {
+    position: relative;
+    height: 500px; /* 85vh; */
+    background-color: var(--deep-blue);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: visible !important;
+}
+
+.hero-section-sub {
+    min-height: 250px;
+    height: auto;
+}
+
+.hero-features-sub .hero-features-dock {
+    display: none;
+}
+/* Slider Container */
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Individual Slide */
+.slide-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1);
+    filter: blur(0);
+    transition: opacity 1.5s ease-in-out, transform 8s ease-in-out;
+    will-change: opacity, transform;
+}
+
+    /* Slide đang hiển thị */
+    .slide-item.active {
+        opacity: 1;
+        transform: scale(1.15); /* zoom từ từ */
+        z-index: 1;
+    }
+
+    .slide-item:not(.active) {
+        filter: blur(20px);
+    }
+
+    /* Ảnh chỉ việc fill */
+    .slide-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    /* Zoom Effect */
+    .slide-item.active img {
+        /*  animation: zoomEffect 8s linear infinite alternate;*/
+        animation: zoomFade 8s linear forwards;
+    }
+
+@keyframes zoomEffect {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes zoomFade {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    70% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.2);
+        opacity: 0;
+    }
+}
+
+/*.slide-item.active img {*/
+/* Chỉ Zoom to, không xử lý độ mờ trong keyframes */
+/*animation: zoomOnly 10s linear forwards;
+}*/
+
+/* Keyframes: Chỉ làm nhiệm vụ phóng to */
+/*@keyframes zoomOnly {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.2);*/ /* Zoom đến 1.2 rồi dừng ở đó */
+/*}
+}*/
+/* Dark Overlay */
+.hero-overlay {
+    position: absolute;
+    inset: 0; /* Shorthand for top/right/bottom/left: 0 */
+    /*    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.1));*/
+    background: #00000012;
+    z-index: 1;
+}
+
+/* Hero Text Content */
+.hero-content {
+    z-index: 2;
+    text-align: center;
+    color: white;
+    margin-bottom: 50px;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    margin: 0;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+/* Slider Navigation (Arrows) */
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px;
+    z-index: 5;
+    pointer-events: none; /* Allows clicking through empty space */
+}
+
+.nav-btn {
+    pointer-events: auto;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+    .nav-btn:hover {
+        background: white;
+        color: var(--deep-blue);
+    }
+
+.btn-outline-brown {
+    color: var(--primary-gold) !important;
+    border-color: var(--primary-gold) !important;
+    background-color: transparent;
+}
+
+    .btn-outline-brown:hover {
+        color: #fff;
+        background-color: var(--primary-gold) !important;
+        border-color: var(--primary-gold) !important;
+    }
+/* =========================================
+   3. MODERN NAVBAR
+   ========================================= */
+.modern-navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 50px;
+    /* width:100% + padding 50px gây tràn ngang 100px nếu thiếu border-box */
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.4s ease;
+    /* Default Gradient State */
+    /*    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);*/
+    background: linear-gradient(to bottom, rgb(0 0 0 / 96%) 0%, rgb(0 0 0 / 44%) 60%, transparent 100%);
+    border-bottom: none;
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 1.5rem;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Scrolled State (White Background) */
+.modern-navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 10px 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Logo */
+.brand-logo {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.1px;
+    font-size: 1.9rem;
+    max-width: 303px;
+    -webkit-text-stroke: 0.3px #ffffff;
+    color: #4792d3 !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 12px rgba(0, 0, 0, 0.4);
+    padding-top: 12px;
+}
+
+    .brand-logo img {
+        height: 50px;
+        transition: transform 0.3s;
+    }
+
+/*.brand-logo:hover img {
+    transform: scale(1.05);
+}*/
+
+/* Navigation Links Container */
+.nav-center {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.menu-scroll-wrapper {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Main Link Styles */
+.nav-link {
+    position: relative;
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+    /* Magic Line Effect */
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--bright-yellow) !important;
+        transition: width 0.3s ease-in-out;
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+    }
+
+    .nav-link:hover {
+        color: var(--bright-yellow) !important;
+        text-shadow: 0 0 10px rgba(212, 160, 36, 0.5);
+    }
+
+/* Link Colors on Scroll */
+.modern-navbar.scrolled .nav-link {
+    color: #333;
+}
+
+    .modern-navbar.scrolled .nav-link:hover {
+        color: var(--bright-yellow) !important;
+    }
+
+/* Right Side Actions */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-header-action {
+    padding: 10px 25px;
+    border: 2px solid var(--primary-gold) !important;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: all 0.3s;
+    font-size: 0.85rem;
+}
+
+    .btn-header-action:hover {
+        background: var(--primary-gold) !important;
+        color: white;
+        box-shadow: 0 0 15px var(--primary-gold) !important;
+    }
+
+/* Button Colors on Scroll */
+.modern-navbar.scrolled .btn-header-action {
+    color: var(--primary-gold) !important;
+}
+
+    .modern-navbar.scrolled .btn-header-action:hover {
+        color: white;
+    }
+
+/* =========================================
+   4. DROPDOWN MENUS (LEVEL 2 & 3)
+   ========================================= */
+/* Wrapper for Dropdown Parent */
+.nav-item-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Level 2 Menu Container */
+.modern-submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 250px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    /* Delay khi ẩn để chuột kịp di chuyển xuống submenu */
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+    z-index: 1001;
+}
+
+/* Show Level 2 on Hover
+   Dùng '>' (con trực tiếp), KHÔNG dùng dấu cách: selector cũ
+   '.nav-item-group:hover .modern-submenu' khớp cả .modern-submenu.side
+   ở cấp 3, làm mọi submenu con hiện ra cùng lúc. */
+.nav-item-group:hover > .modern-submenu,
+.nav-item-group:focus-within > .modern-submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0s;
+}
+
+/* Submenu Items (Wrapper) */
+.submenu-item-wrapper {
+    position: relative; /* Anchor for Level 3 */
+    width: 100%;
+}
+
+/* Submenu Links */
+.submenu-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    background: transparent;
+    white-space: nowrap;
+    border-left: 3px solid transparent;
+}
+
+    /* Chỉ tô nền/viền cho LINK, không tô cho wrapper.
+       Wrapper bọc cả menu cấp 3 nên tô nó sẽ làm submenu bị đổi nền. */
+    .submenu-link:hover,
+    .submenu-item-wrapper:hover > .submenu-link,
+    .submenu-item-wrapper:focus-within > .submenu-link {
+        background-color: #f8f8f8 !important;
+        color: var(--bright-yellow) !important;
+        border-left-color: var(--bright-yellow) !important;
+    }
+
+/* Level 3 Menu (Side Menu)
+   Tách rời khỏi cấp 2 bằng khoảng hở 10px cho dễ nhìn, đồng thời
+   phủ một "cầu nối" vô hình đúng 10px đó (xem .submenu-item-wrapper::after)
+   để chuột đi qua không rớt hover -> vừa đẹp vừa không bị ẩn. */
+.modern-submenu.side {
+    position: absolute;
+    top: -10px; /* nhô lên chút cho cân với item cha */
+    left: calc(100% + var(--lvl3-gap, 10px));
+    width: 250px;
+    background: #fff;
+    border: 1px solid #e8ebef;
+    box-shadow: 0 8px 24px rgba(16,40,70,0.14);
+    border-radius: 8px;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, visibility 0s linear 0.18s;
+    z-index: 1002;
+    color: #333;
+    pointer-events: none;
+}
+
+/* CẦU NỐI vô hình phủ đúng khoảng hở.
+   Đặt trên WRAPPER (không đặt trên submenu) và chỉ tồn tại khi wrapper
+   đang hover -> không chồng lấn sang vùng của item khác. */
+.submenu-item-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: var(--lvl3-gap, 10px);
+    height: 100%;
+    display: none;
+}
+
+.submenu-item-wrapper:hover::after {
+    display: block;
+}
+
+/* Show Level 3 on Wrapper Hover */
+.submenu-item-wrapper:hover > .modern-submenu.side,
+.submenu-item-wrapper:focus-within > .modern-submenu.side {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.18s ease, visibility 0s linear 0s;
+}
+
+/* Reverse Logic (Open to Left) */
+.submenu-item-wrapper.submenu-reverse .modern-submenu.side {
+    left: auto;
+    right: calc(100% + var(--lvl3-gap, 10px));
+    box-shadow: 0 8px 24px rgba(16,40,70,0.14);
+}
+
+    /* Cầu nối đổi sang bên phải khi menu mở về trái */
+    .submenu-item-wrapper.submenu-reverse::after {
+        left: auto;
+        right: 100%;
+    }
+
+/* =========================================
+   5. FLOATING SEARCH BAR
+   ========================================= */
+.search-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 50%); /* Overlap boundary */
+    z-index: 10;
+    width: 80%;
+    max-width: 900px;
+}
+
+.glass-search-bar {
+    background: var(--glass-bg);
+    padding: 15px 20px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-input-group {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid #eee;
+    padding-right: 15px;
+}
+
+    .search-input-group:last-child {
+        border-right: none;
+    }
+
+    .search-input-group i {
+        color: #888;
+        margin-right: 10px;
+    }
+
+.search-input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    outline: none;
+    font-family: inherit;
+}
+
+.btn-search {
+    background: var(--primary-gold) !important;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+    box-shadow: 0 4px 15px rgba(212, 160, 36, 0.4);
+}
+
+    .btn-search:hover {
+        background: #b8860b;
+        transform: translateY(-2px);
+    }
+
+/* =========================================
+   6. CATEGORIES SECTION
+   ========================================= */
+.categories-section {
+    background-color: #f9f9f9 !important;
+    background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+    background-size: 20px 20px;
+    padding-top: 100px; /* Space for search bar */
+    padding-bottom: 80px;
+    text-align: center;
+}
+
+.cat-container {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.cat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.cat-img-box {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    position: relative;
+}
+
+    .cat-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.cat-item:hover .cat-img-box {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border-color: var(--primary-gold) !important;
+}
+
+.cat-title {
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: #555;
+    transition: color 0.3s;
+}
+
+.cat-item:hover .cat-title {
+    color: var(--primary-gold) !important;
+}
+
+/* =========================================
+   7. FEATURE CARDS (OVERLAP)
+   ========================================= */
+.feature-overlap-wrapper {
+    position: relative;
+    z-index: 20;
+    margin-top: -100px; /* Overlap technique */
+    padding-bottom: 50px;
+    pointer-events: none;
+}
+
+.container-plus {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    pointer-events: auto; /* Re-enable clicks */
+}
+
+.feature-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 3px solid transparent;
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border-bottom-color: var(--primary-gold);
+}
+
+    .feature-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        border-bottom-color: var(--primary-gold);
+    }
+
+    .feature-card:hover {
+        background-color: var(--primary-gold);
+        border-color: var(--primary-gold);
+    }
+
+        /* Bạn cần chỉnh màu chữ bên trong nữa để tương phản */
+        .feature-card:hover .card-content h3,
+        .feature-card:hover .card-content p {
+            color: white;
+        }
+
+        .feature-card:hover .read-more {
+            color: white;
+            text-decoration: underline;
+            opacity: 1;
+        }
+
+.card-icon {
+    height: 140px;
+    overflow: hidden;
+    position: relative;
+}
+
+    .card-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+.feature-card:hover .card-icon img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 15px 20px;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+    .card-content h3 {
+        margin: 0 0 10px 0;
+        color: var(--deep-blue);
+        font-size: 1.25rem;
+    }
+
+    .card-content p {
+        color: var(--text-light);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+
+.read-more {
+    font-weight: 700;
+    color: var(--primary-gold);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.feature-card:hover .read-more {
+    opacity: 1;
+}
+
+.sidebar-header {
+    display: none;
+}
+
+/* =========================================
+   NEW LUXURY DOCK STYLES
+   ========================================= */
+
+/* Đặt Dock nằm đè lên phần dưới của Hero Section */
+/*.hero-features-dock {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;*/
+/*    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 60%, transparent 100%);*/
+/*padding-bottom: 150px;
+    padding-top: 80px;
+}*/
+.hero-features-dock {
+    position: relative;
+    width: 100%;
+    z-index: 20;
+    /* Chứa nửa dưới card (~87px) + khoảng thoáng ~35px phía dưới */
+    height: 122px;
+    background: #f5f1ec;
+    box-sizing: border-box;
+}
+
+.container-dock {
+    position: absolute;
+    /* Card nằm chia đôi 50/50 qua mép dưới ảnh hero:
+       top:0 = mép ảnh, translateY(-50%) đẩy lên đúng nửa chiều cao card.
+       Dùng % thay vì px cố định để tự căn lại khi chiều cao card đổi
+       (vd: text dài hơn ở bản en-us). */
+    top: 0;
+    transform: translateY(-50%);
+    /*    max-width: 1200px;*/
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* Style cho từng khối kính (Glass Item) */
+.dock-item {
+    flex-direction: column;
+    flex: 1;
+    background: linear-gradient(135deg, #4792d3 0%, #4792d3 100%);
+    /*    background: linear-gradient(135deg, #a22221 0%, #010044 100%);*/
+    /*background: rgba(255, 255, 255, 0.08);*/ /* Màu trắng rất mờ */
+    backdrop-filter: blur(12px); /* Hiệu ứng làm mờ nền sau lưng */
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    /* padding dưới cân với trên (trước đây 10px vì có mũi tên bù vào,
+       nay mũi tên đã ẩn trên desktop) */
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    overflow: hidden;
+    max-width: 250px;
+    box-sizing: border-box; /* để width:100% + padding không tràn ngang trên mobile */
+}
+
+    /* Hiệu ứng Hover: Sáng lên và nổi lên */
+    .dock-item:hover {
+        /*        background: rgba(255, 255, 255, 0.15);*/
+        /*        background: #8c6546;*/
+        /*        background: #010044;*/
+        /*        border-color: var(--light-yellow);*/
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        filter: brightness(1.08);
+    }
+
+    /* Dải màu vàng trang trí khi hover */
+    .dock-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+        /*        background: var(--light-yellow);*/
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .dock-item:hover::before {
+        opacity: 1;
+    }
+
+    .dock-item::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -120%;
+        width: 70%;
+        height: 200%;
+        background: linear-gradient( 120deg, transparent, rgba(255,255,255,.35), transparent );
+        transform: rotate(20deg);
+        transition: .7s;
+    }
+
+    .dock-item:hover::after {
+        left: 160%;
+    }
+
+/* Phần Icon khối (Block Icon) */
+.dock-icon {
+    width: 80px;
+    height: 80px;
+    /*    background: rgba(0, 0, 0, 0.2);*/
+    border-radius: 50%; /* Hoặc để 8px nếu muốn hình vuông bo góc */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /*    font-size: 2.5rem;
+    color: var(--light-yellow);
+    border: 1px solid rgba(212, 160, 36, 0.3);*/
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+}
+
+    .dock-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+.dock-item:hover .dock-icon {
+    /*    background: var(--light-yellow);
+        color: #fff;
+    color: #8c6546;*/
+    transform: rotateY(180deg);
+}
+
+/* Phần nội dung chữ */
+.dock-content {
+    flex: 1;
+    max-width: 188px;
+}
+
+    .dock-content h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        color: #fff;
+        font-weight: 700;
+        text-transform: uppercase;
+        text-align: center;
+        letter-spacing: 1px;
+        /*font-family: 'Playfair Display', serif;*/ /* Dùng font có chân cho sang */
+    }
+
+    .dock-content p {
+        margin: 5px 0 0 0;
+        font-size: 0.85rem;
+        color: rgba(255,255,255,0.7);
+        font-weight: 300;
+        text-align: center;
+    }
+
+.dock-item:hover .dock-content h3 {
+    color: var(--light-yellow);
+}
+
+.dock-item:hover .dock-content p {
+    color: #fff;
+}
+
+/* Mũi tên chỉ hướng - chỉ dùng trên mobile (bố cục ngang).
+   Trên desktop card xếp dọc nên mũi tên nằm dưới chữ, không hợp lý -> ẩn. */
+.dock-arrow {
+    display: none;
+    color: rgba(255,255,255,0.4);
+    font-size: 1.2rem;
+    transition: transform 0.3s, color 0.3s;
+}
+
+/* Ghi chú: phần responsive của dock được gom về khối
+   "HERO RESPONSIVE" ở cuối file (1024px / 768px / 380px). */
+
+/* =========================================
+   8. RESPONSIVE MEDIA QUERIES
+   ========================================= */
+@media (max-width: 992px) {
+    /* Navbar Mobile */
+    .nav-center, .nav-right {
+        display: none; /* Logic for mobile menu JS needed */
+    }
+
+    .modern-navbar {
+        padding: 15px 20px;
+    }
+
+    /* Cards Mobile */
+    .feature-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 10px;
+    }
+
+    /*    .card-icon {
+        height: 180px;
+    }*/
+}
+/* =========================================
+   RESPONSIVE MOBILE (SIDEBAR STYLE)
+   ========================================= */
+@media (max-width: 992px) {
+    /* Class này sẽ được JS thêm vào body khi mở menu */
+    body.no-scroll {
+        overflow: hidden !important;
+        height: 100vh; /* Cố định chiều cao body */
+    }
+    /* 1. Ẩn menu phải desktop */
+    .nav-right {
+        display: none;
+    }
+
+    /* 2. Navbar chính */
+    .modern-navbar {
+        padding: 15px 20px;
+        /*        background-color: var(--deep-blue);*/
+        justify-content: space-between;
+    }
+
+    /* 3. Nút mở menu (Hamburger) */
+    .mobile-menu-btn {
+        display: block;
+        font-size: 1.5rem;
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.3);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    /* 4. SIDEBAR CONTAINER (Quan trọng nhất) */
+    .nav-center {
+        position: fixed; /* Cố định vị trí so với màn hình */
+        top: 0;
+        left: 0;
+        width: 350px;
+        height: 100vh;
+        width: 280px; /* Độ rộng của Sidebar */
+        background: #ffffff;
+        z-index: 9999; /* Luôn nằm trên cùng */
+        /* Hiệu ứng trượt ngang */
+        transform: translateX(-100%); /* Giấu sang bên trái */
+        transition: transform 0.3s ease-in-out;
+        /* Cấu trúc bên trong */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        overflow-y: auto; /* Cho phép cuộn dọc */
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        overscroll-behavior: contain; /* NGĂN scroll lan ra body */
+        -webkit-overflow-scrolling: touch;
+    }
+
+        /* Trạng thái khi mở menu */
+        .nav-center.active {
+            transform: translateX(0); /* Trượt vào màn hình */
+        }
+
+    /* 5. Header của Sidebar (Tên site và nút X) */
+    .sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 16px 20px;
+        /* width:100% + padding 20px làm nội dung vượt 280px của sidebar,
+           đẩy nút X ra ngoài khung */
+        box-sizing: border-box;
+        background: var(--primary-gold) !important;
+        color: white;
+    }
+
+    /* Tên site thay cho chữ "Menu": cỡ nhỏ hơn, cho xuống dòng,
+       min-width:0 để không đẩy nút X ra khỏi khung khi tên dài */
+    .sidebar-title {
+        flex: 1;
+        min-width: 0;
+        font-weight: 700;
+        font-size: 0.9rem;
+        line-height: 1.35;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        padding-right: 10px;
+    }
+
+    .close-menu-btn {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 2rem;
+        line-height: 1;
+        cursor: pointer;
+        flex-shrink: 0; /* giữ nút X không bị co khi tên site dài */
+        padding: 0;
+        margin: 0;
+        align-self: flex-start;
+    }
+
+    /* 6. Style Link cấp 1 */
+    .nav-link {
+        width: 100%;
+        display: block;
+        padding: 15px 20px;
+        color: #333 !important;
+        border-bottom: 1px solid #f0f0f0;
+        text-align: left;
+    }
+
+        .nav-link:hover {
+            background-color: #f9f9f9 !important;
+            color: var(--bright-yellow) !important;
+        }
+
+    /* 7. Xử lý Menu con (Dropdown) */
+    .nav-item-group, .submenu-item-wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Menu con hiện thẳng xuống dưới (Accordion) */
+    .modern-submenu, .modern-submenu.side {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        left: auto !important;
+        width: 100%;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: #f5f5f5; /* Màu xám nhẹ */
+        box-shadow: none;
+        display: block;
+        /* Bắt buộc: desktop đặt pointer-events:none để chống nhấp nháy hover,
+           trên mobile phải bật lại nếu không link cấp 3 sẽ không bấm được. */
+        pointer-events: auto !important;
+        transition: none;
+    }
+
+        /* Bỏ cầu nối hover của desktop (không cần trên mobile accordion) */
+        .submenu-item-wrapper::after {
+            content: none;
+            display: none;
+        }
+
+    /* Chống rule "tắt menu cùng cấp" của desktop đè lên accordion mobile */
+    .modern-submenu:hover > .submenu-item-wrapper:not(:hover) > .modern-submenu.side {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto !important;
+    }
+
+    /* Link con thụt đầu dòng */
+    .submenu-link {
+        width: 100%;
+        display: block;
+        padding: 12px 20px 12px 40px; /* Thụt lề */
+        color: #555 !important;
+        border-bottom: 1px solid #e5e5e5;
+        text-align: left;
+    }
+
+    /* 8. LỚP PHỦ ĐEN MỜ (OVERLAY) */
+    .menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5); /* Màu đen mờ 50% */
+        z-index: 9998; /* Nằm dưới Sidebar (9999) nhưng trên web */
+        /* Mặc định ẩn */
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+        /* Khi active thì hiện lên */
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+    .menu-scroll-wrapper {
+        /* Chiếm toàn bộ không gian còn lại */
+        flex: 1;
+        /* Kích hoạt cuộn tại đây */
+        overflow-y: auto;
+        /* Giúp cuộn mượt trên iOS */
+        -webkit-overflow-scrolling: touch;
+        /* Ngăn cuộn lan ra ngoài body */
+        overscroll-behavior: contain;
+        width: 100%;
+        padding-bottom: 50px; /* Khoảng trống dưới cùng */
+    }
+}
+/* ... Các code CSS cũ giữ nguyên ... */
+
+/* =========================================
+   HERO RESPONSIVE - TABLET (<= 1024px)
+   ========================================= */
+@media (max-width: 1024px) {
+    /* Hero tự giãn theo nội dung, không còn height cố định 500px */
+    .hero-section {
+        height: auto;
+        min-height: 380px;
+    }
+
+    /* Dock trở về luồng tài liệu bình thường, bỏ height cố định */
+    .hero-features-dock {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        height: auto;
+        padding: 20px 16px;
+        z-index: 20;
+    }
+
+    /* Về luồng thường: dock nhô lên đè hero bằng margin âm co giãn được.
+       Phải reset transform của desktop, nếu không card bị đẩy lên thêm 50%. */
+    .container-dock {
+        position: relative;
+        top: auto;
+        transform: none;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: -80px;
+        padding: 0;
+    }
+
+    .dock-item {
+        flex: 1 1 200px;
+        max-width: none;
+        padding: 20px;
+    }
+}
+
+/* =========================================
+   HERO RESPONSIVE - MOBILE (<= 768px)
+   Hero dùng tỷ lệ 4:3, dock xếp dọc dạng ngang
+   ========================================= */
+@media (max-width: 768px) {
+    /* Hero cao theo tỷ lệ ảnh 4:3 thay vì 100vh.
+       aspect-ratio co giãn đúng theo mọi độ rộng máy, không bị
+       nhảy layout khi thanh địa chỉ browser ẩn/hiện như vh. */
+    .hero-section {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+        max-height: 60vh; /* fallback cho browser cũ */
+        max-height: 60svh; /* svh: không nhảy khi thanh địa chỉ ẩn/hiện */
+        justify-content: flex-start;
+    }
+
+    /* Trang con: banner thấp hơn, tỷ lệ rộng hơn */
+    .hero-section-sub {
+        aspect-ratio: 16 / 9;
+        min-height: 180px;
+        max-height: none;
+    }
+
+    /* Dock nằm sau hero trong luồng, không đè lên ảnh */
+    .hero-features-dock {
+        padding: 16px 14px;
+    }
+
+    .container-dock {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 0;
+    }
+
+    /* Bố cục ngang: icon trái - chữ - mũi tên phải.
+       Thẻ trắng viền nhạt: nhẹ nhàng, không đè nặng phần ảnh phía trên. */
+    .dock-item {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid #e3e8ef;
+        box-shadow: 0 1px 3px rgba(16, 40, 70, 0.06);
+        /* Tắt blur nặng trên mobile để đỡ tải GPU */
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+        /* Trạng thái nhấn (thay cho hover vốn không có trên touch) */
+        .dock-item:active {
+            transform: translateY(0) scale(0.99);
+            background: #f7f9fc;
+            box-shadow: 0 1px 2px rgba(16, 40, 70, 0.08);
+        }
+
+        /* Bỏ dải sáng chạy ngang + hiệu ứng lật icon trên mobile */
+        .dock-item::after {
+            content: none;
+        }
+
+        .dock-item:hover {
+            transform: none;
+            box-shadow: 0 1px 3px rgba(16, 40, 70, 0.06);
+            filter: none;
+        }
+
+            .dock-item:hover .dock-icon {
+                transform: none;
+            }
+
+    /* Icon giữ vòng tròn màu - là điểm nhấn màu duy nhất trên thẻ */
+    .dock-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .dock-content {
+        flex: 1;
+        min-width: 0; /* cho phép chữ dài tự xuống dòng thay vì đẩy tràn */
+        max-width: none;
+    }
+
+        .dock-content h3 {
+            text-align: left;
+            font-size: 0.95rem;
+            line-height: 1.3;
+            letter-spacing: 0.3px;
+            color: #123a63;
+        }
+
+        .dock-content p {
+            text-align: left;
+            color: var(--text-light);
+        }
+
+    .dock-item:hover .dock-content h3 {
+        color: #123a63;
+    }
+
+    /* Mũi tên xám nhạt, chỉ là dấu chỉ hướng - chỉ hiện trên mobile */
+    .dock-arrow {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        font-size: 1.25rem;
+        line-height: 1;
+        color: #9aa8bd;
+    }
+
+    .dock-item:hover .dock-arrow,
+    .dock-item:active .dock-arrow {
+        color: var(--main);
+        transform: none;
+    }
+
+    .slide-item:not(.active) {
+        filter: none;
+    }
+
+    /* Thanh ngôn ngữ: bỏ padding 50px quá rộng */
+    .language-header {
+        padding: 5px 16px;
+        font-size: 0.85rem;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+}
+
+/* Máy rất nhỏ (<= 380px): nới thêm không gian cho chữ */
+@media (max-width: 380px) {
+    .dock-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .dock-item {
+        gap: 10px;
+        padding: 10px 12px;
+    }
+
+        .dock-content h3 {
+            font-size: 0.875rem;
+        }
+
+    .dock-arrow {
+        font-size: 1.1rem;
+    }
+}
+
+
+/* --- CSS CHO Ô TÌM KIẾM MOBILE --- */
+.mobile-search-box {
+    display: none; /* Mặc định ẩn trên Desktop */
+    width: 100%;
+    padding: 15px 20px;
+    background-color: #f8f8f8 !important; /* Màu nền nhẹ để tách biệt */
+    border-bottom: 1px solid #eee;
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    overflow: hidden;
+}
+
+.mobile-search-input {
+    flex: 1;
+    border: none;
+    padding: 10px 15px;
+    outline: none;
+    font-size: 14px;
+}
+
+.mobile-search-btn {
+    background: var(--primary-gold); /* Dùng màu vàng chủ đạo */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+    .mobile-search-btn:hover {
+        background: #b8860b;
+    }
+
+/* --- XỬ LÝ ẨN HIỆN THEO MÀN HÌNH --- */
+
+/* Mặc định hiển thị nút desktop */
+.desktop-only {
+    display: inline-block;
+}
+
+/* KHI VÀO MOBILE (Dưới 992px) */
+@media (max-width: 992px) {
+    /* 1. Hiện ô tìm kiếm mobile */
+    .mobile-search-box {
+        display: block;
+    }
+
+    /* 2. Ẩn nút tìm kiếm desktop (để tránh bị trùng) */
+    .desktop-only {
+        display: none !important;
+    }
+
+    /* Chỉnh lại padding của wrapper menu một chút nếu cần */
+    .menu-scroll-wrapper {
+        padding-top: 10px;
+    }
+}

@@ -1,0 +1,59 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBTacGiaModel
+
+@Html.AntiForgeryToken()
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+@Html.HiddenFor(model => model.TacGia_ID)
+
+<div id="QuanLyTacGia">
+    <div class="form-group row">
+        @Html.TitleFor(model => model.TenTacGia, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @if (Model.TacGia_ID > 0)
+            {
+                @Html.TextBoxFor(model => model.TenTacGia, new { @class = "form-control col-md-10 ", placeholder = AppProcessor.Messagor.GetMessage("QuanTriTinBai_TenTacGia"), @readonly = "readonly" })
+            }
+            else
+            {
+                @Html.TextBoxFor(model => model.TenTacGia, new { @class = "form-control col-md-10 ", placeholder = AppProcessor.Messagor.GetMessage("QuanTriTinBai_TenTacGia") })
+            }
+            @Html.ValidationMessageFor(model => model.TenTacGia, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Bút danh</label>
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.ButDanh, new { @class = "form-control col-md-10", placeholder = "Bút danh" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Điện thoại</label>
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.Phone, new { @class = "form-control col-md-10", placeholder = "Số điện thoại" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Hộp thư</label>
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.Email, new { @class = "form-control col-md-10", placeholder = "Địa chỉ mail" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Ghi chú</label>
+        <div class="col-md-9">
+            @Html.TextAreaFor(model => model.GhiChu, new { rows = "3", @class = "form-control col-md-10", placeholder = "Ghi chú" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Khóa tác giả</label>
+        <div class="col-md-9" style="margin-top: 10px;">
+            @Html.CheckBoxFor(model => model.IsLock)
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Có tính nhuận bút</label>
+        <div class="col-md-9" style="margin-top: 10px;">
+            @Html.CheckBoxFor(model => model.IsCalMoney)
+        </div>
+    </div>
+</div>

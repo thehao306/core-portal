@@ -1,0 +1,51 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.SurveyControl.Areas.Controls.Model.SurveyControlsModel
+
+@{
+    ViewBag.Title = "Thống kê khảo sát";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="fas fa-chart-line"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("ChartBody", "SurveyControls", new { area = "Controls" }, FormMethod.Post, new { encType = "multipart/form-data", id = "ChartSurveyControl", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_ChartBody")
+        </div>
+    }
+
+    <script type="text/javascript">
+        $('form#ChartSurveyControl').ajaxForm({
+            success: function (response) {
+                console.log("check");
+                if (response.status != undefined) {
+                    $("#ModalContent #modal_ChartSurveyControl").modal("hide");
+                    $("#ModalContent #modal_ChartSurveyControl").on('hidden.bs.modal',
+                        function () {
+                            if (response.status != undefined) {
+                                eval(response.message);
+                                response.status = undefined;
+                                if (response.data != null) {
+                                    var control = $(("#{0}").format(response.data.ControlId));
+                                    _onLoad(control.find('.card-body'));
+                                }
+                            }
+                        });
+                } else {
+                    $("#ModalContent #modal_ChartSurveyControl" + " #bodyForm").html(response);
+                }
+            }
+        });
+
+    </script>
+}
+@section SubmitControl{
+
+}

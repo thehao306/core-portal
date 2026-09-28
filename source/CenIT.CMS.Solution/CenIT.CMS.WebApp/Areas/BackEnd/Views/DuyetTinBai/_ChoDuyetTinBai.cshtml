@@ -1,0 +1,28 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel
+@{
+    ViewBag.Title = "Chuyển trạng thái tin bài: chờ duyệt";
+    Layout = "~/Views/Shared/_FormConfirm.cshtml";
+}
+
+@section FormType{
+    warning
+}
+
+@section FormBody{
+    @using (Ajax.BeginForm("ChoDuyetTin", "DuyetTinBai", new { area = "BackEnd" }, new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "News_OnApproveSuccess(data, 'ChoDuyetTin')"
+    }, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.ID)
+        @Html.HiddenFor(model => model.Headline)
+        <h5> @Html.Raw(ViewBag.ConfirmMessage)</h5>
+    }
+    <script>
+        // đổi màu nút Confirm
+        document.getElementById("btnConfirm").classList.remove("btn-outline-danger");
+        document.getElementById("btnConfirm").classList.add("btn-outline-success");
+    </script>
+}

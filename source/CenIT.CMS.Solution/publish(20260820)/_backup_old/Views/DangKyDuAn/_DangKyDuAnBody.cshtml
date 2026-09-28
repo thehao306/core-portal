@@ -1,0 +1,229 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.InNo.INNO_DangKyDuAnModel
+@using TSFramework.App.Processors
+
+<style>
+    #bodyForm {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+        #bodyForm .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            padding-left: 12px;
+            border-left: 4px solid #2f80ed;
+            margin: 28px 0 18px;
+        }
+
+            #bodyForm .section-title:first-of-type {
+                margin-top: 0;
+            }
+
+            #bodyForm .section-title i {
+                color: #2f80ed;
+                font-size: 15px;
+            }
+
+        #bodyForm .form-group {
+            margin-bottom: 16px;
+        }
+
+        #bodyForm label {
+            font-weight: 600;
+            color: #333;
+        }
+    #bodyForm label {
+        font-weight: 600;
+        color: #333;
+        font-size: 13px;
+    }
+
+        #bodyForm .text-danger {
+            font-size: 13px;
+        }
+
+        #bodyForm .gn-input-wrap {
+            position: relative;
+        }
+
+            #bodyForm .gn-input-wrap .gn-icon {
+                position: absolute;
+                left: 11px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #adb5bd;
+                font-size: 13px;
+                pointer-events: none;
+                transition: color .2s;
+            }
+
+            #bodyForm .gn-input-wrap.textarea-wrap .gn-icon {
+                top: 12px;
+                transform: none;
+            }
+
+            #bodyForm .gn-input-wrap input.form-control, #bodyForm .gn-input-wrap textarea.form-control {
+                width: 100%;
+                padding-left: 34px;
+                border-radius: 7px;
+                border: 1.5px solid #e0e6ef;
+                font-size: 13px;
+                background: #fafcff;
+                transition: border-color .2s, box-shadow .2s;
+            }
+
+                #bodyForm .gn-input-wrap input.form-control:focus, #bodyForm .gn-input-wrap textarea.form-control:focus {
+                    border-color: #0768D5;
+                    box-shadow: 0 0 0 3px rgba(7,104,213,.09);
+                    background: #fff;
+                }
+
+                    #bodyForm .gn-input-wrap input.form-control:focus ~ .gn-icon, #bodyForm .gn-input-wrap textarea.form-control:focus ~ .gn-icon {
+                        color: #0768D5;
+                    }
+
+            #bodyForm .gn-input-wrap textarea.form-control {
+                resize: none;
+            }
+
+        #bodyForm #sendmail {
+            background: #4792d3;
+            border: none;
+            border-radius: 7px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 28px;
+            letter-spacing: .2px;
+        }
+
+            #bodyForm #sendmail:hover {
+                opacity: .85;
+                color: #fff;
+            }
+
+        #bodyForm #renderCaptcha {
+            margin-bottom: 8px;
+        }
+
+    @@media (max-width: 767px) {
+        #bodyForm .text-sm-right {
+            text-align: left !important;
+        }
+    }
+</style>
+
+<div id="bodyForm">
+
+    <div class="section-title"><i class="fa fa-user"></i>@Lang.T("dangkyduan_thongtinnguoidangky_title")</div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group mb-2">
+                <label for="ten"><span class="text-danger">@Lang.T("dangkyduan_name_label") (*)</span></label>
+                <div class="gn-input-wrap">
+                    @Html.TextBoxFor(model => model.TenNguoiDangKy, new { @class = "form-control", placeholder = Lang.T("dangkyduan_name_label") })
+                    <i class="gn-icon fa fa-user"></i>
+                </div>
+                @Html.ValidationMessageFor(model => model.TenNguoiDangKy, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group mb-2">
+                <label for="email"><span>@Lang.T("dangkyduan_email_label")</span></label>
+                <div class="gn-input-wrap">
+                    @Html.TextBoxFor(model => model.Email, new { @class = "form-control", placeholder = "example@email.com" })
+                    <i class="gn-icon fa fa-envelope"></i>
+                </div>
+                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group mb-2">
+                <label for="phone"><span class="text-danger">@Lang.T("dangkyduan_phone_label") (*)</span></label>
+                <div class="gn-input-wrap">
+                    @Html.TextBoxFor(model => model.SdtNguoiDangKy, new { @class = "form-control", placeholder = Lang.T("dangkyduan_phone_label") })
+                    <i class="gn-icon fa fa-phone"></i>
+                </div>
+                @Html.ValidationMessageFor(model => model.SdtNguoiDangKy, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title"><i class="fa fa-folder-open"></i>@Lang.T("dangkyduan_thongtinduan_title")</div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group mb-2">
+                <label for="TenDuAn"><span class="text-danger">@Lang.T("dangkyduan_tenduan_label") (*)</span></label>
+                <div class="gn-input-wrap">
+                    @Html.TextBoxFor(model => model.TenDuAn, new { @class = "form-control", placeholder = Lang.T("dangkyduan_tenduan_label") })
+                    <i class="gn-icon fa fa-heading"></i>
+                </div>
+                @Html.ValidationMessageFor(model => model.TenDuAn, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group mb-2">
+                <label for="NoiDungDinhHuong"><span>@Lang.T("dangkyduan_dinhhuong_label")</span></label>
+                <div class="gn-input-wrap textarea-wrap">
+                    @Html.TextAreaFor(model => model.NoiDungDinhHuong, 5, 20, new { @class = "form-control", placeholder = Lang.T("dangkyduan_dinhhuong_label") })
+                    <i class="gn-icon fa fa-pencil-alt"></i>
+                </div>
+                @Html.ValidationMessageFor(model => model.NoiDungDinhHuong, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 col-sm-6 col-12">
+            <div class="form-group mb-2">
+                <label for="NgayHen"><span>@Lang.T("dangkyduan_datlichhen_label")</span></label>
+                <div class="gn-input-wrap">
+                    @Html.TextBoxFor(model => model.NgayHen, "{0:dd/MM/yyyy}", new { id = "NgayHen", @class = "form-control datepicker", placeholder = "dd/mm/yyyy", autocomplete = "off" })
+                    <i class="gn-icon fa fa-calendar"></i>
+                </div>
+                @Html.ValidationMessageFor(model => model.NgayHen, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group mb-2">
+                <div id="renderCaptcha" class="render-captcha">
+                    <img src="~/Contents/Modules/BackEnd/plugins/ckfinder/plugins/gallery/colorbox/images/loading.gif" /> @Lang.T("captcha_loading")
+                </div>
+                @Html.ValidationMessageFor(model => model.CaptchaInputText, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+    <div class="form-group mb-0 text-center text-lg-left">
+        <button type="button" id="sendmail" class="gn-btn-send"><i class="fa fa-paper-plane"></i> @Lang.T("contact_send")</button>
+    </div>
+</div>
+
+<script>
+    jQuery(function ($) {
+
+        var start = new Date();
+        start.setDate(start.getDate());
+
+        $('.datepicker').datepicker({
+            format: 'dd/mm/yyyy',
+            autoclose: true,
+            todayHighlight: true,
+            language: 'vi',
+            startDate: start
+        });
+
+    });
+</script>

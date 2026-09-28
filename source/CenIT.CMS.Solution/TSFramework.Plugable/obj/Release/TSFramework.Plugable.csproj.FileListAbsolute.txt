@@ -1,0 +1,9 @@
+d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\TSFramework.Plugable.dll
+d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\TSFramework.Plugable.pdb
+d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\TiSun.dll
+d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\Interop.DAO.dll
+d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.csproj.AssemblyReference.cache
+d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.csproj.CoreCompileInputs.cache
+d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramew.33487EC0.Up2Date
+d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.dll
+d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.pdb

@@ -1,0 +1,25 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.Cate_CapDiTichModel
+
+@{
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Delete"), AppProcessor.Messagor.GetMessage("CapDiTich_Title"));
+    Layout = "~/Views/Shared/_FormConfirm.cshtml";
+}
+
+@section FormType{
+    danger
+}
+
+@section FormBody{
+    @using (Ajax.BeginForm("Delete", "DSVH_CapDiTich", new { area = "BackEnd" }, new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "CapDiTich_OnProcessSuccess(data, 'DeleteCapDiTich')"
+    }, new { @class = "form-horizontal", id = "DeleteCapDiTich" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.CapDiTich_ID)
+        @Html.HiddenFor(model => model.TenCapDiTich)
+        <h5> @Html.Raw(ViewBag.ConfirmMessage)</h5>
+    }
+}

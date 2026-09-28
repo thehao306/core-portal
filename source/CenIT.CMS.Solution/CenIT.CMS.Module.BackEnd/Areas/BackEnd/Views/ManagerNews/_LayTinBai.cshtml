@@ -1,0 +1,98 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBLayTinBaiMdoel
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+@{
+    ViewBag.Title = "Lấy tin bài";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="fa fa-download"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("LayTinBai", "ManagerNews", new { area = "BackEnd" }, FormMethod.Post, new { encType = "multipart/form-data", id = "LayTinBai", @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="form-group row">
+            <label class="col-sm-3 col-md-2 col-form-label text-sm-right pr-0 font-bold">Nguồn tin từ</label>
+            <div class="col-sm-9 col-md-10 pt-2">
+                @*<label>@Html.RadioButtonFor(m => m.PhuongThucLayTinBai, 1) Đường dẫn</label>
+                    <label class="ml-3">@Html.RadioButtonFor(m => m.PhuongThucLayTinBai, 2) Tập tin Word</label>*@
+                <div class="row">
+                    @foreach (var item in Model.PhuongThucLayTinBais)
+                    {
+                        <div class="col-md-6 col-sm-12">
+                            <label>@Html.RadioButtonFor(m => m.PhuongThucLayTinBai, item) @item</label>
+                        </div>
+                    }
+                    <div class="col-md-6 col-sm-12">
+                        <label><input type="radio" name="PhuongThucLayTinBai" id="PhuongThucLayTinBai" value="w_" /> Tập tin Word</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row baoKH">
+            <label class="col-sm-3 col-md-2 col-form-label text-sm-right pr-0 font-bold text-danger">Đường link (*)</label>
+            <div class="col-sm-9 col-md-10 pt-2">
+                @Html.TextAreaFor(model => model.urlTinBai, new { @class = "form-control", placeholder = "Đường link tin bài" })
+                @Html.ValidationMessageFor(model => model.urlTinBai, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group row fileWord">
+            <label class="col-sm-3 col-md-2 col-form-label text-sm-right pr-0 font-bold text-danger">Tập tin Word (*)</label>
+            <div class="col-sm-9 col-md-10">
+                @Html.TextBoxFor(model => model.fileName, new { @class = "form-control", type = "file", accept = ".doc, .docx" })
+                @Html.ValidationMessageFor(model => model.fileName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group row fileWord">
+            <label class="col-sm-3 col-md-2 col-form-label text-sm-right pr-0 font-bold text-danger"><!--Tin mẫu--></label>
+            <div class="col-sm-9 col-md-10">
+                <a href="../../Contents/docs/news/mau-tin-bai.docx" class="btn btn-sm btn-outline-default " title="Tải tin bài mẫu">
+                    <span class="btn-text-2 move-right">
+                        <span class="d-inline-block"><i class="fa fa-download text-primary mt-3px"></i></span>
+                    </span> Tải tin bài mẫu
+                </a>
+            </div>
+        </div>
+    }
+    <script>
+        var strMessage1 = document.getElementById("btnSave");
+        strMessage1.innerHTML = strMessage1.innerHTML.replace('Lưu', 'Lấy dữ liệu');
+        strMessage1.innerHTML = strMessage1.innerHTML.replace('fa fa-save', 'fa fa-download');
+
+        $('form#LayTinBai').ajaxForm({
+            success: function (response) { GetDataSuccess(response, 'LayTinBai'); }
+        });
+
+        $(document).ready(function () {
+            // mở rộng ô nhập đường dẫn
+            $('#urlTinBai').removeAttr('rows');
+            $('#urlTinBai').attr('rows', '5');
+
+            var phuongThucId = $('input[type=radio][name="PhuongThucLayTinBai"]:checked').val();
+            if (phuongThucId != "w_") {
+                $(".baoKH").show();
+                $(".fileWord").hide();
+            }
+            else {
+                $(".baoKH").hide();
+                $(".fileWord").show();
+            }
+            $('input[type=radio][name="PhuongThucLayTinBai"]').change(function () {
+                if (this.value != "w_") {
+                    $(".baoKH").show();
+                    $(".fileWord").hide();
+                } else if (this.value == "w_") {
+                    $(".baoKH").hide();
+                    $(".fileWord").show();
+                }
+            });
+        });
+    </script>
+}

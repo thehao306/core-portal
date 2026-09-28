@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+	<control key="VerticalMenuControl" controller="VerticalMenu" name="[MENU] Hiển thị menu dọc" desc="[MENU] Hiển thị menu dọc" actionConfig="Config" width-modal-config="1024"></control>
+</controls> 

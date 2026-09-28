@@ -1,0 +1,43 @@
+# Begin robots.txt file
+
+# Các lệnh chặn #
+
+user-agent: *
+disallow: /App_Data/
+disallow: /App_Start/
+disallow: /Areas/
+disallow: /bin/
+disallow: /Configs/
+disallow: /Contents/BannerCss/
+disallow: /Contents/Base/
+disallow: /Contents/breakcum/
+disallow: /Contents/Controls/
+disallow: /Contents/docs/
+disallow: /Contents/Export/
+disallow: /Contents/imports/
+disallow: /Contents/Modules/
+disallow: /Contents/records/
+disallow: /Contents/Sitemap/
+disallow: /Controls/
+disallow: /Helper
+disallow: /Jobs/
+disallow: /Libraries/
+disallow: /Logs/
+disallow: /Views/
+
+#user-agent: Googlebot
+#ser-agent: AdsBot-Google
+#disallow: /nogooglebot/	# ???
+
+# Các lệnh cho phép #
+
+allow: /Contents/imgs/
+allow: /Contents/Lich/
+allow: /Contents/Rss/
+
+# Các link sitemap #
+
+sitemap: http://innokhanhhoa.vn/sitemap.xml
+sitemap: https://innokhanhhoa.vn/sitemap.xml
+
+# End of robots.txt file

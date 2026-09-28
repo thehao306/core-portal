@@ -1,0 +1,31 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = "Upload Css";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="fa fa-plus"></i>
+}
+
+@section FormBody{
+
+    @using (Html.BeginForm("AddBannerCss", "ConfigSkin", new { area = "BackEnd" }, FormMethod.Post, new { encType = "multipart/form-data", id = "AddBannerCss", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_BannerCssInfo")
+        </div>
+    }
+
+    <script type="text/javascript">
+        $('form#AddBannerCss').ajaxForm({
+            success: function (response) {
+                BannerCss_OnProcessSuccess(response, 'AddBannerCss');
+            }
+        });
+    </script>
+}

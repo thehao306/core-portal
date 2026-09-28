@@ -1,0 +1,68 @@
+﻿/* ==========================================================================
+   NewByOneCatListControl - Danh sách tin bài dạng văn bản điều hành
+   Font chuẩn: var(--tnt-font, "Roboto Slab", serif)
+   Header kế thừa chuẩn hệ thống: card-header box-icon-titles text-95
+   Icon bullet 4 ô vuông + phân cách nét đứt
+   ========================================================================== */
+
+.nboc-list-card {
+    background: transparent;
+    border: none !important;
+    box-shadow: none !important;
+    margin-bottom: 20px;
+    font-family: var(--tnt-font, "Roboto Slab", serif);
+}
+
+.nboc-list-card .box-icon-titles {
+    margin-bottom: 6px;
+}
+
+.nboc-list-body {
+    padding: 0;
+}
+
+.nboc-list-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 4px 10px 2px;
+    border-bottom: 1px dashed #d1d5db; /* Nét đứt phân tách giữa các tin */
+    text-decoration: none !important;
+    color: #1f2937;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nboc-list-item:hover {
+    color: var(--tnt-primary, #001fc1);
+    background-color: rgba(0, 31, 193, 0.04);
+}
+
+.nboc-list-item:last-child {
+    border-bottom: none;
+}
+
+.nboc-list-icon {
+    font-size: 9px;
+    color: #4b5563;
+    margin-top: 5px;
+    margin-right: 10px;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.nboc-list-item:hover .nboc-list-icon {
+    color: var(--tnt-primary, #001fc1);
+}
+
+.nboc-list-title {
+    font-family: var(--tnt-font, "Roboto Slab", serif) !important;
+    font-size: 14.5px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: inherit;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

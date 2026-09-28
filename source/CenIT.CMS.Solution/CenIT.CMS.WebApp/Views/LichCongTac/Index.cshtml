@@ -1,0 +1,30 @@
+﻿@using TSFramework.App.Processors
+@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+    ViewBag.Title = Lang.T("LichCongTac");
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? CenIT.CMS.Core.Helper.CultureHelper.GetCurrentCulture();
+    var homeUrl = culture.Equals("en-us", StringComparison.OrdinalIgnoreCase) ? "/en-us" : "/";
+    var lichUrl = culture.Equals("en-us", StringComparison.OrdinalIgnoreCase) ? "/en-us/lich-cong-tac" : "/lich-cong-tac";
+}
+
+<link href="@Url.Content("~/Views/LichCongTac/_LichCongTac.css")" rel="stylesheet" />
+
+@section PageTitle {
+    <li id="brcr_0"><a href="@homeUrl"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    <li id="brcr_1"><a href="@lichUrl"><span>@Lang.T("LichCongTac")</span></a></li>
+}
+
+<div class="col-12 col-sm-12">
+    <p class="text-140 font-bolder text-info text-uppercase"><i class="fa fa-calendar-alt"></i> @Lang.T("LichCongTacTuan")</p>
+</div>
+
+@using (Html.BeginForm("Index", "LichCongTac", new { culture = culture }, FormMethod.Post, new { encType = "multipart/form-data", id = "ViewLich", @class = "col-12 col-sm-12 form-horizontal" }))
+{
+    <div id="bodyForm" class="row">
+        @Html.Partial("_Info")
+    </div>
+}
+
+@section BottomScript {
+
+}

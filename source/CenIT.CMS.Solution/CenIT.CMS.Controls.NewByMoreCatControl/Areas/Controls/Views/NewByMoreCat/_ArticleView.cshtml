@@ -1,0 +1,26 @@
+﻿@using TSFramework.Core.Utils
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBTinBaiMoiByCatModel
+@{
+    var headlineName = EString.ConvertToUnSign(Model.Headline.Replace(" ", "-"));
+    var urlArticle = "tin-bai/" + Model.CatID + "/" + headlineName + "-" + Model.ID;
+
+    <div class="col-12 col-sm-12 col-lg-6 bgc-secondary-l3 py-1 px-2 p-lg-2 mr-sm-1">
+        <div class="col-12 h-80 p-0 d-flex nbmc-info">
+            <div class="col-6 p-0 pr-2">
+                <a href="@urlArticle">
+                    <img src="@Model.ImageUrl" alt="@Model.Headline" class="w-100" style="max-height: 145px; overflow: hidden;">
+                </a>
+                <div class="text-muted d-flex mt-2">
+                    <i class="far fa-clock pl-2 pt-2px"></i>&nbsp;@Model.ScheduleDate
+                </div>
+            </div>
+            <div class="col-6 p-0">
+                <a href="@urlArticle"><h3 class="h3-color headline18 truncate-three-line">@Model.Headline</h3></a>
+                <p class="p-trichDan16 truncate-three-line">
+                    @Model.DescriptionSub
+                </p>
+            </div>
+        </div>
+        <div class="col-12 clearfix text-right p-0"><a href="@urlArticle" class="btn btn-sm btn-danger">Chi tiết</a></div>
+    </div>
+}

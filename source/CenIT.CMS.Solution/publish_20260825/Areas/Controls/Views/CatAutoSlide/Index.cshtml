@@ -1,0 +1,41 @@
+﻿@using TSFramework.App.Processors
+@using TSFramework.Core.Utils;
+@model CenIT.CMS.Controls.CatAutoSlideControl.Areas.Controls.Models.CatAutoSlideConfigModel
+
+<link href="~/Contents/Controls/CatAutoSlide/minify-style.css" rel="stylesheet" />
+
+@{
+    var controlId = $"CatAutoSlideControl-{Model.ControlId ?? Guid.NewGuid()}";
+    if (Model.SelectedNew.Count > 0)
+    {
+        var urlCat = "/chuyen-muc/" + Model.CatID;
+
+        <div class="card border-0 no-footer box-article">
+            <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+                <a href="@urlCat" class="ml-4 card-title text-95 no-underline" style="line-height: inherit">@Model.CatTitle</a>
+            </div>
+            <div class="card-body p-0">
+                <div id="CatAutoSlide" class="w-100 p-2">
+                    <marquee scrolldelay="200" direction="up" behavior="scroll" onmouseover="this.stop();" onmouseout="this.start();">
+                        <div class="text-justify py-2 pr-2">
+                            @foreach (CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBTinBaiMoiByCatModel m in Model.SelectedNew)
+                            {
+                                var headlineName = EString.ConvertToUnSign(m.Headline.Replace(" ", "-"));
+                                var linkBaiViet = "tin-bai/" + Model.CatID + "/" + headlineName + "-" + m.ID;
+
+                                <div class="item">
+                                    <p class="h3-color">
+                                        <a href="@linkBaiViet">
+                                            <i class="fa fa-circle text-danger" style="font-size: 9px; vertical-align: middle;"></i>
+                                            @m.Headline
+                                        </a>
+                                    </p>
+                                </div>
+                            }
+                        </div>
+                    </marquee>
+                </div>
+            </div>
+        </div>
+    }
+}

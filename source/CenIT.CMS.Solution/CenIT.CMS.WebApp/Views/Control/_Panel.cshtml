@@ -1,0 +1,15 @@
+﻿@model CenIT.CMS.WebApp.Models.PanelModel
+
+<div class="col-md-@Model.Width p-0 card bgc-transparent panel" panel="@Model.PanelId" id="panel_@Model.PanelId" page="@Model.PageId" width="@Model.Width">
+    <div class="card-header bgc-transparent ui-sortable-handle">
+        <h5 class="card-title mb-2 mb-md-0 text-120 text-grey-d3"></h5>
+        <div class="card-toolbar">
+            @Html.Button(true, "ResizePanel", Url.Action("ResizePanel", "Control", new { area = "", panelId = Model.PanelId, width = Model.Width }), "<i class='fas fa-expand-alt'></i>", "", new { @class = "card-toolbar-btn text-green ResizePanel", data_toggle = "tooltip", data_placement = "auto", title = "Kích thước" })
+
+            <a href="#" data-action="close" class="card-toolbar-btn text-danger" data-toggle="tooltip" data-placement="auto" title="Xoá Panel" onclick="_onRemoveEle('@Model.PanelId')">
+                <i class="fa fa-times"></i>
+            </a>
+        </div>
+    </div>
+    <div class="row card-body m-0 p-1 controls" style="min-height: 150px;" item-idx="0"></div>
+</div>

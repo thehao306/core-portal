@@ -1,0 +1,35 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.CatThongBaoAutoSlideControl.Areas.Controls.Models.CatThongBaoAutoSlideConfigModel
+
+@Html.AntiForgeryToken()
+
+<div id="Control">
+    @Html.HiddenFor(model => model.PanelId)
+    @Html.HiddenFor(model => model.ControlId)
+    <div class="form-group row">
+        @Html.TitleFor(model => model.TitleVN, new { @class = "col-md-3 col-form-label pr-0 font-bold text-sm-right" })
+        <div class="col-md-5">
+            @Html.TextBoxFor(model => model.TitleVN, new { @class = "form-control col-sm-10 col-md-9", placeholder = "Nhập tiêu đề việt nam" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.TitleEN, new { @class = "col-md-3 col-form-label pr-0 font-bold text-sm-right" })
+        <div class="col-md-5">
+            @Html.TextBoxFor(model => model.TitleEN, new { @class = "form-control col-sm-10 col-md-9", placeholder = "Nhập tiêu đề tiếng anh" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.DisplayNumber, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.DisplayNumber, new { @class = "form-control col-md-2", type = "number", placeholder = AppProcessor.Messagor.GetMessage("CatAutoSlide_DisplayNumber") })
+            @Html.ValidationMessageFor(model => model.DisplayNumber, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.CatID, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.SelectFor(model => model.CatID, Model.ListNewByCat, "", new { @class = "form-control col-sm-10 col-md-9", placeholder = AppProcessor.Messagor.GetMessage("NewByCat_CatID") })
+            @Html.ValidationMessageFor(model => model.CatID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>

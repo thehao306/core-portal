@@ -1,0 +1,71 @@
+﻿.nbocDescriptionSub {
+    max-height: 110px;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 23px;
+}
+
+#firstNew h6 {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    line-height: 25px;
+}
+
+@media screen and (min-width:567px) and (max-width:991px) {
+    .nbocDescriptionSub {
+        display: none;
+    }
+}
+
+@media screen and (min-width:991px) {
+    #firstNew #Mota {
+        height: 138px;
+        overflow: hidden;
+    }
+}
+
+/* =========================================================
+   [ViewMore] Tieu de bam duoc + nut "Xem them"
+   news-header-tab von la block -> chuyen flex de nut nam ben phai
+   ========================================================= */
+.tintuc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+    /* Tieu de la <a>: giu nguyen dang badge, bo gach chan.
+       QUAN TRONG: co rule toan cuc "a:hover { color: var(--main) }"
+       (_Header.css:24) ma --main = #4792d3 TRUNG voi mau nen badge
+       -> chu bi mat khi hover. Phai ep color: #fff cho ca 2 trang thai. */
+    .tintuc-header a.news-title-badge,
+    .tintuc-header a.news-title-badge:link,
+    .tintuc-header a.news-title-badge:visited {
+        color: #fff !important;
+        text-decoration: none;
+        transition: filter .2s ease;
+    }
+
+        .tintuc-header a.news-title-badge:hover,
+        .tintuc-header a.news-title-badge:focus,
+        .tintuc-header a.news-title-badge:active {
+            color: #fff !important;
+            filter: brightness(1.12);
+            text-decoration: none;
+        }
+
+    .tintuc-header .card-toolbar-btn {
+        font-size: .8rem;
+        padding-bottom: 4px;
+    }
+
+        .tintuc-header .card-toolbar-btn:hover {
+            color: #4792d3 !important;
+        }
+
+        .tintuc-header .card-toolbar-btn i {
+            margin-left: 4px;
+            font-size: .9em;
+        }

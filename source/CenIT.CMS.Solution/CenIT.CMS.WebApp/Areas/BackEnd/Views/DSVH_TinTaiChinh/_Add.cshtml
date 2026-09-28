@@ -1,0 +1,49 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Add"), AppProcessor.Messagor.GetMessage("TinTaiChinh_Title"));
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="fa fa-plus"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Add", "DSVH_TinTaiChinh", FormMethod.Post, new { encType = "multipart/form-data", id = "Add", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_TinTaiChinh")
+        </div>
+    }
+    <script type="text/javascript">
+
+    $('form#Add').ajaxForm({
+        success: function (response) {
+            if (response.status != undefined && response.status === true) {
+                $("#ModalContent #modal_AddTinTaiChinh").modal("hide");
+                $("#ModalContent #modal_AddTinTaiChinh").on("hidden.bs.modal",
+                    function () {
+                        if (response.status != undefined) {
+                            eval(response.message);
+                            response.status = undefined;
+                            _tableTinTaiChinh.ajax.reload(null, false);
+                        }
+                    });
+            } else if (response.status != undefined && response.status === false) {
+                eval(response.message);
+                response.status = undefined;
+            } else {
+                $("#ModalContent #modal_AddTinTaiChinh" + " #bodyForm").html(response);
+            }
+        }
+    });
+    </script>
+}
+
+@section ContinueForm{
+
+}

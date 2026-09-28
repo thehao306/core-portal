@@ -1,0 +1,11 @@
+﻿@model CenIT.CMS.Controls.TinXemNhieuControl.Areas.Controls.Models.TinXemNhieuConfigModel
+
+@Html.HiddenFor(model => model.PageSize)
+
+<link href="~/Contents/Controls/TinXemNhieu/style.css" rel="stylesheet" />
+
+<div id="tin-xem-nhieu-container">
+    @Html.Partial("_TinXemNhieuList", Model)
+</div>
+
+<script src="~/Contents/Controls/TinXemNhieu/script.js"></script>

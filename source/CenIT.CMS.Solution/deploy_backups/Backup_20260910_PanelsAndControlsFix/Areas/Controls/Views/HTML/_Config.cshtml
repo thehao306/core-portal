@@ -1,0 +1,48 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.HTMLControl.Areas.Controls.Models.HTMLConfigModel
+
+@{
+    ViewBag.Title = "Cấu hình module HTML";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Config", "HTML", new { area = "Controls" }, FormMethod.Post, new { encType = "multipart/form-data", id = "ConfigHTMLControl", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_ConfigBody")
+        </div>
+    }
+
+    <script type="text/javascript">
+        $('form#ConfigHTMLControl').ajaxForm({
+            success: function (response) {
+                if (response.status != undefined) {
+                    $("#ModalContent #modal_ConfigHTMLControl").modal("hide");
+                    $("#ModalContent #modal_ConfigHTMLControl").on('hidden.bs.modal',
+                        function () {
+                            if (response.status != undefined) {
+                                eval(response.message);
+                                response.status = undefined;
+                                if (response.data != null) {
+                                    var control = $(("#{0}").format(response.data.ControlId));
+                                    _onLoad(control.find('.card-body'));
+                                }
+                            }
+                        });
+                } else {
+                    $("#ModalContent #modal_ConfigHTMLControl" + " #bodyForm").html(response);
+                }
+            }
+        });
+
+    </script>
+}

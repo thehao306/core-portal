@@ -1,0 +1,44 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Edit"), AppProcessor.Messagor.GetMessage("DangKyThamQuan_Title"));
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Edit", "DSVH_DangKyThamQuan", FormMethod.Post, new { encType = "multipart/form-data", id = "Edit", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_DangKyThamQuan")
+        </div>
+    }
+    <script type="text/javascript">
+        $('form#Edit').ajaxForm({
+            success: function (response) {
+                if (response.status != undefined && response.status === true) {
+                    $("#ModalContent #modal_EditDangKyThamQuan").modal("hide");
+                    $("#ModalContent #modal_EditDangKyThamQuan").on("hidden.bs.modal",
+                        function () {
+                            if (response.status != undefined) {
+                                eval(response.message);
+                                response.status = undefined;
+                                _tableDangKyThamQuan.ajax.reload(null, false);
+                            }
+                        });
+                } else if (response.status != undefined && response.status === false) {
+                    eval(response.message);
+                    response.status = undefined;
+                } else {
+                    $("#ModalContent #modal_EditDangKyThamQuan" + " #bodyForm").html(response);
+                }
+            }
+        });
+    </script>
+}

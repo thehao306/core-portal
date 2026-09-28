@@ -1,0 +1,71 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.VanBanNewControl.Areas.Controls.Models.VanBanNewConfigModel
+
+@Html.AntiForgeryToken()
+
+<div id="Control">
+    @Html.HiddenFor(model => model.PanelId)
+    @Html.HiddenFor(model => model.ControlId)
+
+    <!-- Nhóm tiêu đề: Tiếng Việt & Tiếng Anh -->
+    <div class="row" style="margin-bottom: 15px;">
+        <div class="col-md-6">
+            <div class="form-group row mb-0">
+                <label class="col-sm-4 col-form-label font-bold text-sm-right">Tiêu đề tiếng Việt</label>
+                <div class="col-sm-8">
+                    @Html.TextBoxFor(model => model.TitleVN, new { @class = "form-control", placeholder = "Văn bản mới nhất" })
+                    @Html.ValidationMessageFor(model => model.TitleVN, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group row mb-0">
+                <label class="col-sm-4 col-form-label font-bold text-sm-right">Tiêu đề tiếng Anh</label>
+                <div class="col-sm-8">
+                    @Html.TextBoxFor(model => model.TitleEN, new { @class = "form-control", placeholder = "Latest Documents" })
+                    @Html.ValidationMessageFor(model => model.TitleEN, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nhóm xem thêm: Tiếng Việt & Tiếng Anh -->
+    <div class="row" style="margin-bottom: 15px;">
+        <div class="col-md-6">
+            <div class="form-group row mb-0">
+                <label class="col-sm-4 col-form-label font-bold text-sm-right">Xem thêm tiếng Việt</label>
+                <div class="col-sm-8">
+                    @Html.TextBoxFor(model => model.SeeMoreVN, new { @class = "form-control", placeholder = "Xem thêm" })
+                    @Html.ValidationMessageFor(model => model.SeeMoreVN, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group row mb-0">
+                <label class="col-sm-4 col-form-label font-bold text-sm-right">Xem thêm tiếng Anh</label>
+                <div class="col-sm-8">
+                    @Html.TextBoxFor(model => model.SeeMoreEN, new { @class = "form-control", placeholder = "View more" })
+                    @Html.ValidationMessageFor(model => model.SeeMoreEN, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr style="margin-top: 5px; margin-bottom: 15px; border-top: 1px solid #e9ecef;" />
+
+    <!-- Số lượng văn bản mới nhất muốn hiển thị -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group row mb-0 align-items-center">
+                <label class="col-sm-4 col-form-label font-bold text-sm-right">Số lượng hiển thị</label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(model => model.DisplayNumber, new { @class = "form-control", type = "number", min = "1", max = "100", placeholder = "5" })
+                    @Html.ValidationMessageFor(model => model.DisplayNumber, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-sm-4">
+                    <small class="text-muted"><i class="fa fa-info-circle text-info mr-1"></i> Số lượng văn bản mới nhất sẽ hiển thị (mặc định: 5)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

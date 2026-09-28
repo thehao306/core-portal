@@ -1,0 +1,95 @@
+@charset "utf-8";
+/*font embed*/
+
+@font-face {
+	font-family: "UTM Netsite";
+	src: url("fonts/UTM Bebas.ttf");
+	src: url("fonts/UTM Bebas.ttf?#iefix") format('embedded-opentype'), url("fonts/UTM Bebas.ttf") format('truetype');
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "NotoSerif-Bold";
+	src: url("fonts/NotoSerif-Bold.ttf");
+	src: url("fonts/NotoSerif-Bold.ttf?#iefix") format('embedded-opentype'), url("fonts/NotoSerif-Bold.ttf") format('truetype');
+	font-style: normal;
+}
+
+
+
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 100;
+	src: local('Roboto Thin'),local(Roboto-Thin),url(fonts/roboto/Roboto-Thin.woff) format("woff2"),url(fonts/roboto/Roboto-Thin-2.woff) format("woff");
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 300;
+	src: local('Roboto Light'),local(Roboto-Light),url(fonts/roboto/Roboto-Light.woff) format("woff2"),url(fonts/roboto/Roboto-Light-2.woff) format("woff");
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 400;
+	src: local(Roboto),local(Roboto-Regular),url(fonts/roboto/Roboto-Regular.woff) format("woff2"),url(fonts/roboto/Roboto-Regular-2.woff) format("woff");
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 500;
+	src: local('Roboto Medium'),local(Roboto-Medium),url(fonts/roboto/Roboto-Medium.woff) format("woff2"),url(fonts/roboto/Roboto-Medium-2.woff) format("woff");
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 700;
+	src: local('Roboto Bold'),local(Roboto-Bold),url(fonts/roboto/Roboto-Bold.woff) format("woff2"),url(fonts/roboto/Roboto-Bold-2.woff) format("woff");
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 900;
+	src: local('Roboto Black'),local(Roboto-Black),url(fonts/roboto/Roboto-Black.woff) format("woff2"),url(fonts/roboto/Roboto-Black-2.woff) format("woff");
+}
+
+/*@font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 100;
+    src: local('Roboto Thin Italic'),local(Roboto-ThinItalic),url(fonts/roboto/Roboto-ThinItalic.woff) format("woff2"),url(fonts/roboto/Roboto-ThinItalic-2.woff) format("woff");
+}*/
+
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: 300;
+	src: local('Roboto-LightItalic'),local(Roboto-LightItalic),url(fonts/roboto/Roboto-LightItalic.ttf) format("embedded-opentype"),url(fonts/roboto/Roboto-LightItalic.ttf) format("truetype");
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: 400;
+	src: local('Roboto Italic'),local(Roboto-Italic),url(fonts/roboto/Roboto-Italic.tff) format("embedded-opentype"),url(fonts/roboto/Roboto-Italic.ttf) format("truetype");
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-style: italic;
+	font-weight: 700;
+	src: local('Roboto BoldItalic'),local(Roboto-BoldItalic),url(fonts/roboto/Roboto-BoldItalic.ttf) format("embedded-opentype"),url(fonts/roboto/Roboto-BoldItalic.ttf) format("truetype");
+}
+
+/*@font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 900;
+    src: local('Roboto Black Italic'),local(Roboto-BlackItalic),url(fonts/roboto/Roboto-BlackItalic.woff) format("woff2"),url(fonts/roboto/Roboto-BlackItalic-2.woff) format("woff");
+}*/

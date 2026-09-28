@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="TinTucControl" controller="TinTuc" name="[TIN TỨC] Hiển thị tin tức" desc="[TIN TỨC] Hiển thị tin tức" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

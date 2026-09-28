@@ -1,0 +1,270 @@
+﻿@using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls
+@using TSFramework.App.Processors
+@using CenIT.CMS.Core
+
+@{
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    bool isHomePage = (currentController != null && currentController.Equals("Home", StringComparison.OrdinalIgnoreCase)) &&
+                      (currentAction != null && currentAction.Equals("Index", StringComparison.OrdinalIgnoreCase));
+    string pageClass = isHomePage ? "hero-section-home" : "hero-section-sub";
+    string pageFeaturesClass = isHomePage ? "hero-features-home" : "hero-features-sub";
+}
+
+<link href="~/Views/Skins/_Default/_Header.css?v=13" rel="stylesheet" />
+<link href="@ViewData["BannerCssFile"]" rel="stylesheet" />
+@*<link href="~/Views/Skins/_Default/_Banner.css" rel="stylesheet" />*@
+@*<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">*@
+@*@{
+        var action = ViewContext.RouteData.Values["action"]?.ToString();
+        var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+        var id = ViewContext.RouteData.Values["id"] ?? "0"; // fallback
+        var query = Request.QueryString.ToString();
+    }*@
+@{
+    var currentPath = Request.Url.PathAndQuery;
+    var pathWithoutCulture = currentPath;
+
+    if (currentPath.StartsWith("/vi-vn/", StringComparison.OrdinalIgnoreCase))
+    {
+        pathWithoutCulture = currentPath.Substring(7); // bỏ "/vi-vn/"
+    }
+    else if (currentPath.StartsWith("/en-us/", StringComparison.OrdinalIgnoreCase))
+    {
+        pathWithoutCulture = currentPath.Substring(7); // bỏ "/en-us/"
+    }
+
+    // Chuẩn hóa slash
+    pathWithoutCulture = pathWithoutCulture.TrimStart('/');
+    var viUrl = "/vi-vn/" + pathWithoutCulture;
+    var enUrl = "/en-us/" + pathWithoutCulture;
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+}
+
+<div class="language-header">
+    @*<div>
+            <a href="@Url.Action(
+                ViewContext.RouteData.Values["action"].ToString(),
+                ViewContext.RouteData.Values["controller"].ToString(),
+                new {
+                    culture = "vi-vn",
+                    id = ViewContext.RouteData.Values["id"]
+                })">
+                <img src="~/Contents/imgs/vi-VN.gif">
+            </a>
+
+            <a href="@Url.Action(
+                ViewContext.RouteData.Values["action"].ToString(),
+                ViewContext.RouteData.Values["controller"].ToString(),
+                new {
+                    culture = "en-us",
+                    id = ViewContext.RouteData.Values["id"]
+                })">
+                <img src="~/Contents/imgs/en-US.gif">
+            </a>
+        </div>*@
+    <div>
+        <a href="@viUrl">
+            <img src="~/Contents/imgs/vi-VN.gif" />
+        </a>
+        <a href="@enUrl">
+            <img src="~/Contents/imgs/en-US.gif" />
+        </a>
+    </div>
+    <div>
+        Hotline: <a style="color:white" href="tel:02583822284">02583 822 284</a>
+    </div>
+</div>
+<div class="hero-section @pageClass">
+    <div class="hero-slider">
+        @{
+            var lstSlides = (List<SlideModel>)ViewData["SlidesOnTop"];
+            if (lstSlides != null && lstSlides.Count > 0)
+            {
+                int index = 0;
+                foreach (var slide in lstSlides)
+                {
+                    string activeClass = (index == 0) ? "active" : "";
+                    <div class="slide-item @activeClass">
+                        <img src="@slide.Image" alt="Slide @index" loading="@(index == 0 ? "eager" : "lazy")" decoding="async" />
+                    </div>
+                    index++;
+                }
+            }
+            else
+            {
+                // Fallback: Nếu không có slide nào thì hiện ảnh mặc định
+                <div class="slide-item active">
+                    <img src="/Contents/imgs/slidetop/a3d5f36d-38ec-4651-8db5-fb315e3df984.jpg" alt="Default Background" />
+                </div>
+            }
+        }
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <nav class="modern-navbar">
+        <div class="brand-logo">@Lang.T("Logo") </div>
+
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fa fa-bars"></i>
+        </button>
+        <div class="nav-center" id="mainNav">
+            <div class="sidebar-header">
+                <span class="sidebar-title">@Lang.T("Logo")</span>
+                <button class="close-menu-btn" onclick="toggleMobileMenu()" aria-label="@Lang.T("Menu_Title")">×</button>
+            </div>
+            <div class="mobile-search-box">
+                <form class="w-100" method="POST" action="tim-kiem">
+                    <div class="search-input-wrapper">
+                        <input id="txtKeyWordMobile" name="q" type="text" class="mobile-search-input" placeholder="@Lang.T("Global_SearchPlaceholder")" />
+                        <button type="submit" class="mobile-search-btn"><i class="fa fa-search"></i></button>
+                    </div>
+                </form>
+            </div>
+            <div class="menu-scroll-wrapper">
+                @Html.Raw(ViewBag.HeadMenus)
+                <div class="nav-item desktop-only">
+                    <div class="btn-group dropdown dd-backdrop dd-backdrop-none-md" id="searchArea">
+                        <button id="menuSearch" type="button" class="btn btn-h-outline-template dropdown-toggle nav-link" style="border:none; background:transparent;" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="@Lang.T("Global_SearchPlaceholder")">
+                            <i class="fa fa-search"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-right dropdown-caret dropdown-animated animated-2 dd-slide-up dd-slide-none-md" style="min-width: 300px; padding: 15px;">
+                            <form class="w-100" method="POST" action="tim-kiem">
+                                <div class="input-group">
+                                    <input id="txtKeyWord" name="q" type="text" class="form-control" placeholder="@Lang.T("Global_SearchPlaceholder")" />
+                                    <div class="input-group-append">
+                                        <button id="btnSearch" type="submit" class="btn btn-outline-brown"><i class="fa fa-search"></i></button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-overlay" id="menuOverlay" onclick="toggleMobileMenu()"></div>
+    </nav>
+</div>
+<div class="@pageFeaturesClass">
+    <div class="hero-features-dock">
+        <div class="container-dock">
+            <a href="@culture/tim-kiem/tags/1" class="dock-item">
+                <div class="dock-icon">
+                    <img src="~/Contents/imgs/SinhVien.png" alt="Icon sinh viên" />
+                </div>
+                <div class="dock-content">
+                    @*<h3>@Lang.T("Disanvanhoa_vatthe_1") </h3><h3>@Lang.T("Disanvanhoa_vatthe_2")</h3>*@
+                    <h3>@Lang.T("SinhVien") </h3>
+                    @*<p>@Lang.T("Hero_Tangible_Desc")</p>*@
+                </div>
+                <div class="dock-arrow"><i class="fa fa-angle-right"></i></div>
+            </a>
+
+            <a href="@culture/tim-kiem/tags/2" class="dock-item">
+                <div class="dock-icon">
+                    <img src="~/Contents/imgs/DoanhNghiep.png" alt="Icon doanh nghiệp" />
+                </div>
+                <div class="dock-content">
+                    <h3>@Lang.T("DoanhNghiep") </h3>
+                    @*<h3>@Lang.T("Disanvanhoa_phivatthe")</h3>*@
+                    @*<p>@Lang.T("Hero_Intangible_Desc")</p>*@
+                </div>
+                <div class="dock-arrow"><i class="fa fa-angle-right"></i></div>
+            </a>
+
+
+            <a href="@culture/tim-kiem/tags/3" class="dock-item">
+                <div class="dock-icon">
+                    <img src="~/Contents/imgs/NhaDauTu.png" alt="Icon nhà đầu tư" />
+                </div>
+                <div class="dock-content">
+                    <h3>@Lang.T("NhaDauTu") </h3>
+                    @*<h3>@Lang.T("Disanvanhoa_nghiencuu")</h3>*@
+                    @*<p>@Lang.T("Hero_Research_Desc")</p>*@
+                </div>
+                <div class="dock-arrow"><i class="fa fa-angle-right"></i></div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide-item');
+    const totalSlides = slides.length;
+
+    // Hàm hiển thị slide theo index
+    function showSlide(index) {
+        // Xóa class active ở tất cả slide
+        slides.forEach(slide => slide.classList.remove('active'));
+
+        // Reset index nếu vượt quá số lượng
+        if (index >= totalSlides) currentSlide = 0;
+        else if (index < 0) currentSlide = totalSlides - 1;
+        else currentSlide = index;
+
+        // Thêm class active cho slide hiện tại
+        slides[currentSlide].classList.add('active');
+    }
+
+    // Nút Next
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    // Nút Prev
+    function prevSlide() {
+        showSlide(currentSlide - 1);
+    }
+
+    // Tự động chạy slide mỗi 5 giây
+    setInterval(() => {
+        nextSlide();
+    }, 5000);
+
+
+    function toggleMobileMenu() {
+        var menu = document.getElementById("mainNav");
+        var overlay = document.getElementById("menuOverlay");
+        var body = document.body; // Lấy thẻ body
+
+        // Toggle class active cho menu và overlay
+        menu.classList.toggle("active");
+        overlay.classList.toggle("active");
+
+        // KIỂM TRA: Nếu menu đang mở thì khóa cuộn Body, ngược lại thì mở
+        if (menu.classList.contains("active")) {
+            body.classList.add("no-scroll");
+        } else {
+            body.classList.remove("no-scroll");
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.nav-item-group > .nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                if (window.innerWidth <= 992) {
+                    e.preventDefault();
+                    this.parentElement.classList.toggle('open');
+                }
+            });
+        });
+    });
+</script>
+
+<script defer>
+    function _onSearch(txtKeyWord) {
+        var host = window.location.origin;
+        var url = host + "/tim-kiem?";
+        //var TuKhoa = $("#divSearch #txtKeyWordMobile").val();
+        var TuKhoa = $(txtKeyWord).val();
+        if (TuKhoa == undefined) {
+            TuKhoa = '';
+        }
+        url += "id=0&tg=&q=" + TuKhoa + "&m=";
+        window.location.href = url;
+    }
+</script>

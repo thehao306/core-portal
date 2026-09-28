@@ -1,0 +1,27 @@
+﻿@model CenIT.CMS.Controls.LuotTruyCapControl.Areas.Controls.Model.LuotTruyCapConfigModel
+
+@{
+    var dangtruycap = $"{Model.DangTruyCap:#,##0.##}";
+    var homnay = $"{Model.data.TrongNgay:#,##0.##}";
+    var trongthang = $"{Model.data.TrongThang:#,##0.##}";
+    var tongcong = $"{Model.data.TongCong:#,##0.##}";
+}
+
+<link href="~/Contents/Controls/LuotTruyCap/style.css" rel="stylesheet" />
+
+<div id="StatisticVisitor" class="hidden-ctrl">
+    <div class="panel-border-title box-shadow">
+        <div class="panel-heading font-bolder">
+            <div>@Lang.T("Footer_Stat_Total")</div>
+        </div>
+        <div class="panel-body">
+            <ul class="counter list-none display-table">
+                <li class="hidden_func"><span><em class="fa fa-bolt fa-lg fa-horizon"></em>Đang truy cập</span><span id="UserOnline" class="counter-view">@dangtruycap</span></li>
+                <li><span><em class="fa fa-filter fa-lg fa-horizon margin-top-lg"></em>@Lang.T("Footer_Stat_Today")</span><span class="counter-view">@homnay</span></li>
+                <li><span><em class="fas fa-calendar fa-lg fa-horizon"></em>@Lang.T("Footer_Stat_Month")</span><span class="counter-view">@trongthang</span></li>
+                <li><span><em class="fa fa-bars fa-lg fa-horizon"></em>@Lang.T("Footer_Stat_Total")</span><span class="counter-view">@tongcong</span></li>
+            </ul>
+        </div>
+    </div>
+</div>
+

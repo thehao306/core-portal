@@ -1,0 +1,99 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.DSVH_DiSanVanHoaSearchModel
+<style>
+    .datepicker {
+        z-index: 9999 !important;
+    }
+</style>
+<div class="card mb-3" id="card-1" draggable="false" style="">
+    <div class="card-header">
+        <h5 class="card-title">
+            Tìm kiếm
+        </h5>
+        <div class="card-toolbar">
+            <a href="#" data-action="toggle" class="card-toolbar-btn text-grey-d1" draggable="false">
+                <i class="fa fa-chevron-up"></i>
+            </a>
+        </div>
+    </div>
+    <div class="card-body p-0 collapse show" style="">
+        <!-- to have smooth .card toggling, it should have zero padding -->
+        <div class="p-3">
+            <div class="form-horizontal" id="SearchData" data-select2-id="select2-data-SearchData">
+                <div class="form-group row">
+                    <label class="col-md-2 col-form-label text-sm-right pr-0">Cấp di tích</label>
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.CapDiTich_ID, new SelectList(Model.ListCapDiTichs, "CapDiTich_ID", "TenCapDiTich"), "", new { @class = "form-control", data_placeholder = "Tìm theo cấp di tích" })
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-md-2 col-form-label text-sm-right pr-0">Địa bàn</label>
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.DiaBan_ID, new SelectList(Model.ListDiaBans, "DiaBan_ID", "TenDiaBan"), "", new { @class = "form-control", data_placeholder = "Tìm theo địa bàn" })
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-md-2 col-form-label text-sm-right pr-0">Loại di tích</label>
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.LoaiDiTich_ID, new SelectList(Model.ListLoaiDiTichs, "LoaiDiSanVH_ID", "TenLoaiDiSanVH"), "", new { @class = "form-control", data_placeholder = "Tìm theo loại di tích" })
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-md-2 col-form-label text-sm-right pr-0">Ngày tạo từ</label>
+                    <div class="col-md-2">
+                        @Html.TextBoxFor(model => model.FromNgayTao, "{0:dd/MM/yyyy}", new { @class = "datepicker form-control chosen-select", placeholder = "dd/MM/yyyy", })
+                    </div>
+                    <label class="col-md-1 col-form-label text-sm-right pr-0">đến</label>
+                    <div class="col-md-2">
+                        @Html.TextBoxFor(model => model.ToNgayTao, "{0:dd/MM/yyyy}", new { @class = "datepicker form-control chosen-select", placeholder = "dd/MM/yyyy", })
+                    </div>
+                    <label class="col-md-2 col-form-label text-sm-right pr-0">Trạng thái</label>
+                    <div class="col-md-2">
+                        <select class="form-control none-select2" id="TrangThai">
+                            <option value="-1">Tất cả</option>
+                            <option value="0">Chờ duyệt</option>
+                            <option value="1">Đã duyệt</option>
+                            <option value="2">Không duyệt</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-sm-4">
+                        <div class="row">
+                            <label class="col-md-6 col-form-label text-sm-right pr-0">Ngày đăng từ</label>
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.FromNgayDang, "{0:dd/MM/yyyy}", new { @class = "datepicker form-control chosen-select", placeholder = "dd/MM/yyyy", })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="row">
+                            <label class="col-md-2 col-form-label text-sm-right pr-0">đến</label>
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.ToNgayDang, "{0:dd/MM/yyyy}", new { @class = "datepicker form-control chosen-select", placeholder = "dd/MM/yyyy", })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-md-2 col-form-label text-sm-right pr-0">Tiêu đề</label>
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(model => model.TieuDe, new { @class = "form-control", placeholder = "Tìm theo tiêu đề" })
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-md-2 col-form-label text-sm-right pr-0">Từ khóa</label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(model => model.TuKhoa, new { @class = "form-control", placeholder = "Tìm theo từ khóa" })
+                    </div>
+                    <label class="col-md-1 text-sm-right col-form-label">Ngôn ngữ</label>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(model => model.LanguageKey, new SelectList(Model.lstNgonNgu, "Value", "Text"), "", new { @class = "form-control chosen-select mytheme-short-text" })
+                    </div>
+                    <div class="col-sm-2">
+                        <button type="button" class="btn btn-primary w-100" onclick="search()"><i class="fa fa-search"></i> Tìm kiếm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

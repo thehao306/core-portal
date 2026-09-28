@@ -1,0 +1,68 @@
+﻿@using EnumHelper = TSFramework.Core.Helpers.EnumHelper
+@{
+    ViewBag.Title = "Thêm Menu Header";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{@Html.Raw(EnumHelper.GetDescription(EnumTypeModal.Primary))}
+
+@section FormIcon{
+    <i class="fa fa-plus-circle"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Add", "ManagerMenuHeader", new { area = "BackEnd" }, FormMethod.Post, new { encType = "multipart/form-data", id = "AddHeader", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_HeadMenu")
+        </div>
+    }
+
+    <script type="text/javascript">
+
+        $('form#AddHeader').ajaxForm({
+            success: function (response) {
+                if (response.status != undefined) {
+                    if (!response.status && response.errorCode == 1) {
+                        eval(response.message);
+                        response.status = undefined;
+                    } else {
+                        $("#ModalContent #modal_AddHeader").modal("hide");
+                        $("#ModalContent #modal_AddHeader").on('hidden.bs.modal',
+                            function () {
+                                if (response.status != undefined) {
+                                    eval(response.message);
+                                    _tableHeader.ajax.reload(null, true);
+                                    response.status = undefined;
+                                }
+                            });
+                    }
+                } else {
+                    $("#ModalContent #modal_AddHeader" + " #bodyForm").html(response);
+                }
+            }
+        });
+    </script>
+    @*<script>
+        $(document).ready(function () {
+            $('#QuanLyheader #catid').attr("disabled", "true");
+            $('#QuanLyheader #ParentID').attr("disabled", "true");
+            $('#QuanLyheader #menuMess').html("<span style='cursor: wait;color:#dc3545;'>Đang tải danh sách menu</span>");
+            $('#QuanLyheader #catMess').html("<span style='cursor: wait;color:#dc3545;'>Đang tải danh sách chuyên mục</span>");
+
+            // delay 10 giây để load cái select2
+            setTimeout(function () {
+                $('#QuanLyheader #catid').removeAttr("disabled");
+                $('#QuanLyheader #ParentID').removeAttr("disabled");
+                $('#QuanLyheader #menuMess').html("<span style='color:#28a745;'>Đã tải xong</span>");
+                $('#QuanLyheader #catMess').html("<span style='color:#28a745;'>Đã tải xong</span>");
+
+                setTimeout(function () {
+                    $('#QuanLyheader #menuMess').html("");
+                    $('#QuanLyheader #catMess').html("");
+                }, 2000);
+
+            }, 10000);
+        });
+    </script>*@
+}

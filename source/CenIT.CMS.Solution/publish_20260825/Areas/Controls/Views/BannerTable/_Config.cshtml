@@ -1,0 +1,48 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.BannerTableControl.Areas.Controls.Models.BannerTableConfigModel
+
+@{
+    ViewBag.Title = "Cấu hình Banner bảng";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Config", "BannerTable", new { area = "Controls" }, FormMethod.Post, new { encType = "multipart/form-data", id = "ConfigBannerTableControl", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_ConfigBody")
+        </div>
+    }
+
+    <script type="text/javascript">
+        $('form#ConfigBannerTableControl').ajaxForm({
+            success: function (response) {
+                if (response.status != undefined) {
+                    $("#ModalContent #modal_ConfigBannerTableControl").modal("hide");
+                    $("#ModalContent #modal_ConfigBannerTableControl").on('hidden.bs.modal',
+                        function () {
+                            if (response.status != undefined) {
+                                eval(response.message);
+                                response.status = undefined;
+                                if (response.data != null) {
+                                    var control = $(("#{0}").format(response.data.ControlId));
+                                    _onLoad(control.find('.card-body'));
+                                }
+                            }
+                        });
+                } else {
+                    $("#ModalContent #modal_ConfigBannerTableControl" + " #bodyForm").html(response);
+                }
+            }
+        });
+
+    </script>
+}

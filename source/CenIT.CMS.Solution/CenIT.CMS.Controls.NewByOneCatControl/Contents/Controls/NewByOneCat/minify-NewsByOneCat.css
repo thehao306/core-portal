@@ -1,0 +1,25 @@
+﻿.nbocDescriptionSub {
+    max-height: 110px;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 23px;
+}
+
+#firstNew h6 {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    line-height: 25px;
+}
+
+@media screen and (min-width:567px) and (max-width:991px) {
+    .nbocDescriptionSub {
+        display: none;
+    }
+}
+
+@media screen and (min-width:991px) {
+    #firstNew #Mota {
+        height: 138px;
+        overflow: hidden;
+    }
+}

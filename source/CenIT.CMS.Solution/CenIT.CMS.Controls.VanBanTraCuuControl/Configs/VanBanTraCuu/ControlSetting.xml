@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="VanBanTraCuuControl" controller="VanBanTraCuu" name="[VĂN BẢN] Tra cứu văn bản theo loại" desc="[VĂN BẢN] Hiển thị các tab tra cứu văn bản theo loại" actionConfig="Config" width-modal-config="1050"></control>
+</controls>

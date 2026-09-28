@@ -1,0 +1,47 @@
+﻿@{
+    ViewBag.Title = "Xem trước khảo sát";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="fas fa-eye"></i>
+}
+
+@section FormBody{
+
+    <div>
+        <h3>@ViewBag.Question</h3>
+    </div>
+    <div>
+        @foreach (var item in ViewBag.data)
+        {
+            if (ViewBag.Type == "T")
+            {
+                <div class="flex pb-2">
+                    <input type="checkbox" id="@item.OptionName" name="@item.OptionName" value="@item.OptionName">
+                    <label for="@item.OptionName">@item.OptionName</label><br>
+                </div>
+            }
+            else if (ViewBag.Type == "R")
+            {
+                <div class="flex pb-2">
+                    @Html.RadioButton("Options", "", false)
+                    <label>@item.OptionName</label>
+                </div>
+     
+            }
+
+        }
+    </div>
+
+
+}
+
+
+@section SubmitControl{
+
+}

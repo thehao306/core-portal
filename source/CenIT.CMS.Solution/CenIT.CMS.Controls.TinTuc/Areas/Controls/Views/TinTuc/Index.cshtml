@@ -1,0 +1,166 @@
+﻿@using TSFramework.Core.Utils
+@model CenIT.CMS.Controls.TinTucControl.Areas.Controls.Models.TinTucConfigModel
+
+@{
+    var controlId = $"TinTucControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+    // So sanh khong phan biet hoa/thuong ma khong can namespace System
+    var isVN = (culture ?? "vi-vn").ToLower() == "vi-vn";
+
+    // [ViewMore] Tieu de + URL theo ngon ngu (cau hinh trong _ConfigBody)
+    var title = isVN ? Model.TitleVN : Model.TitleEN;
+    var urlViewMore = isVN ? Model.UrlVN : Model.UrlEN;
+    // Neu ngon ngu dang xem chua cau hinh URL -> thu lay URL con lai
+    if (string.IsNullOrWhiteSpace(urlViewMore))
+    {
+        urlViewMore = isVN ? Model.UrlEN : Model.UrlVN;
+    }
+    var hasUrl = !string.IsNullOrWhiteSpace(urlViewMore);
+}
+@functions {
+    public string GetOptimizedImage(string imageUrl)
+    {
+        if (string.IsNullOrEmpty(imageUrl)) return "/Content/images/no-image.png";
+
+        try
+        {
+            string fileName = Path.GetFileName(imageUrl);
+            string fileName400 = "400_" + fileName;
+            string optimizedPath = imageUrl.Replace(fileName, fileName400);
+
+            // Sử dụng HttpContext.Current để đảm bảo truy cập được Server.MapPath trong @functions
+            if (System.IO.File.Exists(System.Web.HttpContext.Current.Server.MapPath(optimizedPath)))
+            {
+                return optimizedPath;
+            }
+        }
+        catch { } // Bỏ qua lỗi
+
+        return imageUrl;
+    }
+}
+<link href="~/Contents/Controls/TinTuc/minify-TinTuc.css" rel="stylesheet" />
+
+<style>
+
+    .main-news-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        margin-top: 10px;
+        margin-bottom: 5px;
+        text-transform: uppercase; /* Chữ in hoa giống hình mẫu */
+        display: block;
+    }
+
+    .sub-news-item {
+        margin-bottom: 15px;
+        border-bottom: 1px dashed #eee;
+        padding-bottom: 10px;
+    }
+
+        .sub-news-item:last-child {
+            border-bottom: none;
+        }
+
+    .sub-news-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+        line-height: 1.3;
+        margin-bottom: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        max-height: 52px !important;
+    }
+
+    .sub-news-img {
+        width: 100%;
+        height: 80px; /* Chiều cao cố định cho ảnh nhỏ bên phải */
+        object-fit: cover;
+        border-radius: 3px;
+        max-height: 80px;
+    }
+
+    .main-news-img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        border-radius: 3px;
+    }
+
+    .tin-tuc-container {
+        padding-top: 8px !important;
+        padding-left: 5px !important
+    }
+</style>
+@{
+    if (Model.SelectedNew != null && Model.SelectedNew.Count > 0)
+    {
+        <div class="card border-0 no-footer box-article mb-4">
+            @*  [ViewMore] Bam TIEU DE hoac nut "Xem them" -> URL da cau hinh.
+                Chua cau hinh URL thi giu nguyen <div> nhu truoc (khong bam duoc).  *@
+            <div class="news-header-tab@(hasUrl ? " tintuc-header" : "") box-icon-titles-vb p-0">
+                @if (hasUrl)
+                {
+                    <a href="@urlViewMore" class="news-title-badge no-underline">@title</a>
+                    <div class="card-toolbar align-self-center">
+                        <a href="@urlViewMore" class="card-toolbar-btn text-dark-m2 text-75 no-underline text-nowrap">
+                            @Lang.T("SeeMore") <i class="fas fa-sign-out-alt"></i>
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="news-title-badge">@title</div>
+                }
+            </div>
+
+            <div class="card-body p-0 tin-tuc-container">
+                <div class="row">
+                    @{
+                        var mainNews = Model.SelectedNew[0];
+                        var mainImg = GetOptimizedImage(mainNews.ImageUrl);
+                    }
+                    <div class="col-lg-7 col-md-7 col-sm-12">
+                        <a href="@mainNews.DetailLink" title="@mainNews.Headline">
+                            <img class="main-news-img" alt="@mainNews.Headline" src="@mainNews.ImageUrl" />
+                        </a>
+                        <a href="@mainNews.DetailLink" class="no-underline">
+                            <h3 class="main-news-title">@mainNews.Headline</h3>
+                        </a>
+                        <p class="text-justify text-muted small">
+                            @mainNews.Description
+                        </p>
+                    </div>
+
+                    <div class="col-lg-5 col-md-5 col-sm-12">
+                        @if (Model.SelectedNew.Count > 1)
+                        {
+                            for (int i = 1; i < Model.SelectedNew.Count; i++)
+                            {
+                                var subNews = Model.SelectedNew[i];
+                                var subImg = GetOptimizedImage(subNews.ImageUrl);
+
+                                <div class="row sub-news-item">
+                                    <div class="col-4 pr-1">
+                                        <a href="@subNews.DetailLink" title="@subNews.Headline">
+                                            <img class="sub-news-img" src="@subNews.ImageUrl" alt="@subNews.Headline" />
+                                        </a>
+                                    </div>
+                                    <div class="col-8 pl-1">
+                                        <a href="@subNews.DetailLink" class="no-underline text-dark" title="@subNews.Headline">
+                                            <h4 class="sub-news-title">@subNews.Headline</h4>
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}

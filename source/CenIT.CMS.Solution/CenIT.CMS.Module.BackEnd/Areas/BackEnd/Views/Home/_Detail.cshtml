@@ -1,0 +1,214 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.DSVH_DangKyThamQuanModel
+@{
+    var color = "success";
+    var statusName = "Đã duyệt";
+    var statusIcon = "fa-check-circle";
+
+    if (Model == null)
+    {
+        return;
+    }
+
+    if (Model.DaDuyet)
+    {
+        color = "success";
+        statusName = "Đã duyệt";
+        statusIcon = "fa-check-circle";
+    }
+    else
+    {
+        color = "warning";
+        statusName = "Chưa duyệt";
+        statusIcon = "fa-clock";
+    }
+
+    string sdtMask = "";
+    if (!string.IsNullOrEmpty(Model.SdtNguoiLienHe) && Model.SdtNguoiLienHe.Length > 3)
+    {
+        sdtMask = Model.SdtNguoiLienHe.Substring(0, Model.SdtNguoiLienHe.Length - 3) + "***";
+    }
+
+}
+
+<div class="card shadow-sm border-0 mb-4">
+    <!-- Header với gradient -->
+    @*<div class="card-header bg-gradient-primary text-white border-0 py-3">
+            <h5 class="card-title mb-0 d-flex align-items-center">
+                <i class="fas fa-clipboard-list mr-2"></i>
+                <span class="font-weight-600">Thông tin đăng ký tham quan</span>
+            </h5>
+        </div>*@
+
+    <div class="card-body p-4">
+        <div class="row">
+            <!-- Cột trái - Thông tin chính -->
+            <div class="col-md-8 mb-3 mb-md-0">
+                <div class="info-section">
+                    <!-- Tên trường -->
+                    <div class="mb-3 pb-3 border-bottom">
+                        <h6 class="text-primary font-weight-bold mb-2">
+                            <i class="fas fa-school mr-2"></i>@Model.TenTruong
+                        </h6>
+                    </div>
+
+                    <!-- Grid thông tin -->
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="info-item d-flex align-items-start mb-3">
+                                <div class="icon-box bg-light rounded-circle p-2 mr-3">
+                                    <i class="fas fa-user text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <small class="text-muted d-block mb-1">Người liên hệ</small>
+                                    <span class="font-weight-600 text-dark">@Model.TenNguoiLienHe</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="info-item d-flex align-items-start mb-3">
+                                <div class="icon-box bg-light rounded-circle p-2 mr-3">
+                                    <i class="fas fa-phone text-success"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <small class="text-muted d-block mb-1">Số điện thoại</small>
+                                    <span class="font-weight-600 text-dark">@Model.SdtNguoiLienHe</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="info-item d-flex align-items-start mb-3">
+                                <div class="icon-box bg-light rounded-circle p-2 mr-3">
+                                    <i class="far fa-calendar-alt text-danger"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <small class="text-muted d-block mb-1">Ngày đăng ký</small>
+                                    <span class="font-weight-600 text-dark">
+                                        @(Model.NgayDangKy.HasValue ? String.Format("{0:dd/MM/yyyy}", Model.NgayDangKy.Value) : "Chưa có")
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="info-item d-flex align-items-start mb-3">
+                                <div class="icon-box bg-light rounded-circle p-2 mr-3">
+                                    <i class="fas fa-clock text-secondary"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <small class="text-muted d-block mb-1">Thời gian</small>
+                                    <span class="font-weight-600 text-dark">@Model.ThoiGian</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="info-item d-flex align-items-start mb-3">
+                                <div class="icon-box bg-light rounded-circle p-2 mr-3">
+                                    <i class="fas fa-map-marked-alt text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <small class="text-muted d-block mb-1">Địa điểm tham quan</small>
+                                    <span class="font-weight-600 text-dark">@Model.DiaDiemThamQuanTexts</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="info-item d-flex align-items-start mb-3">
+                                <div class="icon-box bg-light rounded-circle p-2 mr-3">
+                                    <i class="fas fa-users text-info"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <small class="text-muted d-block mb-1">Số lượng hs/sv</small>
+                                    <span class="font-weight-600 text-dark">@Model.SoLuong</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="info-item d-flex align-items-start mb-3">
+                                <div class="icon-box bg-light rounded-circle p-2 mr-3">
+                                    <i class="fas fa-headset text-info"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <small class="text-muted d-block mb-1">Đăng ký thuyết minh</small>
+                                    <span class="font-weight-600 text-dark">@(Model.DangKyThuyetMinh ? "Có" : "Không")</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột phải - Trạng thái -->
+            <div class="col-md-4">
+                <div class="status-card bg-light rounded p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+                    <div class="text-center">
+                        <div class="status-icon mb-3">
+                            <i class="fas @statusIcon fa-3x text-@color"></i>
+                        </div>
+                        <h5 class="mb-2">Trạng thái</h5>
+                        <span class="badge badge-@color badge-pill px-4 py-2 font-size-14">
+                            @statusName
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (tùy chọn) -->
+
+</div>
+
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .icon-box {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .info-item {
+        transition: all 0.3s ease;
+    }
+
+        .info-item:hover {
+            transform: translateX(5px);
+        }
+
+    .status-card {
+        border: 2px dashed #dee2e6;
+        transition: all 0.3s ease;
+    }
+
+        .status-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .badge-pill {
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .font-size-14 {
+        font-size: 14px;
+    }
+
+    .font-weight-600 {
+        font-weight: 600;
+    }
+</style>

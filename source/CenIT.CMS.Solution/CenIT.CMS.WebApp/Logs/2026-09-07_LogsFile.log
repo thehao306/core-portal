@@ -1,0 +1,102 @@
+08:12:53.468 SA System.Web.Mvc The controller for path '/BackEnd/VB_ChuyenMuc' was not found or does not implement IController.
+08:12:53.468 SA Stack: at System.Web.Mvc.DefaultControllerFactory.GetControllerInstance(RequestContext requestContext, Type controllerType)
+   at System.Web.Mvc.MvcHandler.ProcessRequestInit(HttpContextBase httpContext, IController& controller, IControllerFactory& factory)
+   at System.Web.Mvc.MvcHandler.BeginProcessRequest(HttpContextBase httpContext, AsyncCallback callback, Object state)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+08:56:57.958 SA Rss check file
+08:56:57.959 SA Rss get category public
+08:56:57.959 SA Go to cache
+08:56:57.960 SA Go to biz
+08:56:58.204 SA Result count = 89
+08:56:58.205 SA generate rss xml
+08:56:58.211 SA Rss get category public for category: An ninh - Quốc phòng
+08:56:58.226 SA Rss get category public for category: An toàn vệ sinh thực phẩm
+08:56:58.236 SA Rss get category public for category: Bản tin cải cách hành chính
+08:56:58.247 SA Rss get category public for category: Báo cáo CCHC định kỳ
+08:56:58.255 SA Rss get category public for category: Các dự án đầu tư
+08:56:58.264 SA Rss get category public for category: Cán bộ, công chức, viên chức
+08:56:58.273 SA Rss get category public for category: Chỉ số CCHC
+08:56:58.281 SA Rss get category public for category: Chỉ số hài lòng
+08:56:58.289 SA Rss get category public for category: Chính sách lao động
+08:56:58.296 SA Rss get category public for category: Chính sách người có công
+08:56:58.305 SA Rss get category public for category: Chính sách xã hội
+08:56:58.314 SA Rss get category public for category: Chính trị
+08:56:58.322 SA Rss get category public for category: Chức năng nhiệm vụ
+08:56:58.374 SA Rss get category public for category: Chuyển đổi số
+08:56:58.386 SA Rss get category public for category: Chuyển đổi xanh
+08:56:58.395 SA Rss get category public for category: Công bố, bãi bỏ TTHC
+08:56:58.405 SA Rss get category public for category: Công khai hồ sơ giấy chứng nhận
+08:56:58.415 SA Rss get category public for category: Công tác dân tộc, tôn giáo
+08:56:58.424 SA Rss get category public for category: Đại hội đảng các cấp
+08:56:58.435 SA Rss get category public for category: Dân số, lao động
+08:56:58.443 SA Rss get category public for category: Danh lam thắng cảnh
+08:56:58.453 SA Rss get category public for category: Đề tài nghiên cứu khoa học
+08:56:58.462 SA Rss get category public for category: Định hướng phát triển
+08:56:58.471 SA Rss get category public for category: Đồ họa trực quan - Infographic
+08:56:58.481 SA Rss get category public for category: Dự toán ngân sách
+08:56:58.491 SA Rss get category public for category: Đưa nghị quyết của Đảng vào cuộc sống
+08:56:58.501 SA Rss get category public for category: Giấy phép xây dựng
+08:56:58.514 SA Rss get category public for category: Giới thiệu
+08:56:58.523 SA Rss get category public for category: Gương điển hình tiên tiến
+08:56:58.532 SA Rss get category public for category: Hoạt động của các phòng, ban
+08:56:58.541 SA Rss get category public for category: Hoạt động của các xã, phường
+08:56:58.552 SA Rss get category public for category: Hoạt động của Đảng và đoàn thể
+08:56:58.563 SA Rss get category public for category: Hoạt động của HĐND
+08:56:58.572 SA Rss get category public for category: Hoạt động của UBND
+08:56:58.581 SA Rss get category public for category: HTQLCL TCVN ISO
+08:56:58.590 SA Rss get category public for category: Kế hoạch đầu tư
+08:56:58.599 SA Rss get category public for category: Khen thưởng
+08:56:58.608 SA Rss get category public for category: Kiểm soát TTHC
+08:56:58.618 SA Rss get category public for category: Kinh tế
+08:56:58.628 SA Rss get category public for category: Mời gọi đầu tư
+08:56:58.637 SA Rss get category public for category: Môi trường
+08:56:58.646 SA Rss get category public for category: Nghị quyết
+08:56:58.656 SA Rss get category public for category: Pháp luật
+08:56:58.665 SA Rss get category public for category: Phòng chống tham nhũng
+08:56:58.676 SA Rss get category public for category: Phòng chống thiên tai và tìm kiếm cứu nạn
+08:56:58.685 SA Rss get category public for category: Quản lý tài nguyên
+08:56:58.694 SA Rss get category public for category: Quy hoạch sử dụng đất
+08:56:58.703 SA Rss get category public for category: Quy hoạch thu gom, xử lý chất thải
+08:56:58.712 SA Rss get category public for category: Quy hoạch xây dựng
+08:56:58.722 SA Rss get category public for category: Quy trình nội bộ
+08:56:58.731 SA Rss get category public for category: Quyết định chuyển mục đích
+08:56:58.741 SA Rss get category public for category: Sản xuất kinh doanh
+08:56:58.751 SA Rss get category public for category: Sổ tay giá trị xanh
+08:56:58.760 SA Rss get category public for category: Thông báo
+08:56:58.773 SA Rss get category public for category: Thông báo kết luận
+08:56:58.782 SA Rss get category public for category: Thống kê kinh tế - xã hội
+08:56:58.791 SA Rss get category public for category: Thống kê tài nguyên và môi trường
+08:56:58.798 SA Rss get category public for category: Thống kê y tế
+08:56:58.806 SA Rss get category public for category: Thông tin báo chí
+08:56:58.815 SA Rss get category public for category: Thông tin doanh nghiệp
+08:56:58.824 SA Rss get category public for category: Tiếp xúc cử tri
+08:56:58.832 SA Rss get category public for category: Tin mới nhất
+08:56:58.840 SA Rss get category public for category: Tin nổi bật
+08:56:58.853 SA Rss get category public for category: Tổ chức hành chính
+08:56:58.862 SA Rss get category public for category: Trả lời phản ánh kiến nghị
+08:56:58.870 SA Rss get category public for category: Tuyển dụng công chức cấp xã thành phố nha trang
+08:56:58.878 SA Rss get category public for category: Tuyển dụng công chức hành chính
+08:56:58.887 SA Rss get category public for category: Tuyển dụng viên chức sự nghiệp giáo dục và đào tạo
+08:56:58.895 SA Rss get category public for category: Tuyển dụng viên chức sự nghiệp khác
+08:56:58.904 SA Rss get category public for category: Tuyên truyền, giáo dục pháp luật
+08:56:58.913 SA Rss get category public for category: Ưu đãi cơ hội đầu tư
+08:56:58.921 SA Rss get category public for category: Văn bản chỉ đạo
+08:56:58.931 SA Rss get category public for category: Văn bản chỉ dạo điều hành
+08:56:58.940 SA Rss get category public for category: Văn hóa - Xã hội
+08:56:58.949 SA Rss get category public for category: Văn hóa và thông tin
+08:56:58.957 SA Rss get category public for category: Xử lý đơn thư kiếu nại, khiến nghị, phản ánh, tố cáo
+08:56:58.965 SA Rss get category public for category: Khoa học
+08:56:58.974 SA Rss get category public for category: Quỹ đầu tư
+08:56:58.982 SA Rss get category public for category: Công viên đổi mới sáng tạo
+08:56:58.989 SA Rss get category public for category: Câu chuyện khởi nghiệp
+08:56:58.997 SA Rss get category public for category: Hỗ trợ doanh nghiệp Đổi mới sáng tạo
+08:56:59.005 SA Rss get category public for category: Mentor và Chuyên gia
+08:56:59.013 SA Rss get category public for category: Doanh nghiệp khởi nghiệp
+08:56:59.021 SA Rss get category public for category: Tin tức
+08:56:59.028 SA Rss get category public for category: Đổi mới sáng tạo
+08:56:59.036 SA Rss get category public for category: Sự kiện
+08:56:59.046 SA Rss get category public for category: Trong nước
+08:56:59.054 SA Rss get category public for category: Quốc tế
+08:56:59.063 SA Rss get category public for category: Khởi nghiệp sáng tạo

@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="ReferenceSiteControl" controller="RefSite" name="Liên kết Website" desc="Liên kết Website" actionConfig="Config" width-modal-config="860"></control>
+</controls>

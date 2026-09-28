@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="ThongBaoControl" controller="ThongBaoControl" name="[THÔNG BÁO] Hiển thị thông báo dạng banner" desc="[THÔNG BÁO] Hiển thị thông báo dạng banner" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

@@ -1,0 +1,61 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = "Tải lên tập tin dữ liệu văn bản";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="fa fa-upload"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("AddFileData", "ImportVanBan", new { area = "BackEnd" }, FormMethod.Post, new { encType = "multipart/form-data", id = "AddFileData", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_FileData")
+        </div>
+    }
+    <!-- xử lý sau khi submit -->
+    <script type="text/javascript">
+        $('form#AddFileData').ajaxForm({
+            success: function (response) {
+                if (response.status != undefined) {
+                    if ($("#ModalContent #modal_AddFileData #chkNotDismissModal").is(":checked")) {
+                        if (response.status != undefined) {
+                            eval(response.message);
+                            _tableVanBan.ajax.reload(null, false);
+                            response.status = undefined;
+                            //$("#ModalContent #modal_AddFileData form")[0].reset();
+                            $('span[data-valmsg-for="FileDataImport"]').hide(); // ẩn thông báo lỗi nếu có
+                        }
+                    } else {
+                        if (!response.status || response.importFile == '') {
+                            eval(response.message);
+                            response.status = undefined;
+                        } else {
+                            $("#ModalContent #modal_AddFileData").modal("hide");
+                            $("#ModalContent #modal_AddFileData").on('hidden.bs.modal', function () {
+                                if (response.status && response.importFile != '') {
+                                    eval(response.message);
+                                    $('#ImportFile').val(response.importFile);
+                                    $("#CountLoaiVanBan").html(response.countLoaiVanBan);
+                                    $("#CountNoiBanHanh").html(response.countNoiBanHanh);
+                                    $("#CountLinhVuc").html(response.countLinhVuc);
+                                    //_tableVanBan.ajax.reload(null, true);
+                                    InitTableVanBan();
+                                    response.status = undefined;
+                                }
+                            });
+                        }
+                    }
+                } else {
+                    $("#ModalContent #modal_AddFileData" + " #bodyForm").html(response);
+                }
+            }
+        });
+    </script>
+}

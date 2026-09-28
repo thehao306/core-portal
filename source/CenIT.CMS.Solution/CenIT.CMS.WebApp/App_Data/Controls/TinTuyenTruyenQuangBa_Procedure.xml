@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Provider xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <StoredProcedures ProviderName="CenITProvider">
+    <!--<Procedure Name="tb_News_News_GetTinNoiBat" Value="tb_News_News_GetTinNoiBat" />-->
+  </StoredProcedures>
+</Provider>

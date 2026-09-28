@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Giới thiệu</title>
+    <link>http://disanvanhoademo.cenit.vn/Contents/Rss/gioi-thieu.xml</link>
+    <description>RSS</description>
+    <item>
+      <title>CHỨC NĂNG, NHIỆM VỤ CỦA TRUNG TÂM BẢO TỒN DI TÍCH TỈNH KHÁNH HÒA</title>
+      <description>Căn cứ Quyết định số 2574/QĐ-UBND ngày 01 tháng 9 năm 2021 Về việc kiện toàn chức năng, nhiệm vụ và quyền hạn Trung tâm Bảo tồn di tích trực thuộc Sở Văn hóa và Thể thao.</description>
+      <pubDate>Fri, 14 Jan 2022 10:27:00 +0700</pubDate>
+      <a10:link href="http://disanvanhoademo.cenit.vn/tin-bai/gioi-thieu/chuc-nang-nhiem-vu-cua-trung-tam-bao-ton-di-tich-tinh-khanh-hoa-409" />
+    </item>
+    <item>
+      <title>BỘ MÁY TỔ CHỨC</title>
+      <description />
+      <pubDate>Fri, 14 Jan 2022 10:26:00 +0700</pubDate>
+      <a10:link href="http://disanvanhoademo.cenit.vn/tin-bai/gioi-thieu/bo-may-to-chuc-408" />
+    </item>
+    <item>
+      <title>GIỚI THIỆU VỀ TRUNG TÂM BẢO TỒN DI TÍCH TỈNH KHÁNH HÒA</title>
+      <description>Căn cứ Quyết định số 2574/QĐ-UBND ngày 01 tháng 9 năm 2021 Về việc kiện toàn chức năng, nhiệm vụ và quyền hạn Trung tâm Bảo tồn di tích trực thuộc Sở Văn hóa và Thể thao.</description>
+      <pubDate>Fri, 14 Jan 2022 10:23:00 +0700</pubDate>
+      <a10:link href="http://disanvanhoademo.cenit.vn/tin-bai/gioi-thieu/gioi-thieu-ve-trung-tam-bao-ton-di-tich-tinh-khanh-hoa-407" />
+    </item>
+  </channel>
+</rss>

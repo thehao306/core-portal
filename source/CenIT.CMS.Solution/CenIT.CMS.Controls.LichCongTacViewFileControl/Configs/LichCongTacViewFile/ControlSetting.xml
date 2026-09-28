@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="LichCongTacViewFileControl" controller="LichCongTacViewFile" name="[LỊCH CÔNG TÁC] Hiển thị file lịch công tác" desc="[LỊCH CÔNG TÁC] Hiển thị lịch công tác dạng file" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

@@ -1,0 +1,30 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.BannerTableControl.Areas.Controls.Models.BannerTableConfigModel
+@{
+    var controlId = $"BannerTableControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+
+}
+@if (Model.SelectedTag != null)
+{
+    <div class="clearfix">
+        <!--<link href="~/Contents/Controls/BannerTable/minify-BannerTable.css" rel="stylesheet" /> -->
+        <div class="card border-0 no-footer box-article hiddenInMobile" id="@controlId">  
+            <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+                <a class="ml-4 card-title text-95 no-underline" style="line-height: inherit">
+                    @(culture.Equals("vi-vn", StringComparison.OrdinalIgnoreCase) ? Model.TitleVN : Model.TitleEN)
+                </a>
+            </div>      
+            <div class="card-body p-0 overflow-hidden">
+                @foreach (CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyBanner.TU_BannerModel m in Model.SelectedTag)
+                {
+                    <a rel="nofollow" href="@m.Link_Banner" target="_blank" title="@Model.BannerTitle">
+                        <img src="@m.URL_Image" alt="@Model.BannerTitle" style="height: auto; width: 100%;" />
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <script src="~/Contents/Controls/BannerTable/minify-BannerTable.js"></script>
+    </div>
+}

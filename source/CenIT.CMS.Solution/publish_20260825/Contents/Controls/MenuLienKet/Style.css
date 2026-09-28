@@ -1,0 +1,84 @@
+﻿
+.panel-heading {
+    padding: 10px 15px;
+    border-bottom: 1px solid transparent;
+    border-top-right-radius: 3px;
+    border-top-left-radius: 3px;
+}
+
+.panel-border-title .panel-heading {
+    padding: 0;
+    margin: 0 10px;
+    border-bottom: 1px #5e5e5d solid;
+}
+
+    .panel-border-title .panel-heading > div {
+        padding: 8px 0 7px 0;
+        border-bottom: 1px #868686 solid;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        font-weight: bold;
+    }
+
+.col-md-3 {
+    width: 19.333%;
+    float: left;
+}
+
+.boxfooter .panel-border-title {
+    border: 0px #adadad solid;
+}
+
+.boxfooter {
+    width: 100%;
+    margin: 0 auto;
+    background: url(../Contents/imgs/mapbg.png) no-repeat center top #eeeeee;
+    position: relative;
+}
+
+    .boxfooter .panel-body {
+        padding: 3px;
+    }
+
+ul li a {
+    color: black;
+}
+
+.treeview li {
+    margin: 0;
+    padding: 0px 0px 0px 20px;
+    background: url(/Contents/imgs/treeview-default-line.gif) 0 0 no-repeat;
+    background-position-y: 2px;
+}
+
+.panel-body ul {
+    margin: 0;
+    padding: 0;
+}
+
+    .panel-body ul li {
+        margin-bottom: 0px;
+    }
+
+.treeview, .treeview ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+ul, ol {
+    list-style: none;
+    margin-top: 0;
+    margin-bottom: 9px;
+}
+
+ul {
+    display: block;
+    list-style-type: disc;
+}
+
+.panel-body ul li:last-child {
+    margin-bottom: 0;
+    background-position: 0 -29987px;
+}

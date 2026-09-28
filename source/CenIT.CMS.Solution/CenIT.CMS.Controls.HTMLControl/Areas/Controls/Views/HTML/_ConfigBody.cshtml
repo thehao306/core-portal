@@ -1,0 +1,24 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.HTMLControl.Areas.Controls.Models.HTMLConfigModel
+
+@Html.AntiForgeryToken()
+
+<div id="Control">
+    @Html.HiddenFor(model => model.PanelId)
+    @Html.HiddenFor(model => model.ControlId)
+
+    <div class="form-group row">
+        @Html.TitleFor(model => model.KeyHTML_VN, new { @class = "col-md-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.SelectFor(model => model.KeyHTML_VN, Model.ListHTML_VN, "", new { @class = "form-control", placeholder = "Chọn 1 từ khóa HTML tiếng Việt" })
+            @Html.ValidationMessageFor(model => model.KeyHTML_VN, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.KeyHTML_EN, new { @class = "col-md-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.SelectFor(model => model.KeyHTML_EN, Model.ListHTML_EN, "", new { @class = "form-control", placeholder = "Chọn 1 từ khóa HTML tiếng Anh" })
+            @Html.ValidationMessageFor(model => model.KeyHTML_EN, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>

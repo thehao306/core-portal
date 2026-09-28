@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+	<control key="LuotTruyCapControl" controller="LuotTruyCap" name="[VIEW] Hiển thị lượt truy cập" desc="[VIEW] Hiển thị lượt truy cập" actionConfig="Config" width-modal-config="400"></control>
+</controls> 

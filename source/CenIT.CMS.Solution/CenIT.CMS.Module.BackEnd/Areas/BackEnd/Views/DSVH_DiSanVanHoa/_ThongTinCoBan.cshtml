@@ -1,0 +1,197 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.DSVH_DiSanVanHoaModel
+
+<div class="row">
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Chuyên mục:</b></div>
+            <div class="col">@Model.CatName</div>
+        </div>
+    </div>
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"> <b>Trạng thái:</b></div>
+            <div class="col" id="status_type">
+                @if (Model.StatusType == 0)
+                {
+                    <span>Chờ duyệt</span>
+                }
+                @if (Model.StatusType == 1)
+                {
+                    <span>Đã duyệt</span>
+                }
+                @if (Model.StatusType == 2)
+                {
+                    <span>Không duyệt</span>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Ngày tạo:</b></div>
+            <div class="col">
+                @if (Model.CreatedDate != null)
+                {
+                    @Model.CreatedDate.GetValueOrDefault().ToString("dd/MM/yyyy")
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Ngày đăng:</b></div>
+            <div class="col">
+                @if (Model.ScheduleDate != null)
+                {
+                    @Model.ScheduleDate.GetValueOrDefault().ToString("HH:mm:ss dd/MM/yyyy")
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Cho phép chia sẻ:</b></div>
+            <div class="col">
+                @if (Model.AllowShare == true)
+                {<i class="fa fa-check text-success"></i>}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Tin mới:</b></div>
+            <div class="col">
+                @if (Model.Feature == 1)
+                {<span class="icon_new"></span>}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Cấp di tích:</b></div>
+            <div class="col">
+                @Model.TenCapDiTich
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Địa bàn:</b></div>
+            <div class="col">
+                @if (Model.DiaBan_IDs != "")
+                {
+                    foreach (var ldt in Model.ListDiaBans)
+                    {
+                        <span>@ldt.TenDiaBan;</span>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Tác giả:</b></div>
+            <div class="col">
+                @Model.Writer
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Đơn vị công tác:</b></div>
+            <div class="col">
+                @Model.DonVi
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Thể loại:</b></div>
+            <div class="col">
+                @Model.TheLoai_Name
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Tag:</b></div>
+            <div class="col">
+                @if (Model.Tags != "")
+                {
+                    foreach (var tag in Model.SelectedTagIds)
+                    {
+                        <span>@tag;</span>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Từ khóa:</b></div>
+            <div class="col">
+                @Html.Raw(Model.KeyWords)
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5 col-sm-12">
+        <div class="row">
+            <div class="col-sm-4 col-lg-6 text-sm-right"><b>Loại di sản VH:</b></div>
+            <div class="col">
+                @if (Model.LoaiDiSanVH_IDs != "")
+                {
+                    foreach (var ldt in Model.ListLoaiDiTichs)
+                    {
+                        <span>@ldt.TenLoaiDiSanVH;</span>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<div>
+    <b>Trích dẫn:&#160;</b>
+    @if (Model.Description == null || Model.Description == "")
+    {
+        <i>(Không có)</i>
+    }
+    else
+    {
+        @Html.Raw(Model.Description)
+    }
+</div>
+<div class="row">
+    <div class="col-lg-4 col-sm-6 text-center">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div class="pos-rel d-style mt-3 mb-1 radius-1 shadow-sm overflow-hidden bgc-secondary-m3">
+                <div class="show-lightbox">
+                    <img alt="Ảnh đại diện" src="@Model.ImageUrl" class="w-100 d-zoom-2 " data-size="960x1200">
+                </div>
+            </div>
+            <b>Ảnh đại diện</b>
+        }
+    </div>
+    <div class="col-lg-4 col-sm-6 text-center">
+        @if (!string.IsNullOrEmpty(Model.ImageFbUrl))
+        {
+            <div class="pos-rel d-style mt-3 mb-1 radius-1 shadow-sm overflow-hidden bgc-secondary-m3">
+                <div class="show-lightbox">
+                    <img alt="Ảnh bìa chia sẻ" src="@Model.ImageFbUrl" class="w-100 d-zoom-2 " data-size="960x1200">
+                </div>
+            </div>
+            <b>Ảnh bìa chia sẻ</b>
+        }
+    </div>
+</div>

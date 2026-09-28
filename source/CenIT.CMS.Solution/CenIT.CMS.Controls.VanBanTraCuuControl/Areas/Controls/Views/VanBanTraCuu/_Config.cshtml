@@ -1,0 +1,47 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.VanBanTraCuuControl.Areas.Controls.Models.VanBanTraCuuConfigModel
+
+@{
+    ViewBag.Title = "Cấu hình Tra cứu văn bản";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Config", "VanBanTraCuu", new { area = "Controls" }, FormMethod.Post, new { encType = "multipart/form-data", id = "ConfigVanBanTraCuuControl", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_ConfigBody")
+        </div>
+    }
+
+    <script type="text/javascript">
+        $('form#ConfigVanBanTraCuuControl').ajaxForm({
+            success: function (response) {
+                if (response.status != undefined) {
+                    $("#ModalContent #modal_ConfigVanBanTraCuuControl").modal("hide");
+                    $("#ModalContent #modal_ConfigVanBanTraCuuControl").on('hidden.bs.modal',
+                        function () {
+                            if (response.status != undefined) {
+                                eval(response.message);
+                                response.status = undefined;
+                                if (response.data != null) {
+                                    var control = $(("#{0}").format(response.data.ControlId));
+                                    _onLoad(control.find('.card-body'));
+                                }
+                            }
+                        });
+                } else {
+                    $("#ModalContent #modal_ConfigVanBanTraCuuControl" + " #bodyForm").html(response);
+                }
+            }
+        });
+    </script>
+}

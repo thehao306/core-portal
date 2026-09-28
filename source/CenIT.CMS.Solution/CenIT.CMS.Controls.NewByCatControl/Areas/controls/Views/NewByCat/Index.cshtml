@@ -1,0 +1,74 @@
+﻿@model CenIT.CMS.Controls.NewByCatControl.Areas.Controls.Models.NewByCatConfigModel
+@using TSFramework.Core.Utils;
+
+@functions {
+    public static string GetHighResImage(string url)
+    {
+        if (string.IsNullOrEmpty(url)) return url;
+        var filename = System.IO.Path.GetFileName(url);
+        if (filename.StartsWith("200_"))
+        {
+            var folder = url.Substring(0, url.Length - filename.Length);
+            return folder + "400_" + filename.Substring(4);
+        }
+        return url;
+    }
+}
+
+@{
+    var controlId = $"NewByCatControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? CenIT.CMS.Core.Helper.CultureHelper.GetCurrentCulture();
+    var isEnglish = culture.StartsWith("en", StringComparison.OrdinalIgnoreCase);
+    var title = isEnglish ? Model.CatTitleEN : Model.CatTitleVN;
+    var seeMore = isEnglish ? "See more" : "Xem thêm";
+}
+
+<link href="~/Contents/Controls/NewByCat/NewsByCat.min.css" rel="stylesheet" />
+
+@{
+    if (Model.SelectedNew != null && Model.SelectedNew.Count > 0)
+    {
+        var urlCat = $"/{culture}/chuyen-muc/" + Model.CatID;
+
+        <div class="card border-0 no-footer box-article nbc-box">
+            <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+                <a href="@urlCat" class="ml-4 card-title text-95 no-underline" style="line-height: inherit">@title</a>
+                <div class="card-toolbar align-self-center mr-3">
+                    <a href="@urlCat" class="card-toolbar-btn text-dark-m2 text-75 no-underline">
+                        @seeMore <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+            <div id="NewsViaCat" class="card-body px-0 py-2">
+                @for (int i = 0; i < Model.SelectedNew.Count; i++)
+                {
+                    var m = Model.SelectedNew[i];
+                    var headlineName = EString.ConvertToUnSign(m.Headline.Replace(" ", "-"));
+                    var linkBaiViet = $"/{culture}/tin-bai/{Model.CatID}/{headlineName}-{m.ID}";
+                    var highResImg = GetHighResImage(m.ImageUrl);
+
+                    <div class="nbc-card">
+                        <div class="nbc-thumb-col">
+                            <a href="@linkBaiViet" title="@m.Headline" class="nbc-thumb-link">
+                                <img class="nbc-img"
+                                     alt="@m.Headline"
+                                     src="@highResImg"
+                                     data-fallback="@m.ImageUrl"
+                                     onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; }" />
+                            </a>
+                        </div>
+                        <div class="nbc-content-col">
+                            <h6 class="nbc-title">
+                                <a href="@linkBaiViet" title="@m.Headline">@m.Headline</a>
+                            </h6>
+                            @if (Model.IsShowDescription && !string.IsNullOrWhiteSpace(m.DescriptionSub))
+                            {
+                                <p class="nbc-desc">@m.DescriptionSub</p>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}

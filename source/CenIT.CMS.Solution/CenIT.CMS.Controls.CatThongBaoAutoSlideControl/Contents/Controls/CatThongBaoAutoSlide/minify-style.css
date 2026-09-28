@@ -1,0 +1,111 @@
+
+.item p.h3-color a {
+    color: #000;
+    font-size: 16px;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+/* =========================================
+   CUỘN DỌC TỰ ĐỘNG (thay cho <marquee>)
+   marquee nhảy từng bước theo scrolldelay (200ms = 5fps) nên giật
+   trên mobile. Dùng CSS transform để chạy trên GPU, mượt 60fps.
+   ========================================= */
+
+.tb-autoslide-viewport {
+    height: 360px;
+    overflow: hidden;
+    position: relative;
+}
+
+.tb-autoslide-track {
+    display: flex;
+    flex-direction: column;
+    /* Thời lượng tính cho 2 bản nội dung; đổi ở đây để tăng/giảm tốc độ */
+    animation: tbAutoSlideUp 40s linear infinite;
+    /* Báo trình duyệt tách lớp riêng -> chạy trên GPU, không repaint */
+    will-change: transform;
+}
+
+/* Dừng khi hover (desktop) hoặc khi đang chạm/giữ (mobile) */
+.tb-autoslide-viewport:hover .tb-autoslide-track,
+.tb-autoslide-viewport:active .tb-autoslide-track {
+    animation-play-state: paused;
+}
+
+/* Dừng khi người dùng focus vào link bằng bàn phím (Tab) */
+.tb-autoslide-track:focus-within {
+    animation-play-state: paused;
+}
+
+/* Nội dung lặp 2 lần nên -50% = hết đúng 1 bản -> khớp liền mạch */
+@keyframes tbAutoSlideUp {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+/* Ít bài, nội dung ngắn hơn khung: không cuộn, ẩn bản lặp.
+   Class này do script trong Index.cshtml gắn vào. */
+.tb-autoslide--static .tb-autoslide-track {
+    animation: none;
+}
+
+.tb-autoslide--static .tb-autoslide-group[aria-hidden="true"] {
+    display: none;
+}
+
+/* Tôn trọng cài đặt giảm hiệu ứng của hệ điều hành:
+   tắt chạy tự động, cho người dùng tự cuộn. */
+@media (prefers-reduced-motion: reduce) {
+    .tb-autoslide-track {
+        animation: none;
+    }
+
+    .tb-autoslide-viewport {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Ẩn bản lặp thứ 2 vì không còn cần cho vòng lặp */
+    .tb-autoslide-group[aria-hidden="true"] {
+        display: none;
+    }
+}
+
+@media (max-width: 820px) {
+    .tb-autoslide-viewport {
+        height: 340px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tb-autoslide-viewport {
+        height: 320px;
+    }
+}
+
+@media (max-width: 567px) {
+    .tb-autoslide-viewport {
+        height: 200px;
+    }
+}
+
+.box-icon-titles-vb {
+    margin: 0px 0px 5px 0px;
+    line-height: 27px;
+    font-size: 18px;
+    font-weight: 100;
+    padding-left: 45px;
+    background-size: 41px;
+    /*    border-bottom: 2px solid var(--main);*/
+    border-bottom: 2px solid #4792d3 !important;
+    font-family: UTM Netsite;
+    letter-spacing: 1px;
+}

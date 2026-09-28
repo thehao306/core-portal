@@ -1,0 +1,47 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.NewByOneCatListControl.Areas.Controls.Models.NewByOneCatListConfigModel
+
+@Html.AntiForgeryToken()
+
+<div id="Control">
+    @Html.HiddenFor(model => model.PanelId)
+    @Html.HiddenFor(model => model.ControlId)
+
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold" for="DisplayNumber">
+            <span class="text-danger">Số lượng tin hiển thị (*)</span>
+        </label>
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.DisplayNumber, new { @class = "form-control col-md-3", type = "number", min = "1", max = "20", placeholder = "Số lượng tin hiển thị (VD: 4)" })
+            <small class="form-text text-muted">Số lượng bài viết / văn bản hiển thị trong danh sách (mặc định: 4).</small>
+            @Html.ValidationMessageFor(model => model.DisplayNumber, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold" for="CatID">
+            <span class="text-danger">Chuyên mục tin bài (*)</span>
+        </label>
+        <div class="col-md-9">
+            @Html.SelectFor(model => model.CatID, Model.ListNewByCat, "", new { @class = "form-control col-sm-10 col-md-9", placeholder = "-- Chọn chuyên mục tin bài --" })
+            @Html.ValidationMessageFor(model => model.CatID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold" for="CatTitleVN">
+            <span class="text-danger">Tiêu đề tiếng Việt (*)</span>
+        </label>
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.CatTitleVN, new { @class = "form-control col-sm-10 col-md-9", type = "text", placeholder = "VD: Văn bản chỉ đạo điều hành" })
+            @Html.ValidationMessageFor(model => model.CatTitleVN, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold" for="CatTitleEN">
+            <span class="text-danger">Tiêu đề tiếng Anh (*)</span>
+        </label>
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.CatTitleEN, new { @class = "form-control col-sm-10 col-md-9", type = "text", placeholder = "VD: Directing and operating documents" })
+            @Html.ValidationMessageFor(model => model.CatTitleEN, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>

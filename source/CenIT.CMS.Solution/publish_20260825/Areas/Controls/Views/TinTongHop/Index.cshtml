@@ -1,0 +1,128 @@
+﻿@model CenIT.CMS.Controls.Controllers.Areas.Controls.Models.TinTongHopConfigModel
+@using System.Web.Hosting
+@{
+    var controlId = $"TinTongHopControl-{Model.ControlId ?? Guid.NewGuid()}";
+    string anhTinTongHop = "";
+    string fileName400 = "";
+}
+<link href="~/Contents/Controls/TinTongHop/slick-1.8.1/slick/slick.css" rel="stylesheet" />
+<link href="~/Contents/Controls/TinTongHop/style.css" rel="stylesheet" />
+<div id="@controlId">
+    <div class="tintuctonghop pt-0 radius-0">
+        <div class="row mx-auto">
+            <div class="col-md-9 col-12 p-0 pr-md-3">
+                @{
+                    var firstItem = Model.ListTinNoiBat.FirstOrDefault();
+                    var otherItems = Model.ListTinNoiBat.Skip(1).Take(3);
+                }
+
+                <div class="news-top-layout">
+                    <!-- ===== Tin lớn phía trên ===== -->
+                    @if (firstItem != null)
+                    {
+                        <div class="news-top-item d-flex flex-wrap mb-3">
+                            <div class="col-md-4 col-12">
+                                <a href="@("chuyen-muc/" + firstItem.CatID)">
+                                    <span class="news-category">@firstItem.CatName</span>
+                                </a>
+                                <h1 class="headline-large">
+                                    <a href="@firstItem.DetailLink">
+                                        @firstItem.Headline
+                                    </a>
+                                </h1>
+                                <p class="news-desc">
+                                    @firstItem.Description
+                                </p>
+                            </div>
+                            <div class="col-md-8 col-12">
+                                <a href="@firstItem.DetailLink" title="@firstItem.Headline">
+                                    @{
+                                        fileName400 = "400_" + Path.GetFileName(firstItem.ImageUrl);
+                                        anhTinTongHop = firstItem.ImageUrl.Replace(Path.GetFileName(firstItem.ImageUrl), fileName400);
+                                        if (!System.IO.File.Exists(HttpContext.Current.Server.MapPath(anhTinTongHop)))
+                                        {
+                                            anhTinTongHop = firstItem.ImageUrl;
+                                        }
+                                    }
+                                    <img src="@anhTinTongHop" class="w-100 rounded" alt="@firstItem.Headline" />
+                                </a>
+                            </div>
+                        </div>
+                                        }
+
+                    <!-- ===== 3 tin nhỏ bên dưới ===== -->
+                    <div class="news-bottom row mx-0">
+                        @foreach (var item in otherItems)
+                        {
+                            <div class="col-md-4 col-12">
+                                <div class="news-bottom-item">
+                                    <a href="@item.DetailLink" title="@item.Headline">
+                                        @{
+                                            fileName400 = "400_" + Path.GetFileName(item.ImageUrl);
+                                            anhTinTongHop = item.ImageUrl.Replace(Path.GetFileName(item.ImageUrl), fileName400);
+                                            if (!System.IO.File.Exists(HttpContext.Current.Server.MapPath(anhTinTongHop)))
+                                            {
+                                                anhTinTongHop = item.ImageUrl;
+                                            }
+                                        }
+                                        <img src="@anhTinTongHop" class="w-100 rounded mb-2" alt="@item.Headline" />
+                                    </a>
+                                    <a href="@("chuyen-muc/" + item.CatID)">
+                                        <span class="news-category">@item.CatName</span>
+                                    </a>
+                                    <h1 class="headline-small">
+                                        <a href="@item.DetailLink">
+                                            @item.Headline
+                                        </a>
+                                    </h1>
+                                </div>
+                            </div>
+                                            }
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-12 p-0 pl-md-1">
+                <div class="box-moi-nhat">
+                    <div class="box-header">
+                        <h5>@Lang.T("latest").ToUpper()</h5>
+                    </div>
+
+                    <div class="box-content">
+                        @{
+                            var firstItem1 = Model.ListTinMoi.FirstOrDefault();
+                            var otherItems1 = Model.ListTinMoi.Skip(1);
+                        }
+
+                        <!-- Tin nổi bật -->
+                        @if (firstItem1 != null)
+                        {
+                            <div class="highlight-news">
+                                <h1 class="headline-small">
+                                    <a href="@firstItem1.DetailLink" title="@firstItem1.Headline">
+                                        <img src="@firstItem1.ImageUrl" alt="@firstItem1.Headline" />
+                                        @firstItem1.Headline
+                                    </a>
+                                </h1>
+                            </div>
+                        }
+                        <!-- Danh sách tin -->
+                        <ul class="news-list">
+                            @foreach (var item in otherItems1)
+                            {
+                                <li>
+                                    <h1 class="headline-default">
+                                        <a href="@item.DetailLink" title="@item.Headline">
+                                            @item.Headline
+                                        </a>
+                                    </h1>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Contents/Controls/TinTongHop/slick-1.8.1/slick/slick.min.js"></script>

@@ -1,0 +1,21 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.ManagerMenuLink.MenuLinkModel
+@{
+    ViewBag.Title = "Xóa Menu";
+    Layout = "~/Views/Shared/_FormConfirm.cshtml";
+}
+
+@section FormType{danger}
+
+@section FormBody{
+    @using (Ajax.BeginForm("DeleteLinkMenu", "ManagerMenuLink", new { area = "BackEnd" }, new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "Link_OnProcessSuccess(data, 'DeleteLink')"
+    }, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Menu_ID)
+        @Html.HiddenFor(model => model.NameMenu)
+        <h5> @Html.Raw(ViewBag.ConfirmMessage)</h5>
+    }
+}

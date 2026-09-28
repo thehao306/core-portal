@@ -1,0 +1,254 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.ManagerMenuHeader.MenuHeaderModel
+@Html.AntiForgeryToken()
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+@Html.HiddenFor(model => model.Menu_ID)
+<style>
+    #QuanLyheader .select2-container {
+        min-width: 80%;
+    }
+</style>
+<div id="QuanLyheader">
+    <div class="form-group row">
+        @Html.TitleFor(model => model.NameMenu, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.NameMenu, new { @class = "form-control col-md-10", placeholder = AppProcessor.Messagor.GetMessage("HeadMenu_Name") })
+            @Html.ValidationMessageFor(model => model.NameMenu, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.UseFor, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            <div class="col-md-6">
+                <label>
+                    @Html.RadioButtonFor(model => model.UseFor, "VERTICAL", new { id = "1" })
+                    @AppProcessor.Messagor.GetMessage("HeadMenu_UseFor_Vertical")
+                </label>
+            </div>
+            <div class="col-md-6">
+                <label>
+                    @Html.RadioButtonFor(model => model.UseFor, "HORIZONTAL", new { id = "2", @checked = "checked" })
+                    @AppProcessor.Messagor.GetMessage("HeadMenu_UseFor_Horizontal")
+                </label>
+            </div>
+            @Html.ValidationMessageFor(model => model.UseFor, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.ParentID, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @*@Html.DropDownListFor(model => model.ParentID, new SelectList(Model.LstParentID, "Menu_ID", "NameMenu"), "", new { @class = "col-md-10" })*@
+            @Html.SelectFor(model => model.ParentID, Model.ListMenus, "", new { @class = "form-control col-md-10", data_placeholder = AppProcessor.Messagor.GetMessage("Combobox_Select") })
+            <p id="menuMess"></p>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        @Html.TitleFor(model => model.Position, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.Position, new { @class = "form-control col-md-2", type = "number" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Tạo URL</label>
+        <div class="col-md-9">
+            <div class="col-md-6">
+                <label>
+                    <input checked="checked" data-val="true" id="1" name="CreateURL" type="radio" value="1">
+                    Nhập URL
+                </label>
+            </div>
+            <div class="col-md-6">
+                <label>
+                    <input data-val="true" id="2" name="CreateURL" type="radio" value="2">
+                    Chọn Chuyên mục
+                </label>
+            </div>
+            <div class="col-md-6">
+                <label>
+                    <input data-val="true" id="3" name="CreateURL" type="radio" value="3">
+                    Chọn Trang
+                </label>
+            </div>
+            <div class="col-md-6">
+                <label>
+                    <input data-val="true" id="4" name="CreateURL" type="radio" value="4">
+                    Chọn Văn Bản
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group row" id="chuyenmuc_url">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Chuyên mục</label>
+        <div class="col-md-9">
+            @Html.DropDownListFor(model => model.catid, new SelectList(Model.chuyenMucs, "CatID", "CatName"), "", new { @class = "form-control col-md-10" })
+            <p id="catMess"></p>
+        </div>
+    </div>
+
+    <div class="form-group row" id="page_url">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Trang</label>
+        <div class="col-md-9">
+            @Html.DropDownListFor(model => model.PageKey, new SelectList(Model.sysPages, "PageKey", "PageName"), "", new { @class = "form-control col-md-10 none-select2" })
+        </div>
+    </div>
+
+    <div class="form-group row" id="vanban_url">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Văn bản</label>
+        <div class="col-md-9">
+            @Html.DropDownListFor(model => model.NoiBanHanh_ID, new SelectList(Model.noiBanHanhVBs, "ID", "Ten"), "", new { @class = "form-control col-md-10 none-select2" })
+        </div>
+    </div>
+
+    <div class="form-group row">
+        @Html.TitleFor(model => model.LinkURL, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.LinkURL, new { @class = "form-control col-md-10", placeholder = AppProcessor.Messagor.GetMessage("HeadMenu_Url") })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.Icon, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            <button type="button" name="Icon" class="btn btn-default btn-lg fa-2x" data-search-text="Tìm kiếm" data-cols="6" data-align="center" data-placement="right" data-iconset="fontawesome5" data-icon="@Model.Icon" role="iconpicker"></button>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        @Html.TitleFor(model => model.IsShowIcon, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            <div class="col-md-6">
+                <label>
+                    @Html.RadioButtonFor(model => model.IsShowIcon, 1, new { id = "1" })
+                    @AppProcessor.Messagor.GetMessage("HeadMenu_ShowIcon_Icon")
+                </label>
+            </div>
+            <div class="col-md-6">
+                <label>
+                    @Html.RadioButtonFor(model => model.IsShowIcon, 2, new { id = "2" })
+                    @AppProcessor.Messagor.GetMessage("HeadMenu_ShowIcon_Text")
+                </label>
+            </div>
+            <div class="col-md-6">
+                <label>
+                    @Html.RadioButtonFor(model => model.IsShowIcon, 3, new { id = "3" })
+                    @AppProcessor.Messagor.GetMessage("HeadMenu_ShowIcon_Both")
+                </label>
+            </div>
+            @Html.ValidationMessageFor(model => model.IsShowIcon, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group row">
+        @Html.TitleFor(model => model.LanguageKey, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            <div class="col-md-6">
+                <label>
+                    @Html.RadioButtonFor(model => model.LanguageKey, "vi-VN", new { id = "1" })
+                    @AppProcessor.Messagor.GetMessage("Language_VietNam")
+                </label>
+            </div>
+            <div class="col-md-6">
+                <label>
+                    @Html.RadioButtonFor(model => model.LanguageKey, "en-US", new { id = "2" })
+                    @AppProcessor.Messagor.GetMessage("Language_English")
+                </label>
+            </div>
+            
+            @Html.ValidationMessageFor(model => model.LanguageKey, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var $sP = $("select#ParentID");
+    var $sPclone = $sP.clone();
+    $(function () {
+        $('button[role="iconpicker"]').iconpicker()
+            .iconpicker('setAlign', 'center') // Only in div tag
+            .iconpicker('setArrowClass', 'btn-success')
+            .iconpicker('setSearchText', 'Tìm kiếm')
+            .iconpicker('setSelectedClass', 'btn-danger')
+            .iconpicker('setUnselectedClass', 'btn-primary');
+
+        $('input[name="CreateURL"]').click(function () {
+            if ($(this).is(':checked')) {
+                console.log($(this).val());
+                var v = $(this).val();
+                if (v == 1) {
+                    $("#chuyenmuc_url").css("display", "none");
+                    $("#page_url").css("display", "none");
+                    $("#vanban_url").css("display", "none");
+                }
+
+                if (v == 2) { //chuyen muc
+                    $("#chuyenmuc_url").css("display", "");
+                    $("#page_url").css("display", "none");
+                    $("#vanban_url").css("display", "none");
+                }
+
+                if (v == 3) { //page
+                    $("#chuyenmuc_url").css("display", "none");
+                    $("#page_url").css("display", "");
+                    $("#vanban_url").css("display", "none");
+                }
+
+                if (v == 4) { //văn bản
+                    $("#chuyenmuc_url").css("display", "none");
+                    $("#page_url").css("display", "none");
+                    $("#vanban_url").css("display", "");
+                }
+            }
+        });
+
+        $("#catid").on('change', function () {
+            console.log($("#catid").val());
+            var url = '/chuyen-muc/' + $("#catid").val();
+            $("#LinkURL").val(url);
+        });
+
+        $("#PageKey").on('change', function () {
+            console.log($("#PageKey").val());
+            var url = '/' + $("#PageKey").val();
+            $("#LinkURL").val(url);
+        });
+
+        $("#NoiBanHanh_ID").on('change', function () {
+            console.log($("#NoiBanHanh_ID").val());
+            var url = '/van-ban/' + $("#NoiBanHanh_ID").val();
+            $("#LinkURL").val(url);
+        });
+    });
+
+    $('input[type=radio][name=UseFor]').change(function () {
+
+        if (this.value == 'VERTICAL') {
+            // lọc danh sách menu dọc
+            $sP.find("optgroup").remove();
+            $sP.append($sPclone.find("optgroup[label='Menu Dọc']").clone());
+        }
+        else if (this.value == 'HORIZONTAL') {
+            // lọc danh sách menu ngang
+            $sP.find("optgroup").remove();
+            $sP.append($sPclone.find("optgroup[label='Menu Ngang']").clone());
+        }
+    });
+
+    $('input[type=radio][name=CreateURL]').change(function () {
+        $("#QuanLyheader .select2-container").removeAttr('style');
+    });
+
+    $(document).ready(function () {
+        var delayInMilliseconds = 500; //1 second
+        $sP.find("optgroup").remove();
+        $sP.append($sPclone.find("optgroup[label='Menu Ngang']").clone());
+
+        setTimeout(function () {
+            $("#chuyenmuc_url").css("display", "none");
+            $("#page_url").css("display", "none");
+            $("#vanban_url").css("display", "none");
+        }, delayInMilliseconds);
+        
+    });
+
+</script>

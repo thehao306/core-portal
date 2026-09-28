@@ -1,0 +1,46 @@
+﻿@using EnumHelper = TSFramework.Core.Helpers.EnumHelper
+@{
+    ViewBag.Title = "Cập nhật Tác Giả";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{@Html.Raw(EnumHelper.GetDescription(EnumTypeModal.Primary))}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Edit", "TB_QuanLyTacGia", new { area = "BackEnd" }, FormMethod.Post, new { encType = "multipart/form-data", id = "EditTacGia", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_EditView")
+        </div>
+    }
+
+    <script type="text/javascript">
+
+    $('form#EditTacGia').ajaxForm({
+            success: function(response) {
+                if (response.status != undefined) {
+                    if (!response.status && response.errorCode == 1) {
+                        eval(response.message);
+                        response.status = undefined;
+                    } else {
+                        $("#ModalContent #modal_EditTacGia").modal("hide");
+                        $("#ModalContent #modal_EditTacGia").on('hidden.bs.modal',
+                            function() {
+                                if (response.status != undefined) {
+                                    eval(response.message);
+                                    _tableTacGia.ajax.reload(null, false);
+                                    response.status = undefined;
+                                }
+                            });
+                    }
+                } else {
+                    $("#ModalContent #modal_EditTacGia" + " #bodyForm").html(response);
+                }
+            }
+        });
+</script>
+}

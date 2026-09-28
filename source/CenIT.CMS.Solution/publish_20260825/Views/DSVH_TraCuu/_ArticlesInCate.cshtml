@@ -1,0 +1,159 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.CatDSVHModel
+@using TSFramework.Core.Utils
+@{
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+
+    int maxPagesToShow = 10;
+    int half = maxPagesToShow / 2;
+
+    int startPage = Model.CurrentPage - half;
+    int endPage = Model.CurrentPage + half - 1;
+
+    if (startPage < 1)
+    {
+        startPage = 1;
+        endPage = maxPagesToShow;
+    }
+
+    if (endPage > Model.TotalPages)
+    {
+        endPage = Model.TotalPages;
+        startPage = Math.Max(1, endPage - maxPagesToShow + 1);
+    }
+}
+<div class="card bcard">
+    <div class="border-t-3 w-100 brc-danger-m1 radius-t-1"></div>
+    <div class="card-header">
+        <h5 class="card-title">
+            <span class="badge btn-light-success text-success float-right font-bolder">
+                @Model.SoLuong @Lang.T("Result_Label")
+            </span>
+        </h5>
+
+        <div class="card-toolbar">
+            <a href="#" data-action="toggle" class="card-toolbar-btn text-grey-d1" title="Ẩn" data-toggle="tooltip">
+                <i class="fa fa-chevron-up"></i>
+            </a>
+        </div>
+    </div><!-- /.card-header -->
+
+    <div class="card-body p-0">
+        <div class="table-responsive-md" id="articles">
+            @if (Model.lsArticles != null)
+            {
+                if (Model.lsArticles.Count > 3)
+                {
+                    <table id="datatableArticles" class="w-100 table">
+                        <thead class="sticky-nav text-secondary-m1 text-uppercase text-85 d-none">
+                            <tr>
+                                <th>Bài viết</th>
+                            </tr>
+                        </thead>
+                        <tbody class="pos-rel">
+                            @foreach (var tinbai in Model.lsArticles)
+                            {
+                                var urlArticle = $"/{culture}/disan-vanhoa/disanvanhoa/{tinbai.Headline}-{tinbai.ID}";
+                                <tr>
+                                    <td>
+                                        <div style="background-color: #f2f4f6 !important;" class="px-2 pt-3 mb-2">
+                                            <a class="font-bold" id="tieu_de_tin_bai" href="@urlArticle" title="@tinbai.Headline">@tinbai.Headline</a>
+                                            <div class="d-flex align-items-start mt-3">
+                                                <img class="rounded-circle img-fluid border-pink" src="@tinbai.ImageUrl" alt="@tinbai.Headline" style="width: 80px; height: 80px; object-fit: cover;" />
+                                                <p class="alert bgc-secondary-l4 radius-0 text-dark-tp2 p-0 pl-2 content" id="trich_dan_tin_bai">
+                                                    @tinbai.DESCRIPTION
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div id="articleList">
+                        @foreach (var tinbai in Model.lsArticles)
+                        {
+                            var urlArticle = $"/{culture}/disan-vanhoa/disanvanhoa/{tinbai.Headline}-{tinbai.ID}";
+                            <div style="background-color: #f2f4f6 !important;" class="px-2 pt-3 mb-2">
+                                <a class="font-bold" id="tieu_de_tin_bai" href="@urlArticle" title="@tinbai.Headline">@tinbai.Headline</a>
+                                <div class="d-flex align-items-start mt-3">
+                                    <img class="rounded-circle img-fluid border-pink" src="@tinbai.ImageUrl" alt="@tinbai.Headline" style="width: 80px; height: 80px; object-fit: cover;" />
+                                    <p class="alert bgc-secondary-l4 radius-0 text-dark-tp2 p-0 pl-2 content" id="trich_dan_tin_bai">
+                                        @tinbai.DESCRIPTION
+                                    </p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            }
+        </div>
+        @if (Model.TotalPages > 1)
+        {
+            <nav aria-label="Article pagination" class="mt-4">
+                <ul class="pagination justify-content-center">
+
+                    <!-- Previous -->
+                    <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                        <button class="page-link"
+                                onclick="btnSearchClick(@(Model.CurrentPage - 1))">
+                            Trước
+                        </button>
+                    </li>
+
+                    <!-- First + ... -->
+                    @if (startPage > 1)
+                    {
+                        <li class="page-item">
+                            <button class="page-link" onclick="btnSearchClick(1)">1</button>
+                        </li>
+
+                        if (startPage > 2)
+                        {
+                            <li class="page-item disabled">
+                                <span class="page-link">...</span>
+                            </li>
+                        }
+                    }
+
+                    <!-- Page numbers -->
+                    @for (int i = startPage; i <= endPage; i++)
+                    {
+                        <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+                            <button class="page-link" onclick="btnSearchClick(@i)">@i</button>
+                        </li>
+                    }
+
+                    <!-- ... + Last -->
+                    @if (endPage < Model.TotalPages)
+                    {
+                        if (endPage < Model.TotalPages - 1)
+                        {
+                            <li class="page-item disabled">
+                                <span class="page-link">...</span>
+                            </li>
+                        }
+
+                        <li class="page-item">
+                            <button class="page-link"
+                                    onclick="btnSearchClick(@Model.TotalPages)">
+                                @Model.TotalPages
+                            </button>
+                        </li>
+                    }
+
+                    <!-- Next -->
+                    <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                        <button class="page-link"
+                                onclick="btnSearchClick(@(Model.CurrentPage + 1))">
+                            Sau
+                        </button>
+                    </li>
+
+                </ul>
+            </nav>
+        }
+    </div><!-- /.card-body -->
+</div>

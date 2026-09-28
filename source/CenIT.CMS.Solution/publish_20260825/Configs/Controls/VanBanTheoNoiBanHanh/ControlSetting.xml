@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="VanBanTheoNoiBanHanhControl" controller="VanBanTheoNoiBanHanh" name="[VĂN BẢN] Hiển thị văn bản theo nơi ban hành" desc="[VĂN BẢN] Hiển thị văn bản theo nơi ban hành" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

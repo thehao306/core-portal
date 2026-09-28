@@ -1,0 +1,46 @@
+﻿@using EnumHelper = TSFramework.Core.Helpers.EnumHelper
+@{
+    ViewBag.Title = "Cập nhật Chuyên mục";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{@Html.Raw(EnumHelper.GetDescription(EnumTypeModal.Primary))}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Edit", "TB_QuanLyChuyenMuc", new { area = "BackEnd" }, FormMethod.Post, new { encType = "multipart/form-data", id = "EditChuyenMuc", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_EditView")
+        </div>
+    }
+
+    <script type="text/javascript">
+
+    $('form#EditChuyenMuc').ajaxForm({
+            success: function(response) {
+                if (response.status != undefined) {
+                    if (!response.status && response.errorCode == 1) {
+                        eval(response.message);
+                        response.status = undefined;
+                    } else {
+                        $("#ModalContent #modal_EditChuyenMuc").modal("hide");
+                        $("#ModalContent #modal_EditChuyenMuc").on('hidden.bs.modal',
+                            function() {
+                                if (response.status != undefined) {
+                                    eval(response.message);
+                                    _tableChuyenMuc.ajax.reload(null, true);
+                                    response.status = undefined;
+                                }
+                            });
+                    }
+                } else {
+                    $("#ModalContent #modal_EditChuyenMuc" + " #bodyForm").html(response);
+                }
+            }
+        });
+</script>
+}

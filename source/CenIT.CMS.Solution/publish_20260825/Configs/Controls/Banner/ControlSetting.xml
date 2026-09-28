@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="BannerControl" controller="Banner" name="[BANNER] Hiển thị 1 banner" desc="[BANNER] Hiển thị 1 banner" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

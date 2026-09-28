@@ -1,0 +1,173 @@
+﻿@model CenIT.CMS.Controls.VanBanTabControl.Areas.Controls.Models.VanBanTabConfigModel
+@{
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? CenIT.CMS.Core.Helper.CultureHelper.GetCurrentCulture();
+    var isEnglish = culture.StartsWith("en", StringComparison.OrdinalIgnoreCase);
+
+    var seeMoreText = isEnglish ? "View more" : "Xem thêm";
+    var emptyText = isEnglish ? "No documents found in this section." : "Chưa có văn bản nào trong mục này.";
+    var controlUniqueId = "vbTab_" + (Model.ControlId.HasValue ? Model.ControlId.Value.ToString("N") : Guid.NewGuid().ToString("N"));
+
+    // Chuẩn bị danh sách các tab được phép hiển thị
+    var activeTabs = new List<dynamic>();
+
+    // 1. Tab Văn bản mới (nếu được bật hiển thị)
+    if (Model.ShowTabVanBanMoi)
+    {
+        var titleMoi = isEnglish
+            ? (!string.IsNullOrWhiteSpace(Model.TitleTabVanBanMoiEN) ? Model.TitleTabVanBanMoiEN : "LATEST DOCUMENTS")
+            : (!string.IsNullOrWhiteSpace(Model.TitleTabVanBanMoiVN) ? Model.TitleTabVanBanMoiVN : "VĂN BẢN MỚI");
+
+        activeTabs.Add(new
+        {
+            TabId = $"{controlUniqueId}-tab-moi",
+            Title = titleMoi,
+            SeeMoreUrl = $"/{culture}/van-ban",
+            Items = Model.ListVanBanMoi ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbVanBanModel>()
+        });
+    }
+
+    // 2. Các tab chuyên mục (nếu được bật hiển thị)
+    if (Model.Items != null)
+    {
+        int cmIndex = 0;
+        foreach (var item in Model.Items)
+        {
+            if (item.IsShow && item.ChuyenMucID > 0)
+            {
+                cmIndex++;
+                var titleTab = isEnglish
+                    ? (!string.IsNullOrWhiteSpace(item.TenTabEN) ? item.TenTabEN : (!string.IsNullOrWhiteSpace(item.TenTabVN) ? item.TenTabVN : "DOCUMENTS"))
+                    : (!string.IsNullOrWhiteSpace(item.TenTabVN) ? item.TenTabVN : "VĂN BẢN");
+
+                activeTabs.Add(new
+                {
+                    TabId = $"{controlUniqueId}-tab-cm-{cmIndex}-{item.ChuyenMucID}",
+                    Title = titleTab,
+                    SeeMoreUrl = $"/{culture}/van-ban?cm={item.ChuyenMucID}",
+                    Items = item.ListVanBan ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbVanBanModel>()
+                });
+            }
+        }
+    }
+}
+
+<link href="~/Contents/Controls/VanBanTab/style.css" rel="stylesheet" />
+
+@if (activeTabs.Count > 0)
+{
+    <div class="vb-tab-widget" id="@controlUniqueId">
+        <!-- Header chứa các Tab -->
+        <div class="vb-tab-header">
+            <ul class="vb-tab-nav" role="tablist">
+                @for (int i = 0; i < activeTabs.Count; i++)
+                {
+                    var tab = activeTabs[i];
+                    var isActive = (i == 0);
+                    <li class="vb-tab-nav-item">
+                        <button type="button" class="vb-tab-btn @(isActive ? "active" : "")" data-tab-target="#@tab.TabId" role="tab" aria-selected="@(isActive ? "true" : "false")">
+                            @tab.Title
+                        </button>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <!-- Nội dung các Tab -->
+        <div class="vb-tab-content">
+            @for (int i = 0; i < activeTabs.Count; i++)
+            {
+                var tab = activeTabs[i];
+                var isActive = (i == 0);
+                var docList = (List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbVanBanModel>)tab.Items;
+
+                <div class="vb-tab-pane @(isActive ? "active" : "")" id="@tab.TabId" role="tabpanel">
+                    @if (docList != null && docList.Count > 0)
+                    {
+                        <div class="vb-list">
+                            @foreach (var m in docList)
+                            {
+                                var detailUrl = $"/{culture}/VanBan/Detail/{m.VBID}";
+                                var ngayHienThi = m.NgayPhatHanh != DateTime.MinValue
+                                    ? m.NgayPhatHanh.ToString("dd/MM/yyyy")
+                                    : (m.NgayCapNhat.HasValue && m.NgayCapNhat.Value != DateTime.MinValue ? m.NgayCapNhat.Value.ToString("dd/MM/yyyy") : m.NgayTao.ToString("dd/MM/yyyy"));
+
+                                <div class="vb-item">
+                                    <span class="vb-bullet-icon" title="Văn bản">
+                                        <i class="fas fa-file-lines"></i>
+                                    </span>
+                                    <div class="vb-item-main">
+                                        <a href="@detailUrl" class="vb-item-link" title="@m.TieuDe">
+                                            <span class="vb-code">@m.SoKyHieu</span>
+                                            @if (!string.IsNullOrWhiteSpace(ngayHienThi))
+                                            {
+                                                <span class="vb-date">@(isEnglish ? "" : "ngày ")@ngayHienThi</span>
+                                            }
+                                            @if (!string.IsNullOrWhiteSpace(m.TieuDe))
+                                            {
+                                                <span class="vb-title">@m.TieuDe</span>
+                                            }
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="vb-tab-footer">
+                            <a href="@tab.SeeMoreUrl" class="vb-see-more" title="@tab.Title - @seeMoreText">
+                                <span>@seeMoreText</span>
+                                <i class="fas fa-angles-right"></i>
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="vb-empty">
+                            <i class="far fa-folder-open"></i>
+                            <p>@emptyText</p>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            var container = document.getElementById('@controlUniqueId');
+            if (!container) return;
+
+            var tabBtns = container.querySelectorAll('.vb-tab-btn');
+            var tabPanes = container.querySelectorAll('.vb-tab-pane');
+
+            tabBtns.forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var targetSelector = this.getAttribute('data-tab-target');
+                    if (!targetSelector) return;
+
+                    tabBtns.forEach(function (b) {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-selected', 'false');
+                    });
+                    tabPanes.forEach(function (p) {
+                        p.classList.remove('active');
+                    });
+
+                    this.classList.add('active');
+                    this.setAttribute('aria-selected', 'true');
+
+                    var activePane = container.querySelector(targetSelector);
+                    if (activePane) {
+                        activePane.classList.add('active');
+                    }
+                });
+            });
+        })();
+    </script>
+}
+else
+{
+    <div class="vb-empty py-4 text-center text-muted">
+        <i class="far fa-folder-open mb-2" style="font-size: 28px;"></i>
+        <p>@(isEnglish ? "No active tabs configured." : "Chưa cấu hình tab hiển thị nào.")</p>
+    </div>
+}

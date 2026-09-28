@@ -1,0 +1,108 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.WebApp.Models.ConfirmOTPModel
+@Html.AntiForgeryToken()
+@Html.HiddenFor(model => model.UserName)
+@Html.HiddenFor(model => model.Email)
+<div class="form-group col-sm-12 offset-sm-1 col-md-10 offset-md-2">
+    <h5 class="text-danger">Vui lòng nhập mã xác thực OTP của bạn</h5>
+</div>
+<div class="form-group col-sm-10 offset-sm-1 col-md-8 offset-md-2">
+    <div class="d-flex align-items-center input-floating-label text-blue brc-blue-m2">
+        @Html.TextBoxFor(model => model.UserOTP, new { @class = "form-control form-control-lg pr-4 shadow-none", placeholder = AppProcessor.Messagor.GetMessage("Authorize_UserOTP") })
+        <i class="fas fa-shield-alt text-grey-m2 ml-n4"></i>
+        @Html.LabelFor(model => model.UserOTP, new { @class = "floating-label text-grey-l1 ml-n3" })
+    </div>
+    @Html.ValidationMessageFor(model => model.UserOTP, "", new { @class = "text-danger" })
+</div>
+
+<div class="form-group col-sm-10 offset-sm-1 col-md-8 offset-md-2">
+    <button type="submit" class="btn btn-primary btn-block px-4 btn-bold">
+        @AppProcessor.Messagor.GetMessage("Button_SendCode")
+    </button>
+</div>
+
+<div class="form-group col-sm-10 offset-sm-1 col-md-8 offset-md-2">
+    <h6 class="text-default" style="text-align: center">Không nhận được mã OTP? <a class="text-danger" href="javascript:void(0)" onclick="onResendOTP()" id="sendcode">Gửi lại</a></h6>
+    <div class="form-group col-12" id="recaptcha">
+        <div class="col-md-9">
+            <div class="g-recaptcha" data-sitekey="6LduV00jAAAAAHNJ0T9wIs2NbspNxEeCyN-yZ_wo"></div>
+            <div id="g-recaptcha-error"></div>
+        </div>
+    </div>
+</div>
+
+<div class="form-group col-sm-12 offset-sm-1 col-md-10 offset-md-1">
+    <hr />
+    <h6 class="text-danger" style="text-align: center;">Mã xác thực OTP đã được gửi đến email: <strong>@Model.Email</strong></h6>
+</div>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script type="text/javascript">
+    var recaptcha = document.getElementById("recaptcha");
+    $(document).ready(function () {
+        recaptcha.style.display = "none";
+        $("#UserOTP").val("");
+        var returnUrl = "@Model.ReturnUrl";
+        var redirect = @(Model.RedirectToLogin ? 1 : 0);
+        if (typeof returnUrl != 'undefined' && returnUrl.length > 0 && redirect == 1) {
+            $('form#ConfirmOTP input, form#ConfirmOTP button, form#ConfirmOTP a').attr("disabled", true);
+            setTimeout(function () {
+                window.location.href = returnUrl;
+            }, 3000);
+        }
+    });
+
+
+    //$(document).on('click',
+    //    '#sendcode',
+    //    function() {
+    //        var response = grecaptcha.getResponse();
+    //        if (response.length == 0) {
+    //            document.getElementById('g-recaptcha-error').innerHTML =
+    //                '<span style="color:red;">Vui lòng xác minh captcha.</span>';
+    //            return false;
+    //        } else {
+    //            document.getElementById('g-recaptcha-error').innerHTML =
+    //                '<span style="color:red;"></span>';
+    //            return true;
+    //        }
+
+    //    });
+
+    function onResendOTP() {
+        
+        var response = grecaptcha.getResponse();
+        if (response.length == 0 && recaptcha.style.display == "block") {
+            document.getElementById('g-recaptcha-error').innerHTML =
+                '<span style="color:red;">Vui lòng xác minh captcha.</span>';
+            return false;
+        } else {
+            recaptcha.style.display = "block";
+            $.ajax({
+                url: "/Account/ReSendOTP/@Model.UserName",
+                type: "GET",
+                dataType: "JSON",
+                success: function (response) {
+                    var status = response.status;
+                    _endWaiting();
+                    if (status != undefined) {
+                        if (response.status != undefined) {
+                            eval(response.message);
+                            response.status = undefined;
+                        }
+                    } else {
+                        $("#ConfirmOTP" + " #bodyForm").html(response);
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    if (jqXHR.status == 401) {
+                        location.reload();
+                    }
+                }
+            });
+            document.getElementById('g-recaptcha-error').innerHTML =
+                '<span style="color:red;"></span>';
+            return true;
+        }
+        
+    }
+</script>

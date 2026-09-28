@@ -1,0 +1,33 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.ModelView.VanBanSearchModel
+
+<div class="form-group row" id="SearchDoc">
+    <label class="col-sm-12 col-form-label pr-0">@Lang.T("Keyword")</label>
+    <div class="col-md-12">
+        @Html.TextBoxFor(model => model.TuKhoa, new { @class = "form-control col-md-12", placeholder = Lang.T("Keyword") })
+    </div>
+    <label class="col-sm-12 col-form-label pr-0">@Lang.T("LoaiVanBan")</label>
+    <div class="col-md-12">
+        @Html.DropDownListFor(model => model.LoaiVanBanID, new SelectList(Model.ListLoaiVanBans, "LoaiVanBanID", "Ten"), Lang.T("ChonMotGiaTri"), new { @class = "form-control col-md-12 select2" })
+    </div>
+    <label class="col-sm-12 col-form-label pr-0">@Lang.T("CoQuanBanHanh")</label>
+    <div class="col-md-12">
+        @Html.DropDownListFor(model => model.NoiBanHanhID, new SelectList(Model.ListNoiBanHanhs, "ID", "Ten"), Lang.T("ChonMotGiaTri"), new { @class = "form-control col-md-12 select2" })
+    </div>
+    <label class="col-sm-12 col-form-label pr-0">@Lang.T("CoQuanBanHanh")</label>
+    <div class="col-md-12">
+        @Html.DropDownListFor(model => model.Nam, new SelectList(Model.ListNamPhatHanhs, "Nam", "Nam"), Lang.T("ChonMotGiaTri"), new { @class = "form-control col-md-12 select2" })
+    </div>
+    <label class="col-sm-12 col-form-label pr-0">@Lang.T("LinhVuc")</label>
+    <div class="col-md-12">
+        @Html.DropDownListFor(model => model.LinhVucID, new SelectList(Model.ListLinhVucs, "TheLoaiID", "Ten"), Lang.T("ChonMotGiaTri"), new { @class = "form-control col-md-12 select2" })
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#SearchDoc select').select2({
+            width: '100%'
+        });
+    });
+</script>

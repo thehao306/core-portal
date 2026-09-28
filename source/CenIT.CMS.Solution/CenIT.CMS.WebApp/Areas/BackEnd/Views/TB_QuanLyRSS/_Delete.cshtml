@@ -1,0 +1,21 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBQuanLyRSSModel
+@{
+    ViewBag.Title = "Xóa RSS";
+    Layout = "~/Views/Shared/_FormConfirm.cshtml";
+}
+
+@section FormType{danger}
+
+@section FormBody{
+    @using (Ajax.BeginForm("Delete", "TB_QuanLyRSS", new { area = "BackEnd" }, new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "RSS_OnProcessSuccess(data, 'DeleteRSS')"
+    }, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.RSS_ID)
+        @Html.HiddenFor(model => model.CatName)
+        <h5> @Html.Raw(ViewBag.ConfirmMessage)</h5>
+    }
+}

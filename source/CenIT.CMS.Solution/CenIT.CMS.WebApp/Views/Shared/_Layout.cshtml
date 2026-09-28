@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1">
+    <!-- <meta name="googlebot" content="noindex"> -->
+    <!-- <meta name="robots" content="noindex, nofollow"> -->
+    <!-- <meta name="googlebot" content="noindex"> -->
+    <!-- <meta name="googlebot-news" content="nosnippet"> -->
+
+    <base href="/" />
+
+    <title>@ViewBag.Title</title>
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="~/Contents/Base/imgs/favicon.png" />
+
+    <!-- include common vendor stylesheets & fontawesome -->
+    @*<link href="~/Contents/Base/plugins/ace_v4/node_mod/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />*@
+    @*<link href="~/Contents/Base/plugins/ace_v4/dist/css/ace-font.css" rel="stylesheet" />*@
+
+    @*<link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/bootstrap/dist/css/bootstrap.css">*@
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/bootstrap/dist/css/minify-bootstrap.css">
+
+    @*<link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/fontawesome.css">
+        <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/regular.css">
+        <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/brands.css">
+        <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/solid.css">
+        <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/all.css">*@
+    @*<link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/minify-fontawesome.css">
+        <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/minify-regular.css">
+        <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/minify-brands.css">
+        <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/minify-solid.css">
+        <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/minify-all.css">*@
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/min-all-css.css" />
+    <!--Header-->
+
+
+    <style type="text/css">
+        .ace-toaster-container {
+            z-index: 1080 !important;
+        }
+    </style>
+    @RenderSection("PluginCss", false)
+
+    <!-- include vendor stylesheets used in "Login" page. see "/views//pages/partials/page-login/vendor-stylesheets.hbs" -->
+    <!-- include fonts -->
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/dist/css/ace-font.css">
+
+    <!-- ace.css -->
+    @*<link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/dist/css/ace.css">*@
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/dist/css/ace.min.css">
+
+
+    <!-- "Dashboard 2" page styles, specific to this page for demo only -->
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/views/pages/horizontal/page-style.css">
+    @*<link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/dist/css/ace-themes.css">*@
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/dist/css/ace-themes.min.css">
+
+    @RenderSection("HeadCss", false)
+    @RenderSection("HeadJs", false)
+
+</head>
+
+@RenderBody()
+
+</html>

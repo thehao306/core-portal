@@ -1,0 +1,48 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.NewByMoreCatControl.Areas.Controls.Models.NewByMoreCatConfigModel
+
+@{
+    ViewBag.Title = "Cấu hình tin bài của chuyên mục";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Config", "NewByMoreCat", new { area = "Controls" }, FormMethod.Post, new { encType = "multipart/form-data", id = "ConfigNewByMoreCatControl", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_ConfigBody")
+        </div>
+    }
+
+    <script type="text/javascript">
+        $('form#ConfigNewByMoreCatControl').ajaxForm({
+            success: function (response) {
+                if (response.status != undefined) {
+                    $("#ModalContent #modal_ConfigNewByMoreCatControl").modal("hide");
+                    $("#ModalContent #modal_ConfigNewByMoreCatControl").on('hidden.bs.modal',
+                        function () {
+                            if (response.status != undefined) {
+                                eval(response.message);
+                                response.status = undefined;
+                                if (response.data != null) {
+                                    var control = $(("#{0}").format(response.data.ControlId));
+                                    _onLoad(control.find('.card-body'));
+                                }
+                            }
+                        });
+                } else {
+                    $("#ModalContent #modal_ConfigNewByMoreCatControl" + " #bodyForm").html(response);
+                }
+            }
+        });
+
+    </script>
+}

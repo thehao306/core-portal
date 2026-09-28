@@ -1,0 +1,47 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.SearchDangKyThamQuanModel
+@{
+    ViewBag.Title = AppProcessor.Messagor.GetMessage("DangKyThamQuan_Title");
+}
+
+@section PageTitle
+{
+    @ViewBag.Title
+}
+
+@section PageAction
+{
+    @Html.Button(true, "AddCauHinhDangKy", Url.Action("Add", "DSVH_CauHinhDangKy", new { area = "BackEnd" }), "<i class='far fa-sun'></i>", AppProcessor.Messagor.GetMessage("CauHinhDangKy_Title"), new { @class = "btn btn-light-purple btn-h-purple btn-a-purple border-0 radius-3 py-2 text-600 text-90 pull-right mr-2" })
+    @Html.Button(true, "AddDangKyThamQuan", Url.Action("Add", new { area = "BackEnd" }), "<i class='fa fa-plus'></i>", AppProcessor.Messagor.GetMessage("Button_Add"), new { @class = "btn btn-light-blue btn-h-blue btn-a-blue border-0 radius-3 py-2 text-600 text-90 pull-right", data_width = "1024px" })
+}
+
+@Html.Partial("_Search", Model)
+
+<div class="">
+    <div class="card dcard">
+        <div class="col-sm-12 table-responsive-md">
+            <table id="DSDangKyThamQuan" class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table" width="100%">
+                <thead class="sticky-nav text-secondary-m1 text-uppercase text-85 bgc-secondary-l1">
+                    <tr>
+                        <th>@AppProcessor.Messagor.GetMessage("Column_No")</th>
+                        <th>@AppProcessor.Messagor.GetMessage("DangKyThamQuan_ThongTinCoBan_Label")</th>
+                        @*<th>@AppProcessor.Messagor.GetMessage("DangKyThamQuan_TenNguoiLienHe_Label")</th>
+                        <th>@AppProcessor.Messagor.GetMessage("DangKyThamQuan_SdtNguoiLienHe_Label")</th>*@
+                        <th>@AppProcessor.Messagor.GetMessage("DangKyThamQuan_ThongTinChiTiet_Label")</th>
+                        @*<th>@AppProcessor.Messagor.GetMessage("DangKyThamQuan_NgayDangKy_Label")</th>
+                        <th>@AppProcessor.Messagor.GetMessage("DangKyThamQuan_ThoiGian_Label")</th>*@
+                        <th>@AppProcessor.Messagor.GetMessage("DangKyThamQuan_DiaDiemThamQuan_Label")</th>
+                        <th>@AppProcessor.Messagor.GetMessage("DangKyThamQuan_UrlCongVan_Label")</th>
+                        <th>@AppProcessor.Messagor.GetMessage("DangKyThamQuan_Status_Label")</th>
+                        <th>@AppProcessor.Messagor.GetMessage("Column_Action")</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section BottomScript
+{
+    <script src="@Url.Content("~/Areas/BackEnd/Views/DSVH_DangKyThamQuan/DangKyThamQuan.js")"></script>
+}

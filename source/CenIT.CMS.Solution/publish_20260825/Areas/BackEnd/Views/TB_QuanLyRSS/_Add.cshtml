@@ -1,0 +1,46 @@
+﻿@using EnumHelper = TSFramework.Core.Helpers.EnumHelper
+@{
+    ViewBag.Title = "Thêm RSS";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{@Html.Raw(EnumHelper.GetDescription(EnumTypeModal.Primary))}
+
+@section FormIcon{
+    <i class="fa fa-plus-circle"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Add", "TB_QuanLyRSS", new { area = "BackEnd" }, FormMethod.Post, new { encType = "multipart/form-data", id = "AddRSS", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_EditView")
+        </div>
+    }
+
+    <script type="text/javascript">
+
+    $('form#AddRSS').ajaxForm({
+            success: function(response) {
+                if (response.status != undefined) {
+                    if (!response.status && response.errorCode == 1) {
+                        eval(response.message);
+                        response.status = undefined;
+                    } else {
+                        $("#ModalContent #modal_AddRSS").modal("hide");
+                        $("#ModalContent #modal_AddRSS").on('hidden.bs.modal',
+                            function() {
+                                if (response.status != undefined) {
+                                    eval(response.message);
+                                    _tableRSS.ajax.reload(null, true);
+                                    response.status = undefined;
+                                }
+                            });
+                    }
+                } else {
+                    $("#ModalContent #modal_AddRSS" + " #bodyForm").html(response);
+                }
+            }
+        });
+</script>
+}

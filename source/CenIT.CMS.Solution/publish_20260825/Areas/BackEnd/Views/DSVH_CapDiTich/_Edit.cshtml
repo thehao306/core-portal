@@ -1,0 +1,27 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Edit"), AppProcessor.Messagor.GetMessage("CapDiTich_Title"));
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+
+    @using (Ajax.BeginForm("Edit", "DSVH_CapDiTich", new { area = "BackEnd" }, new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "CapDiTich_OnProcessSuccess(data, 'EditCapDiTich')"
+    }, new { @class = "form-horizontal", id = "EditCapDiTich" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_CapDiTich")
+        </div>
+    }
+}

@@ -1,0 +1,115 @@
+﻿@model CenIT.CMS.Controls.SurveyControl.Areas.Controls.Model.SurveyControlsModel
+@{
+    var controlId = $"SurveyControls-{Model.ControlId ?? Guid.NewGuid()}";
+}
+
+@*<div id="@controlId" class="simple-control border-0 box-shadow p-0 animate__animated animate__fadeInUp">*@
+<div id="@controlId" class="simple-control border-0 p-0 hiddenInMobile">
+    <div id="HiddenDiv">
+        <input type="hidden" id="SelectedSurveyID" value="@Model.SelectedSurvey.SurveyID" />
+    </div>
+    @{
+        if (Model.SelectedSurvey != null)
+        {
+            var surveysName = Model.SelectedSurvey.Question;
+            var typeSurvey = Model.SelectedSurvey.OptionType;
+            var isShow = Model.SelectedSurvey.IsPublishAll;
+
+            if (isShow)
+            {
+                <div class="">
+                    <div class="news-header-tab mb-0">
+                        @*<div class="news-title-badge">@Lang.T("QuickFeedback")</div>*@
+                        <div class="news-title-badge">Khảo sát ý kiến</div>
+                    </div>
+                </div>
+
+                <div id="FormKhaoSat" class="bgc-grey-l5">
+                    <div class="">
+                        @*    View showw Survey*@
+                        <div class="panel-body ml-1">
+                            <div class="font-bolder">
+                                <div>@surveysName</div>
+                            </div>
+
+                            <div class="Notification pb-2"><span id="content_notification" class="text-danger"></span></div>
+
+                            @if (typeSurvey == "T") //cau hoi duoc chon nhieu cau tra loi
+                            {
+                                foreach (var item in Model.SelectedSurvey.ListOptions)
+                                {
+                                    var nameOptions = item.OptionName;
+                                    var idOption = item.SurveyOptionID;
+                                    <div class="d-flex checkbox-option">
+                                        <input class="" type="checkbox" name="@idOption" id="@idOption" value="@idOption" style="width: 20px; padding: 9px">
+                                        <label for="@idOption"><span class="font-normal content_options pl-1">@nameOptions</span></label>
+                                    </div>
+                                }
+                            }
+                            else if (typeSurvey == "R") // cau hoi chi co 1  cau tra loix
+                            {
+                                foreach (var item in Model.SelectedSurvey.ListOptions)
+                                {
+                                    var nameOptions = item.OptionName;
+                                    var idOption = item.SurveyOptionID;
+                                    <div class="d-flex pb-2 radio-option">
+                                        <input class="" type="radio" name="RadioVote" value="@idOption" id="@idOption" style="width: 20px; padding: 9px" />
+                                        <label for="@idOption"><span class="font-normal content_options pl-2">@nameOptions</span></label><br>
+                                    </div>
+                                }
+                            }
+                            <div class="d-flex">
+                                <input type="button" class="btn btn-sm px-4 mr-2 btn-outline-primary mb-1" id="btnVote" value="Bình chọn" />
+                                <a id="btnResult" type="button" class="btn btn-sm px-4 btn-outline-success mb-1" data-modal="true" data-modal-id="ChartSurveyControl" href="/Controls/SurveyControls/Chart/@Model.SelectedSurvey.SurveyID">Kết quả</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="KetQuaKhaoSat" class="bgc-grey-l5">
+                    <div class="">
+                        <div class="panel-body ml-1">
+                            <div class="font-bolder">
+                                <div>@surveysName</div>
+                            </div>
+                            <span class="my-2 text-green-d1">Cám ơn bạn đã tham gia bình chọn!</span>
+                            @{
+                                var tongLuotVote = 0;
+                                foreach (var item in Model.SelectedSurvey.ListOptions)
+                                {
+                                    tongLuotVote = tongLuotVote + item.Votes;
+                                }
+                            }
+                            <table style="width:80%">
+                                <tr class="d-none">
+                                    <td style="width:60%">DA</td>
+                                    <td style="width:40%">CHART</td>
+                                </tr>
+                                @{
+                                    foreach (var item in Model.SelectedSurvey.ListOptions)
+                                    {
+                                        float tiLeVote = (float)item.Votes / (float)tongLuotVote * 100;
+                                        <tr>
+                                            <td><div class="font-normal content_options py-1">@item.OptionName (@item.Votes)</div></td>
+                                            <td nowrap>
+                                                @if (item.Votes > 0)
+                                                {
+                                                    <div style="background: var(--main); height: 20px; float: left; width: @Math.Round(@tiLeVote, 0)&percnt;"></div><span class="container_swap">&nbsp;@Math.Round(@tiLeVote, 2)&percnt;</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="container_swap">&nbsp;0&percnt;</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    }
+</div>
+<script src="~/Contents/Controls/Survey/minify-survey.js"></script>

@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="TinTongHopControl" controller="TinTongHop" name="[TIN BÀI] Hiển thị tin bài tổng hợp" desc="[TIN BÀI] Hiển thị tin bài tổng hợp" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

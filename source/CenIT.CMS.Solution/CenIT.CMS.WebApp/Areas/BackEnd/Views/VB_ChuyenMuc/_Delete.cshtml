@@ -1,0 +1,25 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbChuyenMucModel
+
+@{
+    ViewBag.Title = "Xóa chuyên mục văn bản";
+    Layout = "~/Views/Shared/_FormConfirm.cshtml";
+}
+
+@section FormType{
+    danger
+}
+
+@section FormBody{
+    @using (Ajax.BeginForm("Delete", "VB_ChuyenMuc", new { area = "BackEnd" }, new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "ChuyenMuc_OnProcessSuccess(data, 'DeleteChuyenMuc')"
+    }, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.ChuyenMucID)
+        @Html.HiddenFor(model => model.Ten)
+        <h5> @Html.Raw(ViewBag.ConfirmMessage)</h5>
+    }
+}

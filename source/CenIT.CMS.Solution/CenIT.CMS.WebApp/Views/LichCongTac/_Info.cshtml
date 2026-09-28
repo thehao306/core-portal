@@ -1,0 +1,130 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.LCT_Lich
+@{
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? CenIT.CMS.Core.Helper.CultureHelper.GetCurrentCulture();
+    var changeTimeUrl = Url.Action("ChangeTime", "LichCongTac", new { culture = culture });
+}
+
+<div class="col-12 col-sm-12 col-md-12 mb-3">
+    <label class="col-2 col-sm-1 col-md-1 pl-0 pr-0 col-form-label-sm text-right text-grey-d1">@Lang.T("Tuan")</label>
+    <div class="col-3 col-sm-2 col-md-2 pl-0 pr-0" style="display: inline-block;">
+        <div class="input-group input-group-sm bootstrap-touchspin bootstrap-touchspin-injected">
+            <span class="input-group-btn input-group-prepend">
+                <button id="btnTuanGiam" class="btn btn-info bootstrap-touchspin-down" type="button"><i class="fa fa-caret-left"></i></button>
+            </span>
+            @Html.TextBox("Week", Model.Tuan, new { @class = "form-control", @readonly = "readonly", type = "number", min = "1", max = Model.WeekCurrent.WeekMax, placeholder = Lang.T("Tuan") })
+            <span class="input-group-btn input-group-append">
+                <button id="btnTuanTang" class="btn btn-info bootstrap-touchspin-up" type="button"><i class="fa fa-caret-right"></i></button>
+            </span>
+        </div>
+    </div>
+    <div class="col-4 col-sm-2 col-md-2 pl-0 pr-0" style="display: inline-block;">
+        <div class="input-group input-group-sm bootstrap-touchspin bootstrap-touchspin-injected">
+            <span class="input-group-btn input-group-prepend">
+                <button id="btnNamGiam" class="btn btn-info bootstrap-touchspin-down" type="button"><i class="fa fa-caret-left"></i></button>
+            </span>
+            @Html.TextBox("Year", Model.Nam, new { @class = "form-control", @readonly = "readonly", type = "number", min = "2000", placeholder = Lang.T("Nam") })
+            <span class="input-group-btn input-group-append">
+                <button id="btnNamTang" class="btn btn-info bootstrap-touchspin-up" type="button"><i class="fa fa-caret-right"></i></button>
+            </span>
+        </div>
+    </div>
+    <div class="col-2 col-sm-1 col-md-1 pl-0 pr-0" style="display: inline-block;">
+        <button id="btnXem" class="btn btn-sm btn-outline-success" type="button">@Lang.T("Xem")</button>
+    </div>
+</div>
+<div class="col-12 col-sm-12 col-md-12 cards-container">
+    <div class="card" id="card-1" draggable="false">
+        <div class="card-header card-header-sm">
+            <h6 class="card-title">
+                @Lang.T("TuNgayDenNgay"): @Model.WeekCurrent.StartDate.ToString("dd/MM/yyyy") - @Model.WeekCurrent.EndDate.ToString("dd/MM/yyyy")
+            </h6>
+            <div class="card-toolbar">
+                <a href="#" data-action="expand" class="card-toolbar-btn text-orange-d3 d-style" draggable="false">
+                    <i class="fa fa-expand d-n-active"></i>
+                    <i class="fa fa-compress d-active"></i>
+                </a>
+                <!--<a href="#" onclick="reloadLich();" data-action="reload" class="card-toolbar-btn text-green" draggable="false">
+                    <i class="fas fa-sync-alt"></i>
+                </a>-->
+                <a href="#" data-action="toggle" class="card-toolbar-btn text-grey-d1" draggable="false">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+            </div>
+        </div>
+        <div class="card-body p-0 collapse show" style="">
+            <iframe id="frmViewer" src="@Model.ViewerSrc" class="frame-viewer"></iframe>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var changeTimeUrl = '@changeTimeUrl';
+    var currentCulture = '@culture';
+
+    // giảm tuần
+    $("#btnTuanGiam").click(function () {
+        $.post(changeTimeUrl, {
+            nam: function () { return $("#Year").val(); },
+            tuan: function () { return $("#Week").val(); },
+            step: -1,
+            culture: currentCulture
+        },
+        function (response) {
+            $("#bodyForm").html(response);
+        });
+    });
+
+    // tăng tuần
+    $("#btnTuanTang").click(function () {
+        $.post(changeTimeUrl, {
+            nam: function () { return $("#Year").val(); },
+            tuan: function () { return $("#Week").val(); },
+            step: 1,
+            culture: currentCulture
+        },
+        function (response) {
+            $("#bodyForm").html(response);
+        });
+    });
+
+    // giảm năm
+    $("#btnNamGiam").click(function () {
+        $.post(changeTimeUrl, {
+            nam: function () { return $("#Year").val(); },
+            tuan: function () { return $("#Week").val(); },
+            step: -2,
+            culture: currentCulture
+        },
+        function (response) {
+            $("#bodyForm").html(response);
+        });
+    });
+
+    // tăng năm
+    $("#btnNamTang").click(function () {
+        $.post(changeTimeUrl, {
+            nam: function () { return $("#Year").val(); },
+            tuan: function () { return $("#Week").val(); },
+            step: 2,
+            culture: currentCulture
+        },
+        function (response) {
+            $("#bodyForm").html(response);
+        });
+    });
+
+    // xem
+    $("#btnXem").click(function () {
+        $.post(changeTimeUrl, {
+            nam: function () { return $("#Year").val(); },
+            tuan: function () { return $("#Week").val(); },
+            step: 0,
+            culture: currentCulture
+        },
+        function (response) {
+            $("#bodyForm").html(response);
+        });
+    });
+
+</script>

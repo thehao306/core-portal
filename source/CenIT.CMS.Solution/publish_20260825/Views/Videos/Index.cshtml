@@ -1,0 +1,137 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyMedia.ListVideoByAlbumModel
+@using TSFramework.Core.Utils
+@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+    ViewBag.Title = @ViewBag.Album;
+    var idAlbum = Model.Album_ID;
+    var TitleConvertToUnSign = EString.ConvertToUnSign(@ViewBag.Album.Replace(" ", "-"));
+}
+@section HeadCss{
+    <link href="~/Views/Videos/minify-video-css.css" rel="stylesheet" />
+}
+
+@section PageTitle
+{
+    <li id="brcr_0"><a href="/Home"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    <li id="brcr_1"><a href="/video/@TitleConvertToUnSign-@idAlbum"><span>@ViewBag.Album</span></a></li>
+}
+@{
+    if (Model.listIndexView.Count > 0)
+    {
+        var initVideoTitle = Model.listIndexView[0].TitleVideo;
+        var initVideoPath = Model.listIndexView[0].PathURL;
+        var initVideoFileName = Model.listIndexView[0].FileName;
+        var initThumbNail = Model.listIndexView[0].ThumbVideo;
+        // lay thumbnail va path
+        var initSrcVideo = Model.listIndexView[0].IsSaveLocal ? initVideoPath + "/" + initVideoFileName : initVideoFileName;
+        var initThumbNailVideo = initVideoPath + "/" + initThumbNail;
+        <div id="hidden_view_albumID">
+            @Html.HiddenFor(m => m.Album_ID)
+            @Html.HiddenFor(m => m.Video_ID)
+        </div>
+        <div class="container mt-2 mb-2">
+            <div class="title_video" id="title_video">
+                @initVideoTitle
+            </div>
+            <div class="container_view">
+                <div class="container_video mt-2">
+                    @if (Model.listIndexView[0].IsSaveLocal == false)
+                    {
+                        // xử lý khi video là youtube (fix err ERR_BLOCKED_BY_ORB) --> chuyển sang link dạng embeb
+                        initSrcVideo = initSrcVideo.Replace("https://youtu.be/", "https://www.youtube.com/embed/"); // dạng short
+                        initSrcVideo = initSrcVideo.Replace("https://www.youtube.com/watch?v=", "https://www.youtube.com/embed/"); // dạng watch
+                        <iframe class="w-100" src="@initSrcVideo" title="@initVideoTitle" style="max-height: 550px; min-height: 480px;"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allowfullscreen></iframe>
+                    }
+                    else
+                    {
+                        <video controls poster="@initThumbNailVideo" style="width: 100%; max-height: 550px; min-height: 480px;" loop="loop">
+                            <source src="@initSrcVideo" />
+                        </video>
+                    }
+                </div>
+            </div>
+            <div class="TagName">
+                @Lang.T("Tag"): 
+                @foreach (var item in Model.listTagName)
+                {
+                    var slugTitleVideo = TSFramework.Core.Utils.EString.ConvertToUnSign(item.Album_Name.Replace(" ", "-"));
+                    var slugID = item.Album_ID;
+                    var urlVideo = $"video/{slugTitleVideo}-{slugID}";
+                    <a href="@urlVideo" title="@item.Album_Name" class="tagNameContent">@item.Album_Name</a>
+                }
+            </div>
+        </div>
+
+        <div class="card" id="card-1 " style="margin:auto;width:100%;">
+            <div class="card-header">
+                <h5 class="card-title">@Lang.T("Video_Related")</h5>
+            </div>
+            <div class="row videoitem container_view mt-2 anotherVideo">
+                @foreach (var item in Model.listIndexView)
+                {
+                    var VideoPath = item.PathURL;
+                    var VideoFileName = item.FileName;
+                    var ThumbNail = item.ThumbVideo;
+                    var isSaveLocal = item.IsSaveLocal;
+                    var idTitle = "title_" + item.Video_ID;
+                    //var idthumbNail = "thumbNail_" + item.Video_ID;
+                    //var idPath = "path_" + item.Video_ID;
+                    var idFrame = "frame_" + item.Video_ID;
+                    // lay thumbnail va path
+                    var SrcVideo = isSaveLocal ? VideoPath + "/" + VideoFileName : VideoFileName;
+                    var ThumbNailVideo = VideoPath + "/" + ThumbNail;
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ctn1" id="@item.Video_ID" onclick="showMessage(this.id)">
+                            <div>
+                                <a><img src="@ThumbNailVideo" id="thumbNailStyle" /></a>
+                            </div>
+                            <div class="vtitle">
+                                <a title="@item.TitleVideo">@item.TitleVideo</a>
+                            </div>
+                            <div class="content_title hidden" id="@idTitle">
+                                @item.TitleVideo
+                            </div>
+                            @*<div class="content_thumbNail hidden" id="@idthumbNail">
+                                @ThumbNailVideo
+                            </div>
+                            <div class="content_Path hidden" id="@idPath">
+                                @SrcVideo
+                            </div>*@
+                            <!-- khung video tạo sẵn để chuyển đổi-->
+                            <div class="content_Frame hidden" id="@idFrame">
+                                @if (isSaveLocal == false)
+                                {
+                                    // xử lý khi video là youtube (fix err ERR_BLOCKED_BY_ORB) --> chuyển sang link dạng embeb
+                                    SrcVideo = SrcVideo.Replace("https://youtu.be/", "https://www.youtube.com/embed/"); // dạng short
+                                    SrcVideo = SrcVideo.Replace("https://www.youtube.com/watch?v=", "https://www.youtube.com/embed/"); // dạng watch
+                                    <iframe class="w-100" src="@SrcVideo" title="@item.TitleVideo" style="max-height: 550px; min-height: 480px;"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allowfullscreen></iframe>
+                                }
+                                else
+                                {
+                                    <video controls poster="@ThumbNailVideo" style="width: 100%; max-height: 550px; min-height: 480px;" loop="loop">
+                                        <source src="@SrcVideo" />
+                                    </video>
+                                }
+                            </div>
+                            <div class="viewHits">@Lang.T("Viewed") <span class="countView">@item.CountView</span></div>
+                            <div class="play">
+                                <a class="otcl" title="@item.TitleVideo">
+                                    <img src="~/Contents/Base/imgs/pix.gif" alt="@item.TitleVideo">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}
+@section BottomScript
+{
+    <script src="@Url.Content("~/Views/Videos/minify-video.js")"></script>    
+}

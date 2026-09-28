@@ -1,0 +1,45 @@
+﻿@model List<CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.DSVH_DangKyThamQuanModel>
+
+@* Kiểm tra null để tránh lỗi NullReference *@
+@if (Model != null && Model.Any())
+{
+    <div class="list-group list-group-flush">
+        @foreach (var item in Model)
+        {
+            var statusColor = item.DaDuyet ? "success" : "warning";
+            var statusText = item.DaDuyet ? "Đã duyệt" : "Chờ duyệt";
+
+            <div class="list-group-item p-3">
+                <div class="d-flex align-items-center">
+
+                    <div class="flex-grow-1">
+                        <div class="text-blue-d2 text-110 font-bold">
+                            @item.TenTruong
+                        </div>
+                        <div class="text-90 text-grey-d1 mt-1">
+                            <div class="mr-3"><i class="fa fa-user text-warning-m2 w-2"></i> @item.TenNguoiLienHe</div>
+                            <div><i class="fa fa-phone text-success-m2 w-2"></i> <a href="tel:@item.SdtNguoiLienHe">@item.SdtNguoiLienHe</a></div>
+                        </div>
+                    </div>
+
+                    <div class="text-right ml-3" style="min-width: 100px;">
+                        <div class="badge bgc-info-l3 text-info-d2 border-1 brc-info-m3 radius-1 mb-1">
+                            @item.SoLuong khách
+                        </div>
+                        <br />
+                        <span class="badge badge-@statusColor radius-round text-85">
+                            @statusText
+                        </span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="text-center p-5">
+        <i class="far fa-calendar-times fa-3x text-secondary opacity-50"></i>
+        <p class="text-secondary mt-3 text-110">Chưa có đăng ký nào trong ngày này.</p>
+    </div>
+}

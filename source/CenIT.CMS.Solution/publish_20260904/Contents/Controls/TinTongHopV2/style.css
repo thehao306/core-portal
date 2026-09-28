@@ -1,0 +1,284 @@
+@charset "utf-8";
+
+/* ============================================================
+   Tin tổng hợp V2 — ảnh lớn bên trái, hai tab bên phải.
+   Mọi lớp có tiền tố .tth2 để không đụng CSS của control khác.
+   ============================================================ */
+
+.tth2 {
+    --tth2-blue: #034ea2;
+    --tth2-border: #e3e6ef;
+    --tth2-text: #1a1a1a;
+    --tth2-muted: #666;
+    --tth2-h: 400px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 24px;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: var(--tnt-font);
+}
+
+.tth2-wrap {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    background: #fff;
+    width: 100%;
+}
+
+/* ---------- Ảnh lớn ---------- */
+
+.tth2-main {
+    flex: 0 0 62%;
+    max-width: 62%;
+    position: relative;
+    overflow: hidden;
+    background: #111;
+    border-radius: 4px;
+}
+
+.tth2-main-link {
+    display: block;
+    position: relative;
+    height: var(--tth2-h);
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.tth2-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform .4s ease;
+}
+
+.tth2-main-link:hover .tth2-main-img {
+    transform: scale(1.03);
+}
+
+/* Dải chữ phủ đáy ảnh: nền chuyển tối dần để tiêu đề luôn đọc được
+   dù ảnh sáng hay tối. */
+.tth2-main-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 40px 18px 16px;
+    background: linear-gradient(to top, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, .5) 60%, rgba(0, 0, 0, 0) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.tth2-main-caption h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    /* Giới hạn 3 dòng để dải chữ không nuốt hết ảnh. */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tth2-empty {
+    height: var(--tth2-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tth2-muted);
+    background: #f5f7fb;
+    border-radius: 4px;
+}
+
+/* ---------- Cột tab ---------- */
+
+.tth2-side {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--tth2-border);
+    border-radius: 4px;
+    height: var(--tth2-h);
+    background: #fff;
+    overflow: hidden;
+}
+
+.tth2-tabs {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 2px solid var(--tth2-blue);
+    flex: 0 0 auto;
+}
+
+.tth2-tabs li {
+    flex: 1 1 50%;
+}
+
+.tth2-tabs a {
+    display: block;
+    padding: 11px 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--tth2-blue);
+    background: #f2f5fa;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background .2s ease, color .2s ease;
+}
+
+.tth2-tabs li.active a,
+.tth2-tabs a:hover {
+    background: var(--tth2-blue);
+    color: #fff;
+}
+
+/* ---------- Danh sách tin ---------- */
+
+.tth2-panes {
+    flex: 1 1 auto;
+    min-height: 0;      /* cho phép con cuộn trong flex container */
+    position: relative;
+}
+
+.tth2-pane {
+    display: none;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 2px 0 6px;
+}
+
+.tth2-pane.active {
+    display: block;
+}
+
+.tth2-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tth2-list li {
+    border-bottom: 1px dashed var(--tth2-border);
+}
+
+.tth2-list li:last-child {
+    border-bottom: 0;
+}
+
+.tth2-list a {
+    display: block;
+    padding: 10px 12px;
+    color: var(--tth2-text);
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+    /* Tiêu đề dài phải xuống dòng, không tràn khỏi cột. */
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    transition: background .15s ease, color .15s ease;
+}
+
+.tth2-list li.active > a,
+.tth2-list a:hover {
+    background: #eef4fc;
+    color: var(--tth2-blue);
+    font-weight: 600;
+}
+
+/* Thanh cuộn mảnh cho gọn. */
+.tth2-pane::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tth2-pane::-webkit-scrollbar-thumb {
+    background: #c8d2e2;
+    border-radius: 3px;
+}
+
+.tth2-pane::-webkit-scrollbar-track {
+    background: #f5f7fb;
+}
+
+/* ---------- Màn hình nhỏ (Responsive) ---------- */
+
+@media (max-width: 991.98px) {
+    .tth2 {
+        margin-bottom: 20px;
+    }
+
+    .tth2-wrap {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .tth2-main,
+    .tth2-side {
+        flex: 1 1 auto;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .tth2-main-link {
+        height: 240px;
+    }
+
+    .tth2-main-caption {
+        padding: 30px 14px 12px;
+    }
+
+    .tth2-main-caption h2 {
+        font-size: 16px;
+        -webkit-line-clamp: 2;
+    }
+
+    .tth2-side {
+        height: 300px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .tth2 {
+        margin-bottom: 16px;
+    }
+
+    .tth2-main-link {
+        height: 200px;
+    }
+
+    .tth2-main-caption {
+        padding: 24px 10px 10px;
+    }
+
+    .tth2-main-caption h2 {
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    .tth2-tabs a {
+        font-size: 12px;
+        padding: 9px 4px;
+    }
+
+    .tth2-side {
+        height: 280px;
+    }
+
+    .tth2-list a {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}

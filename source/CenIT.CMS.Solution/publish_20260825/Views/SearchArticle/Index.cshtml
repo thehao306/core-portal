@@ -1,0 +1,80 @@
+﻿@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+}
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.SearchArticleModel
+@section HeadCss{
+    <meta name="googlebot" content="noindex">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex">
+    <meta name="googlebot-news" content="nosnippet">
+    @*<link rel="stylesheet" type="text/css" href="@Url.Content("~/Views/SearchArticle/searchArticle.css")">*@
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Views/SearchArticle/minify-searchArticleStyle.css")">
+    @*<link rel="stylesheet" type="text/css" href="@Url.Content("~/Contents/Base/plugins/ace_v4/node_mod/datatables.net-bs4/css/datatables.bootstrap4.css")">*@
+}
+@section PageTitle{
+    <li id="brcr_0"><a href="/Home"><i class="fa fa-lg fa-home"></i><span>Trang chủ</span></a></li>
+    <li id="brcr_1"><a href="/tim-kiem"><span>Tìm kiếm</span></a></li>
+}
+@section PageAction{
+}
+<div class="form-group col-12">
+    <div class="card acard">
+        <div class="card-header border-0 py-0">
+            <a href="#" data-action="toggle" class="d-flex d-style w-100 align-items-center px-2 py-1 text-grey-d1 text-105 bgc-h-primary-l3 radius-1 no-underline">
+                <span class="d-collapsed">
+                    Tìm kiếm
+                </span>
+
+                <span class="d-n-collapsed text-dark-m3 text-600 ">
+                    Tìm kiếm
+                </span>
+                <i class="fa fa-angle-up ml-auto mr-1"></i>
+            </a>
+        </div>
+        <div class="card-body py-0 px-25">
+            <form class="" autocomplete="off" method="POST" action="">
+                <div class="input-group mt-2">
+                    @Html.HiddenFor(model => model.id)
+                    @Html.HiddenFor(model => model.tg)
+                    @Html.TextBoxFor(model => model.q, new { @class = "form-control brc-on-focus brc-primary-m1", placeholder = "Từ khoá" })
+                    @Html.HiddenFor(model => model.m)
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-outline-primary px-3">
+                            <i class="fas fa-search-minus"></i>&nbsp;Tìm kiếm
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <hr class="mb-0" />
+</div>
+<p class="text-center font-weight-bolder text-primary pl-3 catName">
+    <i class="fa fa-list-ol"></i>&nbsp;Kết quả tìm kiếm!
+</p>
+@if (Model.q.Length <= 3)
+{
+    <div class="col-12">
+        <span>Bạn cần nhập từ khóa tìm kiếm có số ký tự tối thiểu là 3</span>
+    </div>
+}
+else
+{
+    <div class="col-12">
+        @foreach (var chuyemuc in Model.lsCats)
+        {
+            var question = Model.q.Replace(" ", "+");
+            var urlXemTatCa = $"tim-kiem?id=0&tg=&q={question}&m={chuyemuc.CatID}";
+            chuyemuc.m = Model.m;
+            chuyemuc.q = Model.q;
+            chuyemuc.tg = Model.tg;
+            chuyemuc.ActionViewAll = urlXemTatCa;
+            @Html.Partial("_ArticlesInCate", chuyemuc)
+        }
+    </div>
+}
+@section BottomScript{
+    @*<script src="@Url.Content("~/Views/SearchArticle/searchArticle.js")"></script>
+        <script src="@Url.Content("~/Views/SearchArticle/datatableArticle.js")"></script>*@
+    <script src="~/Views/SearchArticle/minify-searchArticle-js.js"></script>
+}

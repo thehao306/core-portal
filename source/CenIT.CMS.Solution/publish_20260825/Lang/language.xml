@@ -1,0 +1,491 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<languages>
+  <text key="Login">
+    <vi>Đăng nhập</vi>
+    <en>Login</en>
+  </text>
+  <text key="Logout">
+    <vi>Đăng xuất</vi>
+    <en>Logout</en>
+  </text>
+  <text key="Disanvanhoa">
+    <vi>Di sản văn hóa</vi>
+    <en>Cultural Heritage</en>
+  </text>
+  <text key="Disanvanhoa_vatthe">
+    <vi>Di sản văn hóa  vật thể</vi>
+    <en>Tangible Cultural Heritage</en>
+  </text>
+  <text key="Disanvanhoa_vatthe_1">
+    <vi>Di sản văn hóa</vi>
+    <en>Tangible Cultural</en>
+  </text>
+  <text key="Disanvanhoa_vatthe_2">
+    <vi>Vật thể</vi>
+    <en>Heritage</en>
+  </text>
+  <text key="Disanvanhoa_phivatthe">
+    <vi>Di sản văn hóa phi vật thể</vi>
+    <en>Intangible Cultural Heritage</en>
+  </text>
+  <text key="Disanvanhoa_nghiencuu">
+    <vi>Di sản tư liệu</vi>
+    <en>Documentary Heritage</en>
+  </text>
+  <text key="Logo">
+    <vi>Đổi mới sáng tạo Tỉnh Khánh Hòa</vi>
+    <en>Khanh Hoa Province Innovation</en>
+  </text>
+  <text key="Global_SearchPlaceholder">
+    <vi>Tìm kiếm...</vi>
+    <en>Search...</en>
+  </text>
+  <text key="Menu_Title">
+    <vi>Menu</vi>
+    <en>Menu</en>
+  </text>
+  <text key="Hero_Tangible_Desc">
+    <vi>Kiến trúc &amp; Di tích</vi>
+    <en>Architecture &amp; Monuments</en>
+  </text>
+  <text key="Hero_Intangible_Desc">
+    <vi>Lễ hội &amp; Nghệ thuật</vi>
+    <en>Festivals &amp; Arts</en>
+  </text>
+  <text key="Hero_Research_Desc">
+    <vi>Sưu tầm &amp; Tư liệu</vi>
+    <en>Collection &amp; Documentation</en>
+  </text>
+  <text key="Footer_Contact">
+    <vi>Liên hệ</vi>
+    <en>Contact</en>
+  </text>
+  <text key="Footer_OrgName">
+    <vi>Trung tâm Thông tin và Ứng dụng Khoa học Công nghệ Tỉnh Khánh Hòa</vi>
+    <en>Khanh Hoa Center for Information and Application of Science and Technology</en>
+  </text>
+  <text key="Footer_Address">
+    <vi>Địa chỉ</vi>
+    <en>Address</en>
+  </text>
+  <text key="Footer_Address_Detail">
+    <vi>Tầng 3, Tòa nhà số 37 đường Hùng Vương, Phường Nha Trang, Tỉnh Khánh Hòa</vi>
+    <en>3rd Floor, No. 37 Hung Vuong Street, Nha Trang Ward, Khanh Hoa Province</en>
+  </text>
+  <text key="Footer_Phone">
+    <vi>Điện thoại</vi>
+    <en>Phone</en>
+  </text>
+  <text key="Footer_Email">
+    <vi>Hộp thư</vi>
+    <en>Email</en>
+  </text>
+  <text key="Footer_Website">
+    <vi>Website</vi>
+    <en>Website</en>
+  </text>
+  <text key="Footer_GoverningBody">
+    <vi>Tên cơ quan chủ quản</vi>
+    <en>Governing Body</en>
+  </text>
+  <text key="Footer_GoverningBody_Name">
+    <vi>Trung tâm Thông tin và Ứng dụng Khoa học Công nghệ Tỉnh Khánh Hòa</vi>
+    <en>Khanh Hoa Center for Information and Application of Science and Technology</en>
+  </text>
+  <text key="Footer_ContentManager">
+    <vi>Chịu trách nhiệm chính</vi>
+    <en>Main responsible</en>
+  </text>
+  <text key="Footer_Director">
+    <vi>TS. Nguyễn Thị Hoàng Diệp - Phó Giám đốc Sở Khoa học và Công nghệ</vi>
+    <en>Dr. Nguyen Thi Hoang Diep – Deputy Director of Khanh Hoa Department of Science and Technology</en>
+  </text>
+  <text key="Footer_License">
+    <vi>Số giấy phép</vi>
+    <en>License No.</en>
+  </text>
+  <text key="Footer_License_Detail">
+    <vi>01/GP-STTTT cấp ngày 03/01/2024</vi>
+    <en>01/GP-STTTT issued on 03/01/2024</en>
+  </text>
+  <text key="Footer_Statistics">
+    <vi>THỐNG KÊ</vi>
+    <en>STATISTICS</en>
+  </text>
+  <text key="Footer_Stat_Today">
+    <vi>Hôm nay</vi>
+    <en>Today</en>
+  </text>
+  <text key="Footer_Stat_Month">
+    <vi>Tháng hiện tại</vi>
+    <en>Current Month</en>
+  </text>
+  <text key="Footer_Stat_Total">
+    <vi>Tổng lượt truy cập</vi>
+    <en>Total Visits</en>
+  </text>
+  <text key="Footer_Tags">
+    <vi>Thẻ</vi>
+    <en>Tags</en>
+  </text>
+  <text key="Footer_Copyright">
+    <vi>Bản quyền thuộc Sở Khoa học và Công nghệ Tỉnh Khánh Hòa. Vui lòng trích dẫn nguồn "Trung tâm Thông tin và Ứng dụng Khoa học Công nghệ Tỉnh Khánh Hòa".</vi>
+    <en>Copyright © Khanh Hoa Department of Science and Technology. Please cite "Khanh Hoa Center for Information and Application of Science and Technology" as the source.</en>
+  </text>
+  <text key="TuyenTruyenQuangBa">
+    <vi>Tuyên truyền quảng bá</vi>
+    <en>Publicity and promotion</en>
+  </text>
+  <text key="SeeMore">
+    <vi>Xem thêm</vi>
+    <en>See more</en>
+  </text>
+  <text key="DSVHConfig">
+    <vi>Cấu hình slide di sản</vi>
+    <en>Cultural heritage configuration</en>
+  </text>
+  <text key="DSVHSearch">
+    <vi>Tìm kiếm di sản văn hóa</vi>
+    <en>Searching for cultural heritage</en>
+  </text>
+  <text key="TypeKeyword">
+    <vi>Nhập từ khóa</vi>
+    <en>Type keyword</en>
+  </text>
+  <text key="Keyword">
+    <vi>Từ khóa</vi>
+    <en>Keyword</en>
+  </text>
+  <text key="Clear">
+    <vi>Xóa trắng</vi>
+    <en>Clear</en>
+  </text>
+  <text key="Search">
+    <vi>Tìm kiếm</vi>
+    <en>Search</en>
+  </text>
+  <text key="Search">
+    <vi>Tìm kiếm</vi>
+    <en>Search</en>
+  </text>
+  <text key="Find_DSVH_Title">
+    <vi>Tìm kiếm di sản văn hóa</vi>
+    <en>Searching for cultural heritage</en>
+  </text>
+  <text key="TenCapDiTich_Label">
+    <vi>Công nhận/Xếp hạng/Ghi danh</vi>
+    <en>Recognition/Ranking/Enrollment</en>
+  </text>
+  <text key="TenLoaiHinhDiTich_Label">
+    <vi>DSVH</vi>
+    <en>Cultural heritage</en>
+  </text>
+  <text key="TenDiaBan_Label">
+    <vi>Tên địa bàn</vi>
+    <en>Name of the area</en>
+  </text>
+  <text key="TinTuc_Label">
+    <vi>Tin tức</vi>
+    <en>News</en>
+  </text>
+  <text key="Select_One_Label">
+    <vi>Chọn một giá trị</vi>
+    <en>Select one</en>
+  </text>
+  <text key="Search_Result_Label">
+    <vi>Kết quả tìm kiếm</vi>
+    <en>Search results</en>
+  </text>
+  <text key="Result_Label">
+    <vi>Kết quả</vi>
+    <en>Results</en>
+  </text>
+  <text key="STT">
+    <vi>STT</vi>
+    <en>No.</en>
+  </text>
+  <text key="SoKyHieu">
+    <vi>Số ký hiệu</vi>
+    <en>Reference No.</en>
+  </text>
+  <text key="NgayPhatHanh">
+    <vi>Ngày phát hành</vi>
+    <en>Issue Date</en>
+  </text>
+  <text key="TrichYeu">
+    <vi>Trích yếu</vi>
+    <en>Issue Date</en>
+  </text>
+  <text key="NgayHetHieuLuc">
+    <vi>Ngày hết hiệu lực</vi>
+    <en>Expiration date</en>
+  </text>
+  <text key="LinhVuc">
+    <vi>Lĩnh vực</vi>
+    <en>Field</en>
+  </text>
+  <text key="TheLoai">
+    <vi>Thể loại</vi>
+    <en>Category</en>
+  </text>
+  <text key="CoQuanBanHanh">
+    <vi>Cơ quan ban hành</vi>
+    <en>Issuing authority</en>
+  </text>
+  <text key="TaiFile">
+    <vi>Tải file</vi>
+    <en>Download</en>
+  </text>
+  <text key="Hide">
+    <vi>Ẩn</vi>
+    <en>Hide</en>
+  </text>
+  <text key="TrangChu">
+    <vi>Trang chủ</vi>
+    <en>Home</en>
+  </text>
+  <text key="VanBan">
+    <vi>Văn bản</vi>
+    <en>Text</en>
+  </text>
+  <text key="VanBanKhac">
+    <vi>Văn bản khác</vi>
+    <en>Other Text</en>
+  </text>
+  <text key="NoiDung">
+    <vi>Nội dung</vi>
+    <en>Content</en>
+  </text>
+  <text key="TaiFileDinhKem">
+    <vi>Tải file đính kèm</vi>
+    <en>Download the attached file</en>
+  </text>
+  <text key="VanBanKhongTonTai">
+    <vi>Văn bản không tồn tại!</vi>
+    <en>Tài liệu này không tồn tại!</en>
+  </text>
+  <text key="TimKiemVanBan">
+    <vi>Tìm kiếm văn bản</vi>
+    <en>Text search</en>
+  </text>
+  <text key="LoaiVanBan">
+    <vi>Loại văn bản</vi>
+    <en>Text type</en>
+  </text>
+  <text key="ChonMotGiaTri">
+    <vi>Chọn một giá trị</vi>
+    <en>Choose a value</en>
+  </text>
+  <text key="NoiBanHanh">
+    <vi>Nơi ban hàng</vi>
+    <en>Choose a value</en>
+  </text>
+  <text key="Nam">
+    <vi>Năm</vi>
+    <en>Year</en>
+  </text>
+  <text key="Notification">
+    <vi>Thông báo</vi>
+    <en>Notification</en>
+  </text>
+  <text key="article_by_viewed">
+    <vi>Bài viết xem nhiều nhất</vi>
+    <en>Most viewed article</en>
+  </text>
+  <text key="budget_transparency">
+    <vi>Công khai ngân sách</vi>
+    <en>Budget transparency</en>
+  </text>
+  <text key="latest">
+    <vi>Mới nhất</vi>
+    <en>Latest</en>
+  </text>
+  <text key="VanBanMoi">
+    <vi>Văn bản mới </vi>
+    <en>New text</en>
+  </text>
+  <text key="ContactBox">
+    <vi>Liên hệ</vi>
+    <en>Contact</en>
+  </text>
+  <text key="contact_name_label">
+    <vi>Tên người gửi</vi>
+    <en>Sender's name</en>
+  </text>
+  <text key="contact_email_label">
+    <vi>Email</vi>
+    <en>Email</en>
+  </text>
+  <text key="contact_phone_label">
+    <vi>Số điện thoại</vi>
+    <en>Phone number</en>
+  </text>
+  <text key="contact_title_label">
+    <vi>Tiêu đề</vi>
+    <en>Title</en>
+  </text>
+  <text key="contact_content_label">
+    <vi>Nội dung</vi>
+    <en>Content</en>
+  </text>
+  <text key="captcha_loading">
+    <vi>Đang tải...</vi>
+    <en>Loading captcha</en>
+  </text>
+  <text key="captcha_refresh">
+    <vi>Làm mới mã xác nhận</vi>
+    <en>Refresh captcha</en>
+  </text>
+  <text key="captcha_placeholder">
+    <vi>Nhập mã xác nhận</vi>
+    <en>Enter captcha code</en>
+  </text>
+  <text key="contact_send">
+    <vi>Gửi đi</vi>
+    <en>Send</en>
+  </text>
+  <text key="QuickFeedback">
+    <vi>Góp ý nhanh</vi>
+    <en>Quick feedback</en>
+  </text>
+  <text key="Album">
+    <vi>Thư viện</vi>
+    <en>Album</en>
+  </text>
+  <text key="contact_name_required">
+    <vi>[Tên người gửi] bắt buộc nhập</vi>
+    <en>[Sender's name] is required</en>
+  </text>
+  <text key="contact_phone_required">
+    <vi>[Số điện thoại] bắt buộc nhập</vi>
+    <en>[Phone number] is required</en>
+  </text>
+  <text key="contact_title_required">
+    <vi>[Tiêu đề] bắt buộc nhập</vi>
+    <en>[Title] is required</en>
+  </text>
+  <text key="contact_email_invalid">
+    <vi>[Email] không đúng định dạng</vi>
+    <en>[Email] is not in the correct format</en>
+  </text>
+  <text key="contact_content_required">
+    <vi>[Nội dung] bắt buộc nhập</vi>
+    <en>[Content] is required</en>
+  </text>
+  <text key="captcha_invalid">
+    <vi>Mã xác nhận không đúng</vi>
+    <en>Incorrect captcha</en>
+  </text>
+  <text key="DangKyLichTraiNghiem">
+    <vi>Đăng ký lịch Trải nghiệm Tìm hiểu Di sản văn hóa</vi>
+    <en>Register for a Cultural Heritage Discovery Experience</en>
+  </text>
+  <text key="ChonNgayDangKy">
+    <vi>Chọn ngày đăng ký</vi>
+    <en>Select registration date</en>
+  </text>
+  <text key="DangKy">
+    <vi>Đăng ký</vi>
+    <en>Register</en>
+  </text>
+  <text key="NgheThuyetMinh">
+    <vi>Nghe thuyết minh</vi>
+    <en>Listen to the commentary</en>
+  </text>
+  <text key="TinKhac">
+    <vi>Tin khác</vi>
+    <en>Other news</en>
+  </text>
+  <text key="DoanhNghiep">
+    <vi>Doanh Nghiệp</vi>
+    <en>Business</en>
+  </text>
+  <text key="SinhVien">
+    <vi>Sinh Viên</vi>
+    <en>Student</en>
+  </text>
+  <text key="NhaDauTu">
+    <vi>Nhà Đầu Tư</vi>
+    <en>Investors</en>
+  </text>
+  <text key="dangkyduan_name_label">
+    <vi>Họ và tên</vi>
+    <en>Name of the registrant</en>
+  </text>
+  <text key="dangkyduan_email_label">
+    <vi>Email</vi>
+    <en>Email</en>
+  </text>
+  <text key="dangkyduan_phone_label">
+    <vi>Số điện thoại</vi>
+    <en>Phone number</en>
+  </text>
+  <text key="dangkyduan_tenduan_label">
+    <vi>Tên dự án</vi>
+    <en>Project name</en>
+  </text>
+  <text key="dangkyduan_dinhhuong_label">
+    <vi>Định hướng cơ bản</vi>
+    <en>Basic orientation</en>
+  </text>
+  <text key="dangkyduan_datlichhen_label">
+    <vi>Đặt lịch hẹn</vi>
+    <en>Book</en>
+  </text>
+  <text key="contact_send">
+    <vi>Gửi đi</vi>
+    <en>Send</en>
+  </text>
+  <text key="DangKyDuAn">
+    <vi>Đăng ký dự án</vi>
+    <en>Project registration</en>
+  </text>
+  <text key="dangkyduan_thongtinnguoidangky_title">
+    <vi>Thông tin người đăng ký</vi>
+    <en>Registered information</en>
+  </text>
+  <text key="dangkyduan_thongtinduan_title">
+    <vi>Thông tin dự án</vi>
+    <en>Project information</en>
+  </text>
+  <text key="DangKyDuAn_TenDuAn_required">
+    <vi>[Tên dự án] bắt buộc nhập</vi>
+    <en>[Project name] is required</en>
+  </text>
+  <text key="DangKyDuAn_TenNguoiDangKy_required">
+    <vi>[Tên người đăng ký] bắt buộc nhập</vi>
+    <en>Data [Registrant's name] is required</en>
+  </text>
+  <text key="DangKyDuAn_SdtNguoiDangKy_required">
+    <vi>[Số điện thoại người đăng ký] bắt buộc nhập</vi>
+    <en>[Registrant's phone number] is required</en>
+  </text>
+  <text key="DangKyDuAn_Email_required">
+    <vi>[Email] bắt buộc nhập</vi>
+    <en>[Email] is required</en>
+  </text>
+  <text key="Footer_RegisterNews">
+    <vi>Nhận tin mới</vi>
+    <en>Register news</en>
+  </text>
+  <text key="CauHoiThuongGap">
+    <vi>Câu hỏi thường gặp</vi>
+    <en>Frequently Asked Questions</en>
+  </text>
+  <text key="Footer_Subscribe">
+    <vi>Đăng ký</vi>
+    <en>Subscribe</en>
+  </text>
+  <text key="Video_Related">
+    <vi>Video liên quan</vi>
+    <en>Related video</en>
+  </text>
+  <text key="Tag">
+    <vi>Thẻ</vi>
+    <en>Tags</en>
+  </text>
+  <text key="Viewed">
+    <vi>Đã xem</vi>
+    <en>Viewed</en>
+  </text>
+</languages>

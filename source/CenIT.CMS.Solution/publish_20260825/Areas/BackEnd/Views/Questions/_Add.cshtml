@@ -1,0 +1,39 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Add"), AppProcessor.Messagor.GetMessage("QA_Question_Title"));
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="fa fa-plus"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Add", "Questions", new { area = "BackEnd" }, FormMethod.Post, new { encType = "multipart/form-data", id = "AddQuestions", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_Questions")
+        </div>
+    }
+}
+@section ContinueForm{
+}
+@section SubmitControl{
+    <button type="button" id="btnSave" class="btn px-4 btn-outline-primary mb-1"><i class="fa fa-save"></i>&nbsp;Lưu</button>
+    <script>
+        // Xử lý lưu
+        $("#btnSave").click(function () {
+            for (instance in CKEDITOR.instances) {
+                CKEDITOR.instances[instance].updateElement();
+            }
+            $("form#AddQuestions").submit();
+        });
+        $('form#AddQuestions').ajaxForm({
+            success: function (response) { Questions_OnProcessSuccess(response, 'AddQuestions'); }
+        });
+    </script>
+}

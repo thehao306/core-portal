@@ -1,0 +1,271 @@
+﻿@charset "UTF-8";
+
+/* =========================================================
+   VanBanTabControl - Modern Tabbed Document List
+   ========================================================= */
+
+.vb-tab-widget {
+    margin: 15px 0 25px 0;
+    font-family: var(--tnt-font, "Roboto Slab", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+/* ----------------- Header & Tabs ----------------- */
+.vb-tab-header {
+    background: #f1f5f9;
+    border-bottom: 2px solid #005baa;
+    padding: 8px 12px 0 12px;
+}
+
+.vb-tab-nav {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 6px;
+    align-items: flex-end;
+}
+
+.vb-tab-nav-item {
+    margin: 0;
+    padding: 0;
+}
+
+.vb-tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    border-bottom: none;
+    background: transparent;
+    color: #005baa;
+    font-family: var(--tnt-font, "Roboto Slab", serif) !important;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: uppercase;
+    padding: 9px 18px;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    line-height: 1.4;
+    outline: none;
+}
+
+.vb-tab-btn:hover {
+    background-color: #e2e8f0;
+    color: #004488;
+}
+
+/* Active tab style: hộp nổi bật như ảnh mẫu, viền xanh kết nối trực tiếp với body */
+.vb-tab-btn.active {
+    background-color: #ffffff !important;
+    color: #005baa !important;
+    border: 2px solid #005baa !important;
+    border-bottom: 2px solid #ffffff !important;
+    margin-bottom: -2px;
+    z-index: 2;
+    box-shadow: 0 -2px 6px rgba(0, 91, 170, 0.08);
+}
+
+/* ----------------- Content Body ----------------- */
+.vb-tab-content {
+    background-color: #ffffff;
+    padding: 12px 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.vb-tab-pane {
+    display: none;
+    animation: vbTabFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vb-tab-pane.active {
+    display: block;
+}
+
+@keyframes vbTabFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ----------------- Document List ----------------- */
+.vb-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.vb-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 8px;
+    border-bottom: 1px dashed #e2e8f0;
+    transition: background-color 0.15s ease;
+    border-radius: 4px;
+}
+
+.vb-item:last-child {
+    border-bottom: none;
+}
+
+.vb-item:hover {
+    background-color: #f8fafc;
+}
+
+/* Icon / Bullet nhận diện trước mỗi văn bản (kiểu :: trong ảnh) */
+.vb-bullet-icon {
+    flex-shrink: 0;
+    margin-top: 3px;
+    margin-right: 10px;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #005baa;
+    font-size: 13px;
+    background: #e6f0fa;
+    border-radius: 4px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.vb-item:hover .vb-bullet-icon {
+    transform: scale(1.1);
+    background: #005baa;
+    color: #ffffff;
+}
+
+.vb-item-main {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.vb-item-link {
+    text-decoration: none !important;
+    display: block;
+    color: #1e293b;
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+.vb-code {
+    font-weight: 700;
+    color: #005baa;
+    margin-right: 6px;
+    display: inline;
+}
+
+.vb-date {
+    color: #64748b;
+    font-size: 12.5px;
+    margin-right: 6px;
+    display: inline;
+}
+
+.vb-title {
+    color: #334155;
+    font-weight: 500;
+    display: inline;
+}
+
+.vb-item:hover .vb-item-link .vb-title {
+    color: #005baa;
+    text-decoration: underline;
+}
+
+/* ----------------- Footer "Xem thêm" ----------------- */
+.vb-tab-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 10px;
+    margin-top: 6px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.vb-see-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #005baa;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    padding: 4px 10px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.vb-see-more:hover {
+    color: #003e80;
+    background-color: #f0f7ff;
+    transform: translateX(2px);
+}
+
+.vb-see-more i {
+    font-size: 11px;
+    transition: transform 0.2s ease;
+}
+
+.vb-see-more:hover i {
+    transform: translateX(3px);
+}
+
+/* ----------------- Empty State ----------------- */
+.vb-empty {
+    text-align: center;
+    padding: 30px 15px;
+    color: #94a3b8;
+}
+
+.vb-empty i {
+    font-size: 32px;
+    margin-bottom: 8px;
+    display: block;
+    color: #cbd5e1;
+}
+
+.vb-empty p {
+    margin: 0;
+    font-size: 13.5px;
+}
+
+/* ----------------- Responsive ----------------- */
+@media (max-width: 768px) {
+    .vb-tab-header {
+        padding: 6px 8px 0 8px;
+    }
+
+    .vb-tab-nav {
+        gap: 4px;
+    }
+
+    .vb-tab-btn {
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
+    .vb-tab-content {
+        padding: 10px;
+    }
+
+    .vb-item {
+        padding: 8px 4px;
+    }
+
+    .vb-item-link {
+        font-size: 13px;
+    }
+}

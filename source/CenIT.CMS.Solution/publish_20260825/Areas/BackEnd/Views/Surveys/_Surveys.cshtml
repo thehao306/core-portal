@@ -1,0 +1,128 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyKhaoSat.SurveyModel
+
+@Html.AntiForgeryToken()
+@Html.HiddenFor(model => model.SurveyID)
+@*<div id="hidden_view_surveyOtion_DateStart">
+    @Html.HiddenFor(m => m.StartDate)
+</div>*@
+<div class="form-group row">
+    @Html.TitleFor(model => model.Question, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+    <div class="col-md-9">
+        @Html.TextBoxFor(model => model.Question, new { @class = "form-control col-md-10", placeholder = AppProcessor.Messagor.GetMessage("Survey_Label_Question") })
+        @Html.ValidationMessageFor(model => model.Question, "", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group row">
+    @Html.TitleFor(model => model.OptionType, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+    <div class="col-md-9">
+        <input type="hidden" id="chon" value="@Model.OptionType" />
+        @*        @Html.TextBoxFor(model => model.OptionType, new { @class = "form-control col-md-10", placeholder = AppProcessor.Messagor.GetMessage("Survey_Label_Question") })*@
+        <select name="OptionType" class="col-md-10" id="mySelect">
+            <option value="T">Cho phép câu hỏi được chọn nhiều đáp án</option>
+            <option value="R">Câu hỏi chỉ được chọn duy nhất 1 đáp án</option>
+        </select>
+        @Html.ValidationMessageFor(model => model.OptionType, "", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group row">
+    @Html.TitleFor(model => model.StartDate, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+
+    <div class="input-group date col-md-9">
+        @Html.TextBoxFor(model => model.StartDate, new { @class = "form-control col-md-5" })
+        <div class="input-group-addon input-group-append">
+            <div class="input-group-text">
+                <i class="far fa-clock"></i>
+            </div>
+        </div>
+        @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group row">
+    @Html.TitleFor(model => model.EndDate, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+  
+    <div class="input-group date col-md-9" id="id-timepicker-end">
+        @Html.TextBoxFor(model => model.EndDate, new { @class = "form-control col-md-5"})
+        <div class="input-group-addon input-group-append">
+            <div class="input-group-text">
+                <i class="far fa-clock"></i>
+            </div>
+        </div>
+        @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group row">
+    @Html.TitleFor(model => model.ViewOrder, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+    <div class="col-md-9">
+        @Html.TextBoxFor(model => model.ViewOrder, new { @min = "2031-02-20T20:20", @class = "form-control col-md-2", type = "number", placeholder = AppProcessor.Messagor.GetMessage("Survey_Label_Order") })
+        @Html.ValidationMessageFor(model => model.ViewOrder, "", new { @class = "text-danger" })
+    </div>
+</div>
+
+<div class="form-group row">
+    @Html.TitleFor(model => model.IsPublishAll, new { @class = "col-sm-4 col-form-label text-sm-right pr-0 font-bold" })
+    <div class="col-md-8" style=" margin-top: auto; margin-bottom: auto;">
+        @Html.CheckBoxFor(model => model.IsPublishAll, true)
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    // Datetimepicker plugin
+    $("#StartDate").datetimepicker({
+        icons: {
+            time: "far fa-clock text-green-d1 text-120",
+            date: "far fa-calendar text-blue-d1 text-120",
+
+            up: "fa fa-chevron-up text-secondary",
+            down: "fa fa-chevron-down text-secondary",
+            previous: "fa fa-chevron-left text-secondary",
+            next: "fa fa-chevron-right text-secondary",
+
+            today: "far fa-calendar-check text-purple-d1 text-120",
+            clear: "fa fa-trash-alt text-orange-d2 text-120",
+            close: "fa fa-times text-danger text-120"
+        },
+        // sideBySide: true,
+
+        toolbarPlacement: "top",
+
+        allowInputToggle: true,
+        // showClose: true,
+        // showClear: true,
+        showTodayButton: true,
+        "format": "DD/MM/YYYY HH:mm:ss"
+    });
+    $("#EndDate").datetimepicker({
+        icons: {
+            time: "far fa-clock text-green-d1 text-120",
+            date: "far fa-calendar text-blue-d1 text-120",
+
+            up: "fa fa-chevron-up text-secondary",
+            down: "fa fa-chevron-down text-secondary",
+            previous: "fa fa-chevron-left text-secondary",
+            next: "fa fa-chevron-right text-secondary",
+
+            today: "far fa-calendar-check text-purple-d1 text-120",
+            clear: "fa fa-trash-alt text-orange-d2 text-120",
+            close: "fa fa-times text-danger text-120"
+        },
+        // sideBySide: true,
+
+        toolbarPlacement: "top",
+
+        allowInputToggle: true,
+        // showClose: true,
+        // showClear: true,
+        showTodayButton: true,
+        "format": "DD/MM/YYYY HH:mm:ss"
+    });
+
+
+    var chon = document.getElementById("chon").value;
+
+    if (chon == "R") {
+        const $select = document.querySelector('#mySelect');
+        $select.value = 'R'
+    }
+</script>

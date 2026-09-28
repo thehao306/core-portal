@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Tuyển dụng công chức hành chính</title>
+    <link>http://taynhatrangdemo.cenit.vn/Contents/Rss/tuyen-dung-cong-chuc-hanh-chinh.xml</link>
+    <description>RSS</description>
+    <item>
+      <title>Kế hoạch tuyển dụng công chức tỉnh Khánh Hòa năm 2026</title>
+      <description>Kế hoạch tuyển dụng công chức tỉnh Khánh Hòa năm 2026
+</description>
+      <pubDate>Fri, 22 May 2026 08:43:00 +0700</pubDate>
+      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/tuyen-dung-cong-chuc-hanh-chinh/ke-hoach-tuyen-dung-cong-chuc-tinh-khanh-hoa-nam-2026-2378" />
+    </item>
+  </channel>
+</rss>

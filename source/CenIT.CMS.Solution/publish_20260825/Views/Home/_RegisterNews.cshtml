@@ -1,0 +1,119 @@
+﻿@using EnumHelper = TSFramework.Core.Helpers.EnumHelper
+@model CenIT.CMS.WebApp.Models.RegisterNewsModel
+@{
+    ViewBag.Title = "ĐĂNG KÝ NHẬN TIN TỪ WEBSITE";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{@Html.Raw(EnumHelper.GetDescription(EnumTypeModal.Primary))}
+
+@section FormIcon{
+}
+
+@section FormBody{
+    <style>
+        h5 {
+            display: flex;
+            justify-content: center;
+            width: 1000px;
+        }
+    </style>
+
+    @using (Html.BeginForm("Add", "Home", FormMethod.Post, new { encType = "multipart/form-data", id = "RegisterNews", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_RegisterNewsView", Model)
+        </div>
+        <div style="text-align: center">
+            <button type="submit" class="btn px-4 btn-outline-primary mb-1 mr-1" style="">Đăng ký</button>
+            <!--<button id="btnDelete" type="button" class="btn px-4 btn-outline-red mb-1">Hủy đăng ký</button>-->
+        </div>
+    }
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $("#modal_RegisterNews .modal-footer").remove();
+        });
+
+        /// đăng ký nhận tin (submit)
+        $('form#RegisterNews').ajaxForm({
+            success: function (response) {
+                if (response.status != undefined) {
+                    if (!response.status)//if (!response.status && response.errorCode == 1)
+                    {
+                        eval(response.message);
+                        response.status = undefined;
+                    } else {
+                        $("#ModalContent #modal_RegisterNews").modal("hide");
+                        $("#ModalContent #modal_RegisterNews").on('hidden.bs.modal',
+                            function () {
+                                if (response.status != undefined) {
+                                    eval(response.message);
+                                    response.status = undefined;
+                                    //_tableTag.ajax.reload(null, true);
+                                }
+                            });
+                    }
+                } else {
+                    $("#ModalContent #modal_RegisterNews #bodyForm").html(response);
+                }
+            }
+        });
+
+        /// hủy nhận tin
+        $("#btnDelete").click(function () {
+            var email = $("#EmailRegister").val();
+
+            $.ajax({
+                url: "/Home/Delete",
+                type: "POST",
+                data: {
+                    EmailRegister: email
+                },
+                dataType: "JSON",
+                success: function (data) {
+                    RegisterNews_OnProcessSuccess(data, 'RegisterNews')
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    if (jqXHR.status == 200) {
+                        $("#ModalContent #modal_RegisterNews #bodyForm").html(jqXHR.responseText);
+                    }
+                    if (jqXHR.status == 401) {
+                        location.reload();
+                    }
+                }
+            });
+
+        });
+
+        function RegisterNews_OnProcessSuccess(response, formId) {
+            if (response.status != undefined) {
+                if ($("#ModalContent #modal_" + formId + " #chkNotDismissModal").is(":checked")) {
+                    if (response.status != undefined) {
+                        eval(response.message);
+                        response.status = undefined;
+                        //_tableTacGia.ajax.reload(null, false);
+                        var urlAction = $("#ModalContent #modal_" + formId + " form").attr("action");
+                        $("#ModalContent #modal_" + formId + " #modal-content").load(urlAction, function (data, textStatus, xhr) {
+                            _initElement();
+                        });
+                    }
+                } else {
+                    $("#ModalContent #modal_" + formId).modal("hide");
+                    $("#ModalContent #modal_" + formId).on("hidden.bs.modal",
+                        function () {
+                            if (response.status != undefined) {
+                                eval(response.message);
+                                response.status = undefined;
+                                //_tableTacGia.ajax.reload(null, false);
+                            }
+                        });
+                }
+            } else {
+                $("#ModalContent #modal_" + formId + " #bodyForm").html(response);
+            }
+        }
+
+    </script>
+}

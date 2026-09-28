@@ -1,0 +1,69 @@
+.chuyenmuc h2 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.row {
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+.chuyenmuc .row {
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+
+.chuyenmuc .fix-pad-panel-default {
+    border: 0px;
+    box-shadow: none;
+    margin-top: 0px;
+}
+
+.chuyenmuc .fix-pad-panel-body {
+    padding: 0px;
+}
+
+.chuyenmuc .margin-bottom-lg {
+    margin-bottom: 5px;
+    padding: 0px 5px 0px 10px;
+}
+
+.chuyenmuc .padding-right-col {
+    margin-bottom: 15px;
+}
+
+.chuyenmuc .cat_img {
+    width: 240px;
+    height: 169px;
+    display: inline-block;
+    margin-left: 0px;
+    padding: 5px;
+    vertical-align: top;
+    float: left;
+    margin-right: 5px;
+}
+
+.chuyenmuc .cat_imgin {
+    width: 230px;
+    height: 169px;
+    background: url(/Contents/Controls/NewByCate/images/codang.png) no-repeat left center;
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
+    box-shadow: 0 0 4px rgba(0,0,0,0.18);
+}
+
+.chuyenmuc .margin-bottom-sm {
+    margin-bottom: 4px;
+}
+
+
+.chuyenmuc a, .chuyenmuc a:link, .chuyenmuc a:active, .chuyenmuc a:visited {
+    color: var(--black);
+}
+
+.home-box-news a, .home-box-news a:link, .home-box-news a:active, .home-box-news a:visited {
+    color: var(--black);
+}

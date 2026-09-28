@@ -1,0 +1,63 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = "Import văn bản";
+}
+@section PageTitle
+{
+    @ViewBag.Title
+}
+@section PageAction
+{
+    @Html.Button(true, "AddFileData", Url.Action("AddFileData", new { area = "BackEnd" }), "<i class='fa fa-plus'></i>", "Tải lên tập tin dữ liệu", new { @class = "btn btn-light-blue btn-h-blue btn-a-blue border-0 radius-3 py-2 text-600 text-90 pull-right" })
+}
+@Html.Hidden("ImportFile")
+<div class="mt-3">
+    <div class="card dcard">
+        @*<div class="row">
+                <label class="col-sm-2 col-form-label text-sm-right pr-0">Loại văn bản: </label>
+                <label id="CountLoaiVanBan" class="col-sm-2 col-form-label pr-0"></label>
+            </div>
+            <div class="row">
+                <label class="col-sm-2 col-form-label text-sm-right pr-0">Nơi ban hành: </label>
+                <label id="CountNoiBanHanh" class="col-sm-2 col-form-label pr-0"></label>
+            </div>
+            <div class="row">
+                <label class="col-sm-2 col-form-label text-sm-right pr-0">Lĩnh vực: </label>
+                <label id="CountLinhVuc" class="col-sm-2 col-form-label pr-0"></label>
+            </div>*@
+        <div class="col-sm-12">
+            <div class="row pt-2">
+                <div class="col-lg-3 col-sm-12">
+                    <label class="text-lg-right pr-0">Loại văn bản: </label><label id="CountLoaiVanBan" class="pl-2">0</label>
+                </div>
+                <div class="col-lg-3 col-sm-12">
+                    <label class="text-lg-right pr-0">Nơi ban hành: </label><label id="CountNoiBanHanh" class="pl-2">0</label>
+                </div>
+                <div class="col-lg-3 col-sm-12">
+                    <label class="text-lg-right pr-0">Lĩnh vực: </label><label id="CountLinhVuc" class="pl-2">0</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 table-responsive-md">
+            <table id="DSVanBan" class="table table-striped table-bordered d-style w-100 text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
+                <thead class="sticky-nav text-secondary-m1 text-uppercase text-85">
+                    <tr>
+                        <th>#</th>
+                        <th>VBID</th>
+                        <th>Số ký hiệu</th>
+                        <th>Ngày phát hành</th>
+                        <th>Trích yếu</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+        <div class="row m-3 justify-content-center">
+            <input type="button" value="Lưu dữ liệu" onclick="ImportData()" class="btn btn-light-warning btn-h-warning btn-a-warning border-0 radius-3 px-3 py-2 font-weight-bold" />
+        </div>
+    </div>
+</div>
+
+@section BottomScript
+{
+    <script src="@Url.Content("~/Areas/BackEnd/Views/ImportVanBan/ImportVanBan.js")"></script>
+}

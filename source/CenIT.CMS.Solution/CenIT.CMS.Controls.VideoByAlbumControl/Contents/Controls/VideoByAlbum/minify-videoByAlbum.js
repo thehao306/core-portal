@@ -1,0 +1,1 @@
+﻿function ChangeVideo(i, o, e) { var r = '<video class="w-100" controls poster="' + e.trim() + '"><source id="CtrlVideo" src="' + o.trim() + '" type="video/mp4">' + i.trim() + "</video>"; $("#container_video").html(r) }

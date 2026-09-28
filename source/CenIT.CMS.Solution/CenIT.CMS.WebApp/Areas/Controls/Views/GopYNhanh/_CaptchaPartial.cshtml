@@ -1,0 +1,33 @@
+@using CaptchaMvc.HtmlHelpers
+@model CenIT.CMS.Controls.GopYNhanh.Areas.Controls.Models.GopYNhanhInputModel
+
+@Html.Captcha(Lang.T("captcha_refresh"), "", 6)
+<script>
+    $(document).ready(function () {
+        var captchaRefresh = @Html.Raw(Json.Encode(Lang.T("captcha_refresh")));
+        var captchaPlaceholder = @Html.Raw(Json.Encode(Lang.T("captcha_placeholder")));
+        $("#CaptchaInputText")
+            .addClass("form-control mt-2")
+            .attr("placeholder", captchaPlaceholder)
+            .css({
+                "border-radius": "7px",
+                "border": "1.5px solid #e0e6ef",
+                "font-size": "13px",
+                "background": "#fafcff",
+                "transition": "border-color .2s, box-shadow .2s"
+            })
+            .on("focus", function () {
+                $(this).css({ "border-color": "#0768D5", "box-shadow": "0 0 0 3px rgba(7,104,213,.09)", "background": "#fff" });
+            })
+            .on("blur", function () {
+                $(this).css({ "border-color": "#e0e6ef", "box-shadow": "none", "background": "#fafcff" });
+            });
+        $(".render-captcha br").addClass("d-none");
+        $(".render-captcha img").css({ "border-radius": "6px", "border": "1.5px solid #e0e6ef", "vertical-align": "middle" });
+        $('.render-captcha a')
+            .removeAttr('href')
+            .attr('title', captchaRefresh)
+            .css({ "font-size": "12px", "color": "#0768D5", "cursor": "pointer", "margin-left": "8px", "font-weight": "600", "text-decoration": "none" })
+            .html('<i class="fas fa-sync-alt"></i> ' + captchaRefresh);
+    });
+</script>

@@ -1,0 +1,96 @@
+﻿@model CenIT.CMS.Controls.Controllers.Areas.Controls.Models.TinNoiBatConfigModel
+@using System.Web.Hosting
+@{
+    var controlId = $"TinNoiBatControl-{Model.ControlId ?? Guid.NewGuid()}";
+    string anhTinNoiBat = "";
+    string fileName400 = "";
+}
+<link href="~/Contents/Controls/TinNoiBat/slick-1.8.1/slick/slick.css" rel="stylesheet" />
+<link href="~/Contents/Controls/TinNoiBat/minify-HotNews.css" rel="stylesheet" />
+<div id="@controlId">
+    <div class="tintucnoibat pt-0 radius-0">
+        <div class="row mx-auto">
+            <div class="col-md-8 col-12 p-0 pr-md-2">
+                <div class="image-tintuc d-flex p-2">
+                    @foreach (var item in Model.ListTinNoiBat)
+                    {
+                        <div class="list-image pt-0">
+                            <div class="">
+                                <a href="@item.DetailLink" title="@item.Headline">
+                                    @*<img data-lazy="@item.ImageUrl" src="@item.ImageUrl" alt="@item.Headline" class="w-100" style="max-width:100%" />*@
+                                    @{
+                                        fileName400 = "400_" + Path.GetFileName(item.ImageUrl);
+                                        anhTinNoiBat = item.ImageUrl.Replace(Path.GetFileName(item.ImageUrl), fileName400);
+                                        if (!System.IO.File.Exists(HttpContext.Current.Server.MapPath(anhTinNoiBat)))
+                                        {
+                                            anhTinNoiBat = item.ImageUrl;
+                                        }
+                                    }
+                                    <img data-lazy="@anhTinNoiBat" alt="@item.Headline" class="w-100" style="max-width:100%" />
+                                </a>
+                            </div>
+                            <div class="img-caption">
+                                <a href="@item.DetailLink" title="@item.Headline">
+                                    <h4 class="h4-color headlineTinNoiBat truncate-two-line">@item.Headline</h4>
+                                </a>
+                                <div class="metainfo d-flex hiddenInMobile">
+                                    <i class="fas fa-calendar-alt pr-2 pt-1 text-70"></i>
+                                    <span class="form">@item.ScheduleDate.GetValueOrDefault().ToString("dd/MM/yyyy HH:mm:ss")</span>
+                                </div>
+                            </div>
+                        </div>
+                                        }
+                </div>
+            </div>
+
+            <div class="col-md-4 col-12 p-0 hiddenInMobile">
+                <div class="tinmoi">
+                    <div class="new pl-md-0 pl-2">
+                        <h5>TIN MỚI</h5>
+                    </div>
+                    <div class="tinmoi-new">
+                        <ul class="list-image-tintuc pl-2 py-2">
+                            @foreach (var item in Model.ListTinNoiBat)
+                            {
+                                <li class="item-tinmoi">
+                                    <h6>
+                                        <a href="@item.DetailLink" title="@item.Headline">
+                                            <img src="@item.ImageUrl" alt="@item.Headline" class="w-100" />
+                                            <p class="truncate-four-line">@item.Headline</p>
+                                        </a>
+                                    </h6>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Contents/Controls/TinNoiBat/slick-1.8.1/slick/slick.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+        // slide list image tin tuc
+        $(document).ready(function () {
+            $('.image-tintuc').slick({
+                lazyLoad: 'ondemand',
+                dots: false,
+                autoplay: true,
+                autoplaySpeed: 2000,
+                arrows: true,
+                infinite: true,
+                speed: 500,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                prevArrow: '<div class="slick-prev"><i class="fa fa-angle-left" aria-hidden="true"></i></div>',
+                nextArrow: '<div class="slick-next"><i class="fa fa-angle-right" aria-hidden="true"></i></div>',
+                pauseOnHover: true,
+                pauseOnDotsHover: true,
+                adaptiveHeight: false,
+                variableWidth: false,
+                respondTo: "w-100"
+            });
+        });
+    });
+</script>

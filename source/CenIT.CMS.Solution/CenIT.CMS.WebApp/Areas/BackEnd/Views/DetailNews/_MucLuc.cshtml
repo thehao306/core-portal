@@ -1,0 +1,23 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel
+
+@*@Html.Button(true, "AddMucLuc", Url.Action("Add", new { area = "BackEnd" }), "<i class='fa fa-plus'></i>", "Thêm", new { @class = "btn btn-light-blue btn-h-blue btn-a-blue border-0 radius-3 py-2 text-600 text-90 pull-right" })*@
+<div style="text-align: right">
+    <a class="btn btn-light-blue btn-h-blue btn-a-blue border-0 radius-3 py-2 text-600 text-90 pull-right" data-modal="true" data-modal-id="AddMucLuc" href="/BackEnd/TB_MucLuc/Add/@Model.UniqueKey"><i class="fa fa-plus"></i>&nbsp;Thêm</a>
+</div>
+<div class="mt-3">
+    <div class="card dcard">
+        <div class="col-sm-12 table-responsive-md">
+            <table id="DSMucLuc" class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table" width="100%">
+                <thead class="sticky-nav text-secondary-m1 text-uppercase text-85">
+                    <tr>
+                        <th>Mã</th>
+                        <th>Nội dung</th>
+                        <th>Gán với</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="@Url.Content("~/Areas/BackEnd/Views/TB_MucLuc/MucLuc.js")"></script>

@@ -1,0 +1,40 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.SearchDiSanVanHoaModel
+@{
+    ViewBag.Title = AppProcessor.Messagor.GetMessage("DiaBan_Title");
+}
+
+@section PageTitle
+{
+    @ViewBag.Title
+}
+
+@section PageAction
+{
+    @Html.Button(true, "AddDiaBan", Url.Action("Add", new { area = "BackEnd" }), "<i class='fa fa-plus'></i>", AppProcessor.Messagor.GetMessage("Button_Add"), new { @class = "btn btn-light-blue btn-h-blue btn-a-blue border-0 radius-3 py-2 text-600 text-90 pull-right" })
+}
+
+@Html.Partial("_Search", Model)
+
+<div class="">
+    <div class="card dcard">
+        <div class="col-sm-12 table-responsive-md">
+            <table id="DSDiaBan" class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table" width="100%">
+                <thead class="sticky-nav text-secondary-m1 text-uppercase text-85 bgc-secondary-l1">
+                    <tr>
+                        <th>@AppProcessor.Messagor.GetMessage("Column_No")</th>
+                        <th>@AppProcessor.Messagor.GetMessage("MaDiaBan_Label")</th>
+                        <th>@AppProcessor.Messagor.GetMessage("TenDiaBan_Label")</th>
+                        <th>@AppProcessor.Messagor.GetMessage("HienThiDiaBan_Label")</th>
+                        <th>@AppProcessor.Messagor.GetMessage("Column_Action")</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section BottomScript
+{
+    <script src="@Url.Content("~/Areas/Backend/Views/DSVH_DiaBan/DiaBan.js")"></script>
+}

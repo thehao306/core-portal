@@ -1,0 +1,62 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.ModelView.VanBanSearchModel
+
+<div class="card mb-3" id="card-1" draggable="false" style="">
+    <div class="card-header">
+        <h5 class="card-title">
+            Tìm kiếm
+        </h5>
+        <div class="card-toolbar">
+            <a href="#" data-action="toggle" class="card-toolbar-btn text-grey-d1" draggable="false">
+                <i class="fa fa-chevron-up"></i>
+            </a>
+        </div>
+    </div>
+    <div class="card-body p-0 collapse show" style="">
+        <div class="p-3">
+            <div class="row form-horizontal" id="SearchData">
+                <div class="col-md-12 mt-3">
+                    <div class="row">
+                        <label class="col-md-2 text-sm-right col-form-label">@AppProcessor.Messagor.GetMessage("LoaiVanBan_Title")</label>
+                        <div class="col-md-3">
+                            @Html.DropDownListFor(model => model.LoaiVanBanID, new SelectList(Model.ListLoaiVanBans, "LoaiVanBanID", "Ten"), "", new { @class = "form-control chosen-select mytheme-short-text" })
+                        </div>
+
+                        <label class="col-md-2 text-sm-right col-form-label">@AppProcessor.Messagor.GetMessage("NoiBanHanh_Title")</label>
+                        <div class="col-md-3">
+                            @Html.DropDownListFor(model => model.NoiBanHanhID, new SelectList(Model.ListNoiBanHanhs, "ID", "Ten"), "", new { @class = "form-control chosen-select mytheme-short-text" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 mt-3">
+                    <div class="row">
+                        <label class="col-md-2 text-sm-right col-form-label">Năm</label>
+                        <div class="col-md-3">
+                            @Html.DropDownListFor(model => model.Nam, new SelectList(Model.ListNamPhatHanhs, "Nam", "Nam"), "", new { @class = "form-control chosen-select mytheme-short-text" })
+                        </div>
+                        <label class="col-md-2 text-sm-right col-form-label">@AppProcessor.Messagor.GetMessage("LinhVuc_Title")</label>
+                        <div class="col-md-3">
+                            @Html.DropDownListFor(model => model.LinhVucID, new SelectList(Model.ListLinhVucs, "TheLoaiID", "Ten"), "", new { @class = "form-control chosen-select mytheme-short-text" })
+                        </div>                  
+                    </div>
+                </div>
+                <div class="col-md-12 mt-3">
+                    <div class="row">                      
+                        <label class="col-md-2 text-sm-right col-form-label">Ngôn ngữ</label>
+                        <div class="col-md-3">
+                            @Html.DropDownListFor(model => model.LanguageKey, new SelectList(Model.lstNgonNgu, "Value", "Text"), "", new { @class = "form-control chosen-select mytheme-short-text" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 mt-3">
+                    <div class="row">
+                        <div class="col-md-6"></div>
+                        <div class="col-md-6">
+                            <button type="button" class="btn btn-primary " onclick="search()">Tìm</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

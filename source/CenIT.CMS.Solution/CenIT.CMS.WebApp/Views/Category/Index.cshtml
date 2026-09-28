@@ -1,0 +1,146 @@
+﻿@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+    ViewBag.Title = Model.CatName;
+}
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBChuyenMucModel
+@{ 
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+    var articles = ViewBag.Articles as List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel> ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel>();
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int totalRecords = ViewBag.TotalRecords ?? 0;
+    string pageUrl = Request.Url.AbsolutePath;
+}
+
+@section HeadCss{
+    <!-- ChuyenMucNews -->
+    <link href="~/Views/Category/minify-category-css.css" rel="stylesheet" />
+    <style>
+        .pagination .page-item .page-link {
+            color: #375480;
+            border-radius: 4px;
+            margin: 0 2px;
+            padding: 6px 14px;
+            font-size: 14px;
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #375480;
+            border-color: #375480;
+            color: #fff;
+            font-weight: 600;
+        }
+        .pagination .page-item.disabled .page-link {
+            color: #aaa;
+        }
+        .pagination .page-item .page-link:hover {
+            background-color: #f0f4f8;
+            color: #ff6a00;
+        }
+        .pagination .page-item.active .page-link:hover {
+            background-color: #375480;
+            color: #fff;
+        }
+    </style>
+}
+
+@section PageTitle{
+    <li id="brcr_0"><a href="/"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    @foreach (var cat in Model.ListCatRecur)
+    {
+        <li id="brcr_1"><a href="@cat.CatNewsLink"><span>@cat.CatName</span></a></li>
+    }
+}
+
+@section PageAction{
+
+}
+
+@Html.HiddenFor(model => model.CatID)
+<div class="boxTinBai w-100" >
+    <div class="clearfix chuyenmuc">
+        <div class="card-body p-0 overflow-hidden">
+            <div class="news_column listpage">
+                @if (articles.Count > 0)
+                {
+                    <div class="articles-list">
+                        @foreach (var news in articles)
+                        {
+                            @Html.Partial("_ArticleTemplate", news)
+                        }
+                    </div>
+
+                    if (totalPages > 1)
+                    {
+                        <nav aria-label="Phân trang bài viết" class="my-4">
+                            <ul class="pagination justify-content-center flex-wrap">
+                                @if (currentPage > 1)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" href="@($"{pageUrl}?page={currentPage - 1}")" aria-label="Trang trước">
+                                            <span aria-hidden="true">&laquo; Trang trước</span>
+                                        </a>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="page-item disabled">
+                                        <span class="page-link">&laquo; Trang trước</span>
+                                    </li>
+                                }
+
+                                @{
+                                    int startPage = Math.Max(1, currentPage - 2);
+                                    int endPage = Math.Min(totalPages, currentPage + 2);
+                                    if (startPage > 1)
+                                    {
+                                        <li class="page-item"><a class="page-link" href="@($"{pageUrl}?page=1")">1</a></li>
+                                        if (startPage > 2)
+                                        {
+                                            <li class="page-item disabled"><span class="page-link">...</span></li>
+                                        }
+                                    }
+                                    for (int p = startPage; p <= endPage; p++)
+                                    {
+                                        <li class="page-item @(p == currentPage ? "active" : "")">
+                                            <a class="page-link" href="@($"{pageUrl}?page={p}")">@p</a>
+                                        </li>
+                                    }
+                                    if (endPage < totalPages)
+                                    {
+                                        if (endPage < totalPages - 1)
+                                        {
+                                            <li class="page-item disabled"><span class="page-link">...</span></li>
+                                        }
+                                        <li class="page-item"><a class="page-link" href="@($"{pageUrl}?page={totalPages}")">@totalPages</a></li>
+                                    }
+                                }
+
+                                @if (currentPage < totalPages)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" href="@($"{pageUrl}?page={currentPage + 1}")" aria-label="Trang sau">
+                                            <span aria-hidden="true">Trang sau &raquo;</span>
+                                        </a>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="page-item disabled">
+                                        <span class="page-link">Trang sau &raquo;</span>
+                                    </li>
+                                }
+                            </ul>
+                        </nav>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-info my-3">Chưa có tin bài nào trong chuyên mục này.</div>
+                }
+            </div>
+        </div> <!-- /card-body -->
+    </div>
+</div>
+
+@section BottomScript{
+}

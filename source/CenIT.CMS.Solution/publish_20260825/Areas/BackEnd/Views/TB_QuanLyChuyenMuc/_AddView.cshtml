@@ -1,0 +1,58 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBChuyenMucModel
+
+@Html.AntiForgeryToken()
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<div id="QuanLyRSS">
+    <div class="form-group row">
+        @Html.TitleFor(model => model.CatID, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.CatID, new { @class = "form-control col-md-10", placeholder = AppProcessor.Messagor.GetMessage("QuanTriTinBai_CatID") })
+            @Html.ValidationMessageFor(model => model.CatID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.CatName, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.CatName, new { @class = "form-control col-md-10", placeholder = AppProcessor.Messagor.GetMessage("QuanTriTinBai_CatName") })
+            @Html.ValidationMessageFor(model => model.CatName, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Code chuyên mục</label>
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.CategoryCode, new { @class = "form-control col-md-10", placeholder = "Các mã chuyên mục" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Mô tả chuyên mục</label>
+        <div class="col-md-9">
+            @Html.TextAreaFor(model => model.Description, new { rows = "3", @class = "form-control col-md-10", placeholder = "Mô tả" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Chuyên mục cha</label>
+        <div class="col-md-9">
+            @Html.DropDownListFor(model => model.ParentID, new SelectList(Model.LstParentID, "CatID", "CatName"), "", new { @class = "col-md-12" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Thứ tự</label>
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.OrderNumber, new { @class = "form-control col-md-2", @type="number" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Cho phép chia sẻ RSS</label>
+        <div class="col-md-9" style="margin-top: 10px;">
+            @Html.CheckBoxFor(model => model.PublicRss)
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Được phép hiển thị</label>
+        <div class="col-md-9" style="margin-top: 10px;">
+            @Html.CheckBoxFor(model => model.Visible)
+        </div>
+    </div>
+</div>

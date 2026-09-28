@@ -1,0 +1,761 @@
+@charset "utf-8";
+
+/* ============================================================
+   Header cổng TTĐT phường — dựng theo site đang vận hành
+   taynhatrang.khanhhoa.gov.vn. Các giá trị màu và kích thước
+   dưới đây đọc trực tiếp từ trang đó.
+   ============================================================ */
+
+.gov-panel-head {
+    display: none;
+}
+
+:root {
+    --gov-gold: #f7ce6f;
+    --gov-red: #ff0000;
+    --gov-blue: #014cbd;
+    --gov-menu-bg: #f8f8f8;
+    --gov-menu-text: #034ea2;
+    --gov-header-h: 185px;
+    --gov-cover-h: 200px;
+}
+
+.gov-header {
+    position: relative;
+    background: var(--gov-gold);
+}
+
+.gov-banner {
+    position: relative;
+    height: var(--gov-header-h);
+    background: var(--gov-gold);
+}
+
+/* Nen vang phu het be ngang man hinh, khong bi gioi han boi .container. */
+.gov-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    background: var(--gov-gold);
+    z-index: 0;
+}
+
+/* ---------- Ảnh slide ở nửa phải ---------- */
+
+.gov-cover {
+    position: absolute;
+    top: 0;
+    /* Kéo dài tới mép phải cua man hinh, khong dung lai o bien .container
+       (container bi chan 1280px nen man rong hon se lo mang vang ben phai). */
+    right: calc(50% - 50vw);
+    left: 265px;
+    height: var(--gov-cover-h);
+    z-index: 1;
+    overflow: hidden;
+}
+
+.gov-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .8s ease;
+}
+
+.gov-slide.active {
+    opacity: 1;
+}
+
+.gov-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Lớp vàng đặc bên trái, tan dần sang phải — đúng công thức của site gốc,
+   nhờ vậy chữ luôn nằm trên nền đặc còn ảnh vẫn lộ ở bên phải. */
+.gov-bg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    z-index: 3;
+    background: linear-gradient(to right,
+                var(--gov-gold) 0%,
+                var(--gov-gold) 30%,
+                rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+}
+
+/* ---------- Huy hiệu + tiêu đề ---------- */
+
+.gov-hero {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 27px 15px 0;
+}
+
+.gov-logo {
+    flex: 0 0 auto;
+    display: block;
+    line-height: 0;
+}
+
+.gov-logo img {
+    width: 135px;
+    height: 131px;
+    object-fit: contain;
+}
+
+.gov-desc {
+    min-width: 0;
+}
+
+.gov-title-1,
+.gov-title-2 {
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: .2px;
+}
+
+.gov-title-1 {
+    color: var(--gov-red);
+}
+
+.gov-title-2 {
+    color: var(--gov-blue);
+    margin-top: 6px;
+}
+
+/* ---------- Cờ ngôn ngữ ---------- */
+
+.gov-languages {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    z-index: 20;
+    display: flex;
+    gap: 6px;
+}
+
+.gov-languages img {
+    width: 25px;
+    height: auto;
+    display: block;
+}
+
+/* ---------- Nút mở menu (chỉ màn hình nhỏ) ---------- */
+
+.gov-burger {
+    display: none;
+    position: absolute;
+    top: 14px;
+    left: 15px;
+    z-index: 20;
+    background: var(--gov-menu-text);
+    border: 0;
+    border-radius: 4px;
+    padding: 9px 11px;
+}
+
+.gov-burger .bars,
+.gov-burger .bars::before,
+.gov-burger .bars::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #fff;
+    position: relative;
+}
+
+.gov-burger .bars::before,
+.gov-burger .bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.gov-burger .bars::before { top: -6px; }
+.gov-burger .bars::after  { top: 6px; }
+
+/* ---------- Thanh menu ---------- */
+
+/* Thu vien tu dat .sidebar-inner thanh position:fixed o mot toa do co dinh,
+   khien thanh menu lo lung giua trang khi cuon. Vo hieu hoa co che do va tu
+   xu ly bang class .gov-affix ben duoi. */
+#sidebar.sidebar,
+#sidebar.sidebar-fixed {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    transform: none !important;
+}
+
+#sidebar .sidebar-inner {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+    background: var(--gov-menu-bg) !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+/* Khi da cuon qua header, ghim thanh menu len dinh man hinh.
+   Dat o #sidebar (khong phai .sidebar-inner) de chieu rong bam viewport. */
+#sidebar.gov-affix {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1030 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+
+#sidebar.gov-affix .sidebar-inner {
+    box-shadow: none !important;
+}
+
+/* Cho .container ben trong menu giu dung be ngang khi da ghim. */
+#sidebar.gov-affix .container,
+#sidebar.gov-affix .container-plus {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Chua cho khoang trong dung bang chieu cao menu, tranh trang giat mot doan
+   khi menu chuyen sang fixed va roi khoi luong tai lieu. */
+.gov-affix-spacer {
+    display: none;
+}
+
+.gov-affix-spacer.active {
+    display: block;
+}
+
+#sidebar ul.nav {
+    min-height: 50px;
+    align-items: center;
+}
+
+#sidebar ul.nav > .nav-link,
+#sidebar ul.nav > .nav-item-group > .nav-link {
+    padding: 10px;
+    color: var(--gov-menu-text) !important;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Muc co menu con: chua them cho ben phai cho mui ten, giong ban goc. */
+#sidebar ul.nav > .nav-item-group > .nav-link.dropdown-toggle {
+    padding-right: 15px;
+}
+
+/* .nav-text mac dinh la display:flex nen chiem het be ngang, day mui ten
+   xuong dong duoi va lam link cao 60px thay vi 40px. Cho ca hai ve inline. */
+#sidebar ul.nav > .nav-link,
+#sidebar ul.nav > .nav-item-group > .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 40px;
+    white-space: nowrap;
+    flex: 0 0 auto;
+}
+
+/* Cac muc menu xep ngang, khong bi ep co lai lam chu xuong dong. */
+#sidebar ul.nav > .nav-item-group {
+    flex: 0 0 auto;
+}
+
+#sidebar ul.nav .nav-text,
+#sidebar ul.nav .nav-text > span {
+    display: inline !important;
+    white-space: nowrap;
+}
+
+#sidebar ul.nav > .nav-item-group > .nav-link .fa-angle-down {
+    display: inline-block;
+    font-size: .75em;
+    line-height: 1;
+}
+
+/* Mau chu binh thuong dat kem !important nen hover cung phai co, neu khong
+   chu van xanh dam tren nen xanh dam va gan nhu khong doc duoc. */
+/* Nut tim kiem ke thua mau trang tu theme cu -> chim han vao nen sang.
+   Cho ve dung mau chu cua thanh menu. */
+#sidebar #menuSearch,
+#sidebar #searchArea .btn {
+    color: var(--gov-menu-text) !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+#sidebar #menuSearch i,
+#sidebar #searchArea .btn i {
+    color: var(--gov-menu-text) !important;
+    margin-right: 0 !important;
+}
+
+#sidebar #menuSearch:hover,
+#sidebar #searchArea .btn:hover {
+    background: var(--gov-menu-text) !important;
+}
+
+#sidebar #menuSearch:hover i,
+#sidebar #searchArea .btn:hover i {
+    color: #fff !important;
+}
+
+#sidebar ul.nav > .nav-link:hover,
+#sidebar ul.nav > .nav-link:focus,
+#sidebar ul.nav > .nav-item-group:hover > .nav-link,
+#sidebar ul.nav > .nav-item-group:focus-within > .nav-link {
+    background: var(--gov-menu-text);
+    color: #fff !important;
+}
+
+/* Ke ca mui ten va chu ben trong deu chuyen sang trang. */
+#sidebar ul.nav > .nav-link:hover .nav-text,
+#sidebar ul.nav > .nav-link:hover .nav-text > span,
+#sidebar ul.nav > .nav-link:hover i,
+#sidebar ul.nav > .nav-item-group:hover > .nav-link .nav-text,
+#sidebar ul.nav > .nav-item-group:hover > .nav-link .nav-text > span,
+#sidebar ul.nav > .nav-item-group:hover > .nav-link i {
+    color: #fff !important;
+}
+
+/* ---------- Menu con tren desktop ----------
+   .modern-submenu co min-width 250px va .submenu-link la nowrap, nen nhung
+   muc dai ("Tuyen dung vien chuc su nghiep Giao duc va Dao tao" ~289px) tran
+   ra ngoai khung. Cho phep khung rong hon va chu xuong dong khi can. */
+
+#sidebar .modern-submenu {
+    min-width: 250px;
+    max-width: 320px;
+    text-align: left !important;
+}
+
+#sidebar .modern-submenu .submenu-item-wrapper,
+#sidebar .modern-submenu a,
+#sidebar .modern-submenu li,
+#sidebar .submenu,
+#sidebar .submenu li,
+#sidebar .submenu a,
+#sidebar .submenu .nav-link {
+    text-align: left !important;
+}
+
+#sidebar .submenu-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.35;
+}
+
+/* Chu nam trong span long trong span - phai cham toi ca span ben trong. */
+#sidebar .submenu-link .nav-text,
+#sidebar .submenu-link .nav-text > span,
+#sidebar .submenu-link > span,
+#sidebar .modern-submenu .nav-text,
+#sidebar .modern-submenu .nav-text > span,
+#sidebar .submenu .nav-text,
+#sidebar .submenu .nav-text > span {
+    display: block !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Mui ten cua muc co menu con: giu ben phai, khong bi chu day di. */
+#sidebar .submenu-link.has-child {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px;
+    text-align: left !important;
+}
+
+#sidebar .submenu-link.has-child > .nav-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left !important;
+}
+
+#sidebar .submenu-link.has-child > i {
+    flex: 0 0 auto;
+    margin-left: auto;
+    float: none !important;
+}
+
+/* ---------- Màn hình nhỏ ----------
+   Ảnh slide và lớp gradient bị bỏ: ở bề ngang hẹp chúng chỉ làm chữ khó đọc.
+   Header rút về nền vàng phẳng với huy hiệu nhỏ và tiêu đề xuống dòng. */
+
+@media (max-width: 991.98px) {
+    /* Tra lai co che sidebar truot cua thu vien: bo moi ep buoc o tren de
+       menu con lai an/hien theo tung cap thay vi do het ra mot danh sach dai. */
+    #sidebar.sidebar,
+    #sidebar.sidebar-fixed {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        height: 100% !important;
+        width: auto !important;
+        z-index: 1050 !important;
+    }
+
+    #sidebar .sidebar-inner {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 280px !important;
+        max-width: 85vw !important;
+        height: 100% !important;
+        overflow-y: auto !important;
+        background: #fff !important;
+        box-shadow: 2px 0 12px rgba(0, 0, 0, .25) !important;
+    }
+
+    /* Menu doc: moi muc mot dong, chua deu. */
+    #sidebar ul.nav {
+        display: block !important;
+        min-height: 0;
+    }
+
+    #sidebar ul.nav > .nav-link,
+    #sidebar ul.nav > .nav-item-group {
+        display: block !important;
+        width: 100%;
+    }
+
+    #sidebar ul.nav > .nav-link,
+    #sidebar ul.nav > .nav-item-group > .nav-link {
+        height: auto !important;
+        padding: 12px 14px !important;
+        border-bottom: 1px solid #eee;
+        white-space: normal !important;
+        /* Can trai: space-between se day chu vao giua o nhung muc khong co
+           mui ten (vi du TRANG CHU). Dung margin-left:auto cho rieng mui ten. */
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    #sidebar ul.nav > .nav-item-group > .nav-link i,
+    #sidebar .submenu-link i {
+        margin-left: auto;
+    }
+
+    /* Panel dong: khong chiem cho, khong chan nut burger. Thu vien mo panel
+       bang cach them .sidebar-open / .open vao #sidebar. */
+    #sidebar.sidebar:not(.sidebar-visible) {
+        pointer-events: none;
+    }
+
+    #sidebar.sidebar:not(.sidebar-visible) .sidebar-inner {
+        transform: translateX(-100%) !important;
+        transition: transform .25s ease;
+    }
+
+    #sidebar.sidebar.sidebar-visible {
+        pointer-events: auto;
+    }
+
+    #sidebar.sidebar.sidebar-visible .sidebar-inner {
+        transform: translateX(0) !important;
+        transition: transform .25s ease;
+    }
+
+    /* O tim kiem nam trong ul.nav: gioi han trong panel, khong trai ra man hinh
+       (truoc do no phu len va chan het nut burger). */
+    #sidebar ul.nav > .nav-item-caption {
+        display: block !important;
+        width: 100%;
+        padding: 10px 12px;
+        box-sizing: border-box;
+    }
+
+    #sidebar ul.nav > .nav-item-caption .input-group {
+        width: 100%;
+    }
+
+    /* Nut burger phai noi tren panel dang dong. */
+    .gov-burger {
+        z-index: 1060 !important;
+    }
+
+    /* ----- Tieu de panel -----
+       Dai xanh o dinh panel voi ten cong va nut dong, giong mau. */
+    .gov-panel-head {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        background: var(--gov-menu-text);
+        color: #fff;
+    }
+
+    .gov-panel-logo {
+        flex: 0 0 auto;
+        width: 38px;
+        height: 37px;
+        object-fit: contain;
+    }
+
+    .gov-panel-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding-right: 4px;
+    }
+
+    /* Hai dong giong header desktop: dong tren nho, dong duoi la ten don vi. */
+    /* Dong 1 dung mau do giong header desktop, tren nen xanh cua panel van
+       du tuong phan de doc. */
+    .gov-panel-title .t1 {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-transform: uppercase;
+        color: #ff4d4d;
+    }
+
+    .gov-panel-title .t2 {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-transform: uppercase;
+    }
+
+    .gov-panel-close {
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .gov-panel-close:hover {
+        background: rgba(255, 255, 255, .15);
+        border-radius: 4px;
+    }
+
+    /* ul.nav mang san class text-center cua thu vien -> chu bi don vao giua.
+       Tra ve can trai cho toan bo muc trong panel. */
+    #sidebar ul.nav.text-center,
+    #sidebar ul.nav {
+        text-align: left !important;
+    }
+
+    /* ----- Menu con dang accordion -----
+       Tren mobile thu vien do het moi cap ra cung luc (panel dai gan 1000px).
+       An mac dinh, chi mo cap con khi nguoi dung bam vao muc cha. */
+    #sidebar .modern-submenu {
+        display: none !important;
+        position: relative !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        background: #fafbfd !important;
+    }
+
+    #sidebar .nav-item-group.is-open > .modern-submenu,
+    #sidebar .submenu-item-wrapper.is-open > .modern-submenu {
+        display: block !important;
+    }
+
+    /* Muc con: thut vao theo cap cho de doc thu bac. */
+    #sidebar .submenu-link {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 14px 11px 26px !important;
+        border-bottom: 1px solid #eef1f6;
+        color: #333 !important;
+        font-size: 14px;
+        font-weight: 500;
+        /* Cho phep xuong dong va ngat tu dai, neu khong chu se tran khoi panel. */
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* Phan chu chiem het cho con lai; mui ten giu nguyen kich thuoc ben phai.
+       Chu nam trong span LONG trong span (.nav-text > span) - quy tac phai
+       cham toi ca span ben trong, neu khong no van nowrap va tran ra ngoai. */
+    #sidebar .submenu-link .nav-text,
+    #sidebar .submenu-link .nav-text > span,
+    #sidebar .submenu-link > span {
+        display: block !important;
+        flex: 1 1 auto;
+        min-width: 0;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    #sidebar .submenu-link > i {
+        flex: 0 0 auto;
+        margin-left: auto;
+    }
+
+    /* Muc cap 1 cung vay: ten dai phai xuong dong thay vi tran. */
+    #sidebar ul.nav > .nav-item-group > .nav-link .nav-text,
+    #sidebar ul.nav > .nav-item-group > .nav-link .nav-text > span,
+    #sidebar ul.nav > .nav-link .nav-text,
+    #sidebar ul.nav > .nav-link .nav-text > span {
+        display: block !important;
+        flex: 1 1 auto;
+        min-width: 0;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    #sidebar .modern-submenu .modern-submenu .submenu-link {
+        padding-left: 40px !important;
+        background: #f3f5f9;
+    }
+
+    #sidebar .submenu-link:hover {
+        background: var(--gov-menu-text) !important;
+        color: #fff !important;
+    }
+
+    /* Muc dang mo: nen xanh chu trang, giong luc hover.
+       Truoc do chi co chu chuyen trang (thua ke tu quy tac hover) con nen van
+       xam nhat -> chu trang tren nen sang, gan nhu khong doc duoc. */
+    #sidebar ul.nav > .nav-item-group.is-open > .nav-link,
+    #sidebar .submenu-item-wrapper.is-open > .submenu-link {
+        background: var(--gov-menu-text) !important;
+        color: #fff !important;
+    }
+
+    #sidebar ul.nav > .nav-item-group.is-open > .nav-link .nav-text,
+    #sidebar ul.nav > .nav-item-group.is-open > .nav-link .nav-text > span,
+    #sidebar ul.nav > .nav-item-group.is-open > .nav-link i,
+    #sidebar .submenu-item-wrapper.is-open > .submenu-link i {
+        color: #fff !important;
+    }
+
+    /* Mui ten cua muc cha: xoay xuong khi dang mo. */
+    #sidebar .nav-item-group > .nav-link i,
+    #sidebar .submenu-link.has-child i {
+        transition: transform .2s ease;
+    }
+
+    #sidebar .nav-item-group.is-open > .nav-link i,
+    #sidebar .submenu-item-wrapper.is-open > .submenu-link i {
+        transform: rotate(90deg);
+    }
+
+    /* Khong ghim menu len dinh khi dang o dang panel truot. */
+    #sidebar.gov-affix {
+        position: fixed !important;
+    }
+
+    .gov-affix-spacer {
+        display: none !important;
+    }
+
+    .gov-banner {
+        height: auto;
+        padding-bottom: 10px;
+    }
+
+    /* Co ngon ngu nam tren hang rieng o goc phai; hang logo chua cho ben duoi
+       de nut burger khong dam vao co. */
+    .gov-languages {
+        top: 6px;
+        right: 12px;
+    }
+
+    .gov-hero {
+        padding-top: 30px !important;
+    }
+
+    .gov-cover,
+    .gov-bg {
+        display: none;
+    }
+
+    .gov-hero {
+        gap: 10px;
+        padding: 12px 12px;
+        /* Burger la phan tu cuoi trong hang nay, day sang phai. */
+        flex-wrap: nowrap;
+    }
+
+    .gov-desc {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .gov-logo img {
+        width: 62px;
+        height: 60px;
+    }
+
+    .gov-title-1,
+    .gov-title-2 {
+        font-size: 16px;
+        line-height: 1.2;
+    }
+
+    /* Burger nam trong luong cua .gov-hero thay vi treo o goc tren. */
+    .gov-burger {
+        display: flex !important;
+        position: static !important;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 42px;
+        height: 38px;
+        margin-left: auto;
+        padding: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .gov-title-1,
+    .gov-title-2 {
+        font-size: 14px;
+    }
+
+    .gov-logo img {
+        width: 50px;
+        height: 49px;
+    }
+}

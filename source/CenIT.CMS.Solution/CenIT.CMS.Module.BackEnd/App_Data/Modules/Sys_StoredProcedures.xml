@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Provider xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<StoredProcedures ProviderName="CenITProvider">
+		<Procedure Name="Sys_User_Token" Value="p_Sys_User_Token" />
+		<Procedure Name="Sys_User_Login" Value="p_Sys_User_Login" />
+		<Procedure Name="Sys_User_LoginViaEmail" Value="p_Sys_User_LoginViaEmail" />
+		<Procedure Name="Sys_User_Save" Value="p_Sys_User_Save" />
+		<Procedure Name="Sys_User_Get" Value="p_Sys_User_Get" />
+		<Procedure Name="Sys_User_GetByUserName" Value="p_Sys_User_GetByUserName" />
+		<Procedure Name="Sys_User_GetByEmail" Value="p_Sys_User_GetByEmail" />
+		<Procedure Name="Sys_User_Delete" Value="p_Sys_User_Delete" />
+		<Procedure Name="Sys_User_ChangePassword" Value="p_Sys_User_ChangePassword" />
+		<Procedure Name="Sys_User_ResetPassword" Value="p_Sys_User_ResetPassword" />
+		<Procedure Name="Sys_User_Active" Value="p_Sys_User_Active" />
+		<Procedure Name="Sys_User_DeActive" Value="p_Sys_User_DeActive" />
+		<Procedure Name="Sys_User_SaveLogin" Value="p_Sys_User_SaveLogin" />
+		<Procedure Name="Sys_User_GetById" Value="p_Sys_User_GetById" />
+		<Procedure Name="Sys_User_GetViaRole" Value="p_Sys_User_GetViaRole" />
+		<Procedure Name="Sys_User_Permit" Value="p_Sys_User_Permit" />
+		<Procedure Name="Sys_User_FirstLogin_Save" Value="p_Sys_User_FirstLogin_Save" />
+		<!-- [ATTT SEC-PWD-06] rehash SHA-1 -> PBKDF2 -->
+		<Procedure Name="Sys_User_UpdatePasswordHash" Value="p_Sys_User_UpdatePasswordHash" />
+		<!-- [ATTT SEC-AUTH-10] kiem tra khoa tai khoan -->
+		<Procedure Name="Sys_User_CheckLock" Value="p_Sys_User_CheckLock" />
+		<!-- [ATTT SEC-ACL-07] audit su kien tai khoan -->
+		<Procedure Name="Sys_User_AuditAction" Value="p_Sys_User_AuditAction" />
+
+		<Procedure Name="Sys_Function_Register" Value="p_Sys_Function_Register" />
+		<Procedure Name="Sys_Function_Save" Value="p_Sys_Function_Save" />
+		<Procedure Name="Sys_Function_Get" Value="p_Sys_Function_Get" />
+		<Procedure Name="Sys_Function_GetById" Value="p_Sys_Function_GetById" />
+		<Procedure Name="Sys_Function_Delete" Value="p_Sys_Function_Delete" />
+		<Procedure Name="Sys_Function_GetAction" Value="p_Sys_Function_GetAction" />
+		<Procedure Name="Sys_Role_Save" Value="p_Sys_Role_Save" />
+		<Procedure Name="Sys_Role_Get" Value="p_Sys_Role_Get" />
+		<Procedure Name="Sys_Role_GetById" Value="p_Sys_Role_GetById" />
+		<Procedure Name="Sys_Role_GetByUserId" Value="p_Sys_Role_GetByUserId" />
+		<Procedure Name="Sys_Role_Delete" Value="p_Sys_Role_Delete" />
+		<Procedure Name="Sys_Role_GetAction" Value="p_Sys_Role_GetAction" />
+		<Procedure Name="Sys_Role_AddUser" Value="p_Sys_Role_AddUser" />
+		<Procedure Name="Sys_Role_RemoveUser" Value="p_Sys_Role_RemoveUser" />
+
+		<Procedure Name="Sys_Permission_Get" Value="p_Sys_Permission_Get" />
+		<Procedure Name="Sys_Permission_GetByRoleId" Value="p_Sys_Permission_GetByRoleId" />
+		<Procedure Name="Sys_Permission_Save" Value="p_Sys_Permission_Save" />
+		<Procedure Name="Sys_Permission_IsAllow" Value="p_Sys_Permission_IsAllow" />
+		<Procedure Name="Sys_Message_Get" Value="p_Sys_Message_Get" />
+		<Procedure Name="Sys_Message_GetByKey" Value="p_Sys_Message_GetByKey" />
+		<Procedure Name="Sys_Message_Save" Value="p_Sys_Message_Save" />
+		<Procedure Name="Sys_Message_GetByLangCode" Value="p_Sys_Message_GetByLangCode" />
+		<Procedure Name="Sys_Message_GetById" Value="p_Sys_Message_GetById" />
+		<Procedure Name="Sys_Message_Delete" Value="p_Sys_Message_Delete" />
+		<Procedure Name="Sys_FunctionAction_GetAll" Value="p_Sys_FunctionAction_GetAll" />
+		<Procedure Name="Sys_Menu_Save" Value="p_Sys_Menu_Save" />
+		<Procedure Name="Sys_Menu_Get" Value="p_Sys_Menu_Get" />
+		<Procedure Name="Sys_Menu_GetById" Value="p_Sys_Menu_GetById" />
+		<Procedure Name="Sys_Menu_Delete" Value="p_Sys_Menu_Delete" />
+		<Procedure Name="Sys_Menu_GetByUserName" Value="p_Sys_Menu_GetByUserName" />
+		<Procedure Name="Sys_Menu_GetMenuChilds" Value="p_Sys_Menu_GetMenuChilds" />
+		<Procedure Name="Sys_Menu_GetAll" Value="p_Sys_Menu_GetAll" />
+		<Procedure Name="Sys_Layout_Save" Value="p_Sys_Layout_Save" />
+		<Procedure Name="Sys_Layout_Get" Value="p_Sys_Layout_Get" />
+		<Procedure Name="Sys_Layout_GetById" Value="p_Sys_Layout_GetById" />
+		<Procedure Name="Sys_Layout_Delete" Value="p_Sys_Layout_Delete" />
+		<Procedure Name="Sys_Layout_GetByName" Value="p_Sys_Layout_GetByName" />
+		<Procedure Name="Sys_Layout_GetActivated" Value="p_Sys_Layout_GetActivated" />
+		<Procedure Name="Sys_Layout_Activated" Value="p_Sys_Layout_Activated" />
+		<Procedure Name="Sys_Layout_SavePanels" Value="p_Sys_Layout_SavePanels" />
+		<Procedure Name="Sys_ContentPanel_GetByLayoutName" Value="p_Sys_ContentPanel_GetByLayoutName" />
+		<Procedure Name="Sys_ContentPanel_GetByLayoutId" Value="p_Sys_ContentPanel_GetByLayoutId" />
+		<Procedure Name="Sys_ContentPanel_ChangeStatus" Value="p_Sys_ContentPanel_ChangeStatus" />
+		<Procedure Name="Sys_ContentPanel_Save" Value="p_Sys_ContentPanel_Save" />
+		<Procedure Name="Sys_ContentPanel_GetById" Value="p_Sys_ContentPanel_GetById" />
+		<Procedure Name="Sys_ContentPanel_Delete" Value="p_Sys_ContentPanel_Delete" />
+
+		<Procedure Name="Sys_ModuleContentPanel_GetByLayout" Value="p_Sys_ModuleContentPanel_GetByLayout" />
+		<Procedure Name="Sys_ModuleContentPanel_GetByUser" Value="p_Sys_ModuleContentPanel_GetByUser" />
+		<Procedure Name="Sys_ModuleContentPanel_Save" Value="p_Sys_ModuleContentPanel_Save" />
+		<Procedure Name="Sys_ModuleContentPanel_SaveList" Value="p_Sys_ModuleContentPanel_SaveList" />
+		<Procedure Name="Sys_ModuleContentPanel_DeleteModule" Value="p_Sys_ModuleContentPanel_DeleteModule" />
+
+		<Procedure Name="Sys_Module_Save" Value="p_Sys_Module_Save" />
+		<Procedure Name="Sys_Module_Get" Value="p_Sys_Module_Get" />
+		<Procedure Name="Sys_Module_GetById" Value="p_Sys_Module_GetById" />
+		<Procedure Name="Sys_Module_Delete" Value="p_Sys_Module_Delete" />
+		<Procedure Name="Sys_Module_GetNotInContentPanel" Value="p_Sys_Module_GetNotInContentPanel" />
+		<Procedure Name="Sys_Module_GetByUser" Value="p_Sys_Module_GetByUser" />
+		<Procedure Name="Sys_Module_Permission_Save" Value="p_Sys_Module_Permission_Save" />
+		<Procedure Name="Sys_Module_Permission_GetUsers" Value="p_Sys_Module_GetUserPermission" />
+		<Procedure Name="Sys_IPRequest_GetByIp" Value="p_Sys_IPRequest_GetByIp" />
+
+		<Procedure Name="Sys_Configs_Get" Value="p_Sys_Configs_Get" />
+		<Procedure Name="Sys_Configs_Save" Value="p_Sys_Configs_Save" />
+		<Procedure Name="Sys_Configs_Delete" Value="p_Sys_Configs_Delete" />
+		<Procedure Name="Sys_Configs_GetByID" Value="p_Sys_Configs_GetByID" />
+		<Procedure Name="Sys_Configs_GetViaKey" Value="p_Sys_Configs_GetViaKey" />
+
+		<Procedure Name="Sys_Job_ChangeStatus" Value="p_Sys_Job_ChangeStatus" />
+		<Procedure Name="Sys_Job_Delete" Value="p_Sys_Job_Delete" />
+		<Procedure Name="Sys_Job_Get" Value="p_Sys_Job_Get" />
+		<Procedure Name="Sys_Job_GetByID" Value="p_Sys_Job_GetByID" />
+		<Procedure Name="Sys_Job_Save" Value="p_Sys_Job_Save" />
+
+		<!--Quản lý tác giả-->
+		<Procedure Name="TB_News_Author_Get" Value="TB_News_Author_Get" />
+		<Procedure Name="TB_News_Author_GetByID" Value="TB_News_Author_GetByID" />
+		<Procedure Name="TB_News_Author_Save" Value="TB_News_Author_Save" />
+		<Procedure Name="TB_News_Author_Delete" Value="TB_News_Author_Delete" />
+		<Procedure Name="TB_News_Author_GetCalMoney" Value="TB_News_Author_GetCalMoney" />
+		<Procedure Name="TB_News_Author_IsNotLock" Value="TB_News_Author_IsNotLock" />
+		<!--<Procedure Name="TB_News_Author_ExportAll" Value="TB_News_Author_ExportAll" />-->
+
+		<!--Quản lý RSS-->
+		<Procedure Name="tb_RSS_Module_Get" Value="tb_RSS_Module_Get" />
+		<Procedure Name="tb_RSS_Module_GetByID" Value="tb_RSS_Module_GetByID" />
+		<Procedure Name="tb_RSS_Module_Save" Value="tb_RSS_Module_Save" />
+		<Procedure Name="tb_RSS_Module_Delete" Value="tb_RSS_Module_Delete" />
+		<Procedure Name="News_getCat" Value="News_getCat" />
+		<Procedure Name="News_RSS_GetByCategoryID" Value="News_RSS_GetByCategoryID" />
+		<Procedure Name="News_News_GetByParentCategoryID" Value="News_News_GetByParentCategoryID" />
+
+		<!--Quản lý chuyên mục-->
+		<Procedure Name="News_Category_Delete" Value="News_Category_Delete" />
+		<Procedure Name="News_Category_GetByID" Value="News_Category_GetByID" />
+		<Procedure Name="News_Category_Save" Value="News_Category_Save" />
+		<Procedure Name="News_Category_Get" Value="News_Category_Get" />
+		<Procedure Name="News_Category_GetRecurByID" Value="News_Category_GetRecurByID" />
+		<Procedure Name="News_Category_ExportAll" Value="News_Category_ExportAll" />
+		<Procedure Name="News_Category_PublicRss_Get" Value="News_Category_PublicRss_Get_v2" />
+		<Procedure Name="News_Category_GetAllChildByID" Value="News_Category_GetAllChildByID" />
+		<Procedure Name="DiSanVanHoa_CapDiTich_GetAllChildByID" Value="DiSanVanHoa_CapDiTich_GetAllChildByID" />
+		<Procedure Name="DSVH_DiSanVanHoaTraCuu" Value="DSVH_DiSanVanHoaTraCuu" />
+
+		<!--Quản lý tag-->
+		<Procedure Name="tu_Tag_Get" Value="tu_Tag_Get" />
+		<Procedure Name="tu_Tag_GetByID" Value="tu_Tag_GetByID" />
+		<Procedure Name="tu_Tag_Save" Value="tu_Tag_Save" />
+		<Procedure Name="tu_Tag_Delete" Value="tu_Tag_Delete" />
+		<!--<Procedure Name="tu_Tag_ExportAll" Value="tu_Tag_ExportAll" />-->
+		<!--<Procedure Name="tu_Tag_ExportByNewsID" Value="tu_Tag_ExportByNewsID" />-->
+		<Procedure Name="tu_Tag_ExportByUniqueKey" Value="tu_Tag_ExportByUniqueKey" />
+
+		<!--HTML-->
+		<Procedure Name="TU_Module_HTML_Get" Value="TU_Module_HTML_Get" />
+		<Procedure Name="TU_Module_HTML_GetByID" Value="TU_Module_HTML_GetByID" />
+		<Procedure Name="TU_Module_HTML_Save" Value="TU_Module_HTML_Save" />
+		<Procedure Name="TU_Module_HTML_Delete" Value="TU_Module_HTML_Delete" />
+		<Procedure Name="TU_Module_HTML_GetByKey" Value="TU_Module_HTML_GetByKey" />
+		<Procedure Name="TU_Module_HTML_GetAllKey" Value="TU_Module_HTML_GetAllKey" />
+
+		<!--Menu Header-->
+		<Procedure Name="tu_MenuHeader_Get" Value="tu_MenuHeader_Get" />
+		<Procedure Name="tu_MenuHeader_GetAll" Value="tu_MenuHeader_GetAll" />
+		<Procedure Name="tu_MenuHeader_GetByID" Value="tu_MenuHeader_GetByID" />
+		<Procedure Name="tu_MenuHeader_Save" Value="tu_MenuHeader_Save" />
+		<Procedure Name="tu_MenuHeader_Delete" Value="tu_MenuHeader_Delete" />
+		<Procedure Name="tu_MenuHeader_GetForMenu" Value="tu_MenuHeader_GetForMenu" />
+		<Procedure Name="tu_MenuHeader_GetByUseFor" Value="tu_MenuHeader_GetByUseFor" />
+
+		<!--Menu Link-->
+		<Procedure Name="tu_MenuLink_Get" Value="tu_MenuLink_Get" />
+		<Procedure Name="tu_MenuLink_GetAll" Value="tu_MenuLink_GetAll" />
+		<Procedure Name="tu_MenuLink_GetByID" Value="tu_MenuLink_GetByID" />
+		<Procedure Name="tu_MenuLink_Save" Value="tu_MenuLink_Save" />
+		<Procedure Name="tu_MenuLink_Delete" Value="tu_MenuLink_Delete" />
+		<Procedure Name="tu_MenuLink_GetByGroupID" Value="tu_MenuLink_GetByGroupID" />
+
+		<!--Group Menu Link-->
+		<Procedure Name="tu_GroupMenuLink_Get" Value="tu_GroupMenuLink_Get" />
+		<Procedure Name="tu_GroupMenuLink_GetAll" Value="tu_GroupMenuLink_GetAll" />
+		<Procedure Name="tu_GroupMenuLink_GetByID" Value="tu_GroupMenuLink_GetByID" />
+		<Procedure Name="tu_GroupMenuLink_Save" Value="tu_GroupMenuLink_Save" />
+		<Procedure Name="tu_GroupMenuLink_Delete" Value="tu_GroupMenuLink_Delete" />
+
+		<!--Mục lục bài viết-->
+		<Procedure Name="News_News_MucLuc_Delete" Value="News_News_MucLuc_Delete" />
+		<Procedure Name="News_News_MucLuc_Get" Value="News_News_MucLuc_Get" />
+		<Procedure Name="News_News_MucLuc_GetDetail" Value="News_News_MucLuc_GetDetail" />
+		<Procedure Name="News_News_MucLuc_GetView" Value="News_News_MucLuc_GetView" />
+		<Procedure Name="News_News_MucLuc_Save" Value="News_News_MucLuc_Save" />
+		<Procedure Name="News_News_MucLuc_ExportByNewsID" Value="News_News_MucLuc_ExportByNewsID" />
+		<Procedure Name="News_News_MucLuc_ExportByUniqueKey" Value="News_News_MucLuc_ExportByUniqueKey" />
+
+		<!--Bài viết-->
+		<Procedure Name="News_News_GetByCode" Value="News_News_GetByCode" />
+		<Procedure Name="News_NewsByCat" Value="News_NewsByCat" />
+		<Procedure Name="News_NewsByID" Value="News_NewsByID" />
+		<Procedure Name="News_News_Save" Value="News_News_Save" />
+		<Procedure Name="News_News_GetYear" Value="News_News_GetYear" />
+		<Procedure Name="News_News_GetByYear" Value="News_News_GetByYear" />
+		<Procedure Name="News_News_UpdateStatusType" Value="News_News_UpdateStatusType" />
+		<Procedure Name="News_News_SearchData" Value="News_News_SearchData" />
+		<Procedure Name="News_News_GetByTags" Value="News_News_GetByTags" />
+		<Procedure Name="News_News_Delete" Value="News_News_Delete" />
+		<Procedure Name="News_News_GetExport" Value="News_News_GetExport_V2" />
+		<Procedure Name="News_News_ExportData" Value="News_News_ExportData_V2" />
+		<Procedure Name="News_News_ImportData" Value="News_News_ImportData_V2" />
+		<Procedure Name="News_News_GetByCatCode" Value="News_News_GetByCatCode" />
+		<Procedure Name="News_GetThongBao" Value="News_GetThongBao" />
+		<Procedure Name="News_GetTinXemNhieu" Value="News_GetTinXemNhieu" />
+		<Procedure Name="News_News_GetTinMoi" Value="News_News_GetTinMoi" />
+
+		<!--Lấy tin bài mới nhất theo chuyên mục-->
+		<Procedure Name="News_getNewNewsByCatID" Value="News_getNewNewsByCatID" />
+		<Procedure Name="News_News_UpdateTotalView" Value="News_News_UpdateTotalView" />
+		<Procedure Name="News_News_DanhGiaBaiViet" Value="News_News_DanhGiaBaiViet" />
+		<Procedure Name="News_News_CacheData" Value="News_News_CacheData" />
+		<Procedure Name="News_News_ThongBaoNew" Value="News_News_ThongBaoNew" />
+
+		<Procedure Name="DSVH_DiSanVanHoa_GetByCode" Value="DSVH_DiSanVanHoa_GetByCode" />
+		<Procedure Name="DSVH_DiSanVanHoaByCat" Value="DSVH_DiSanVanHoaByCat" />
+		<Procedure Name="DSVH_DiSanVanHoaByID" Value="DSVH_DiSanVanHoaByID" />
+		<Procedure Name="DSVH_DiSanVanHoa_Save" Value="DSVH_DiSanVanHoa_Save" />
+		<Procedure Name="DSVH_DiSanVanHoa_GetYear" Value="DSVH_DiSanVanHoa_GetYear" />
+		<Procedure Name="DSVH_DiSanVanHoa_GetByYear" Value="DSVH_DiSanVanHoa_GetByYear" />
+		<Procedure Name="DSVH_DiSanVanHoa_UpdateStatusType" Value="DSVH_DiSanVanHoa_UpdateStatusType" />
+		<Procedure Name="DSVH_DiSanVanHoa_SearchData" Value="DSVH_DiSanVanHoa_SearchData" />
+		<Procedure Name="DSVH_DiSanVanHoa_GetByTags" Value="DSVH_DiSanVanHoa_GetByTags" />
+		<Procedure Name="DSVH_DiSanVanHoa_Delete" Value="DSVH_DiSanVanHoa_Delete" />
+		<Procedure Name="DSVH_DiSanVanHoa_GetExport" Value="DSVH_DiSanVanHoa_GetExport_V2" />
+		<Procedure Name="DSVH_DiSanVanHoa_ExportData" Value="DSVH_DiSanVanHoa_ExportData_V2" />
+		<Procedure Name="DSVH_DiSanVanHoa_ImportData" Value="DSVH_DiSanVanHoa_ImportData_V2" />
+		<Procedure Name="DSVH_DiSanVanHoa_GetByCatCode" Value="DSVH_DiSanVanHoa_GetByCatCode" />
+		<Procedure Name="DSVH_DiSanVanHoa_GetArticleById" Value="DSVH_DiSanVanHoa_GetArticleById" />
+
+		<!--Lấy tin bài mới nhất theo chuyên mục-->
+		<Procedure Name="DS_getNewNewsByCatID" Value="DS_getNewNewsByCatID" />
+		<Procedure Name="DSVH_DiSanVanHoa_UpdateTotalView" Value="DSVH_DiSanVanHoa_UpdateTotalView" />
+		<Procedure Name="DSVH_DiSanVanHoa_DanhGiaBaiViet" Value="DSVH_DiSanVanHoa_DanhGiaBaiViet" />
+		<Procedure Name="DSVH_DiSanVanHoa_CacheData" Value="DSVH_DiSanVanHoa_CacheData" />
+
+		<!-- ds đánh giá -->
+		<!--<Procedure Name="News_DanhGia_ExportByNewsID" Value="News_DanhGia_ExportByNewsID" />-->
+		<!--Tin theo chuyên mục-->
+		<Procedure Name="News_News_GetByCatID" Value="News_News_GetByCatID" />
+		<Procedure Name="News_News_GetAllByCatIDRelates" Value="News_News_GetAllByCatIDRelates" />
+		<!--Tin nổi bật-->
+		<Procedure Name="News_News_GetHot" Value="News_News_GetHot" />
+
+		<!--Tin tuyên truyền quảng bá nổi bật-->
+		<Procedure Name="News_News_TinTuyenTruyenQuangBa_GetHot" Value="News_News_TinTuyenTruyenQuangBa_GetHot" />
+
+		<!--Tin tuc-->
+		<Procedure Name="News_News_GetAllWithoutNotification" Value="News_News_GetAllWithoutNotification" />
+
+		<Procedure Name="News_News_GetAllWithoutNotification" Value="News_News_GetAllWithoutNotification" />
+		<Procedure Name="News_News_TinTucHienThiDangLuoi" Value="News_News_TinTucHienThiDangLuoi" />
+		<!--Tin tuyên truyền quảng bá nổi bật-->
+		<Procedure Name="News_News_TinTuyenTruyenQuangBa_GetHot" Value="News_News_TinTuyenTruyenQuangBa_GetHot" />
+		<!--Đăng ký nhận bài viết-->
+		<Procedure Name="News_Register_Save" Value="News_Register_Save" />
+    <Procedure Name="News_Register_Delete" Value="News_Register_Delete" />
+    <Procedure Name="News_Register_DeleteByEmail" Value="News_Register_DeleteByEmail" />
+    <Procedure Name="News_Register_Get" Value="News_Register_Get" />
+    <Procedure Name="News_Register_GetById" Value="News_Register_GetById" />
+    <Procedure Name="News_Register_GetAllByEmail" Value="News_Register_GetAllByEmail" />
+		<Procedure Name="News_Register_GetEmail" Value="News_Register_GetEmail" />
+		<Procedure Name="Jobs_News_SendRegisterEmail_Save" Value="Jobs_News_SendRegisterEmail_Save" />
+
+		<!--lịch sử thao tác trên bài viết-->
+		<Procedure Name="News_News_Log_Save" Value="News_News_Log_Save" />
+		<Procedure Name="News_News_Log_Get" Value="News_News_Log_Get" />
+
+		<!--tin liên quan-->
+		<Procedure Name="News_NewsRelated_Get" Value="News_NewsRelated_Get" />
+		<Procedure Name="News_NewsRelated_Save" Value="News_NewsRelated_Save" />
+		<Procedure Name="News_NewsRelated_Get_ByNewsID" Value="News_NewsRelated_Get_ByNewsID" />
+		<!--<Procedure Name="News_NewsRelated_ExportByNewsID" Value="News_NewsRelated_ExportByNewsID" />-->
+
+		<!--Top5 tin mới + Top5 tin cũ-->
+		<Procedure Name="News_News_GetNewsOther" Value="News_News_GetNewsOther" />
+
+		<!--Tin Lien Quan-->
+		<Procedure Name="News_GetRelatedNews" Value="News_GetRelatedNews" />
+		<!--LoaiVanBan-->
+		<Procedure Name="vb_LoaiVanBan_Get" Value="vb_LoaiVanBan_Get" />
+		<Procedure Name="vb_LoaiVanBan_GetByID" Value="vb_LoaiVanBan_GetByID" />
+		<Procedure Name="vb_LoaiVanBan_Delete" Value="vb_LoaiVanBan_Delete" />
+		<Procedure Name="vb_LoaiVanBan_Save" Value="vb_LoaiVanBan_Save" />
+		<Procedure Name="vb_VanBanMoi_GetAll" Value="vb_VanBanMoi_GetAll" />
+		<Procedure Name="vb_LoaiVanBan_ExportAll" Value="vb_LoaiVanBan_ExportAll" />
+		<!--ChuyenMuc-->
+		<Procedure Name="vb_ChuyenMuc_Get" Value="vb_ChuyenMuc_Get" />
+		<Procedure Name="vb_ChuyenMuc_GetByID" Value="vb_ChuyenMuc_GetByID" />
+		<Procedure Name="vb_ChuyenMuc_Delete" Value="vb_ChuyenMuc_Delete" />
+		<Procedure Name="vb_ChuyenMuc_Save" Value="vb_ChuyenMuc_Save" />
+
+
+		<!--NoiBanHanh-->
+		<Procedure Name="vb_NoiBanHanh_Get" Value="vb_NoiBanHanh_Get" />
+		<Procedure Name="vb_NoiBanHanh_GetByID" Value="vb_NoiBanHanh_GetByID" />
+		<Procedure Name="vb_NoiBanHanh_Delete" Value="vb_NoiBanHanh_Delete" />
+		<Procedure Name="vb_NoiBanHanh_Save" Value="vb_NoiBanHanh_Save" />
+		<Procedure Name="vb_NoiBanHanh_ExportAll" Value="vb_NoiBanHanh_ExportAll" />
+
+		<!--LinhVuc-->
+		<Procedure Name="vb_LinhVuc_Get" Value="vb_LinhVuc_Get" />
+		<Procedure Name="vb_LinhVuc_GetByID" Value="vb_LinhVuc_GetByID" />
+		<Procedure Name="vb_LinhVuc_GetAllByVBID" Value="vb_LinhVuc_GetAllByVBID" />
+		<Procedure Name="vb_LinhVuc_Delete" Value="vb_LinhVuc_Delete" />
+		<Procedure Name="vb_LinhVuc_Save" Value="vb_LinhVuc_Save" />
+		<Procedure Name="vb_LinhVuc_ExportAll" Value="vb_LinhVuc_ExportAll" />
+		<Procedure Name="vb_LinhVuc_ExportByVBID" Value="vb_LinhVuc_ExportByVBID" />
+
+		<!--Video-->
+		<Procedure Name="Media_Video_Get" Value="Media_Video_Get" />
+		<Procedure Name="Media_Video_GetByID" Value="Media_Video_GetByID" />
+		<Procedure Name="Media_Video_Save" Value="Media_Video_Save" />
+		<Procedure Name="Media_Video_Delete" Value="Media_Video_Delete" />
+		<Procedure Name="Media_Video_GetAllAlbum" Value="Media_Video_GetAllAlbum" />
+		<Procedure Name="Media_Video_GetByAlbum" Value="Media_Video_GetByAlbum" />
+		<Procedure Name="Media_Video_GetByAlbumID" Value="Media_Video_GetByAlbumID" />
+		<Procedure Name="Media_Video_GetExport" Value="Media_Video_GetExport" />
+		<Procedure Name="Media_Video_ExportData" Value="Media_Video_ExportData" />
+		<Procedure Name="Media_Video_ImportData" Value="Media_Video_ImportData" />
+
+		<Procedure Name="ha_Video_UpdateView" Value="ha_Video_UpdateView" />
+		<!--VanBan-->
+		<Procedure Name="vb_VanBan_GetAllNamPhatHanh" Value="vb_VanBan_GetAllNamPhatHanh" />
+		<Procedure Name="vb_VanBan_Get" Value="vb_VanBan_Get" />
+		<Procedure Name="vb_VanBan_GetByID" Value="vb_VanBan_GetByID" />
+		<Procedure Name="vb_VanBan_Delete" Value="vb_VanBan_Delete" />
+		<Procedure Name="vb_VanBan_Save" Value="vb_VanBan_Save" />
+		<Procedure Name="vb_VanBans_AddDownload" Value="vb_VanBans_AddDownload" />
+		<Procedure Name="vb_VanBans_AddView" Value="vb_VanBans_AddView" />
+		<Procedure Name="vb_VanBan_GetExport" Value="vb_VanBan_GetExport" />
+		<Procedure Name="vb_VanBan_ExportData" Value="vb_VanBan_ExportData" />
+		<Procedure Name="vb_VanBan_ImportData" Value="vb_VanBan_ImportData" />
+
+		<!--FileUpload-->
+		<Procedure Name="vb_FileUpload_Delete" Value="vb_FileUpload_Delete" />
+		<Procedure Name="vb_FileUpload_DeleteByVBID" Value="vb_FileUpload_DeleteByVBID" />
+		<Procedure Name="vb_FileUpload_GetByID" Value="vb_FileUpload_GetByID" />
+		<Procedure Name="vb_FileUpload_GetByVBID" Value="vb_FileUpload_GetByVBID" />
+		<Procedure Name="vb_FileUpload_Save" Value="vb_FileUpload_Save" />
+		<Procedure Name="vb_FileUpload_SaveList" Value="vb_FileUpload_SaveList" />
+		<Procedure Name="vb_FileUpload_ExportByVBID" Value="vb_FileUpload_ExportByVBID" />
+
+		<!--MediaAlbum-->
+		<Procedure Name="Media_Album_Get" Value="ha_Album_Get" />
+		<Procedure Name="Media_Album_GetByID" Value="ha_Album_GetByID" />
+		<Procedure Name="Media_Album_Delete" Value="ha_Album_Delete" />
+		<Procedure Name="Media_Album_Save" Value="ha_Album_Save" />
+		<Procedure Name="Media_Album_ExportAll" Value="Media_Album_ExportAll" />
+		<Procedure Name="ha_Album_GetAll" Value="ha_Album_GetAll" />
+		<Procedure Name="ha_Album_UpdateView" Value="ha_Album_UpdateView" />
+		<Procedure Name="pt_Album_GetAll" Value="pt_Album_GetAll" />
+		<Procedure Name="pt_Album_AddView" Value="pt_Album_AddView" />
+		<Procedure Name="pt_Album_GetByID" Value="pt_Album_GetByID" />
+		<Procedure Name="pt_Picture_AddView" Value="pt_Picture_AddView" />
+
+		<!--NoiBanHanh-->
+		<Procedure Name="vb_NoiBanHanh_Get" Value="vb_NoiBanHanh_Get" />
+		<Procedure Name="vb_NoiBanHanh_GetByID" Value="vb_NoiBanHanh_GetByID" />
+		<Procedure Name="vb_NoiBanHanh_Delete" Value="vb_NoiBanHanh_Delete" />
+		<Procedure Name="vb_NoiBanHanh_Save" Value="vb_NoiBanHanh_Save" />
+
+		<!--LinhVuc-->
+		<Procedure Name="vb_LinhVuc_Get" Value="vb_LinhVuc_Get" />
+		<Procedure Name="vb_LinhVuc_GetAll" Value="vb_LinhVuc_GetAll" />
+		<Procedure Name="vb_LinhVuc_GetByID" Value="vb_LinhVuc_GetByID" />
+		<Procedure Name="vb_LinhVuc_Delete" Value="vb_LinhVuc_Delete" />
+		<Procedure Name="vb_LinhVuc_Save" Value="vb_LinhVuc_Save" />
+
+		<!--MediaPicture-->
+		<Procedure Name="Media_Picture_Get" Value="Media_Picture_Get" />
+		<Procedure Name="Media_Picture_GetByID" Value="Media_Picture_GetByID" />
+		<Procedure Name="Media_Picture_Delete" Value="Media_Picture_Delete" />
+		<Procedure Name="Media_Picture_Save" Value="Media_Picture_Save" />
+		<Procedure Name="Media_Picture_SaveList" Value="Media_Picture_SaveList" />
+		<Procedure Name="Media_Picture_GetExport" Value="Media_Picture_GetExport" />
+		<Procedure Name="Media_Picture_ExportData" Value="Media_Picture_ExportData" />
+		<Procedure Name="Media_Picture_ImportData" Value="Media_Picture_ImportData" />
+
+		<!--Banner-->
+		<Procedure Name="tu_Banner_Get" Value="tu_Banner_Get" />
+		<Procedure Name="tu_Banner_GetByID" Value="tu_Banner_GetByID" />
+		<Procedure Name="tu_Banner_Delete" Value="tu_Banner_Delete" />
+		<Procedure Name="tu_Banner_Save" Value="tu_Banner_Save" />
+		<Procedure Name="tu_Banner_GetAllTagName" Value="tu_Banner_GetAllTagName" />
+		<Procedure Name="tu_Banner_GetByTagName" Value="tu_Banner_GetByTagName" />
+
+		<!--Survey-->
+		<Procedure Name="tu_Surveys_Get" Value="tu_Surveys_Get" />
+		<Procedure Name="tu_Surveys_GetByID" Value="tu_Surveys_GetByID" />
+		<Procedure Name="tu_Surveys_Delete" Value="tu_Surveys_Delete" />
+		<Procedure Name="tu_Survey_Save" Value="tu_Survey_Save" />
+		<Procedure Name="tu_Surveys_GetAll" Value="tu_Surveys_GetAll" />
+		<Procedure Name="tu_Surveys_GetToday" Value="tu_Surveys_GetToday" />
+		<Procedure Name="tu_Surveys_Vote" Value="tu_Surveys_Vote" />
+		<!--SurveyOption-->
+		<Procedure Name="tu_SurveyOptions_GetbyID" Value="tu_SurveyOptions_GetbyID" />
+		<Procedure Name="tu_SurveyOptions_Get" Value="tu_SurveyOptions_Get" />
+		<Procedure Name="tu_OptionSurvey_GetbyID" Value="tu_OptionSurvey_GetbyID" />
+		<Procedure Name="tu_SurveyResult_Add" Value="tu_SurveyResult_Add" />
+		<Procedure Name="tu_SurveyOption_Save" Value="tu_SurveyOption_Save" />
+		<Procedure Name="tu_SurveyOptions_Delete" Value="tu_SurveyOptions_Delete" />
+		<!--TheLoaiTinBai-->
+		<Procedure Name="TU_TheLoaiTinBai_GetByID" Value="TU_TheLoaiTinBai_GetByID" />
+		<Procedure Name="TU_TheLoaiTinBai_Get" Value="TU_TheLoaiTinBai_Get" />
+		<Procedure Name="TU_TheLoaiTinBai_Save" Value="TU_TheLoaiTinBai_Save" />
+		<Procedure Name="TU_TheLoaiTinBai_Delete" Value="TU_TheLoaiTinBai_Delete" />
+		<Procedure Name="TU_TheLoaiTinBai_GetView" Value="TU_TheLoaiTinBai_GetView" />
+		<Procedure Name="TU_TheLoaiTinBai_ExportAll" Value="TU_TheLoaiTinBai_ExportAll" />
+		<!--ThongKeNhuanBut-->
+		<Procedure Name="TB_New_Author_CalMoney" Value="TB_New_Author_CalMoney" />
+		<!-- Dashboard -->
+		<Procedure Name="TK_Author_CalMoney" Value="TK_Author_CalMoney" />
+		<Procedure Name="TK_Category_CalNews" Value="TK_Category_CalNews" />
+		<Procedure Name="TK_LoaiVanBan_CalVanBans" Value="TK_LoaiVanBan_CalVanBans" />
+		<!--XemLuotTruyCap-->
+		<Procedure Name="LuotTruyCap_Get" Value="LuotTruyCap_Get" />
+		<Procedure Name="LuotTruyCap_Update" Value="LuotTruyCap_Update" />
+		<!--SysPage-->
+
+		<Procedure Name="Sys_Page_Get" Value="p_Sys_Page_Get" />
+		<Procedure Name="Sys_Page_GetByKey" Value="p_Sys_Page_GetByKey" />
+		<Procedure Name="Sys_Page_Save" Value="p_Sys_Page_Save" />
+		<Procedure Name="Sys_Page_GetById" Value="p_Sys_Page_GetById" />
+		<Procedure Name="Sys_Page_Delete" Value="p_Sys_Page_Delete" />
+		<Procedure Name="Sys_Page_GetHomePage" Value="p_Sys_Page_GetHomePage" />
+		<Procedure Name="Sys_Page_SavePanels" Value="p_Sys_Page_SavePanels" />
+
+		<Procedure Name="Sys_PagePanel_Get" Value="p_Sys_PagePanel_Get" />
+
+		<!--ModLog-->
+		<Procedure Name="sys_ModLog_Get" Value="sys_ModLog_Get" />
+		<Procedure Name="sys_ModLog_Save" Value="sys_ModLog_Save" />
+		<Procedure Name="sys_ModLog_Clear" Value="sys_ModLog_Clear" />
+		<Procedure Name="sys_ModLog_Delete" Value="sys_ModLog_Delete" />
+		<Procedure Name="sys_ModLog_GetAction" Value="sys_ModLog_GetAction" />
+
+		<!--SysPagePanelControl-->
+
+		<Procedure Name="Sys_Control_GetViaPanel" Value="p_Sys_Control_GetViaPanel" />
+
+		<!--SysPagePanelControl-->
+
+		<!--SysControlConfig-->
+
+		<Procedure Name="Sys_ControlConfig_GetByControl" Value="p_Sys_ControlConfig_GetByControl" />
+		<Procedure Name="Sys_ControlConfig_Save" Value="p_Sys_ControlConfig_Save" />
+
+		<!--SysControlConfig-->
+
+		<!--Thong Bao-->
+		<Procedure Name="TB_ThongBao_Save" Value="TB_ThongBao_Save" />
+		<Procedure Name="TB_ThongBao_Get" Value="TB_ThongBao_Get" />
+		<Procedure Name="TB_ThongBao_GetById" Value="TB_ThongBao_GetById" />
+		<Procedure Name="TB_ThongBao_Delete" Value="TB_ThongBao_Delete" />
+		<Procedure Name="TB_ThongBao_GetAll" Value="TB_ThongBao_GetAll" />
+		<Procedure Name="TB_ThongBao_GetByIDView" Value="TB_ThongBao_GetByIDView" />
+		<!--File Thong Bao-->
+		<Procedure Name="TB_ThongBao_File_GetByFileId" Value="TB_ThongBao_File_GetByFileId" />
+		<Procedure Name="TB_ThongBao_File_GetByThongBaoId" Value="TB_ThongBao_File_GetByThongBaoId" />
+		<Procedure Name="TB_ThongBao_File_Save" Value="TB_ThongBao_File_Save" />
+		<Procedure Name="TB_ThongBao_File_Delete" Value="TB_ThongBao_File_Delete" />
+		<Procedure Name="TB_ThongBao_File_GetByThongBaoIDView" Value="TB_ThongBao_File_GetByThongBaoIDView" />
+
+		<!--LichCongTac-LanhDao-->
+		<Procedure Name="LCT_LanhDao_GetSearch" Value="LCT_LanhDao_GetSearch" />
+		<Procedure Name="LCT_LanhDao_GetList" Value="LCT_LanhDao_GetList" />
+		<Procedure Name="LCT_LanhDao_GetById" Value="LCT_LanhDao_GetById" />
+		<Procedure Name="LCT_LanhDao_Save" Value="LCT_LanhDao_Save" />
+		<Procedure Name="LCT_LanhDao_Delete" Value="LCT_LanhDao_Delete" />
+		<!--LichCongTac-Lich-->
+		<Procedure Name="LCT_Lich_GetSearch" Value="LCT_Lich_GetSearch" />
+		<Procedure Name="LCT_Lich_GetList" Value="LCT_Lich_GetList" />
+		<Procedure Name="LCT_Lich_GetById" Value="LCT_Lich_GetById" />
+		<Procedure Name="LCT_Lich_GetByTuan" Value="LCT_Lich_GetByTuan" />
+		<Procedure Name="LCT_Lich_Save" Value="LCT_Lich_Save" />
+		<Procedure Name="LCT_Lich_Delete" Value="LCT_Lich_Delete" />
+
+		<!-- Loại hình di tích -->
+		<Procedure Name="Cate_LoaiHinhDiTich_Get" Value="Cate_LoaiHinhDiTich_Get" />
+		<Procedure Name="Cate_LoaiHinhDiTich_GetByID" Value="Cate_LoaiHinhDiTich_GetByID" />
+		<Procedure Name="Cate_LoaiHinhDiTich_Delete" Value="Cate_LoaiHinhDiTich_Delete" />
+		<Procedure Name="Cate_LoaiHinhDiTich_Save" Value="Cate_LoaiHinhDiTich_Save" />
+
+		<!-- Cấp di tích-->
+		<Procedure Name="Cate_CapDiTich_Get" Value="Cate_CapDiTich_Get" />
+		<Procedure Name="Cate_CapDiTich_GetByID" Value="Cate_CapDiTich_GetByID" />
+		<Procedure Name="Cate_CapDiTich_Delete" Value="Cate_CapDiTich_Delete" />
+		<Procedure Name="Cate_CapDiTich_Save" Value="Cate_CapDiTich_Save" />
+		<Procedure Name="Cate_CapDiTich_Get_IsUsing" Value="Cate_CapDiTich_Get_IsUsing" />
+
+		<!-- Địa bàn-->
+		<Procedure Name="Cate_DiaBan_Get"		Value="Cate_DiaBan_Get" />
+		<Procedure Name="Cate_DiaBan_GetByID"	Value="Cate_DiaBan_GetByID" />
+		<Procedure Name="Cate_DiaBan_Delete"	Value="Cate_DiaBan_Delete" />
+		<Procedure Name="Cate_DiaBan_Save"		Value="Cate_DiaBan_Save" />
+
+		<!-- Di sản văn hóa-->
+		<Procedure Name="DSVH_DiSanVanHoa_Get"		Value="DSVH_DiSanVanHoa_Get" />
+		<Procedure Name="DSVH_DiSanVanHoa_GetByID"	Value="DSVH_DiSanVanHoa_GetByID" />
+		<Procedure Name="DSVH_DiSanVanHoa_Delete"	Value="DSVH_DiSanVanHoa_Delete" />
+		<Procedure Name="DSVH_DiSanVanHoa_Save"		Value="DSVH_DiSanVanHoa_Save" />
+
+		<!-- Loại tài chính-->
+		<Procedure Name="Cate_LoaiTaiChinh_Get"		Value="DSVH_LoaiTaiChinh_Get" />
+		<Procedure Name="Cate_LoaiTaiChinh_GetByID"	Value="DSVH_LoaiTaiChinh_GetByID" />
+		<Procedure Name="Cate_LoaiTaiChinh_Delete"	Value="DSVH_LoaiTaiChinh_Delete" />
+		<Procedure Name="Cate_LoaiTaiChinh_Save"		Value="DSVH_LoaiTaiChinh_Save" />
+
+		<!-- Tin tài chính-->
+		<Procedure Name="Cate_TinTaiChinh_Get"		Value="DSVH_TinTaiChinh_Get" />
+		<Procedure Name="Cate_TinTaiChinh_GetByID"	Value="DSVH_TinTaiChinh_GetByID" />
+		<Procedure Name="Cate_TinTaiChinh_Delete"	    Value="DSVH_TinTaiChinh_Delete" />
+		<Procedure Name="Cate_TinTaiChinh_Save"		Value="DSVH_TinTaiChinh_Save" />
+		<Procedure Name="Cate_TinTaiChinh_GetArticleById"	 Value="DSVH_TinTaiChinh_GetArticleById" />
+
+		<!-- Đăng ký tham quan-->
+		<Procedure Name="DSVH_DangKyThamQuan_Get"		Value="DSVH_DangKyThamQuan_Get" />
+		<Procedure Name="DSVH_DangKyThamQuan_GetByID"	Value="DSVH_DangKyThamQuan_GetByID" />
+		<Procedure Name="DSVH_DangKyThamQuan_Delete"	Value="DSVH_DangKyThamQuan_Delete" />
+		<Procedure Name="DSVH_DangKyThamQuan_Save"	Value="DSVH_DangKyThamQuan_Save" />
+		<Procedure Name="DSVH_DangKyThamQuan_Approve"	Value="DSVH_DangKyThamQuan_Approve" />
+		<Procedure Name="DSVH_DangKyThamQuan_GetSoLuongDaDuocPheDuyet"	Value="DSVH_DangKyThamQuan_GetSoLuongDaDuocPheDuyet" />
+		<Procedure Name="DSVH_DangKyThamQuan_GetDSByMonthAndYear"	Value="DSVH_DangKyThamQuan_GetDSByMonthAndYear" />
+
+		<!-- Cấu hình số lượng đăng ký-->
+		<Procedure Name="DSVH_CauHinhDangKy_Get"		Value="DSVH_CauHinhDangKy_Get" />
+		<Procedure Name="DSVH_CauHinhDangKy_GetByID"	Value="DSVH_CauHinhDangKy_GetByID" />
+		<Procedure Name="DSVH_CauHinhDangKy_Delete"	Value="DSVH_CauHinhDangKy_Delete" />
+		<Procedure Name="DSVH_CauHinhDangKy_Save"	    Value="DSVH_CauHinhDangKy_Save" />
+
+		<!-- Thống kê dashboard-->
+		<Procedure Name="DSVH_DangKyThamQuan_GetStatistics_Month"		Value="DSVH_DangKyThamQuan_GetStatistics_Month" />
+		<Procedure Name="DSVH_DangKyThamQuan_GetStatistics"	Value="DSVH_DangKyThamQuan_GetStatistics" />
+		<Procedure Name="DSVH_Dashboard_GetStatistics"	Value="DSVH_Dashboard_GetStatistics" />
+		<Procedure Name="DSVH_GetStatistics_Level"	Value="DSVH_GetStatistics_Level" />
+		<Procedure Name="DSVH_DangKyThamQuan_GetByDate"	Value="DSVH_DangKyThamQuan_GetByDate" />
+
+		<!-- Ngày tạm khóa-->
+		<Procedure Name="LCT_NgayKhoaDangKy_Save"		Value="LCT_NgayKhoaDangKy_Save" />
+		<Procedure Name="LCT_NgayKhoaDangKy_Save_v2"		Value="LCT_NgayKhoaDangKy_Save_v2" />
+		<Procedure Name="LCT_NgayKhoaDangKy_Get_v2"	Value="LCT_NgayKhoaDangKy_Get_v2" />
+		<Procedure Name="LCT_NgayKhoaDangKy_Get"	Value="LCT_NgayKhoaDangKy_Get" />
+		<Procedure Name="LCT_NgayKhoaDangKy_Delete"	Value="LCT_NgayKhoaDangKy_Delete" />
+		<Procedure Name="LCT_NgayKhoaDangKy_GetByID"	Value="LCT_NgayKhoaDangKy_GetByID" />
+		<Procedure Name="LCT_NgayKhoaDangKy_GetDSByMonthAndYear"	Value="LCT_NgayKhoaDangKy_GetDSByMonthAndYear" />
+		<Procedure Name="LCT_NgayKhoaDangKy_GetByDate"	Value="LCT_NgayKhoaDangKy_GetByDate" />
+		<!-- Đăng ký dự án -->
+		<Procedure Name="INNO_DangKyDuAn_Save"		Value="INNO_DangKyDuAn_Save" />
+
+		<!--Câu hoi thuong gap-->
+		<Procedure Name="QA_Question_Delete"	Value="p_QA_Question_Delete" />
+		<Procedure Name="QA_Question_Get"		Value="p_QA_Question_Get" />
+		<Procedure Name="QA_Question_GetById"	Value="p_QA_Question_GetById" />
+		<Procedure Name="QA_Question_Save"		Value="p_QA_Question_Save" />
+
+		<!--Danh muc cau hoi thuong gap-->
+		<Procedure Name="QA_QuestionCate_Delete"	Value="QA_QuestionCate_Delete" />
+		<Procedure Name="QA_QuestionCate_Get"		Value="QA_QuestionCate_Get" />
+		<Procedure Name="QA_QuestionCate_GetByID"	Value="QA_QuestionCate_GetByID" />
+		<Procedure Name="QA_QuestionCate_Save"		Value="QA_QuestionCate_Save" />
+		
+	</StoredProcedures>
+</Provider>

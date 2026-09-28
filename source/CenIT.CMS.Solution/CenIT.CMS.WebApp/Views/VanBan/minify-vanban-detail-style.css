@@ -1,0 +1,87 @@
+﻿.dataTables_wrapper .row:first-child, .dataTables_wrapper .row:last-child {
+    display: none;
+}
+
+.circle {
+    display: none; /*chỉ hiện cho desktop trở lên*/
+    float: right;
+}
+
+.well {
+    min-height: 20px;
+    padding: 8px;
+    margin-bottom: 10px;
+    background-color: #f5f5f5;
+    border: 1px solid #e3e3e3;
+    border-radius: 4px;
+    line-height: 18px;
+}
+
+.tb-vanban th {
+    padding: 5px !important;
+}
+
+.tb-vanban td {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+}
+
+    .tb-vanban td a {
+        color: #000 !important;
+    }
+
+        .tb-vanban td a:hover {
+            color: #e70000 !important;
+        }
+
+table .text-right {
+    padding-right: 10px !important;
+}
+
+table .text-left {
+    padding-left: 10px !important;
+}
+
+/* ******* VIEW PDF ******* */
+
+.well > iframe {
+    width: 100%;
+}
+
+@media (max-width: 575.98px) {
+    .well > iframe {
+        height: 300px;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .well > iframe {
+        height: 400px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .well > iframe {
+        height: 500px;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .circle {
+        display: inline-block;
+    }
+
+    .well > iframe {
+        height: 600px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .circle {
+        display: inline-block;
+    }
+
+    .well > iframe {
+        height: 650px;
+    }
+}

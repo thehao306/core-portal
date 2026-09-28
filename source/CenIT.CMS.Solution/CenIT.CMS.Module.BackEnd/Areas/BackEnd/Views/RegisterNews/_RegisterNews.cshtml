@@ -1,0 +1,15 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.Sys.SysRegisterNewsModel
+
+@Html.AntiForgeryToken()
+@Html.HiddenFor(model => model.ID)
+
+<div id="RegisterNews">
+    <div class="form-group row">
+        @Html.TitleFor(model => model.Email, new { @class = "col-md-2 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(model => model.Email, new { @class = "form-control col-md-12", placeholder = AppProcessor.Messagor.GetMessage("RegisterNews_Email") })
+            @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>

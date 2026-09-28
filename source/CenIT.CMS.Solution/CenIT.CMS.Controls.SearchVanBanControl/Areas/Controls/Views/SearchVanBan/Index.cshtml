@@ -1,0 +1,86 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.ModelView.VanBanSearchModel
+@{ 
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+}
+<link href="~/Contents/Base/plugins/ace_v4/node_mod/select2/dist/css/select2.css" rel="stylesheet" />
+<link href="~/Contents/Base/plugins/animate.css-4.1.1/animate.css-4.1.1/animate.min.css" rel="stylesheet" />
+@*<link href="~/Contents/Controls/SearchVanBan/style.css" rel="stylesheet" />*@
+<link href="~/Contents/Controls/SearchVanBan/minify-style.css" rel="stylesheet" />
+
+@*<div class="panel-border-title animate__animated animate__fadeInUp box-shadow" id="card-1" draggable="false">*@
+<div class="panel-border-title" id="card-1" draggable="false">
+    <div class="panel-heading font-bolder">
+        <div>
+            <i class="fas fa-search-plus"></i>&nbsp;@Lang.T("TimKiemVanBan")
+        </div>
+    </div>
+    <div class="card-body p-2">
+        <div class="form-horizontal" id="SearchData_SearchVanBan">
+            <div id="SearchContent">
+                @Html.Partial("_SearchView", Model)
+            </div>
+            <div class="col-md-12 text-center">
+                <button id="btnClear" type="submit" class="btn px-4 btn-outline-lightgrey mb-1" onclick="btnClearClick()">@Lang.T("Clear")</button>
+                <button id="btnSearch" type="button" class="btn px-4 btn-outline-primary mb-1" onclick="btnSearchClick()">@Lang.T("Search")</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Contents/Base/plugins/ace_v4/node_mod/select2/dist/js/select2.js"></script>
+<script src="~/Contents/Controls/SearchVanBan/SearchVanBan.js"></script>
+<script>
+    window.App = window.App || {};
+    App.culture = '@culture';
+</script>
+@*<script type="text/javascript">
+            $(document).ready(function () {
+                var id = getParameterByName('id'); // Id
+                var tl = getParameterByName('tl'); // Loại văn bản
+                $("#SearchData_SearchVanBan #SearchContent #LoaiVanBanID").val(tl).trigger('change.select2');;
+                var bh = getParameterByName('bh'); // Nơi ban hành
+                $("#SearchData_SearchVanBan #SearchContent #NoiBanHanhID").val(bh).trigger('change.select2');;
+                var n = getParameterByName('n');   // Năm
+                $("#SearchData_SearchVanBan #SearchContent #Nam").val(n).trigger('change.select2');;
+                var lv = getParameterByName('lv'); // Lĩnh Vực
+                $("#SearchData_SearchVanBan #SearchContent #LinhVucID").val(lv).trigger('change.select2');;
+                var q = getParameterByName('q');   // Từ Khoá
+                $("#SearchData_SearchVanBan #SearchContent #TuKhoa").val(q);
+            });
+
+            function getParameterByName(name, url) {
+                if (typeof url == "undefined") {
+                    url = window.location.href;
+                }
+                name = name.replace(/[\[\]]/g, '\\$&');
+                var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                    results = regex.exec(url);
+                if (!results) return null;
+                if (!results[2]) return '';
+                return decodeURIComponent(results[2].replace(/\+/g, ' '));
+            }
+
+            function btnClearClick() {
+                $("#SearchData_SearchVanBan #SearchContent #TuKhoa").val("");
+                $("#SearchData_SearchVanBan #SearchContent #Nam").val("");
+                $("#SearchData_SearchVanBan #SearchContent #Nam").trigger('change');
+                $("#SearchData_SearchVanBan #SearchContent #LoaiVanBanID").val("");
+                $("#SearchData_SearchVanBan #SearchContent #LoaiVanBanID").trigger('change');
+                $("#SearchData_SearchVanBan #SearchContent #NoiBanHanhID").val("");
+                $("#SearchData_SearchVanBan #SearchContent #NoiBanHanhID").trigger('change');
+                $("#SearchData_SearchVanBan #SearchContent #LinhVucID").val("");
+                $("#SearchData_SearchVanBan #SearchContent #LinhVucID").trigger('change');
+            }
+
+            function btnSearchClick() {
+                var host = window.location.origin;
+                var url = host + "/van-ban/timkiem?id=0&";
+                var TuKhoa = $("#SearchData_SearchVanBan #SearchContent #TuKhoa").val();
+                var Nam = $("#SearchData_SearchVanBan #SearchContent #Nam").val();
+                var LoaiVanBan = $("#SearchData_SearchVanBan #SearchContent #LoaiVanBanID").val();
+                var NoiBanHanh = $("#SearchData_SearchVanBan #SearchContent #NoiBanHanhID").val();
+                var LinhVuc = $("#SearchData_SearchVanBan #SearchContent #LinhVucID").val();
+                url += "tl=" + LoaiVanBan + "&bh=" + NoiBanHanh + "&n=" + Nam + "&lv=" + LinhVuc + "&q=" + TuKhoa;
+                window.location.href = url;
+            }
+    </script>*@

@@ -1,0 +1,115 @@
+﻿@model CenIT.CMS.Controls.TinXemNhieuControl.Areas.Controls.Models.TinXemNhieuConfigModel
+@using TSFramework.App.Processors
+
+@{
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+}
+
+<div class="card border-0 no-footer box-article tin-xem-nhieu">
+    <!-- TIÊU ĐỀ -->
+    <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+        <a class="ml-4 card-title text-95 no-underline" style="line-height: inherit">
+            @Lang.T("article_by_viewed")
+        </a>
+    </div>
+
+    <!-- DANH SÁCH -->
+    <div class="tin-xem-nhieu-list">
+        @foreach (var item in Model.TinXemNhieus)
+        {
+            string img400 = item.ImageUrl;
+
+            if (!string.IsNullOrEmpty(item.ImageUrl))
+            {
+                var fileName = Path.GetFileName(item.ImageUrl);
+
+                if (!string.IsNullOrEmpty(fileName))
+                {
+                    var file400 = "400_" + fileName;
+                    var tempImg = item.ImageUrl.Replace(fileName, file400);
+
+                    if (System.IO.File.Exists(HttpContext.Current.Server.MapPath(tempImg)))
+                    {
+                        img400 = tempImg;
+                    }
+                }
+            }
+
+            <h1 class="tin-xem-nhieu-text">
+                <a href="@item.DetailLink" class="tin-xem-nhieu-item" title="@item.Headline">
+                    <img src="@img400" class="tin-xem-nhieu-thumb" />
+                    <div class="tin-xem-nhieu-content" style="display: inline;">
+                        @item.Headline
+                        @if (item.Feature == 1)
+                        {
+                            <span class="badge badge-danger ml-1" style="line-height: 1; font-size: 0.7rem;">New</span>
+                        }
+                    </div>
+                </a>
+            </h1>
+        }
+    </div>
+
+    <!-- PHÂN TRANG -->
+    @{
+        int pageSize = Model.PageSize;
+
+        int pageIndex = (int)(ViewBag.PageIndex ?? 0); // FIX nullable
+
+        int totalRow = 0;
+        if (Model.TinXemNhieus != null && Model.TinXemNhieus.Count > 0)
+        {
+            totalRow = Model.TinXemNhieus[0].TotalRow ?? 0; // FIX nullable
+        }
+
+        int totalPages = (int)Math.Ceiling((double)totalRow / pageSize);
+
+        int pageWindow = 2;
+
+        int startPage = Math.Max(0, pageIndex - pageWindow);
+        int endPage = Math.Min(totalPages - 1, pageIndex + pageWindow);
+    }
+
+
+    @if (totalPages > 1)
+    {
+        <div class="tin-xem-nhieu-pagination">
+
+            @* Trang đầu & trang trước *@
+            @if (pageIndex > 0)
+            {
+                <a onclick="loadTinXemNhieu(@pageSize, 0)">««</a>
+                <a onclick="loadTinXemNhieu(@pageSize, @(pageIndex - 1))">«</a>
+            }
+
+            @if (startPage > 0)
+            {
+                <span>...</span>
+            }
+
+            @for (int i = startPage; i <= endPage; i++)
+            {
+                if (i == pageIndex)
+                {
+                    <span class="active">@(i + 1)</span>
+                }
+                else
+                {
+                    <a onclick="loadTinXemNhieu(@pageSize, @i)">@(i + 1)</a>
+                }
+            }
+
+            @if (endPage < totalPages - 1)
+            {
+                <span>...</span>
+            }
+
+            @* Trang sau & trang cuối *@
+            @if (pageIndex < totalPages - 1)
+            {
+                <a onclick="loadTinXemNhieu(@pageSize, @(pageIndex + 1))">»</a>
+                <a onclick="loadTinXemNhieu(@pageSize, @(totalPages - 1))">»»</a>
+            }
+        </div>
+    }
+</div>

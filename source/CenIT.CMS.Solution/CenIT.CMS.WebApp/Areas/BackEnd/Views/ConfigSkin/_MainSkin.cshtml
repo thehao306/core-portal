@@ -1,0 +1,24 @@
+﻿@model CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.TemplateViewModel
+
+@using (Html.BeginForm("ConfigTemplate", "ConfigSkin", new { area = "BackEnd" }, FormMethod.Post, new { encType = "multipart/form-data", id = "ConfigTemplate", @class = "form-horizontal" }))
+{
+    <div id="bodyForm">
+        @Html.Partial("_ConfigTemplate")
+    </div>
+}
+
+<script type="text/javascript">
+
+    $('form#ConfigTemplate').ajaxForm({
+        success: function (response) {
+            if (response.status != undefined) {
+                eval(response.message);
+                $("#MainSkin").load($("#MainSkin").attr("action"));
+                response.status = undefined;
+            } else {
+                $("form#ConfigTemplate" + " #bodyForm").html(response);
+            }
+        }
+    });
+
+</script>

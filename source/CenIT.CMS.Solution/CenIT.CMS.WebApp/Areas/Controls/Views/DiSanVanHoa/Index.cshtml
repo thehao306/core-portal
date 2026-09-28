@@ -1,0 +1,113 @@
+﻿@using TSFramework.Core.Utils;
+@model CenIT.CMS.Controls.DiSanVanHoaControl.Areas.Controls.Models.DiSanVanHoaConfigModel
+@{
+    var controlId = $"DiSanVanHoaControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+}
+<style>
+    .news-header-tab {
+        margin-bottom: 0px !important; /* Màu xanh của đường kẻ */
+        font-family: "Roboto", serif !important;
+    }
+
+    .card-toolbar-btn {
+        font-family: "Roboto", serif !important;
+        font-weight: bold;
+    }
+
+    .card-header {
+        border-bottom: 2px solid #9a4912 !important;
+        margin-bottom: 0px;
+    }
+
+    .slide-title {
+        text-align: left !important;
+    }
+
+    .truncate-three-line {
+        line-height: 24px;
+    }
+</style>
+<link href="~/Contents/Controls/DiSanVanHoa/minify-TinBai_Slide.css" rel="stylesheet" />
+<link href="~/Contents/Base/plugins/slick-1.8.1/slick/slick.css" rel="stylesheet" />
+<div class="card border-0 no-footer box-shadow radius-0">
+    <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+        @{
+
+            var urlCat = "/di-san-van-hoa/danh-sach?" + Model.SeeMoreUrl;
+        }
+        <div class="news-header-tab">
+            <div class="news-title-badge disanvanhoa-title">
+                @if (culture.Equals("vi-vn"))
+                {
+                    @Model.TitleVN
+                }
+                else
+                {
+                    @Model.TitleEN
+                }
+            </div>
+        </div>
+        <div class="card-toolbar align-self-center mr-3">
+            <a href="@urlCat" target="_blank" class="card-toolbar-btn text-dark-m2 text-75 no-underline text-nowrap">
+                @Lang.T("SeeMore") <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </div>
+    <div class="card-body chuyenmuc1big p-0">
+        <div class="tinbai p-1 pt-0">
+            <div class="tinbai_slide" id="@controlId">
+                @foreach (CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.DSVH_DiSanVanHoaByCapDiTichModel m in Model.SelectedNew)
+                {
+                    var headlineName = EString.ConvertToUnSign(m.Headline.Replace(" ", "-"));
+                    var linkBaiViet = "/" + culture + "/disan-vanhoa/disanvanhoa/" + m.Headline + "-" + m.ID;
+                    <div class="item p-1">
+                        <a href="@linkBaiViet" title="@m.Headline">
+                            <img src="@m.ImageUrl" alt="@m.Headline">
+                            <p class="px-1 p-trichDan16 truncate-three-line  slide-title">
+                                @(m.Headline != null && m.Headline.Length > 55
+                                    ? m.Headline.Substring(0, 52) + "..."
+                                    : m.Headline)
+                            </p>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Contents/Base/plugins/slick-1.8.1/slick/slick.min.js"></script>
+<script>
+    $(document).ajaxComplete(function (i, e, s) {
+        $("#@controlId").not(".slick-initialized").slick({
+            dots: !1,
+            autoplay: !1,
+            autoplaySpeed: 1e3,
+            arrows: !0,
+            infinite: !0,
+            speed: 500,
+            slidesToShow: 5,
+            lazyload: !0,
+            loop: !0,
+            draggable: !0,
+            prevArrow: '<div class="slick-prev"><i class="fa fa-angle-left" aria-hidden="true"></i></div>',
+            nextArrow: '<div class="slick-next"><i class="fa fa-angle-right" aria-hidden="true"></i></div>',
+            responsive: [{
+                breakpoint: 1e3,
+                settings: {
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    adaptiveHeight: !0
+                }
+            }, {
+                breakpoint: 600,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    arrows: !0
+                }
+            }, ]
+        })
+    });
+</script>

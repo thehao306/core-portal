@@ -1,0 +1,195 @@
+:root {
+    --gray: #e9e9e9;
+    --red: #ff0000;
+    --yellow-light: #f0e9bc;
+    --dark: #0c0c0c;
+    /*--white: #ffffff;*/
+    --orange: #ff6903;
+    --gray-dark: #808080;
+    --primary: #0066FF;
+}
+
+.btn-template, .btn-template:hover {
+    color: var(--white);
+}
+
+.box-icon-titles {
+    margin: 0 5px 5px;
+    line-height: 27px;
+    font-size: 18px;
+    font-weight: bold;
+    padding-left: 18px;
+    background: url(/Contents/Base/imgs/codang.png) left center/17px no-repeat;
+    border-bottom: 2px solid var(--primary);
+    font-family: var(--tnt-font);
+/*    letter-spacing: 1px;*/
+}
+    /*.box-article .card-body a:not(.btn),.box-icon-titles a,.h2 a{color:var(--dark)}*/
+
+    .box-article .card-body a:link:hover:not(.btn), .box-icon-titles a:hover, .h2 a:hover, .sbox-article .card-body a:hover:not(.btn) {
+        color: #ff0000;
+        text-decoration: none !important;
+    }
+
+    .box-icon-titles span {
+        float: right;
+        font-size: 12px;
+        text-transform: initial;
+        padding: 5px;
+        border-radius: 6px;
+        font-weight: 300;
+        color: var(--dark);
+        line-height: 1;
+        margin-right: 6px;
+    }
+
+.btn-template {
+    background-color: var(--main);
+    border-color: var(--main);
+}
+
+.text-template {
+    color: var(--dark) !important;
+}
+
+.btn-h-outline-template:hover, .btn-outline-template {
+    color: var(--main);
+    border-color: var(--main);
+    background-color: transparent;
+}
+
+.bgc-template {
+    background-color: var(--main) !important;
+}
+
+.box-article {
+    /*display: inline-table;*/
+    display: flex;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0;
+    border: var(--gray) 1px solid;
+    border-radius: 0;
+    -webkit-box-shadow: 0 0 10px rgba(0,0,0,.2);
+}
+
+.simple-control .panel-border-title {
+    border: 1px solid #adadad;
+}
+
+.simple-control .panel-heading {
+    padding: 0;
+    margin: 0 10px;
+    border-bottom: 1px solid #5e5e5d;
+    font-family: var(--tnt-font);
+/*    letter-spacing: 1px;*/
+}
+
+    .simple-control .panel-heading div {
+        padding-left: .5rem !important;
+    }
+
+.simple-control .panel-border-title .panel-heading > div {
+    padding: 8px 0 7px;
+    border-bottom: 2px solid #868686;
+    text-transform: uppercase;
+    font-weight: 100;
+    font-size: 15px;
+/*    letter-spacing: 2px;*/
+}
+
+.simple-control .panel-body {
+    padding: 10px;
+}
+
+.simple-control .content_options {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.simple-control .button {
+    margin: auto;
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    padding: 5px;
+    min-height: 15px;
+    min-width: 75px;
+    text-decoration: none !important;
+}
+
+.simple-control .bt1 {
+    background-color: #f2f2f2;
+}
+
+    .simple-control.bt1:hover {
+        background-color: #00b33c;
+        color: #fff;
+        transition: .7s;
+    }
+
+.bt2 {
+    background-color: #9cf;
+}
+
+    .bt2:hover {
+        background-color: #0059b3;
+        color: #fff;
+        transition: .7s;
+    }
+
+.box-shadow {
+    box-shadow: rgba(0,0,0,.24) 0 3px 8px;
+}
+
+.truncate-single-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.truncate-two-line {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.truncate-three-line {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.truncate-four-line {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.box-icon-titles-vb {
+    margin: 0px 0px 5px 0px;
+    line-height: 27px;
+    font-size: 16px !important;
+    font-weight: 100;
+    padding-left: 45px;
+    background-size: 41px;
+    border-bottom: 2px solid var(--main);
+    font-family: var(--tnt-font);
+    letter-spacing: 0px !important;
+    font-weight: bold !important;
+}
+
+/* mặc định cho thẻ h1 */
+h1, .headline-default {
+    font-size: 1rem;
+}

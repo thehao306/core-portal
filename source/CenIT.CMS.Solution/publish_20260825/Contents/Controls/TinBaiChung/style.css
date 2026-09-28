@@ -1,0 +1,126 @@
+﻿/* WRAPPER */
+.tinbai-66 img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* LEFT BIG */
+.big-slider {
+    position: relative;
+}
+
+.big-item {
+    position: relative;
+}
+
+.big-item img {
+    height: 370px;
+    object-fit: cover;
+}
+
+.big-item .overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(to top, rgba(0,0,0,.75), transparent);
+}
+
+.big-item h3 {
+    color: #fff;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* RIGHT SMALL */
+.small-item {
+    position: relative;
+    display: block;
+    height: 180px; /* CỐ ĐỊNH KHUNG */
+    overflow: hidden; /* QUAN TRỌNG */
+    margin-bottom: 10px;
+}
+
+.small-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.small-item .overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(to top, rgba(0,0,0,.7), transparent);
+}
+
+.small-item p {
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* HOVER */
+.big-item:hover img,
+.small-item:hover img {
+    transform: scale(1.03);
+    transition: .3s;
+}
+
+.news-date {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #ddd;
+    opacity: 0.9;
+}
+
+.news-date i {
+    margin-right: 4px;
+    font-size: 11px;
+}
+
+.small-list .col-6 {
+    padding: 0 5px;
+}
+
+/* ===== NÚT SLIDE ===== */
+.big-slider .slick-prev,
+.big-slider .slick-next {
+    position: absolute;
+    bottom: 15px; /* GÓC DƯỚI */
+    width: 34px;
+    height: 34px;
+    background: rgba(255, 120, 120, 0.85);
+    border-radius: 4px;
+    z-index: 10;
+    font-size: 18px;
+    line-height: 34px;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.big-slider .slick-prev {
+    right: 55px;
+}
+
+.big-slider .slick-next {
+    right: 15px;
+}
+
+.big-slider .slick-prev:before,
+.big-slider .slick-next:before {
+    content: '';
+}
+
+.big-slider .slick-prev:hover,
+.big-slider .slick-next:hover {
+    background: #ff5a5a;
+}

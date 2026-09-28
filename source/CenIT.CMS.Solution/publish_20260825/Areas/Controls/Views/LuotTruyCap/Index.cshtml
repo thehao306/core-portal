@@ -1,0 +1,30 @@
+﻿@model CenIT.CMS.Controls.LuotTruyCapControl.Areas.Controls.Model.LuotTruyCapConfigModel
+
+@{
+    var dangtruycap = $"{Model.DangTruyCap:#,##0.##}";
+    var homnay = $"{Model.data.TrongNgay:#,##0.##}";
+    var trongthang = $"{Model.data.TrongThang:#,##0.##}";
+    var tongcong = $"{Model.data.TongCong:#,##0.##}";
+}
+
+@*<link href="~/Contents/Base/plugins/animate.css-4.1.1/animate.css-4.1.1/animate.min.css" rel="stylesheet" />*@
+<link href="~/Contents/Controls/LuotTruyCap/style.css" rel="stylesheet" />
+@*<link href="~/Contents/Controls/LuotTruyCap/minify-style.css" rel="stylesheet" />*@
+
+<div id="StatisticVisitor" class="hidden-ctrl">
+    @*<div class="panel-border-title animate__animated animate__fadeInUp box-shadow">*@
+    <div class="panel-border-title box-shadow">
+        <div class="panel-heading font-bolder">
+            <div>Thống kê truy cập</div>
+        </div>
+        <div class="panel-body">
+            <ul class="counter list-none display-table">
+                <li class="hidden_func"><span><em class="fa fa-bolt fa-lg fa-horizon"></em>Đang truy cập</span><span id="UserOnline" class="counter-view">@dangtruycap</span></li>
+                <li><span><em class="fa fa-filter fa-lg fa-horizon margin-top-lg"></em>Hôm nay</span><span class="counter-view">@homnay</span></li>
+                <li><span><em class="fas fa-calendar fa-lg fa-horizon"></em>Tháng hiện tại</span><span class="counter-view">@trongthang</span></li>
+                <li><span><em class="fa fa-bars fa-lg fa-horizon"></em>Tổng lượt truy cập</span><span class="counter-view">@tongcong</span></li>
+            </ul>
+        </div>
+    </div>
+</div>
+

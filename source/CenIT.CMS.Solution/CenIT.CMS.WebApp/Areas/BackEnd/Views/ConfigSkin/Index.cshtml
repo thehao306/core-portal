@@ -1,0 +1,87 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = AppProcessor.Messagor.GetMessage("ConfigSkin_Title");
+}
+
+@section HeadJs{
+
+}
+
+@section HeadCss{
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/photoswipe/dist/photoswipe.css">
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/photoswipe/dist/default-skin/default-skin.css">
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/bootstrap-colorpicker/dist/css/bootstrap-colorpicker.css">
+}
+
+@section PageTitle
+{
+    @ViewBag.Title
+}
+
+@section PageAction
+{
+    @*@Html.Button(true, "AddAppConfig", Url.Action("Add", new { area = "BackEnd" }), "<i class='fa fa-plus'></i>", AppProcessor.Messagor.GetMessage("Button_Add"), new { @class = "btn btn-light-blue btn-h-blue btn-a-blue border-0 radius-3 py-2 text-600 text-90 pull-right" })*@
+}
+
+<div class="mt-45 card acard">
+    <div class="card-header p-25 m-0 brc-dark-l3">
+        <ul class="nav nav-fill nav-tabs nav-tabs-simple nav-tabs-static nav-tabs-scroll border-0 px-1 px-md-0" role="tablist">
+            <li class="nav-item mr-1px mb-0">
+                <a data-toggle="tab" href="#SlideShow" id="home12-tab-btn" class="active border-1 btn btn-outline-light btn-h-light-blue btn-a-blue" role="tab" aria-selected="true">
+                    <i class="far fa-images text-105 mr-3px"></i> SlideShow
+                </a>
+            </li>
+            @*<li class="nav-item mx-1px mb-0">
+                    <a data-toggle="tab" href="#MainSkin" id="profile12-tab-btn" class="border-1 btn btn-outline-light btn-h-light-purple btn-a-purple" role="tab" aria-selected="false">
+                        <i class="fas fa-theater-masks text-105 mr-3px"></i> Giao diện
+                    </a>
+                </li>*@
+            <li class="nav-item mx-1px mb-0">
+                <a data-toggle="tab" href="#BannerCss" id="BannerCss-tab-btn" class="border-1 btn btn-outline-light btn-h-light-danger btn-a-danger" role="tab" aria-selected="false">
+                    <i class="fas fa-keyboard text-105 mr-3px"></i>CSS Banner
+                </a>
+            </li>
+            @*<li class="nav-item mx-1px mb-0">
+                  <a data-toggle="tab" href="#more12" id="more12-tab-btn" class="border-1 btn btn-outline-light btn-h-light-success btn-a-success" role="tab" aria-selected="false">
+                    <i class="fa fa-plus mr-3px"></i>
+                    More
+                  </a>
+                </li>*@
+        </ul>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="tab-content tab-sliding px-0 text-grey-d3 border-0">
+            <div class="tab-pane px-25 show active" id="SlideShow" role="tabpanel" aria-labelledby="SlideShow-tab-btn" action="@Url.Action("SlideShow")">
+                @{
+                    Html.RenderAction("SlideShow");
+                }
+            </div>
+            @*<div class="tab-pane px-25" id="MainSkin" role="tabpanel" aria-labelledby="MainSkin-tab-btn" action="@Url.Action("MainSkin")">
+                    @{
+                        Html.RenderAction("MainSkin");
+                    }
+                </div>*@
+            <div class="tab-pane px-25" id="BannerCss" role="tabpanel" aria-labelledby="BannerCss-tab-btn" action="@Url.Action("BannerCss")">
+                @{
+                    Html.RenderAction("BannerCss");
+                }
+            </div>
+            @*<div class="tab-pane px-25" id="more12" role="tabpanel" aria-labelledby="more12-tab-btn">
+                  Etsy mixtape wayfarers, ethical wes anderson tofu before they sold out mcsweeney's organic lomo retro fanny pack lo-fi farm-to-table readymade. Messenger bag gentrify pitchfork tattooed craft beer, iphone skateboard locavore carles etsy salvia banksy hoodie helvetica.
+                </div>*@
+        </div>
+    </div>
+</div><!-- /.card -->
+
+@section BottomScript
+{
+    <!-- include vendor scripts used in "Gallery" page. see "/views//pages/partials/gallery/vendor-scripts.hbs" -->
+    <script src="~/Contents/Base/plugins/ace_v4/node_mod/photoswipe/dist/photoswipe.js"></script>
+    <script src="~/Contents/Base/plugins/ace_v4/node_mod/photoswipe/dist/photoswipe-ui-default.js"></script>
+    <script src="~/Areas/BackEnd/Views/ConfigSkin/_SlideShow.js"></script>
+    <script src="~/Contents/Base/plugins/ace_v4/node_mod/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.js"></script>
+    <script src="~/Areas/BackEnd/Views/ConfigSkin/_MainSkin.js"></script>
+    <script src="~/Areas/BackEnd/Views/ConfigSkin/_BannerCss.js"></script>
+
+}

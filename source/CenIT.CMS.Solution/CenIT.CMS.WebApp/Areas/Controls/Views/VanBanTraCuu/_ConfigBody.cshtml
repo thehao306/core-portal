@@ -1,0 +1,187 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.VanBanTraCuuControl.Areas.Controls.Models.VanBanTraCuuConfigModel
+
+@Html.AntiForgeryToken()
+
+<style>
+    #ModalContent #modal_ConfigVanBanTraCuuControl .modal-dialog {
+        max-width: 1050px !important;
+        width: 95% !important;
+    }
+    .vanban-config-table th, .vanban-config-table td {
+        vertical-align: middle !important;
+    }
+    .vanban-config-table input.form-control {
+        height: 34px;
+        font-size: 13px;
+    }
+</style>
+
+<div id="Control">
+    @Html.HiddenFor(model => model.PanelId)
+    @Html.HiddenFor(model => model.ControlId)
+
+    <!-- Tiêu đề tiếng Việt và Tiêu đề tiếng Anh 2 cột ở trên -->
+    <div class="row mb-3" style="margin-bottom: 15px;">
+        <div class="col-md-6">
+            <div class="form-group row mb-0">
+                <label class="col-sm-4 col-form-label font-bold text-sm-right">Tiêu đề tiếng Việt</label>
+                <div class="col-sm-8">
+                    @Html.TextBoxFor(model => model.TitleVN, new { @class = "form-control", placeholder = "TRA CỨU VĂN BẢN" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group row mb-0">
+                <label class="col-sm-4 col-form-label font-bold text-sm-right">Tiêu đề tiếng Anh</label>
+                <div class="col-sm-8">
+                    @Html.TextBoxFor(model => model.TitleEN, new { @class = "form-control", placeholder = "DOCUMENT SEARCH" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr style="margin-top: 0; margin-bottom: 15px; border-top: 1px solid #e9ecef;" />
+
+    <!-- Danh sách tab loại văn bản hiển thị toàn bộ chiều rộng, không scroll -->
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-2" style="margin-bottom: 10px;">
+                <label class="font-bold text-dark mb-0" style="font-size: 14px;">
+                    <i class="fa fa-list-alt text-primary mr-1"></i> Danh sách tab loại văn bản
+                    <small class="text-muted font-normal">(Tối đa 6 tab)</small>
+                </label>
+                <span id="tabCountNotice" class="text-info font-bold small"></span>
+            </div>
+
+            <div class="table-responsive" style="overflow-x: visible;">
+                <table class="table table-bordered table-striped align-middle vanban-config-table mb-2" id="tableTabItems" style="margin-bottom: 8px; width: 100%;">
+                    <thead class="bg-light">
+                        <tr>
+                            <th style="width: 45px;" class="text-center">#</th>
+                            <th style="width: 32%;">Tên tab tiếng Việt</th>
+                            <th style="width: 28%;">Tên tab tiếng Anh</th>
+                            <th style="width: 40%;">Đường dẫn (URL)</th>
+                            <th style="width: 45px;" class="text-center">Xóa</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabItemsBody">
+                        @if (Model.Items != null && Model.Items.Count > 0)
+                        {
+                            for (int i = 0; i < Model.Items.Count; i++)
+                            {
+                                var item = Model.Items[i];
+                                <tr class="tab-item-row" data-index="@i">
+                                    <td class="text-center font-bold row-index">@(i + 1)</td>
+                                    <td>
+                                        <input type="hidden" name="Items.Index" value="@i" />
+                                        <input type="hidden" name="Items[@i].LoaiVanBanID" value="@item.LoaiVanBanID" />
+                                        <input type="text" name="Items[@i].TenTabVN" value="@item.TenTabVN" class="form-control input-sm" placeholder="VD: VĂN BẢN CHỈ ĐẠO ĐIỀU HÀNH" required />
+                                    </td>
+                                    <td>
+                                        <input type="text" name="Items[@i].TenTabEN" value="@item.TenTabEN" class="form-control input-sm" placeholder="VD: EXECUTIVE DOCUMENTS" />
+                                    </td>
+                                    <td>
+                                        <input type="text" name="Items[@i].Url" value="@item.Url" class="form-control input-sm" placeholder="VD: /van-ban/... hoặc https://..." required />
+                                    </td>
+                                    <td class="text-center">
+                                        <button type="button" class="btn btn-outline-danger btn-sm btn-delete-tab" title="Xóa tab">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="small text-muted mb-2">
+                <i class="fa fa-info-circle text-info mr-1"></i> Ghi chú: Nhập <code>/</code> ở đầu cho endpoint trong trang (ví dụ: <code>/van-ban/timkiem?id=0&tl=7</code>). Nhập <code>http://</code> hoặc <code>https://</code> để liên kết sang trang khác (mở tab mới).
+            </div>
+
+            <div class="d-flex justify-content-start align-items-center mt-2">
+                <button type="button" class="btn btn-primary btn-sm" id="btnAddTab">
+                    <i class="fa fa-plus"></i> Thêm tab loại văn bản
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    (function () {
+        var maxTabs = 6;
+
+        function updateState() {
+            var rows = $('#tabItemsBody tr.tab-item-row');
+            var count = rows.length;
+
+            rows.each(function (idx) {
+                $(this).find('.row-index').text(idx + 1);
+            });
+
+            $('#tabCountNotice').text('Đang có: ' + count + ' / ' + maxTabs + ' tab');
+
+            if (count >= maxTabs) {
+                $('#btnAddTab').prop('disabled', true).addClass('disabled');
+            } else {
+                $('#btnAddTab').prop('disabled', false).removeClass('disabled');
+            }
+
+            // Tối thiểu 1 tab
+            if (count <= 1) {
+                $('#tabItemsBody .btn-delete-tab').prop('disabled', true);
+            } else {
+                $('#tabItemsBody .btn-delete-tab').prop('disabled', false);
+            }
+        }
+
+        // Bắt sự kiện xóa tab
+        $(document).off('click', '.btn-delete-tab').on('click', '.btn-delete-tab', function () {
+            var rows = $('#tabItemsBody tr.tab-item-row');
+            if (rows.length > 1) {
+                $(this).closest('tr').remove();
+                updateState();
+            }
+        });
+
+        // Bắt sự kiện thêm tab
+        $('#btnAddTab').off('click').on('click', function () {
+            var rows = $('#tabItemsBody tr.tab-item-row');
+            if (rows.length >= maxTabs) {
+                alert('Tối đa chỉ được cấu hình ' + maxTabs + ' tab.');
+                return;
+            }
+
+            var nextIndex = Date.now(); // Unique index cho ASP.NET MVC model binding
+
+            var newRow = `
+                <tr class="tab-item-row" data-index="${nextIndex}">
+                    <td class="text-center font-bold row-index"></td>
+                    <td>
+                        <input type="hidden" name="Items.Index" value="${nextIndex}" />
+                        <input type="hidden" name="Items[${nextIndex}].LoaiVanBanID" value="0" />
+                        <input type="text" name="Items[${nextIndex}].TenTabVN" class="form-control input-sm" placeholder="Tên tab tiếng Việt" required />
+                    </td>
+                    <td>
+                        <input type="text" name="Items[${nextIndex}].TenTabEN" class="form-control input-sm" placeholder="Tên tab tiếng Anh" />
+                    </td>
+                    <td>
+                        <input type="text" name="Items[${nextIndex}].Url" class="form-control input-sm" placeholder="VD: /van-ban/... hoặc https://..." required />
+                    </td>
+                    <td class="text-center">
+                        <button type="button" class="btn btn-outline-danger btn-sm btn-delete-tab" title="Xóa tab">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+
+            $('#tabItemsBody').append(newRow);
+            updateState();
+        });
+
+        updateState();
+    })();
+</script>

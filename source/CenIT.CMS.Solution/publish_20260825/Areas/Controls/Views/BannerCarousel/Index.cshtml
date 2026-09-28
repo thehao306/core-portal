@@ -1,0 +1,49 @@
+﻿@model CenIT.CMS.Controls.BannerCarouselControl.Areas.Controls.Models.BannerCarouselConfigModel
+@{
+    var controlId = $"BannerCarouselControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+    var title = culture.Equals("vi-vn") ? Model.TitleVN : Model.TitleEN;
+}
+@if (Model.SelectedTag.Count > 0)
+{
+    <div class="clearfix">
+        <div class="card border-0 radius-0 box-article hiddenInMobile">
+            @if (!string.IsNullOrEmpty(title))
+            {
+                <div class="card-header bg-transparent p-0 radius-0 box-icon-titles">
+                    <a class="ml-4 card-title text-95 no-underline" style="line-height: inherit">@title</a>
+                </div>
+            }
+            <div class="card-body p-0 overflow-hidden">
+                <div id="@controlId" class="carousel slide carousel-fade" data-ride="carousel">
+                    <ol class="carousel-indicators">
+                        @{
+                            bool isFirst = true;
+                            for (int idx = 0; idx < Model.SelectedTag.Count; idx++)
+                            {
+                                <li data-target="#@controlId" data-slide-to="@idx" class="@(isFirst ? " active" : "")"></li>
+                                isFirst = false;
+                            }
+                        }
+                    </ol>
+                    <div class="carousel-inner">
+                        @{
+                            isFirst = true;
+                            foreach (CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyBanner.TU_BannerModel m in Model.SelectedTag)
+                            {
+                                <div class="carousel-item @(isFirst ? " active" : "")">
+                                    <a href="@m.Link_Banner" target="_blank" title="">
+                                        <img src="@m.URL_Image" class="d-block" alt="@m.DescriptionBanner" style="height: auto; width: 100%;" />
+                                    </a>
+                                </div>
+                                isFirst = false;
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <script>$('#@controlId').carousel({ interval: 3000 });</script>
+    </div>
+}

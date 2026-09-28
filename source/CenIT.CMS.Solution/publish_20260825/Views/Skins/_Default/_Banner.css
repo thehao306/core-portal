@@ -1,0 +1,145 @@
+﻿
+
+
+.banner {
+    position: absolute;
+    z-index: 999;
+    left: 0;
+    top: 0px;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    background-image: url(/Contents/Base/imgs/banner-top.png);
+    background-position: center;
+    background-size: cover;
+}
+
+@media (max-width: 1198.99px) {
+    .banner {
+        background-image: url(/Contents/Base/imgs/banner_mobile.png);
+    }
+}
+
+
+
+
+.navbar-intro {
+    position: relative;
+    margin: 0;
+    padding: 5px 5px;
+    width: 25%;
+    z-index: 9999;
+}
+
+    .navbar-intro .gif {
+        height: 74%;
+        width: 54%;
+        background-image: url(/Contents/Base/imgs/logo.gif);
+        background-size: cover;
+    }
+
+
+
+
+
+
+
+
+
+@media (max-width: 1024px) {
+
+    .navbar-intro a.navbar-brand > img {
+        height: auto;
+        width: 100%;
+        margin-left: 0px;
+        height: 40px;
+    }
+
+    .navbar-intro .gif {
+        height: auto;
+        width: 60%;
+        margin-left: 30px;
+        height: 41px;
+    }
+
+    .site-name-gov {
+        color: var(--white);
+        width: 86%;
+        margin: 0 auto;
+        text-align: right;
+        float: left;
+        z-index: 999;
+        margin-top: 2px;
+        font-size: 15px;
+        margin-right: 60px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .navbar-white .navbar-intro {
+        width: 16% !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .body-container > .navbar-white .navbar-intro {
+        width: 26% !important;
+    }
+
+    .navbar-intro .gif {
+    }
+}
+
+
+
+
+
+@media screen and (max-width: 769px) {
+    .navbar-intro .gif {
+        width: 77px;
+        height: 32px;
+        margin-left: 10px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .navbar-intro .gif {
+        width: 52px;
+        height: 20px;
+        margin-left: 6px;
+    }
+}
+
+@media screen and (max-width: 365px) {
+    .navbar-intro .gif {
+        width: 50px;
+        height: 19px;
+        margin-left: 5px;
+    }
+
+    .navbar-white .navbar-intro {
+        width: 20% !important;
+    }
+}
+
+/*.site-name-gov {
+            color: var(--white);
+            width: 86%;
+            margin: 0 auto;
+            text-align: right;
+            float: left;
+            z-index: 999;
+            margin-top: 2px;
+            font-size: 15px;
+        }
+
+            .site-name-gov div {
+                font-family: UTM Netsite;
+                letter-spacing: 1.6px;
+                text-transform: uppercase;
+            }
+
+                .site-name-gov div.sn {
+                    font-size: 12px;
+                }*/
+

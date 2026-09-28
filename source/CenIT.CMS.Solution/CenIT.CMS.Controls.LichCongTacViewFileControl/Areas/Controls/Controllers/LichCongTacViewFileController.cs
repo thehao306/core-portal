@@ -1,0 +1,131 @@
+﻿using CenIT.CMS.Controls.LichCongTacViewFileControl.Areas.Controls.Models;
+using CenIT.CMS.Module.BackEnd.Cores.Apps;
+using CenIT.CMS.Module.BackEnd.Cores.Caches.Sys;
+using Newtonsoft.Json;
+using System;
+using System.Web.Mvc;
+using TSFramework.App.Attributes;
+using TSFramework.Core.Enums;
+
+namespace CenIT.CMS.Controls.Controllers
+{
+    [AllowAnonymous]
+    public class LichCongTacViewFileController : AppController
+    {
+        private readonly SysControlConfigCache _configCache = new SysControlConfigCache();
+        //private readonly VbVanBanBiz _vanbanBiz;
+
+        public LichCongTacViewFileController()
+        {
+            //_vanbanBiz = new VbVanBanBiz();
+        }
+
+        public ActionResult Index(Guid? controlId = null)
+        {
+            controlId = controlId ?? Guid.NewGuid();
+            var currentConfigNew = (LichCongTacViewFileConfigModel)Session[$"Control-{controlId}-Config"];
+            if (currentConfigNew == null)
+            {
+                var configModel = _configCache.GetByControl(controlId);
+                if (configModel != null && !string.IsNullOrEmpty(configModel.ConfigControl))
+                {
+                    currentConfigNew = JsonConvert.DeserializeObject<LichCongTacViewFileConfigModel>(configModel.ConfigControl);
+                }
+                else
+                {
+                    currentConfigNew = new LichCongTacViewFileConfigModel
+                    {
+                        ControlId = controlId
+                    };
+                }
+            }
+            //currentConfigNew.SelectedVanBan = _vanbanBiz.Get5News();
+            return PartialView("Index", currentConfigNew);
+        }
+
+        [AjaxOnly]
+        [HttpGet]
+        [ActionType(Type = EnumActionType.Edit)]
+        public ActionResult Config(Guid? panelId, Guid? controlId)
+        {
+            var currentConfigNew = (LichCongTacViewFileConfigModel)Session[$"Control-{controlId}-Config"];
+            if (currentConfigNew == null)
+            {
+                var configModel = _configCache.GetByControl(controlId);
+                if (configModel != null && !string.IsNullOrEmpty(configModel.ConfigControl))
+                {
+                    currentConfigNew = JsonConvert.DeserializeObject<LichCongTacViewFileConfigModel>(configModel.ConfigControl);
+                }
+                else
+                {
+                    currentConfigNew = new LichCongTacViewFileConfigModel
+                    {
+                        PanelId = panelId,
+                        ControlId = controlId
+                    };
+                }
+            }
+
+            //var cats = _catBiz.GetListCat();
+            //currentConfigNew.ListNewByCat = cats.Select(b => new SelectListItem
+            //{
+            //    Text = b.CatName,
+            //    Value = b.CatID
+            //}).ToList();
+
+            return PartialView("_Config", currentConfigNew);
+        }
+
+        [AjaxOnly]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [ActionType(Type = EnumActionType.Edit)]
+        public ActionResult Config(LichCongTacViewFileConfigModel model)
+        {
+            if (model.ControlId == null || model.ControlId == Guid.Empty)
+            {
+                return Json(new
+                {
+                    status = true,
+                    message = CreateMessage("Control", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                });
+            }
+
+            ////Lấy danh sách chuyên mục
+            //var news = _newCache.GetNewsByCacheNews(model.CatID, model.DisplayNumber);
+            //model.ListNewByCat = news.Select(b => new SelectListItem
+            //{
+            //    Text = b.CatName,
+            //    Value = b.CatID
+            //}).ToList();
+
+            if (!ModelState.IsValid)
+            {
+                //var cats = _catBiz.GetListCat();
+                //model.ListNewByCat = cats.Select(b => new SelectListItem
+                //{
+                //    Text = b.CatName,
+                //    Value = b.CatID
+                //}).ToList();
+
+                return PartialView("_ConfigBody", model);
+            }
+
+            ////Tên chuyên mục
+            //if (model.ListNewByCat.Count > 0)
+            //{
+            //    model.CatTitle = _catCache.GetById(model.CatID).CatName; //news.First(p => p.CatID == model.CatID).CatName;
+            //}
+
+            Session[$"Control-{model.ControlId}-Config"] = model;
+            Session[$"Control-{model.ControlId}-Config-FormData"] = JsonConvert.SerializeObject(model);
+            return Json(new
+            {
+                status = true,
+                message = CreateMessage("Control", EnumProcessType.Edit, EnumMsgIcon.Success),
+                data = model
+            });
+        }
+
+    }
+}

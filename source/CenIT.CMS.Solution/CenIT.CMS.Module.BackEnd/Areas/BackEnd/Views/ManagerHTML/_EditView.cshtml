@@ -1,0 +1,57 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.ManagerHTML.ManagerHTMLModel
+@using TSFramework.App.Processors
+
+@Html.AntiForgeryToken()
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+@Html.HiddenFor(model => model.HTML_ID)
+<style>
+    .modal .modal-dialog {
+        max-width: 1020px;
+    }
+</style>
+<div id="ManagerHTML">
+    <div class="form-group row">
+        @Html.TitleFor(model => model.KeyHTML, new { @class = "col-sm-2 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-sm-10">
+            @Html.TextBoxFor(model => model.KeyHTML, new { @class = "form-control", placeholder = AppProcessor.Messagor.GetMessage("ManagerHTML_KeyHTML") })
+            @Html.ValidationMessageFor(model => model.KeyHTML, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-2 col-form-label text-sm-right pr-0 font-bold">Nội dung</label>
+        <div class="col-sm-10">
+            @Html.TextAreaFor(model => model.ContentHTML, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.LanguageKey, new { @class = "col-sm-2 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-sm-10 row">
+            <div class="col-sm-3 mt-2">
+                <label>
+                    @Html.RadioButtonFor(model => model.LanguageKey, "vi-VN", new { id = "1" })
+                    @AppProcessor.Messagor.GetMessage("Language_VietNam")
+                </label>
+            </div>
+            <div class="col-sm-3 mt-2">
+                <label>
+                    @Html.RadioButtonFor(model => model.LanguageKey, "en-US", new { id = "2" })
+                    @AppProcessor.Messagor.GetMessage("Language_English")
+                </label>
+            </div>
+            @Html.ValidationMessageFor(model => model.LanguageKey, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>
+<script>
+    reloadCKEditor();
+    //Contructor CKEDITOR
+    function reloadCKEditor() {
+        var editor = CKEDITOR.instances['ContentHTML'];
+        if (editor) { editor.destroy(true); }
+        editor = CKEDITOR.replace('ContentHTML', {
+        });
+        editor.on('instanceReady', function (e) {
+            $("#ContentHTML").val(editor.getData());
+        });
+    }
+</script>

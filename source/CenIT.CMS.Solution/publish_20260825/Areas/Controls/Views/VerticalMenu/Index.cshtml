@@ -1,0 +1,46 @@
+﻿@using TSFramework.App.Processors
+
+@model CenIT.CMS.Controls.VerticalMenuControl.Areas.Controls.Model.VerticalMenuModel
+
+<link href="~/Contents/Controls/VerticalMenu/minify-style.css" rel="stylesheet" />
+
+@if (Model.ListdataVerticalMenu.Count > 0)
+{
+    <div id="accordion" class="menu-vertical">
+        <ul class="listVertical">
+            @foreach (var item in Model.ListdataVerticalMenu)
+            {
+                if (item.LstParentID.Count > 0) // nếu có menu con
+                {
+                    <li class="listVertical-item" id="@item.Menu_ID">
+                        <h5 class="mb-0">
+                            <a class="btn text-left collapsed" data-toggle="collapse" data-target="#collapse_@item.Menu_ID" aria-expanded="true" aria-controls="collapse_@item.Menu_ID">
+                                @item.NameMenu
+                                <span class="listVertical-icon">
+                                    <i class="fas fa-angle-down"></i>
+                                </span>
+                            </a>
+                        </h5>
+                        <ul id="collapse_@item.Menu_ID" class="list-unstyled collapse" aria-labelledby="@item.Menu_ID" data-parent="#accordion">
+                            @if (item.LstParentID.Count > 0)
+                            {
+                                foreach (var data in item.LstParentID)
+                                {
+                                    <li class="listVertical-item-child"><a class="btn text-left" href="@data.LinkURL">@data.NameMenu</a></li>
+                                }
+                            }
+                        </ul>
+                    </li>
+                }
+                else // khi không có menu con
+                {
+                    <li class="listVertical-item" id="@item.Menu_ID">
+                        <h5 class="mb-0">
+                            <a class="btn text-left" href="@item.LinkURL">@item.NameMenu</a>
+                        </h5>
+                    </li>
+                }
+            }
+        </ul>
+    </div>
+}

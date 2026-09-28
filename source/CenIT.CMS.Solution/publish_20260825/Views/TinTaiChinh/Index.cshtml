@@ -1,0 +1,22 @@
+﻿@using TSFramework.Core.Utils
+@model List<CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.Cate_TinTaiChinhModel>
+@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+}
+
+@section HeadCss{
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Views/TinTaiChinh/style.css")" />
+}
+@section PageTitle{
+    <li id="brcr_0"><a href="/Home"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    <li id="brcr_1"><a><span>@Lang.T("budget_transparency")</span></a></li>
+}
+@section PageAction{
+}
+<div id="tin-tai-chinh-container">
+    @Html.Partial("_TinTaiChinhList", Model)
+</div>
+
+@section BottomScript{
+    <script src="~/Views/TinTaiChinh/script.js"></script>
+}

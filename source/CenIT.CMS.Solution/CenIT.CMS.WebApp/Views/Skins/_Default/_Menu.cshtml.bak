@@ -1,0 +1,67 @@
+﻿@using TSFramework.App.Processors
+<link href="~/Views/Skins/_Default/_Menu.css" rel="stylesheet" />
+
+<div id="sidebar" class="sidebar sidebar-fixed sidebar-hover sidebar-h sidebar-top" data-swipe="true" data-backdrop="true" data-dismiss="true">
+    <div class="sidebar-inner">
+        <div class="container container-plus px-0 d-flex flex-column flex-xl-row">
+
+            <div class="flex-grow-1 d-xl-flex flex-xl-row ace-scroll" data-ace-scroll="{}" id="divSearch">
+                <!-- ace-scroll is not applied in desktop view, but it's used in mobile view -->
+                <ul class="nav nav-spaced nav-fill text-center nav-active-sm has-active-border active-on-top">
+                    @*<li class="nav-item-caption pb-1 border-bottom" id="mobile-header">
+                            <img class="" src="/Contents/Base/imgs/logo.gif">
+                            <div class="fadeable pl-3">
+                                <p class="sn m-0 text-template text-90">Cổng Thông Tin Điện Tử</p>
+                                <p class="sd m-0 text-template text-105 font-bolder">@AppProcessor.Messagor.GetMessage("App_Title")</p>
+                            </div>
+                        </li>*@
+                    <li class="nav-item-caption">
+                        <form class="w-100" method="POST" action="tim-kiem">
+                            <div class="input-group">
+                                <input id="txtKeyWordMobile" name="q" type="text" class="form-control" placeholder="Tìm kiếm" />
+                                <div class="input-group-append">
+                                    @*<button type="button" onclick="btnSearchClick()" class="btn btn-outline-danger btnSearch"><i class="fa fa-search"></i></button>*@
+                                    @*<button id="btnSearchMobile" type="button" class="btn btn-outline-template" style="width:35px;" onclick="_onSearch('#txtKeyWordMobile')"><i class="fa fa-search"></i></button>*@
+                                    <button id="btnSearchMobile" type="submit" class="btn btn-outline-template" style="width:35px;"><i class="fa fa-search"></i></button>
+                                </div>
+                            </div>
+                        </form>
+                    </li>
+                    @Html.Raw(ViewBag.HeadMenus)
+
+                    <li class="nav-item d-none d-xl-inline">
+                        <div class="btn-group dropdown dd-backdrop dd-backdrop-none-md" id="searchArea">
+                            <button id="menuSearch" type="button" class="btn btn-h-outline-template dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Tìm kiếm">
+                                <i class="fa fa-search mr-2"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-right dropdown-caret dropdown-animated animated-2 dd-slide-up dd-slide-none-md">
+                                <form class="w-100" method="POST" action="tim-kiem">
+                                    <div class="input-group">
+                                        <input id="txtKeyWord" name="q" type="text" class="form-control" placeholder="Tìm kiếm" />
+                                        <div class="input-group-append">
+                                            @*<button title="Tìm kiếm" id="btnSearch" type="button" class="btn btn-outline-danger" onclick="_onSearch('#txtKeyWord')"><i class="fa fa-search"></i></button>*@
+                                            <button id="btnSearch" type="submit" class="btn btn-outline"><i class="fa fa-search"></i></button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div><!-- .container -->
+    </div><!-- .sidebar-inner -->
+</div>
+<script defer>
+    function _onSearch(txtKeyWord) {
+        var host = window.location.origin;
+        var url = host + "/tim-kiem?";
+        //var TuKhoa = $("#divSearch #txtKeyWordMobile").val();
+        var TuKhoa = $(txtKeyWord).val();
+        if (TuKhoa == undefined) {
+            TuKhoa = '';
+        }
+        url += "id=0&tg=&q=" + TuKhoa + "&m=";
+        window.location.href = url;
+    }
+</script>

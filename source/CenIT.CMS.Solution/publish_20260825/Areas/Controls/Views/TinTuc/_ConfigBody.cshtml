@@ -1,0 +1,91 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.TinTucControl.Areas.Controls.Models.TinTucConfigModel
+
+@Html.AntiForgeryToken()
+
+<link href="~/Contents/Base/plugins/ace_v4/node_mod/select2/dist/css/select2.css" rel="stylesheet" />
+<link href="~/Contents/Base/plugins/animate.css-4.1.1/animate.css-4.1.1/animate.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="~/Contents/Modules/BackEnd/plugins/bootstrap-multiselect/css/bootstrap-multiselect.css" type="text/css" />
+
+<style>
+    #Control .select2-container {
+        width: 100% !important;
+    }
+
+
+    #Control .select2-selection__clear {
+        right: 6px !important;
+    }
+
+    #Control .select2-selection__choice__remove {
+        width: 20px !important;
+    }
+</style>
+<div id="Control">
+    @Html.HiddenFor(model => model.PanelId)
+    @Html.HiddenFor(model => model.ControlId)
+
+    <div class="form-group row">
+        @Html.TitleFor(model => model.TitleVN, new { @class = "col-md-4 col-form-label pr-0 font-bold text-sm-right" })
+        <div class="col-md-8">
+            @Html.TextBoxFor(model => model.TitleVN, new { @class = "form-control col-sm-10 col-md-9", placeholder = "Nhập tiêu đề slide việt nam" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.TitleEN, new { @class = "col-md-4 col-form-label pr-0 font-bold text-sm-right" })
+        <div class="col-md-8">
+            @Html.TextBoxFor(model => model.TitleEN, new { @class = "form-control col-sm-10 col-md-9", placeholder = "Nhập tiêu đề slide tiếng anh" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.DisplayNumber, new { @class = "col-sm-4 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-8">
+            @Html.TextBoxFor(model => model.DisplayNumber, new { @class = "form-control col-md-2", type = "number", placeholder = AppProcessor.Messagor.GetMessage("NewByCat_DisplayNumber") })
+            @Html.ValidationMessageFor(model => model.DisplayNumber, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.ChuyenMucIDs, new { @class = "col-sm-4 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-sm-5">
+            @Html.HiddenFor(model => model.ChuyenMucIDs)
+            @Html.DropDownList("smChuyenMucs", new SelectList(Model.ListChuyenMucs, "CatID", "CatName"), "", new { @class = "form-control col-sm-5", multiple = true, data_placeholder = AppProcessor.Messagor.GetMessage("Combobox_Select") })
+            @Html.ValidationMessageFor(model => model.ListChuyenMucs, "", new { @class = "text-danger" })
+            <div>
+                @Html.ValidationMessageFor(model => model.ChuyenMucIDs, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+    @*<div class="form-group row">
+            @Html.TitleFor(model => model.CatID, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+            <div class="col-md-9">
+                @Html.SelectFor(model => model.CatID, Model.ListNewByCat, "", new { @class = "form-control col-sm-10 col-md-9", placeholder = AppProcessor.Messagor.GetMessage("NewByCat_CatID") })
+                @Html.ValidationMessageFor(model => model.CatID, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+</div>
+
+<script src="~/Contents/Base/plugins/ace_v4/node_mod/select2/dist/js/select2.js"></script>
+<script>
+    $(document).ready(function () {
+        DefineSelectMultiple("#Control #ChuyenMucIDs", "#Control #smChuyenMucs");
+    })
+
+    function DefineSelectMultiple(pathIdHidden, pathIdSelect) {
+        eval(`$("${pathIdSelect}").select2({
+            allowClear: false,
+            width: "element",
+            dropdownParent: $('#modal-content')
+
+        });
+        var valHidden = $("${pathIdHidden}").val();
+        if (valHidden != '') {
+            $("${pathIdSelect}").val(valHidden.split(","));
+        }
+        $("${pathIdSelect}").trigger('change');
+
+        $("${pathIdSelect}").on('change', function (e) {
+            var selectedValues = $("${pathIdSelect}").val();
+            $("${pathIdHidden}").val(selectedValues.join(','));
+        });`);
+    }
+</script>

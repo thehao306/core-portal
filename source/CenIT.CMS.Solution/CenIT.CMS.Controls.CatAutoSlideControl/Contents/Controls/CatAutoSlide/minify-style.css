@@ -1,0 +1,31 @@
+
+.item p.h3-color a {
+    color: #000;
+    font-size: 16px;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+#CatAutoSlide marquee {
+    height: 360px;
+}
+
+@media (max-width:820px) {
+    #CatAutoSlide marquee {
+        height: 340px;
+    }
+}
+
+@media (max-width:768px) {
+    #CatAutoSlide marquee {
+        height: 320px;
+    }
+}
+
+@media (max-width:567px) {
+    #CatAutoSlide marquee {
+        height: 200px;
+    }
+}

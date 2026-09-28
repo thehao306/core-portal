@@ -1,0 +1,22 @@
+﻿#panel_53fd891d-55c1-4443-80ca-d6f3b0271a45 > .card-body {
+    min-height: inherit !important;
+}
+
+.HorizontalOneCat {
+    width: 99%;
+    margin: 0.5rem 0rem 0rem 0rem;
+    padding: 0.5em 0.5em 0.5em 0.5em;
+}
+
+    .HorizontalOneCat .list {
+        display: inline-flex;
+    }
+
+    .HorizontalOneCat .headline {
+        font-weight: bold;
+        font-size: 1.1rem;
+        color: #B52121;
+        line-height: 1.2rem;
+        margin-bottom: 0.1rem;
+        text-transform: uppercase;
+    }

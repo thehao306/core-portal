@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="TinTongHopV2Control" controller="TinTongHopV2" name="[TIN BÀI] Tin tổng hợp V2 (ảnh lớn + 2 tab)" desc="[TIN BÀI] Ảnh lớn bên trái, tab Tin nổi bật / Tin mới nhất bên phải" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

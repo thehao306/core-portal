@@ -1,0 +1,45 @@
+﻿@model List<CenIT.CMS.Module.BackEnd.Cores.Models.Gallery.Photo_AlbumModel>
+@using TSFramework.App.Processors
+@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+    ViewBag.Title = AppProcessor.Messagor.GetMessage("Album_Title");
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+}
+@section HeadCss{
+    <link href="@Url.Content("~/Views/Album/_Album.css")" rel="stylesheet" />
+}
+@section PageTitle
+{
+    <li id="brcr_0"><a href="@culture/"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    <li id="brcr_1"><a href="@culture/album"><span>@Lang.T("Album")</span></a></li>
+}
+<div class="py-3" id="albums" style="width: -webkit-fill-available;">
+    <div class="row">
+        <div class="col-12 col-md-12 mx-0 justify-content-center">
+            <div class="row mx-0">
+                @foreach (var album in Model)
+                {
+                    <div class="col-6 col-sm-4 col-md-3 text-center px-2">
+                        <div class="pos-rel d-style my-3 radius-1 shadow-sm overflow-hidden bgc-brown-m3">
+                            <a href="@culture/album/detail/@album.Album_ID" class="show-lightbox">
+                                <img alt="@album.Album_Name" src="@album.URL_Thumb" class="w-100 d-zoom-2 " />
+                                <div class="position-br text-right opacity-1 mr-2px mb-2px">
+                                    <span class="badge badge-primary" title="@album.Album_Name">
+                                        <i class="far fa-images"></i>&nbsp;@album.Album_Name
+                                    </span>
+                                    <br />
+                                    <span class="badge badge-warning">
+                                        <i class="fas fa-eye"></i>&nbsp;@album.View_Album
+                                    </span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section BottomScript {
+}

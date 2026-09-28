@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="GopYNhanhControl" controller="GopYNhanh" name="[GÓP Ý] Form gửi góp ý nhanh" desc="[GÓP Ý] Form gửi góp ý nhanh" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

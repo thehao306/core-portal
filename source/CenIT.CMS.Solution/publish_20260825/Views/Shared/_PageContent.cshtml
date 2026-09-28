@@ -1,0 +1,24 @@
+﻿@{
+    Layout = "~/Views/Shared/_Main.cshtml";
+}
+
+@section HeadJs{
+  @RenderSection("HeadJs", false)
+  @Html.RenderScripts(ScriptPosition.HeadEnd)
+}
+
+@section HeadCss{
+  @RenderSection("HeadCss", false)
+}
+
+<!-- page header and toolbox -->
+
+@RenderSection("PageTitle", false)
+
+@RenderSection("PageAction", false)
+
+@RenderBody()
+
+@section BottomScript{
+  @RenderSection("BottomScript", false)
+}

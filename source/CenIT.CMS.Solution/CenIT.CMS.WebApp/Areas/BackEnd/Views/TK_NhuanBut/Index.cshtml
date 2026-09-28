@@ -1,0 +1,187 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyThongKeNhuanBut.TK_NhuanButSearchModel
+@{
+    ViewBag.Title = AppProcessor.Messagor.GetMessage("TKNB_Title");
+}
+@section PageTitle
+{
+    @ViewBag.Title
+}
+
+<div class="row form-horizontal" id="SearchData">
+    <div class="card" id="card-1" style="margin: auto; width: 100%;">
+        <div class="card-header">
+            <h5 class="card-title">Thống kê</h5>
+        </div>
+        <div class="card-body">
+            <div class="form-horizontal">
+                <div class="mt-1" id="showTB"></div>
+            </div>
+            <div class="col-md-12 mt-3 p-3 hidden">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="row">
+                            @Html.TitleFor(model => model.DateStart, new { @class = "col-sm-5 col-form-label text-sm-right pr-0 font-bold" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.DateStart, "{0:dd/MM/yyyy}", new { @class = "datepicker form-control chosen-select", placeholder = "dd/mm/yyyy", })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="row">
+                            @Html.TitleFor(model => model.DateEnd, new { @class = "col-sm-5 col-form-label text-sm-right pr-0 font-bold" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.DateEnd, "{0:dd/MM/yyyy}", new { @class = "datepicker form-control chosen-select", placeholder = "dd/mm/yyyy", })
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="col-md-4">
+                            <div class="row">
+                                @Html.TitleFor(model => model.Writer, new { @class = "col-sm-5 col-form-label text-sm-right pr-0 font-bold" })
+                                <div class="col-md-7">
+                                    @Html.DropDownListFor(model => model.Writer, new SelectList(Model.ListAuthors, "TenTacGia", "TenTacGia"), "", new { @class = "form-control chosen-select mytheme-short-text" })
+                                </div>
+                            </div>
+                        </div>*@
+                    @Html.HiddenFor(model => model.Writer)
+                    <div class="col-md-2">
+                        <div class="col-md-12 row">
+                            <button type="button" class="btn btn-success ml-1" onclick="ExportExcel()">Xuất Excel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group row" style="margin-top:10px;">
+                <label class="col-sm-2 col-form-label text-sm-right pr-0">Thời gian </label>
+                <div class="col-sm-3 col-12">
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-clock"></i></span>
+                        </div>
+                        <input id="dpThoiGian" class="form-control" type="text" />
+                        <!--
+                        <div class="input-group-append">
+                            <button onclick="search()" class="btn btn-lighter-secondary" type="button"><i class="fa fa-search"></i>&nbsp; Tìm</button>
+                        </div>
+                        -->
+                    </div>
+                </div>
+                <div class="col-sm-2 col-12">
+                    <button onclick="ExportData()" type="button" class="btn btn-success ml-1"><i class="fa fa-download ml-1 f-n-hover"></i>&nbsp; Xuất Excel</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section HeadCss {
+    <link href="~/Contents/Base/plugins/daterangepicker-master/daterangepicker.css" rel="stylesheet" />
+}
+@section BottomScript
+{
+    <script src="~/Contents/Base/plugins/daterangepicker-master/daterangepicker.js"></script>
+    <script>
+        var dateBegin = '';
+        var dateEnd = '';
+
+        $(document).ready(function () {
+            InitDateRangePicker();
+        });
+
+        function InitDateRangePicker() {
+            // init date value
+            let temp = new Date();
+            dateEnd = moment(temp).format("DD/MM/YYYY");
+            temp.setMonth(temp.getMonth() - 1);
+            dateBegin = moment(temp).format("DD/MM/YYYY");
+
+            // config Date Range Picker
+            $('#dpThoiGian').daterangepicker({
+                //timePicker: true,
+                //timePicker24Hour: true,
+                maxSpan: { "years": 1 },  // giới hạn khoảng thời gian
+                //maxDate: new Date(),
+                autoApply: true,
+                locale: {
+                    format: "DD/MM/YYYY",
+                    separator: " - ",
+                    applyLabel: "Chọn",
+                    cancelLabel: "Đóng",
+                    fromLabel: "Từ lúc",
+                    toLabel: "Đến lúc",
+                    customRangeLabel: "Tùy chọn",
+                    weekLabel: "T",
+                    daysOfWeek: ["CN", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy"],
+                    monthNames: ["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"],
+                    firstDay: 1
+                },
+                startDate: dateBegin,
+                endDate: dateEnd,
+                opens: "center"
+            }, function (start, end, label) {
+                dateBegin = start;
+                dateEnd = end;
+            });
+        }
+
+        function ExportData() {
+            document.getElementById('showTB').innerHTML = '';
+            window.open("/TK_NhuanBut/ExportDataExcel?DateStart=" + $('#dpThoiGian').data('daterangepicker').startDate.format('DD/MM/YYYY')
+                + "&DateEnd=" + $('#dpThoiGian').data('daterangepicker').endDate.format('DD/MM/YYYY')
+                + "&Writer=" + $('#Writer').val()
+            );
+
+            //$.ajax({
+            //    type: 'POST',
+            //    url: "/TK_NhuanBut/ExportDataExcel",
+            //    data: {
+            //        DateStart: function () { return $('#dpThoiGian').data('daterangepicker').startDate.format('DD/MM/YYYY'); },
+            //        DateEnd: function () { return $('#dpThoiGian').data('daterangepicker').endDate.format('DD/MM/YYYY'); },
+            //        Writer: '',
+            //    },
+            //    success: function (response) {
+            //        console.log('success: ' + $('#dpThoiGian').data('daterangepicker').endDate.format('DD/MM/YYYY'));
+            //        //if (response.status == true) {
+            //        //    eval(response.message);
+            //        //    var link = document.createElement('a');
+            //        //    link.href = response.pathFile;
+            //        //    link.click();
+            //        //}
+            //    },
+            //    error: function (xhr, ajaxOptions, thrownError) {
+            //        console.log('error: ' + thrownError);
+            //    }
+            //}).done(function (data) {
+            //});
+        }
+
+        /*
+        function ExportExcel() {
+            //valid date export
+            let DateStart = $('#DateStart').val();
+            let DateEnd = $('#DateEnd').val();
+            var day = 1000 * 60 * 60 * 24;
+            var split = DateEnd.split('/');
+            var split2 = DateStart.split('/');
+            // Month is zero-indexed so subtract one from the month inside the constructor
+            var date = new Date(split[2], split[1] - 1, split[0]); //Y M D
+            var date2 = new Date(split2[2], split2[1] - 1, split2[0]);
+            var timestampEnd = date.getTime();
+            var timestampStart = date2.getTime();
+            var validMonth = Math.round((timestampEnd - timestampStart) / day); //lay so ngay chenh lech
+            console.log(validMonth);
+            if (validMonth < 0) {
+                document.getElementById('showTB').innerHTML = '<h5 style="color:red;font-weight: 700;">Ngày bắt đầu trước ngày thống kê!</h5>';
+            } else if (validMonth > 366) {
+                document.getElementById('showTB').innerHTML = '<h5 style="color:red;font-weight: 700;">Giới hạn thống kê tối đa một năm!</h5>';
+            } else {
+                document.getElementById('showTB').innerHTML = '';
+                window.open("/TK_NhuanBut/ExportDataExcel?DateStart=" + $('#DateStart').val() + "&DateEnd=" + $('#DateEnd').val() + "&Writer=" + $('#Writer').val());
+            };
+        }
+        */
+
+    </script>
+}

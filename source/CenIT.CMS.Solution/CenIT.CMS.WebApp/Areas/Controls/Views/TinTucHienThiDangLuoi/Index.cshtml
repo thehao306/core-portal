@@ -1,0 +1,70 @@
+﻿@model CenIT.CMS.Controls.TinTucHienThiDangLuoiControl.Areas.Controls.Models.TinTucHienThiDangLuoiConfigModel
+
+@{
+    var controlId = $"TinTucHienThiDangLuoiControlControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+}
+@{
+        <style >
+        .news-header-tab {
+            margin-bottom: 0px !important; /* Màu xanh của đường kẻ */
+            font-family: "Roboto", serif !important;
+        }
+
+            .card-header {
+                border-bottom: 2px solid #4792d3 !important;
+            }
+
+        .slide-title {
+            text-align: left !important
+        }
+    </style>
+    if (Model.SelectedNew != null)
+    {
+        <div class="clearfix">
+            <link href="~/Contents/Controls/TinTucHienThiDangLuoi/minify-style.css?v=1" rel="stylesheet" />
+            <div class="card border-0 no-footer box-shadow radius-0" id="NewDocs">
+                <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+                    <div class="news-header-tab">
+                        <div class="news-title-badge disanvanhoa-title">
+                            @if (culture.Equals("vi-vn"))
+                            {
+                                @Model.TitleVN
+                            }
+                            else
+                            {
+                                @Model.TitleEN
+                            }
+                        </div>
+                    </div>
+                    @*<a href="@url" class="ml-4 card-title text-95 no-underline" style="line-height: inherit; color: black;">Văn bản pháp luật</a>*@
+                    <div class="card-toolbar align-self-center mr-3">
+                        @*<a href="@url" class="card-toolbar-btn text-dark-m2 text-50 no-underline">
+                Xem thêm<i class="fas fa-sign-out-alt"></i>
+            </a>*@
+                    </div>
+                </div>
+                <div class="card-body px-2 py-0 box-content-vb">
+                    <ul id="listVBTheoNoiBanHanh">
+                        @if (Model.SelectedNew.Count > 1)
+                        {
+                            for (int i = 1; i < Model.SelectedNew.Count; i++)
+                            {
+                                var subNews = Model.SelectedNew[i];
+                                <li>
+                                    <i class="fas fa-file-alt text-primary" aria-hidden="true"></i>
+                                    <span class="" style="">
+                                        <a href=" @subNews.DetailLink">
+                                            @subNews.Headline
+                                        </a>
+                                    </span>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+    }
+}

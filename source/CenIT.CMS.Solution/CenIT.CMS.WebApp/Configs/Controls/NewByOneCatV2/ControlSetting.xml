@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="NewByOneCatV2Control" controller="NewByOneCatV2" name="[TIN BÀI] Hiển thị tin bài một chuyên mục V2 (Infographic / Voices)" desc="[TIN BÀI] 1 bài ảnh lớn + danh sách bài kèm icon huy hiệu" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

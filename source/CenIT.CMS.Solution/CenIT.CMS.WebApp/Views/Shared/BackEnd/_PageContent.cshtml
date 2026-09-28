@@ -1,0 +1,31 @@
+﻿@{
+    Layout = "~/Views/Shared/BackEnd/_Main.cshtml";
+}
+
+@section HeadJs{
+    @RenderSection("HeadJs", false)
+    @Html.RenderScripts(ScriptPosition.HeadEnd)
+}
+
+@section HeadCss{
+    @RenderSection("HeadCss", false)
+}
+
+<!-- page header and toolbox -->
+<div class="page-header pb-2" id="PageTitle">
+    <h1 class="page-title text-primary-d2 text-120">
+        @RenderSection("PageTitle", false)
+    </h1>
+
+    <div class="page-tools d-inline-flex" id="PageAction">
+        @RenderSection("PageAction", false)
+    </div>
+</div>
+
+<div class="mt-3">
+    @RenderBody()
+</div>
+
+@section BottomScript{
+    @RenderSection("BottomScript", false)
+}

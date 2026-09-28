@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="HTMLControl" controller="HTML" name="[HTML] Hiện thị nội dung HTML" desc="[HTML] Hiện thị nội dung HTML" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

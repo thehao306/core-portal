@@ -1,0 +1,50 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.DiSanVanHoaControl.Areas.Controls.Models.DiSanVanHoaConfigModel
+
+@Html.AntiForgeryToken()
+
+<div id="Control">
+    @Html.HiddenFor(model => model.PanelId)
+    @Html.HiddenFor(model => model.ControlId)
+
+    <div class="form-group row">
+        @Html.TitleFor(model => model.TitleVN, new { @class = "col-md-3 col-form-label pr-0 font-bold text-sm-right" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.TitleVN, new { @class = "form-control col-sm-10 col-md-9", placeholder = "Nhập tiêu đề slide tiếng việt" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model =>model.TitleEN, new { @class = "col-md-3 col-form-label pr-0 font-bold text-sm-right" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.TitleEN, new { @class = "form-control col-sm-10 col-md-9", placeholder = "Nhập tiêu đề slide tiếng anh" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.SoLuong, new { @class = "col-md-3 col-form-label pr-0 font-bold text-sm-right" })
+        <div class="col-md-4">
+            @Html.TextBoxFor(model => model.SoLuong, new { @class = "form-control col-md-12", type = "number", placeholder = AppProcessor.Messagor.GetMessage("ThuTuCapDiTich_Label") })
+            @Html.ValidationMessageFor(model => model.SoLuong, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.CapDiTich_ID, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.DropDownListFor(model => model.CapDiTich_ID, Model.ListNewSlideCDT, "", new { @class = "form-control col-sm-10 col-md-9", placeholder = AppProcessor.Messagor.GetMessage("TenCapDiTich_Label") })
+            @Html.ValidationMessageFor(model => model.CapDiTich_ID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.LoaiDiSanVH_ID, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.DropDownListFor(model => model.LoaiDiSanVH_ID, Model.ListNewSlideLHDT, "", new { @class = "form-control col-sm-10 col-md-9", placeholder = AppProcessor.Messagor.GetMessage("TenLoaiHinhDiTich_Label") })
+            @Html.ValidationMessageFor(model => model.LoaiDiSanVH_ID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.DiaBan_ID, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.DropDownListFor(model => model.DiaBan_ID, Model.ListNewSlideDB, "", new { @class = "form-control col-sm-10 col-md-9", placeholder = AppProcessor.Messagor.GetMessage("TenDiaBan_Label") })
+            @Html.ValidationMessageFor(model => model.DiaBan_ID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>

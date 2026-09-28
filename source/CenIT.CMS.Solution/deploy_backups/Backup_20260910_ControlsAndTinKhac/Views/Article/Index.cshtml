@@ -1,0 +1,900 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.ArticleModel
+@using TSFramework.App.Processors
+@using TSFramework.Core.Utils
+@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+    bool isAuthenticated = User?.IsEditor ?? false;
+    int userId = User?.UserId ?? 0;
+    bool quyenBienTap = false;
+    if (Model != null)
+    {
+        if ((AppProcessor.Author.IsAllow(User?.UserName, "BackEnd", "ChinhSuaTinBaiKhac", "Add")) || (userId == Model.CreateID)) //Có quyền chỉnh sửa tin bài khác
+        {
+            quyenBienTap = true;
+        }
+    }
+}
+
+@section HeadCss{
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Views/Article/minify-articleStyle.css")?v=2" />
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/slick-1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/slick-1.8.1/slick/slick-theme.css" />
+}
+
+<style>
+    /* --- Container Chính --- */
+    .gallery-container {
+        position: relative;
+        max-width: 900px;
+        margin: 20px auto 40px auto;
+        background: #fff;
+        /* Loại bỏ bóng và viền nếu muốn style phẳng, hoặc giữ lại để nổi bật */
+        /* box-shadow: 0 10px 30px rgba(0,0,0,0.05); */
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    /* --- Slider Lớn (Main) --- */
+    .slider-main {
+        margin-bottom: 10px;
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: #f8f9fa; /* Màu nền chờ khi ảnh chưa load */
+    }
+
+    .slide-image {
+        position: relative;
+        outline: none; /* Bỏ viền xanh mặc định khi click */
+    }
+
+        .slide-image img {
+            width: 100% !important;
+        }
+
+    .image-wrapper {
+        position: relative;
+        width: 100%;
+        height: 500px; /* Tăng chiều cao để nhìn rõ hơn */
+        overflow: hidden;
+        margin: 0;
+    }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Dùng contain để thấy toàn bộ ảnh, dùng cover nếu muốn full khung */
+            background: #000; /* Nền đen cho các ảnh dọc/vuông không full khung */
+        }
+
+    /* --- Caption (Chú thích ảnh) --- */
+    .slide-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 15px 20px;
+        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        color: #fff;
+        font-family: Arial, sans-serif;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none; /* Để click xuyên qua nếu cần */
+    }
+    /* Hiện caption khi là slide đang active */
+    .slick-active .slide-caption {
+        opacity: 1;
+    }
+
+    .slide-caption h5 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    }
+
+    /* --- Nút Next/Back (Mũi tên hiện đại) --- */
+    .slider-main .slick-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(5px); /* Hiệu ứng kính mờ */
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: #fff;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+        .slider-main .slick-arrow:hover {
+            background: var(--primary-gold);
+            color: #333;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+    .slider-main .slick-prev {
+        left: 15px;
+    }
+
+    .slider-main .slick-next {
+        right: 15px;
+    }
+
+    /* --- Slider Nhỏ (Thumbnails) --- */
+    .slider-nav {
+        padding: 0 5px;
+        margin-top: 10px;
+        visibility: hidden;
+    }
+
+    .slide-image:not(.active) {
+        /* filter: blur(20px); */
+    }
+
+    .slider-nav .slick-track {
+        transform-origin: center;
+    }
+
+    .item-image-slide {
+        margin: 0 6px;
+        cursor: pointer;
+        transition: all 0.3s;
+        border-radius: 6px;
+        overflow: hidden;
+        position: relative;
+    }
+
+        /* Lớp phủ mờ cho ảnh chưa chọn */
+        .item-image-slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            transition: background 0.3s;
+        }
+
+        .item-image-slide img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            display: block;
+            border-radius: 6px;
+        }
+
+    /* Trạng thái ảnh đang chọn (Active) */
+    .slider-nav .slick-current .item-image-slide::after {
+        background: rgba(0,0,0,0); /* Bỏ lớp phủ mờ */
+    }
+
+    .slider-nav .slick-current .item-image-slide img {
+        border: 2px solid #007bff;
+    }
+
+    .slider-nav .slick-current .item-image-slide {
+        transform: scale(1.05); /* Phóng to nhẹ thumbnail đang chọn */
+    }
+</style>
+
+@if (Model == null)
+{
+    @section PageTitle{
+        <li id="brcr_0"><a href="/"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    }
+    <div class="card card-body border-0 no-footer d-block boxTinBai">
+        <p class="text-muted">Rất tiếc, bài viết bạn đang tìm kiếm không tồn tại hoặc đã bị gỡ bỏ.</p>
+        <a href="/" class="btn btn-primary mt-3 px-4">
+            <i class="fa fa-home mr-2"></i> Quay về trang chủ
+        </a>
+    </div>
+    return;
+}
+
+@section PageTitle{
+    <li id="brcr_0"><a href="/"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    @*@if (Model.CatTitle.Equals("disanvanhoa"))
+        {
+            <li id="brcr_1"><a href="@Model.BreadCumUrl"><span>@Lang.T("Disanvanhoa")</span></a></li>
+        }
+        else
+        {
+            foreach (var cat in Model.ListChuyenMucs)
+            {
+                <li id="brcr_1"><a href="@cat.CatNewsLink"><span>@cat.CatName</span></a></li>
+            }
+        }*@
+
+    @foreach (var cat in Model.ListChuyenMucs)
+    {
+        <li id="brcr_1"><a href="@cat.CatNewsLink"><span>@cat.CatName</span></a></li>
+    }
+
+}
+@section PageAction{
+}
+
+<div id="divHidden">
+    <input type="hidden" id="ArticleID" value="@Model.ID" />
+    <input type="hidden" id="ArticleFilePrint" value="@EString.ConvertToUnSign(Model.Headline.Replace(" ", "-"))" />
+    <input type="hidden" id="ArticleDiemDanhGia" value="@Math.Round(Model.DiemTrungBinh, 1)" />
+    <input type="hidden" id="coQuyenChinhSua" value="@quyenBienTap" />
+</div>
+<div class="card card-body border-0 no-footer d-block boxTinBai">
+    <strong class="text-700" id="headLine" style="font-size: 1.6em; line-height: 1.6em;">
+        @Model.Headline
+    </strong>
+    @{
+        var scr = ViewBag.HasRecord;
+        if (scr != "")
+        {
+            <div id="audio-container" class="hidden_func">
+                <audio id="audio-tts" style="width: 100%;" controls>
+                    <source src="@scr" type="audio/mpeg">
+                </audio>
+            </div>
+        }
+        var lnkEdit = $"BackEnd/DetailNews/{Model.CatID}/{Model.ID}";
+        string scheduleDateStr = Model.ScheduleDate.HasValue ? Model.ScheduleDate.Value.ToString("dd/MM/yyyy HH:mm:ss") : "";
+    }
+
+    <div class="for-smartvoice clearfix"></div>
+    <div class="row pt-2 pb-2">
+        <div class="col-lg-7 col-md-12 d-flex flex-column">
+            @if (!string.IsNullOrEmpty(Model.TenCapDiTich))
+            {
+                <span class="text-grey-l1 mr-2 flex-grow-1">
+                    <i class="fas fa-layer-group"></i> @Model.TenCapDiTich
+                </span>
+            }
+            @if (!string.IsNullOrEmpty(Model.TenLoaiDiSanVH))
+            {
+                <span class="text-grey-l1 mr-2 flex-grow-1">
+                    <i class="fas fa-folder"></i> @Model.TenLoaiDiSanVH
+                </span>
+            }
+            @if (!string.IsNullOrEmpty(Model.TenDiaBan))
+            {
+                <span class="text-grey-l1 mr-2 flex-grow-1">
+                    <i class="fas fa-map-marker-alt"></i> @Model.TenDiaBan
+                </span>
+            }
+        </div>
+        <div class="col-lg-5 col-md-12">
+            <span class="text-grey-l1 mr-2 flex-grow-1 float-right">
+                <i class="far fa-clock mr-2px"></i> @scheduleDateStr &nbsp;
+                <i class="far fa-eye mr-2px"></i> @($"{Model.TotalView:#,0}") @Lang.T("Viewed")
+            </span>
+            <span class="float-right">
+                <a href="@lnkEdit" id="btnChinhSua" data-toggle="tooltip" title="Chỉnh sửa tin bài" class="hidden_func text-grey-l1 text-lg d-style mr-3 no-underline font-weight-bolder">
+                    <i class="fa fa-edit"></i>
+                </a>
+                <a onclick="EditFontSize('+')" class="text-grey-l1 text-lg d-style mr-3 no-underline font-weight-bolder" data-toggle="tooltip" title="Tăng cỡ chữ">
+                    <i class="fa fa-plus"></i>
+                </a>
+                <a onclick="EditFontSize('-')" class="text-grey-l1 text-lg d-style mr-3 no-underline font-weight-bolder" data-toggle="tooltip" title="Giảm cỡ chữ">
+                    <i class="fa fa-minus"></i>
+                </a>
+                <a onclick="SaveToPDF()" class="text-grey-l1 d-style mr-3 no-underline" data-toggle="tooltip" title="In ra">
+                    <i class="fas fa-print fa-lg"></i>
+                </a>
+                <a onclick="SaveHtml()" class="text-grey-l1 d-style mr-3 no-underline" data-toggle="tooltip" title="Lưu bài viết này">
+                    <i class="fas fa-save fa-lg"></i>
+                </a>
+            </span>
+        </div>
+    </div>
+    @if (Model.ListRelatedArticles?.Count > 0)
+    {
+        <div class="col-12 card border-0 d-block tinlienquan-article">
+            <div class="card-header bgc-transparent border-0"></div>
+            <div class="card-body p-0 overflow-hidden">
+                <ul class="list-unstyled text-secondary-d3">
+                    @foreach (var relatedArticle in Model.ListRelatedArticles.Take(5))
+                    {
+                        <li>
+                            <i class="fa fa-caret-right text-danger-d1"></i>
+                            <a class="text-danger-d1" href="@relatedArticle.DetailLink" title="@relatedArticle.Headline">@relatedArticle.Headline</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+    @if (Model.ListMucLucs.Count > 0)
+    {
+        <div class="card bgc-secondary-l3 shadow-sm my-3 mucluc-article" id="card-3">
+            <div class="card-header card-header-sm">
+                <h5 class="card-title text-dark-tp3 text-600 text-90 align-self-center my-auto">
+                    Mục lục
+                </h5>
+                <div class="card-toolbar">
+                    <a href="#" data-action="toggle" class="card-toolbar-btn text-grey-d3 collapsed d-style">
+                        <i class="fa fa-minus d-n-collapsed"></i>
+                        <i class="fa fa-plus d-collapsed"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body collapse bgc-white p-1">
+                <ul type="none">
+                    @foreach (var mucLuc in Model.ListMucLucs)
+                    {
+                        var leftPx = mucLuc.LevelMucLuc * 4 + "px";
+                        if (mucLuc.NoiDungLuaChon != null || mucLuc.NoiDungLuaChon != "")
+                        {
+                            <li><a style="padding-left: @leftPx; cursor: pointer;" onclick="scrollToContent('@mucLuc.MaMucLuc', '@Html.Raw(mucLuc.TenMucLuc)')">@Html.Raw(mucLuc.TenMucLuc)</a></li>
+                        }
+                    }
+                </ul>
+            </div><!-- /.card-body -->
+        </div>
+    }
+
+<div id="ContentArticle" class="ContentArticle">
+    <div class="dt-audio">
+        <div class="dta-main">
+            <div id="play">
+                <input onclick='ToggleAudio()' type='button' style="display: block" class="icon40 play" />
+            </div>
+            <div id="stop" style="display: none">
+                <input onclick='ToggleAudio()' type='button' class="icon40 pause" />
+            </div>
+            <div class="dt-graph prel">
+                <div class="aud-text"><span>@Lang.T("NgheThuyetMinh")</span></div>
+                <div class="aud-bg"><div class="seek" style="width: 100%;"></div></div>
+            </div>
+            <div class="aud-bg"><div class="seek" style="width: 100%;"></div></div>
+        </div>
+    </div>
+    @*<div class="dt-audio">
+            <div class="dta-main">
+                <div id="play">
+                    <input onclick='ReadNews()' type='button' style="display: block" class="icon40 play" />
+                </div>
+                <div id="stop" style="display: none">
+                    <input onclick='StopNews()' type='button' class="icon40 pause" />
+                </div>
+                <div class="dt-graph prel">
+                    <div class="aud-text">
+                        <span>Đọc tin</span>
+                    </div>
+                    <div class="aud-bg">
+                        <div class="seek" style="width: 100%;"></div>
+                    </div>
+                </div>
+                <div class="aud-bg">
+                    <div class="seek" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>*@
+    @*@if (!string.IsNullOrWhiteSpace(Model.FileAttach))
+        {
+            // pdf thì hiện viewer, ngược lại thì hiện link tải về
+            if (Model.FileAttach.Contains(".pdf"))
+            {
+                <iframe src="@Model.FileAttach" width="100%" height="600px"></iframe>
+            }
+            else
+            {
+                <div class="file-attach-container">
+                    <h6 class="">
+                        <span class="text-600">
+                            <i class="fas fa-file"></i> Tập tin đính kèm:
+                        </span>
+                        <a class="file-attach-download" href="@Model.FileAttach" target="_blank" title="Tải về">
+                            Tải về
+                        </a>
+                    </h6>
+                </div>
+            }
+        }*@
+    @if (!string.IsNullOrWhiteSpace(Model.FileAttach))
+                {
+                    var fileAttach = Model.FileAttach.Trim();
+
+                    // Chỉ viewer khi FileAttach chỉ chứa đúng 1 file PDF
+                    if(fileAttach.Contains(";"))
+                    { }
+                    else if (!fileAttach.Contains(";") &&
+                        fileAttach.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
+                            {
+                    <iframe src="@fileAttach"
+                                        width="100%"
+                                        height="600px"
+                                        style="border: none;">
+                    </iframe>
+                    }
+                    else
+                    {
+            <div class="file-attach-container">
+                <h6>
+                    <span class="text-600">
+                        <i class="fas fa-file"></i> Tập tin đính kèm:
+                    </span>
+                    <a class="file-attach-download"
+                       href="@fileAttach"
+                       target="_blank"
+                       title="Tải về">
+                        Tải về
+                    </a>
+                </h6>
+            </div>
+        }
+    }
+    @if (Model.AlbumImages != null && Model.AlbumImages.Any())
+    {
+        <div class="gallery-container">
+            <div class="slider-main">
+                @foreach (var item in Model.AlbumImages)
+                {
+                    <div class="slide-image">
+                        <img src="@(item.Url)" alt="@item.Caption" />
+                    </div>
+                }
+            </div>
+            <div class="slider-nav">
+                @foreach (var item in Model.AlbumImages)
+                {
+                    <div class="item-image-slide">
+                        <img src="@(item.Url)" alt="@item.Caption" />
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    <div id="NewsContent">
+        @Html.Raw(Model.Content)
+    </div>
+</div>
+    <hr class="text-secondary-d1" />
+    <h6>
+        <span class="text-600">
+            <i class="fas fa-tags"></i> Tags:
+        </span>
+        @if (Model.ListTags.Count > 0)
+        {
+            foreach (var tag in Model.ListTags)
+            {
+                var urlTag = $"tim-kiem/tags/{tag.Tags_ID}";
+                <a style="font-style:italic;" href="@urlTag" title="@tag.TagsName">@tag.TagsName;</a>
+            }
+        }
+    </h6>
+    <h6 class="">
+        <span class="text-600">
+            <i class="fas fa-marker"></i> Tác giả:
+        </span>
+        @Model.Writer
+    </h6>
+    <!--DANH GIA-->
+    <div class="hidden_func">
+        <h6 id="KetQuaDanhGia" class="d-none">Tổng số điểm của bài viết là: <span id="TongDiem">@Model.TongDiem</span> trong <span id="SoLuotDanhGia">@Model.SoLuotDanhGia</span> đánh giá</h6>
+        <h6 id="ThongBao"></h6>
+        <h6>Xếp hạng: <span id="DiemTrungBinh">@Math.Round(@Model.DiemTrungBinh, 1)</span> - <span id="PhieuBau">@Model.SoLuotDanhGia</span> phiếu bầu</h6>
+        <input name="rating1" class="star-rating" onchange="DanhGia()" />
+    </div>
+    <div class="d-flex hidden_func">
+        <div class="zalo-share-button mt-2 mr-1" data-href="@HttpContext.Current.Request.Url" data-oaid="3853758560685742933" data-layout="1" data-color="blue" data-customize=false></div>
+        <div class="fb-like mt-2" data-href="@HttpContext.Current.Request.Url" data-width="" data-layout="standard" data-action="like" data-size="small" data-share="true"></div>
+    </div>
+</div>
+@if (Model.ListTinCuHons?.Count > 0)
+{
+    <div class="related-news-section mb-5">
+        <div class="section-header text-center mb-4">
+            <h3 class="section-title text-uppercase">@Lang.T("TinKhac")</h3>
+            <img alt="breaker" src="data:image/png;base64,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">
+        </div>
+
+        <div class="related-list">
+            @foreach (var relatedArticle in Model.ListTinCuHons)
+            {
+                <div class="related-item d-flex align-items-start mb-4 pb-3 border-bottom-dashed">
+                    <div class="related-thumb mr-3 flex-shrink-0">
+                        <a href="@relatedArticle.DetailLink" title="@relatedArticle.Headline">
+                            <img src="@(string.IsNullOrEmpty(relatedArticle.ImageUrl) ? "/Contents/imgs/default-ttc.gif" : relatedArticle.ImageUrl?.Replace(";", "?"))"
+                                 alt="@relatedArticle.Headline"
+                                 onerror="this.onerror=null;this.src='/Contents/imgs/default-ttc.gif';"
+                                 class="img-fluid rounded-circle-custom">
+                        </a>
+                    </div>
+
+                    <div class="related-content">
+                        <h5 class="mb-2">
+                            <a href="@relatedArticle.DetailLink" class="related-title font-weight-bold text-dark text-decoration-none" title="@relatedArticle.Headline">
+                                @relatedArticle.Headline
+                            </a>
+                        </h5>
+
+                        <div class="related-summary text-secondary text-justify">
+                            @(relatedArticle.Description ?? "")
+                        </div>
+
+                        @if (relatedArticle.Feature == 1)
+                        {
+                            <span class="badge badge-danger ml-1" style="line-height: 1; font-size: 0.7rem;">New</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@section BottomScript{
+    @*
+        <!-- ẩn các chức năng fb,zalo,rating: kết hợp với class hidden_func -->
+        <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v15.0&appId=670478831394397&autoLogAppEvents=1" nonce="1K7hbxJu"></script>
+        <script src="https://sp.zalo.me/plugins/sdk.js"></script>
+        <script src="@Url.Content("~/Views/Article/minify-rating-article.js")"></script>
+        <script src="@Url.Content("~/Views/Article/minify-articles.js")"></script>
+    *@
+    <script src="~/Contents/Base/plugins/slick-1.8.1/slick/slick.min.js"></script>
+    <script src="https://code.responsivevoice.org/responsivevoice.js?key=R7BuD1E9"></script>
+    <script type="text/javascript">
+
+        function ReadNews() {
+            // responsiveVoice.setDefaultVoice("Vietnamese Female");
+            // responsiveVoice.speak("website trung tâm công báo khánh hòa");
+            //var original = document.getElementById("dnn_ctr6496_news_view_lblContent");
+            var original = document.getElementById("NewsContent");
+            var stripped = original.innerHTML.replace(/(<([^>]+)>)/gi, "");
+            stripped = stripped.replace(/&nbsp;/g, ' ');
+            //console.log(stripped);
+            var play = document.getElementById("play");
+            var stop = document.getElementById("stop");
+            play.style.display = "block";
+            console.log(play.style.display);
+            if (play.style.display === "block") {
+                play.style.display = "none";
+                stop.style.display = "block";
+                responsiveVoice.setDefaultVoice("Vietnamese Female");
+                responsiveVoice.speak(stripped);
+            } else {
+
+                play.style.display = "block";
+                stop.style.display = "none";
+                responsiveVoice.cancel();
+            }
+        }
+
+        function StopNews() {
+            var play = document.getElementById("play");
+            var stop = document.getElementById("stop");
+            if (play.style.display === "block") {
+                play.style.display = "none";
+                stop.style.display = "block";
+                responsiveVoice.setDefaultVoice("Vietnamese Female");
+                responsiveVoice.speak(stripped);
+            } else {
+                play.style.display = "block";
+                stop.style.display = "none";
+                responsiveVoice.cancel();
+            }
+
+        }
+
+    var audioFileName = '@(Model.FileAudioTMDSVH ?? "")';
+
+    var audioUrl = "";
+    if(audioFileName.length > 0){
+        audioUrl = "/Contents/records/dsvh/" + audioFileName;
+    }
+    var myAudioPlayer = null;
+    if (audioUrl) {
+        myAudioPlayer = new Audio(audioUrl);
+        myAudioPlayer.onended = function() {
+            SetButtonState(false);
+        };
+    }
+
+    function ToggleAudio() {
+        var isPlaying = document.getElementById("stop").style.display === "block";
+
+        if (isPlaying) {
+            StopEverything();
+        } else {
+            PlayEverything();
+        }
+    }
+
+    function PlayEverything() {
+        SetButtonState(true);
+        if (audioUrl && myAudioPlayer) {
+            myAudioPlayer.play();
+        } else {
+            var original = document.getElementById("NewsContent");
+            if(original) {
+                var stripped = original.innerHTML.replace(/(<([^>]+)>)/gi, "").replace(/&nbsp;/g, ' ');
+
+                responsiveVoice.setDefaultVoice("Vietnamese Female");
+                responsiveVoice.speak(stripped, "Vietnamese Female", {
+                    onend: function() {
+                        SetButtonState(false);
+                    }
+                });
+            }
+        }
+    }
+
+    function StopEverything() {
+        SetButtonState(false);
+
+        if (audioUrl && myAudioPlayer) {
+            myAudioPlayer.pause();
+        } else {
+            if(responsiveVoice.isPlaying()) {
+                responsiveVoice.cancel();
+            }
+        }
+    }
+
+    function SetButtonState(isPlaying) {
+        var playBtn = document.getElementById("play");
+        var stopBtn = document.getElementById("stop");
+
+        if (isPlaying) {
+            playBtn.style.display = "none";
+            stopBtn.style.display = "block";
+        } else {
+            playBtn.style.display = "block";
+            stopBtn.style.display = "none";
+        }
+    }
+
+        /*
+        jQuery(function ($) {
+            // star rating plugin
+            $.fn.ratingThemes["fontawesome5-theme"] = {
+                filledStar: '<i class="fas fa-star text-orange-m2"></i>',
+                emptyStar: '<i class="far fa-star"></i>',
+                clearButton: '<i class="fas fa-minus-circle text-110"></i>'
+            };
+
+            $(".star-rating").rating({
+                animate: false,
+                hoverOnClear: false,
+                size: "sm",
+                theme: "fontawesome5-theme",
+                containerClass: "is-star",
+
+                clearCaptionClass: "badge badge-sm btn-light-secondary border-1 text-80",
+
+                starCaptionClasses: {
+                    1: "badge badge-sm btn-light-danger border-1 text-80",
+                    2: "badge badge-sm btn-light-warning border-1 text-80",
+                    3: "badge badge-sm btn-light-warning border-1 text-80",
+                    4: "badge badge-sm btn-light-info border-1 text-80",
+                    5: "badge badge-sm badge-success text-80"
+                }
+            });
+        });
+
+        $(document).ready(function () {
+
+            // ẩn nút xóa đánh gía
+            $('.clear-rating').addClass('d-none');
+
+            // xóa kích thước cố định của các bài báo ko sử dụng đc chức năng tăng giảm cỡ chữ
+            $('#ContentArticle [style*="font-size"]').css('font-size', '');
+            $('#ContentArticle [style*="line-height"]').css('line-height', '');
+
+            // fix lỗi tràn ảnh trên iphone đối với báo Khánh Hòa
+            var tblLength = $('#ContentArticle table').length;
+            for (var i = 0; i <= tblLength; i++) {
+                if ($('#ContentArticle table').eq(i).attr('width') == 490 && $('#ContentArticle table').eq(i).attr('class') == 'image center') {
+                    $('#ContentArticle table').eq(i).removeAttr('width');
+                }
+            }
+
+            // kiem tra coi co quyen edit tin bai ko
+            var coQuyenChinhSua = $("#coQuyenChinhSua").val();
+            if (coQuyenChinhSua.length == 0) {
+                // ko co quyen chinh sua
+                var btnChinhSua = document.getElementById("btnChinhSua");
+                btnChinhSua.classList.add("d-none");
+            }
+
+            SetStar($('#divHidden #ArticleDiemDanhGia').val(), 3000);
+
+            setTimeout(() => {
+                var diemTrungBinh = $('#DiemTrungBinh')[0].innerText;
+                $('.rating-stars').attr("onmouseout", "SetStar(" + diemTrungBinh + ", 100)");
+            }, 3100);
+        });
+        */
+
+        // thao tác nút tăng giảm cỡ chữ
+        function EditFontSize(sign) {
+            var el = document.getElementById('ContentArticle');
+            var style = window.getComputedStyle(el, null).getPropertyValue('font-size');
+            var style2 = window.getComputedStyle(el, null).getPropertyValue('line-height');
+            var fontSize = parseFloat(style);
+            var lineHeight = parseFloat(style2);
+            // now you have a proper float for the font size (yes, it can be a float, not just an integer)
+            if (sign == '+') {
+                if (el.style.fontSize <= '30px') {
+                    el.style.fontSize = (fontSize + 5) + 'px';
+                    el.style.lineHeight = (lineHeight + 5) + 'px';
+                }
+            } else {
+                if (el.style.fontSize >= '15px') {
+                    el.style.fontSize = (fontSize - 5) + 'px';
+                    el.style.lineHeight = (lineHeight - 5) + 'px';
+                }
+            }
+        }
+        // kiem tra web dng truy cap o man hinh mobile hay desktop
+        function isMobile() {
+            var match = window.matchMedia || window.msMatchMedia;
+            if (match) {
+                var mq = match("(pointer:coarse)");
+                return mq.matches;
+            }
+            return false;
+        }
+        // thao tác khi nhấn vào mục lục
+        function scrollToContent(maML, tenML) {
+            var paddingTop = 68;
+            if (isMobile()) {
+                paddingTop = 45;
+            }
+            const element = $(maML + ':contains("' + tenML.trim() + '")')[0];
+            const y = element.getBoundingClientRect().top + window.pageYOffset - paddingTop;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+        // in bai viet dang html
+        function SaveHtml() {
+            $.ajax({
+                url: "/Article/PrintHtml",
+                type: 'POST',
+                data: {
+                    ID: $('#divHidden #ArticleID').val(),
+                },
+                success: function (response) {
+                    var FileName = $('#divHidden #ArticleFilePrint').val() + '.html';
+                    var pom = document.createElement('a');
+                    pom.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(response.htmlNews));
+                    pom.setAttribute('download', FileName);
+                    if (document.createEvent) {
+                        var event = document.createEvent('MouseEvents');
+                        event.initEvent('click', true, true);
+                        pom.dispatchEvent(event);
+                    }
+                    else {
+                        pom.click();
+                    }
+                },
+                error: function (request, error) {
+                }
+            });
+        }
+        // in bai viet dang pdf
+        function SaveToPDF() {
+            $.ajax({
+                url: "/Article/PrintHtml",
+                type: 'POST',
+                data: {
+                    ID: $('#divHidden #ArticleID').val(),
+                },
+                success: function (response) {
+                    var printWindow = window.open('', 'PRINT', 'height=650,width=900,top=100,left=150')
+                    printWindow.document.write(response.htmlNews);
+                    printWindow.document.close();
+                },
+                error: function (request, error) {
+                }
+            });
+        }
+
+        // dieu chinh duong dan anh khi luu
+        function editScrImage() {
+            var countImg = $('.ContentArticle').find('img').length;
+            for (var i = 0; i < countImg; i++) {
+                if ($('.ContentArticle img').eq(i).prop('src') != $('.ContentArticle img').eq(i).attr('src')) {
+                    var scr = $('.ContentArticle img').eq(i).prop('src');
+                    $('.ContentArticle img').eq(i).removeAttr('src');
+                    $('.ContentArticle img').eq(i).attr('src', scr);
+                }
+            }
+        }
+        $('.slider-main').slick({
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            arrows: true,
+            fade: true,
+            asNavFor: '.slider-nav',
+            autoplay: false,
+            prevArrow: '<button type="button" class="slick-prev"><i class="fa fa-chevron-left"></i></button>',
+            nextArrow: '<button type="button" class="slick-next"><i class="fa fa-chevron-right"></i></button>'
+        });
+
+        $('.slider-nav').slick({
+            slidesToShow: 5, // Số lượng ảnh nhỏ
+            slidesToScroll: 1,
+            asNavFor: '.slider-main',
+            dots: false,
+            centerMode: false,
+            focusOnSelect: true,
+            arrows: false // Ẩn mũi tên ở slider nhỏ
+        });
+        /*
+        function SetStar(SaoTrungBinh, ThoiGian) {
+            var FloatSaoTrungBinh = 0;
+            if (typeof (SaoTrungBinh) == 'number') {
+                FloatSaoTrungBinh = SaoTrungBinh;
+            } else {
+                FloatSaoTrungBinh = Number(SaoTrungBinh);
+            }
+            var PhanTramSaoTrungBinh = 100 * FloatSaoTrungBinh / 5;
+            setTimeout(() => {
+                $(".filled-stars").removeAttr('style');
+                $(".filled-stars").attr('style', 'width: ' + PhanTramSaoTrungBinh + '%;');
+            }, ThoiGian);
+        }
+
+        // ham get gt
+        function getCookie(cname) {
+            var name = cname + "=";
+            var ca = document.cookie.split(';');
+            for (var i = 0; i < ca.length; i++) {
+                var c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return "";
+        }
+
+        // ham set gia trị cookie
+        function setCookie(cname, cvalue) {
+            document.cookie = cname + "=" + cvalue + "; ";
+        }
+
+        function DanhGia() {
+            var checkDanhGia = getCookie($('#divHidden #ArticleID').val());
+            if (checkDanhGia == "") {
+                $.ajax({
+                    url: "/Article/DanhGia",
+                    type: 'POST',
+                    data: {
+                        ID: $('#divHidden #ArticleID').val(),
+                        DiemDanhGia: $('input[name=rating1]').val()
+                    },
+                    success: function (response) {
+                        if (response.status == true) {
+                            setCookie($('#divHidden #ArticleID').val(), $('input[name=rating1]').val());
+                            document.getElementById("PhieuBau").innerHTML = parseFloat($('#PhieuBau')[0].innerText) + 1;
+                            document.getElementById("DiemTrungBinh").innerHTML = response.DiemTrungBinh.toFixed(1);// Number(response.data.DiemTrungBinh).toFixed(1);
+
+                            // thay đổi giá trị hàm SetStar
+                            $('.rating-stars').removeAttr("onmouseout");
+                            $('.rating-stars').attr("onmouseout", "SetStar(" + response.DiemTrungBinh + ", 100)");
+                            // đặt lại sao
+                            SetStar(response.DiemTrungBinh, 100);
+                        }
+                    }
+                });
+            }
+            else {
+                document.getElementById("ThongBao").innerHTML = 'Bạn đã đánh giá bài viết này rồi';
+                var DiemTrungBinh = Number($('#DiemTrungBinh')[0].innerText);
+                SetStar(DiemTrungBinh, 100);
+            }
+        }
+        */
+    </script>
+}

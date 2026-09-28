@@ -1,0 +1,34 @@
+# Begin robots.txt file
+
+User-agent: *
+Disallow: /App_Data/
+Disallow: /App_Start/
+Disallow: /Areas/
+Disallow: /bin/
+Disallow: /Configs/
+Disallow: /Contents/BannerCss/
+Disallow: /Contents/Base/
+Disallow: /Contents/breakcum/
+Disallow: /Contents/Controls/
+Disallow: /Contents/docs/
+Disallow: /Contents/Export/
+Disallow: /Contents/imports/
+Disallow: /Contents/Modules/
+Disallow: /Contents/records/
+Disallow: /Contents/Sitemap/
+Disallow: /Helper/
+Disallow: /Jobs/
+Disallow: /Libraries/
+Disallow: /Logs/
+Disallow: /Views/
+Disallow: /BackEnd/
+Disallow: /Control/
+
+Allow: /Contents/imgs/
+Allow: /Contents/Lich/
+Allow: /Contents/Rss/
+
+Sitemap: http://taynhatrang.cenit.vn/sitemap.xml
+Sitemap: http://taynhatrang.khanhhoa.gov.vn/sitemap.xml
+
+# End of robots.txt file

@@ -1,0 +1,46 @@
+﻿@using TSFramework.Core.Utils;
+@model CenIT.CMS.Controls.NewByCatSlideControl.Areas.Controls.Models.NewByCatSlideConfigModel
+
+@{
+    var controlId = $"NewByCatSlideControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+    // [Đa ngôn ngữ] Tiêu đề theo ngôn ngữ; nếu chưa cấu hình thì lùi về tên chuyên mục.
+    var slideTitle = culture.Equals("vi-vn")
+        ? (!string.IsNullOrEmpty(Model.TitleVN) ? Model.TitleVN : Model.CatTitle)
+        : (!string.IsNullOrEmpty(Model.TitleEN) ? Model.TitleEN : Model.CatTitle);
+}
+<link href="~/Contents/Controls/NewByCatSlide/minify-TinBai_Slide.css" rel="stylesheet" />
+<link href="~/Contents/Base/plugins/slick-1.8.1/slick/slick.css" rel="stylesheet" />
+
+<div class="card border-0 no-footer box-shadow radius-0">
+    @{
+        var urlCat = $"/{culture}/chuyen-muc/" + Model.CatID;
+    }
+    @* [Format] Tiêu đề badge + đường line dưới (dùng class chung news-header-tab / news-title-badge) *@
+    <div class="news-header-tab d-flex justify-content-between align-items-center box-icon-titles-vb p-0">
+        <a href="@urlCat" class="news-title-badge no-underline">@slideTitle</a>
+        <a href="@urlCat" class="card-toolbar-btn text-dark-m2 text-75 no-underline text-nowrap mr-3">
+            @Lang.T("SeeMore") <i class="fas fa-sign-out-alt"></i>
+        </a>
+    </div>
+    <div class="card-body chuyenmuc1big p-0">
+        <div class="tinbai p-1">
+            <div class="tinbai_slide py-1 " id="SlideNews">
+                @foreach (CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel m in Model.SelectedNew)
+                {
+                    var headlineName = EString.ConvertToUnSign(m.Headline.Replace(" ", "-"));
+                    var linkBaiViet = "tin-bai/" + Model.CatID + "/" + headlineName + "-" + m.ID;
+                    <div class="item p-1">
+                        <a href="@linkBaiViet" title="@m.Headline">
+                            <img src="@m.ImageUrl" alt="@m.Headline">
+                            <p class="px-1 p-trichDan16 truncate-three-line">@m.Headline</p>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Contents/Base/plugins/slick-1.8.1/slick/slick.min.js"></script>
+<script src="~/Contents/Controls/NewByCatSlide/minify-TinBai_Slide.js"></script>

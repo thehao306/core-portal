@@ -1,0 +1,1 @@
+﻿$("[data-src='/Controls/HTML?controlId=6bf7d347-a8aa-48a9-953a-c0f9e8533f5c']").attr("style", "z-index:1000;"), $(document).ready(function () { $(".select2-container").removeAttr("style"), $(".select2-container").attr("style", "width: 100%;") });

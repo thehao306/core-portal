@@ -1,0 +1,32 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.SearchDangKyThamQuanModel
+<div class="card dcard mb-2">
+    <div class="card-header">
+        <h5 class="card-title text-120 text-primary-d2">Tìm kiếm</h5>
+        <div class="card-toolbar no-border">
+            <a href="#" data-action="toggle" class="card-toolbar-btn btn btn-sm radius-1 btn-outline-default mx-2px">
+                <i class="fa fa-angle-double-up w-2 mx-1px"></i>
+            </a>
+        </div>
+    </div>
+    <div class="card-body p-0 collapse show">
+        <div class="col-md-12 form-horizontal mt-3" id="SearchDangKyThamQuan">
+            <div class="form-group row">
+                <label class="col-sm-2 text-right col-form-label font-bold pr-0">Từ khoá</label>
+                <div class="col-md-6">
+                    @Html.TextBoxFor(model => model.TuKhoa, new { @class = "form-control col-md-12", placeholder = "Nhập từ khóa" })
+                </div>
+                <label class="col-md-2 text-sm-right col-form-label">Trạng thái</label>
+                <div class="col-md-2">
+                    @Html.DropDownListFor(model => model.Status, new SelectList(Model.lstStatus, "Value", "Text"), "", new { @class = "form-control chosen-select mytheme-short-text" })
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="col-md-12 text-center">
+                <button type="button" class="btn btn-primary" onclick="_tableDangKyThamQuan.ajax.reload(null, false);"><i class="fa fa-search-plus"></i>&nbsp;Tìm kiếm</button>
+            </div>
+        </div>
+    </div>
+</div>
+

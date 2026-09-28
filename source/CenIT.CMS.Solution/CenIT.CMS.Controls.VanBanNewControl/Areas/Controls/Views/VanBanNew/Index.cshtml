@@ -1,0 +1,74 @@
+@model CenIT.CMS.Controls.VanBanNewControl.Areas.Controls.Models.VanBanNewConfigModel
+@{
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? CenIT.CMS.Core.Helper.CultureHelper.GetCurrentCulture();
+    var isEnglish = culture.StartsWith("en", StringComparison.OrdinalIgnoreCase);
+
+    var displayTitle = isEnglish
+        ? (!string.IsNullOrWhiteSpace(Model.TitleEN) ? Model.TitleEN : (!string.IsNullOrWhiteSpace(Model.TitleVN) ? Model.TitleVN : "LATEST DOCUMENTS"))
+        : (!string.IsNullOrWhiteSpace(Model.TitleVN) ? Model.TitleVN : (!string.IsNullOrWhiteSpace(Model.TitleEN) ? Model.TitleEN : "VĂN BẢN MỚI NHẤT"));
+
+    var seeMoreUrl = $"/{culture}/van-ban";
+    var controlId = $"VanBanNewControl-{Model.ControlId ?? Guid.NewGuid()}";
+}
+
+<link href="~/Contents/Controls/VanBanNew/style.css?v=@DateTime.Now.Ticks" rel="stylesheet" />
+
+<div class="vanban-new-container" id="@controlId">
+    <!-- Header tiêu đề đồng bộ theo NewByOneCatControl (không có nút xem thêm) -->
+    <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+        <a href="@seeMoreUrl" class="ml-4 card-title text-95 no-underline" style="line-height: inherit">@displayTitle</a>
+    </div>
+
+    <!-- Danh sách văn bản mới nhất -->
+    <div class="vanban-new-body">
+        @if (Model.SelectedVanBan != null && Model.SelectedVanBan.Count > 0)
+        {
+            <div class="vanban-new-list">
+                @foreach (var m in Model.SelectedVanBan)
+                {
+                    var detailUrl = $"/{culture}/VanBan/Detail/{m.VBID}";
+                    var ngayHienThi = m.NgayPhatHanh != DateTime.MinValue 
+                        ? m.NgayPhatHanh.ToString("dd/MM/yyyy") 
+                        : (m.NgayCapNhat.HasValue && m.NgayCapNhat.Value != DateTime.MinValue ? m.NgayCapNhat.Value.ToString("dd/MM/yyyy") : m.NgayTao.ToString("dd/MM/yyyy"));
+
+                    <div class="vanban-new-item">
+                        <div class="vanban-item-icon">
+                            <i class="far fa-file-pdf"></i>
+                        </div>
+                        <div class="vanban-item-content">
+                            <div class="vanban-item-meta">
+                                <span class="vanban-item-code">
+                                    <a href="@detailUrl" title="@m.SoKyHieu">@m.SoKyHieu</a>
+                                </span>
+                                @if (!string.IsNullOrWhiteSpace(ngayHienThi))
+                                {
+                                    <span class="vanban-item-date">
+                                        <i class="far fa-calendar-alt"></i> @ngayHienThi
+                                    </span>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(m.TenLoaiVanBan))
+                                {
+                                    <span class="vanban-item-type">
+                                        @m.TenLoaiVanBan
+                                    </span>
+                                }
+                            </div>
+                            <div class="vanban-item-title">
+                                <a href="@detailUrl" title="@m.TieuDe">
+                                    @m.TieuDe
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center text-muted py-3">
+                <i class="fas fa-inbox fa-2x mb-2"></i>
+                <p>@(isEnglish ? "No documents available" : "Chưa có văn bản nào")</p>
+            </div>
+        }
+    </div>
+</div>

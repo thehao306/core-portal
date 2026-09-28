@@ -1,0 +1,114 @@
+﻿@using EnumHelper = TSFramework.Core.Helpers.EnumHelper
+@model CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.QTTBNewsImageViewModel
+@{
+    ViewBag.Title = "Chọn hình..";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{@Html.Raw(EnumHelper.GetDescription(EnumTypeModal.Primary))}
+
+@section FormIcon{
+    <i class="fa fa-search"></i>
+}
+
+@section FormBody{
+    <table id="DSImages" class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
+        <thead class="sticky-nav text-secondary-m1 text-uppercase text-85">
+            <tr>
+                <th>#</th>
+                <th>Hình</th>
+                <th>Tên</th>
+                <th>Chọn</th>
+            </tr>
+        </thead>
+    </table>
+
+    <script>
+        var _tableImages;
+
+        $(document).ready(function () {
+            // ẩn nút save
+            $(".modal-footer #btnSave").addClass("d-none");
+            InitTableImages();
+        });
+
+        // load hình đã có trên srv
+        function InitTableImages() {
+            if (_tableImages != null) {
+                _tableImages.destroy();
+            }
+            _tableImages = $("#DSImages").DataTable({
+                "responsive": true,
+                "columnDefs": [
+                    { "width": '1%', "targets": [-1] },
+                    { "width": '10%', "targets": [0] },
+                    //{ "className": 'text-nowrap', "targets": [-1] }
+                ],
+                "language": { "processing": "<div class='overlay'><i class='fas fa-cog fa-spin'></i></div>" },
+                "lengthChange": false,
+                "searching": false,
+                "info": false,
+                "paging": false,
+                "ordering": false,
+                "processing": true,
+                "serverSide": true,
+                "ajax": {
+                    "url": "/BackEnd/TB_NewsImage/GetByContent",
+                    "type": "POST",
+                    "dataType": "JSON",
+                    "data": {
+                        Content: function () { return $('#Content').val() }, // thuộc news-model
+                    }
+                },
+                "columns": [
+                    {
+                        "data": "",
+                        "className": "text-center",
+                        "defaultContent": "1",
+                        "render": function (data, type, row, meta) { return meta.row + 1; }
+                    },
+                    {
+                        "data": "ImageUrl",
+                        "render": function (data, type, row, meta) {
+                            var html = '<img src="' + data + '" alt="" class="w-100" style="max-width: 200px;" />';
+                            return html;
+                        }
+                    },
+                    {
+                        "data": "ImageName",
+                        "defaultContent": ""
+                    },
+                    {
+                        "data": "NewsImageID",
+                        "render": function (data, type, row, meta) {
+                            var html = '<span class="d-none d-lg-inline">';
+                            if (type === "display") {
+                                html += '<a id="NewsImageID_' + meta.row + 1 + '" onclick="ChonHinh(`@Model.ControlID`, `' + row.ImageUrl + '`)" class="btn px-4 btn-lighter-success mr-1 v-hover" data-rel="tooltip" data-toggle="tooltip" title="" data-original-title="Chọn hình"><i class="fa fa-check text-success text-120"></i></a>';
+                            }
+                            html += "</span>";
+                            return html;
+                        }
+                    }
+                ]
+            });
+        }
+
+        // hàm chọn hình cho tin bài
+        function ChonHinh(ctrlID, img_url) {
+            if (img_url != undefined && img_url != '') {
+                var clientId = "#thongtincoban #" + ctrlID;
+                $(clientId).attr('src', img_url); // gán hình
+                if (ctrlID == 'ImageFileBase_Img') {
+                    $("#thongtincoban #ImageUrl").val(img_url);
+                }
+                else // (ctrlID == 'ImageFbFileBase')
+                {
+                    $("#thongtincoban #ImageFbUrl").val(img_url);
+                }
+            }
+            $("#ModalContent #modal_ChoiceImages").modal("hide"); // đóng popup
+            return false;
+        };
+
+    </script>
+}

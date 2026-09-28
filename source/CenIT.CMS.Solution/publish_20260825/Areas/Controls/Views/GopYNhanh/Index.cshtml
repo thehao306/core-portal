@@ -1,0 +1,172 @@
+﻿@model CenIT.CMS.Controls.GopYNhanh.Areas.Controls.Models.GopYNhanhInputModel
+@{
+    var formId = "GopYNhanhForm_" + (Model.ControlId ?? Guid.NewGuid()).ToString("N");
+    var currentCulture = string.IsNullOrWhiteSpace(Model.Culture) ? System.Threading.Thread.CurrentThread.CurrentUICulture.Name : Model.Culture;
+    var refreshCaptchaUrl = Url.Action("RefreshCaptcha", "GopYNhanh", new { area = "Controls", culture = currentCulture });
+}
+
+<style>
+    .gn-input-wrap {
+        position: relative;
+    }
+
+        .gn-input-wrap .gn-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #adb5bd;
+            font-size: 13px;
+            pointer-events: none;
+            transition: color .2s;
+        }
+
+        .gn-input-wrap.textarea-wrap .gn-icon {
+            top: 12px;
+            transform: none;
+        }
+
+        .gn-input-wrap input.form-control,
+        .gn-input-wrap textarea.form-control {
+            padding-left: 34px;
+            border-radius: 7px;
+            border: 1.5px solid #e0e6ef;
+            font-size: 13px;
+            background: #fafcff;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+            .gn-input-wrap input.form-control:focus,
+            .gn-input-wrap textarea.form-control:focus {
+                border-color: #0768D5;
+                box-shadow: 0 0 0 3px rgba(7,104,213,.09);
+                background: #fff;
+            }
+
+            .gn-input-wrap input.form-control:focus ~ .gn-icon,
+            .gn-input-wrap textarea.form-control:focus ~ .gn-icon {
+                color: #0768D5;
+            }
+
+        .gn-input-wrap textarea.form-control {
+            resize: none;
+        }
+
+    .gn-btn-send {
+        background: #4792d3;
+        border: none;
+        border-radius: 7px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 9px 28px;
+        letter-spacing: .2px;
+        transition: opacity .2s, transform .15s;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .gn-btn-send:hover {
+            opacity: .85;
+            transform: translateY(-1px);
+            color: #fff;
+        }
+
+        .gn-btn-send:active {
+            transform: translateY(0);
+        }
+
+        .gn-btn-send:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+    .gn-success {
+        display: none;
+        background: #e8f5e9;
+        border: 1.5px solid #a5d6a7;
+        border-radius: 7px;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        color: #2e7d32;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+        .gn-success i {
+            margin-right: 6px;
+        }
+</style>
+
+<div class="gopy-nhanh-wrapper">
+    <div class="">
+        <div class="news-header-tab">
+            <div class="news-title-badge">@Lang.T("QuickFeedback")</div>
+        </div>
+    </div>
+
+    @using (Html.BeginForm("SendFeedback", "GopYNhanh", new { area = "Controls", culture = currentCulture }, FormMethod.Post, new { id = formId, @class = "gopy-nhanh-form" }))
+    {
+        <div id="feedbackSuccess_@formId" class="gn-success"></div>
+        <div id="gopyNhanhBody_@formId">
+            @Html.Partial("_FeedbackForm", Model)
+        </div>
+    }
+</div>
+<script type="text/javascript">
+    (function () {
+        var formSelector = "#@formId";
+        var bodySelector = "#gopyNhanhBody_@formId";
+        var successSelector = "#feedbackSuccess_@formId";
+        var refreshCaptchaUrl = @Html.Raw(Json.Encode(refreshCaptchaUrl));
+
+        function loadCaptcha() {
+            $.get(refreshCaptchaUrl, function (data) {
+                $(formSelector).find(".render-captcha").html(data);
+            });
+        }
+
+        function initForm() {
+            loadCaptcha();
+
+            $(formSelector).find(".gn-btn-send").off("click").on("click", function () {
+                $(formSelector).trigger("submit");
+            });
+
+            $(formSelector).off("submit").on("submit", function (e) {
+                e.preventDefault();
+                var $btn = $(formSelector).find(".gn-btn-send");
+                $btn.prop("disabled", true);
+                $.ajax({
+                    url: $(this).attr("action"),
+                    type: "POST",
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        $btn.prop("disabled", false);
+                        if (response && response.status !== undefined) {
+                            eval(response.message);
+                            if (response.status) {
+                                var successText = response.thanksText || "Cảm ơn bạn đã gửi góp ý!";
+                                $(successSelector).html('<i class="fa fa-check-circle"></i>' + successText).show();
+                                $(formSelector).find("input[type='text'], input[type='email'], input[type='tel'], textarea").val("");
+                                $(formSelector).find("span.field-validation-error").empty();
+                                loadCaptcha();
+                                setTimeout(function () { $(successSelector).fadeOut(400); }, 5000);
+                            }
+                            return;
+                        }
+                        $(successSelector).hide();
+                        $(bodySelector).html(response);
+                        initForm();
+                    },
+                    error: function () { $btn.prop("disabled", false); }
+                });
+            });
+        }
+
+        initForm();
+    })();
+</script>
+

@@ -1,0 +1,243 @@
+﻿@model CenIT.CMS.Controls.VideoByAlbumControl.Areas.Controls.Models.VideoByAlbumConfigModel
+@using TSFramework.Core.Utils;
+@{
+    var controlId = $"VideoByAlbumControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-VN";
+    var title = culture.StartsWith("en") ? Model.ConTitleEN : Model.ConTitle;
+    var maxH = (Model.MaxHeight > 0) ? Model.MaxHeight : 360;
+    var heightCss = $"{maxH}px";
+    var thumbImgH = maxH / 4;
+    var thumbImgHCss = $"{thumbImgH}px";
+}
+
+<style>
+    /* ── desktop: thumb list scrollable on right panel ── */
+    #@controlId .video-thumb-list {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #b0c4de transparent;
+        padding-right: 4px;
+        /* fill exact height of left video column */
+        flex: 1;
+        min-height: 0;
+    }
+
+    #@controlId .video-thumb-list::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    #@controlId .video-thumb-list::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    #@controlId .video-thumb-list::-webkit-scrollbar-thumb {
+        background-color: #b0c4de;
+        border-radius: 10px;
+    }
+
+    #@controlId .video-thumb-list::-webkit-scrollbar-thumb:hover {
+        background-color: #7a9cc0;
+    }
+
+    /* ── thumb item: vertical on desktop ── */
+    #@controlId .video-thumb-item {
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        padding: 6px;
+        border-radius: 6px;
+        margin-bottom: 8px;
+        transition: box-shadow 0.2s, transform 0.2s, background-color 0.2s;
+    }
+
+    #@controlId .video-thumb-item:hover {
+        background-color: #eef3ff;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        transform: translateY(-2px);
+    }
+
+    #@controlId .video-thumb-item.active {
+        background-color: #d0e4ff;
+        box-shadow: 0 2px 8px rgba(30,90,210,0.15);
+    }
+
+    #@controlId .video-thumb-item .thumb-wrap {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+
+    #@controlId .video-thumb-item .thumb-wrap img:first-child {
+        width: 100%;
+        height: @thumbImgHCss;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.3s;
+    }
+
+    #@controlId .video-thumb-item:hover .thumb-wrap img:first-child {
+        transform: scale(1.05);
+    }
+
+    #@controlId .video-thumb-item .thumb-wrap .mini-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 28px;
+        height: 28px;
+        opacity: 0.85;
+        pointer-events: none;
+        transition: opacity 0.2s, transform 0.2s;
+    }
+
+    #@controlId .video-thumb-item:hover .thumb-wrap .mini-play {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    #@controlId .video-thumb-title {
+        font-size: 12px;
+        line-height: 1.4;
+        margin-top: 5px;
+        color: #333;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        transition: color 0.2s;
+    }
+
+    #@controlId .video-thumb-item:hover .video-thumb-title {
+        color: #1a5cbf;
+    }
+
+    /* ── main preview ── */
+    #@controlId .video-preview-box {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        background: #000;
+    }
+
+    #@controlId .video-preview-box img.thumb {
+        width: 100%;
+        height: @heightCss;
+        object-fit: cover;
+        display: block;
+        transition: opacity 0.2s;
+    }
+
+    #@controlId .video-preview-box:hover img.thumb {
+        opacity: 0.85;
+    }
+
+    #@controlId .video-preview-box .play-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 64px;
+        height: 64px;
+        pointer-events: none;
+    }
+
+    /* ── mobile: list below main video, items horizontal ── */
+    @@media (max-width: 767px) {
+        #@controlId .video-thumb-list {
+            overflow-y: visible;
+            padding-right: 0;
+            flex: none;
+        }
+
+        #@controlId .video-thumb-item {
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        #@controlId .video-thumb-item .thumb-wrap {
+            width: 120px;
+        }
+
+        #@controlId .video-thumb-item .thumb-wrap img:first-child {
+            height: 72px;
+        }
+
+        #@controlId .video-thumb-title {
+            font-size: 13px;
+            margin-top: 0;
+            -webkit-line-clamp: 3;
+        }
+    }
+</style>
+
+<div class="card border-0 no-footer mt-3">
+    @if (Model != null && Model.SelectedVideo != null && Model.SelectedVideo.Count > 0)
+    {
+        if (Model.Album_ID != null)
+        {
+            <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+                <a href="@culture/video/@EString.ConvertToUnSign(title.Replace(" ", "-"))-@Model.Album_ID" class="ml-4 card-title text-95 no-underline" style="line-height: inherit">@title</a>
+                <div class="card-toolbar align-self-center mr-3">
+                    <a href="@culture/video/@EString.ConvertToUnSign(title.Replace(" ", "-"))-@Model.Album_ID" class="card-toolbar-btn text-dark-m2 text-75 no-underline text-nowrap">
+                        @Lang.T("SeeMore") <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        }
+        <div id="@controlId">
+            <div class="row mx-0">
+                <div class="col-md-9 px-0 pr-md-2">
+                    @{
+                        var firstVideo = Model.SelectedVideo[0];
+                        var firstThumb = firstVideo.PathURL + "/" + firstVideo.ThumbVideo;
+                        var firstHeadline = EString.ConvertToUnSign(firstVideo.TitleVideo.Replace(" ", "-"));
+                        var firstLinkPage = $"{culture}/videos/detail/" + firstHeadline + "-" + firstVideo.Video_ID;
+                    }
+                    <div id="container_video">
+                        <a href="@firstLinkPage" class="video-preview-box">
+                            <img class="thumb" src="@firstThumb" alt="@firstVideo.TitleVideo">
+                            <img class="play-icon" src="~/Contents/Base/imgs/play.png" alt="play">
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-3 px-0 pl-md-2 mt-2 mt-md-0 d-flex flex-column">
+                    <div class="video-thumb-list">
+                        @for (int i = 0; i < Model.SelectedVideo.Count; i++)
+                        {
+                            var v = Model.SelectedVideo[i];
+                            var headlineName = EString.ConvertToUnSign(v.TitleVideo.Replace(" ", "-"));
+                            var linkVideoPage = $"{culture}/videos/detail/" + headlineName + "-" + v.Video_ID;
+                            var pathThumb = v.PathURL + "/" + v.ThumbVideo;
+                            var thumbNail = v.PathURL + "/" + v.ThumbVideo;
+                            <div class="video-thumb-item @(i == 0 ? "active" : "")"
+                                 onclick="VideoByAlbumChange_@(controlId.Replace("-","_"))('@v.TitleVideo', '@linkVideoPage', '@thumbNail', this)">
+                                <div class="thumb-wrap">
+                                    <img src="@pathThumb" alt="@v.TitleVideo">
+                                    <img class="mini-play" src="~/Contents/Base/imgs/play.png" alt="">
+                                </div>
+                                <span class="video-thumb-title">@v.TitleVideo</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    function VideoByAlbumChange_@(controlId.Replace("-","_"))(titleVideo, linkPage, thumbUrl, el) {
+        var wrap = document.getElementById('@controlId');
+        var container = wrap.querySelector('#container_video');
+        container.innerHTML = '<a href="' + linkPage + '" class="video-preview-box">'
+            + '<img class="thumb" src="' + thumbUrl + '" alt="' + titleVideo + '" style="width:100%;display:block;">'
+            + '<img class="play-icon" src="/Contents/Base/imgs/play.png" alt="play" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;pointer-events:none;">'
+            + '</a>';
+        wrap.querySelectorAll('.video-thumb-item').forEach(function (item) { item.classList.remove('active'); });
+        if (el) el.classList.add('active');
+    }
+</script>

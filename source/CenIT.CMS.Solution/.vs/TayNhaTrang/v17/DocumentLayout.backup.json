@@ -1,0 +1,503 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F328B55E-BF89-49E1-BFDB-B2C53362F217}|CenIT.CMS.Controls.SearchVanBanControl\\CenIT.CMS.Controls.SearchVanBanControl.csproj|d:\\duanvnpt\\cms_taynhatrang\\trunk\\source\\cenit.cms.solution\\cenit.cms.controls.searchvanbancontrol\\areas\\controls\\views\\searchvanban\\_searchview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F328B55E-BF89-49E1-BFDB-B2C53362F217}|CenIT.CMS.Controls.SearchVanBanControl\\CenIT.CMS.Controls.SearchVanBanControl.csproj|solutionrelative:cenit.cms.controls.searchvanbancontrol\\areas\\controls\\views\\searchvanban\\_searchview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.webapp\\lang\\language.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|solutionrelative:cenit.cms.webapp\\lang\\language.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F328B55E-BF89-49E1-BFDB-B2C53362F217}|CenIT.CMS.Controls.SearchVanBanControl\\CenIT.CMS.Controls.SearchVanBanControl.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.controls.searchvanbancontrol\\areas\\controls\\views\\searchvanban\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F328B55E-BF89-49E1-BFDB-B2C53362F217}|CenIT.CMS.Controls.SearchVanBanControl\\CenIT.CMS.Controls.SearchVanBanControl.csproj|solutionrelative:cenit.cms.controls.searchvanbancontrol\\areas\\controls\\views\\searchvanban\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.webapp\\views\\skins\\_default\\_menu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|solutionrelative:cenit.cms.webapp\\views\\skins\\_default\\_menu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.webapp\\views\\skins\\_default\\_footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|solutionrelative:cenit.cms.webapp\\views\\skins\\_default\\_footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.webapp\\robots.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|solutionrelative:cenit.cms.webapp\\robots.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.webapp\\controllers\\lichcongtaccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|solutionrelative:cenit.cms.webapp\\controllers\\lichcongtaccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.webapp\\views\\skins\\_default\\_default.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|solutionrelative:cenit.cms.webapp\\views\\skins\\_default\\_default.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.webapp\\views\\article\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|solutionrelative:cenit.cms.webapp\\views\\article\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22CC49B2-89E5-4D4E-AEE0-47DCD1485F9E}|CenIT.CMS.Module.BackEnd\\CenIT.CMS.Module.BackEnd.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.module.backend\\areas\\backend\\views\\detailnews\\_tinbai.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{22CC49B2-89E5-4D4E-AEE0-47DCD1485F9E}|CenIT.CMS.Module.BackEnd\\CenIT.CMS.Module.BackEnd.csproj|solutionrelative:cenit.cms.module.backend\\areas\\backend\\views\\detailnews\\_tinbai.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.webapp\\views\\skins\\_default\\_header.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|solutionrelative:cenit.cms.webapp\\views\\skins\\_default\\_header.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24711D32-CC67-4814-8F21-0D0A6A9E0876}|CenIT.CMS.Controls.NewByOneCatListControl\\CenIT.CMS.Controls.NewByOneCatListControl.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.controls.newbyonecatlistcontrol\\areas\\controls\\views\\newbyonecatlist\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24711D32-CC67-4814-8F21-0D0A6A9E0876}|CenIT.CMS.Controls.NewByOneCatListControl\\CenIT.CMS.Controls.NewByOneCatListControl.csproj|solutionrelative:cenit.cms.controls.newbyonecatlistcontrol\\areas\\controls\\views\\newbyonecatlist\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24711D32-CC67-4814-8F21-0D0A6A9E0876}|CenIT.CMS.Controls.NewByOneCatListControl\\CenIT.CMS.Controls.NewByOneCatListControl.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.controls.newbyonecatlistcontrol\\contents\\controls\\newbyonecatlist\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{24711D32-CC67-4814-8F21-0D0A6A9E0876}|CenIT.CMS.Controls.NewByOneCatListControl\\CenIT.CMS.Controls.NewByOneCatListControl.csproj|solutionrelative:cenit.cms.controls.newbyonecatlistcontrol\\contents\\controls\\newbyonecatlist\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24711D32-CC67-4814-8F21-0D0A6A9E0876}|CenIT.CMS.Controls.NewByOneCatListControl\\CenIT.CMS.Controls.NewByOneCatListControl.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.controls.newbyonecatlistcontrol\\areas\\controls\\views\\newbyonecatlist\\_config.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24711D32-CC67-4814-8F21-0D0A6A9E0876}|CenIT.CMS.Controls.NewByOneCatListControl\\CenIT.CMS.Controls.NewByOneCatListControl.csproj|solutionrelative:cenit.cms.controls.newbyonecatlistcontrol\\areas\\controls\\views\\newbyonecatlist\\_config.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CAAF52-4D7D-44AE-9F8F-691CFC6F69F8}|CenIT.CMS.Controls.SurveyControl\\CenIT.CMS.Controls.SurveyControl.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.controls.surveycontrol\\areas\\controls\\views\\surveycontrols\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E0CAAF52-4D7D-44AE-9F8F-691CFC6F69F8}|CenIT.CMS.Controls.SurveyControl\\CenIT.CMS.Controls.SurveyControl.csproj|solutionrelative:cenit.cms.controls.surveycontrol\\areas\\controls\\views\\surveycontrols\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CAAF52-4D7D-44AE-9F8F-691CFC6F69F8}|CenIT.CMS.Controls.SurveyControl\\CenIT.CMS.Controls.SurveyControl.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.controls.surveycontrol\\contents\\controls\\survey\\minify-survey.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{E0CAAF52-4D7D-44AE-9F8F-691CFC6F69F8}|CenIT.CMS.Controls.SurveyControl\\CenIT.CMS.Controls.SurveyControl.csproj|solutionrelative:cenit.cms.controls.surveycontrol\\contents\\controls\\survey\\minify-survey.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.webapp\\views\\skins\\_default\\_theme.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|solutionrelative:cenit.cms.webapp\\views\\skins\\_default\\_theme.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.webapp\\views\\skins\\_default\\_default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|solutionrelative:cenit.cms.webapp\\views\\skins\\_default\\_default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22CC49B2-89E5-4D4E-AEE0-47DCD1485F9E}|CenIT.CMS.Module.BackEnd\\CenIT.CMS.Module.BackEnd.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.module.backend\\areas\\backend\\controllers\\vb_chuyenmuccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22CC49B2-89E5-4D4E-AEE0-47DCD1485F9E}|CenIT.CMS.Module.BackEnd\\CenIT.CMS.Module.BackEnd.csproj|solutionrelative:cenit.cms.module.backend\\areas\\backend\\controllers\\vb_chuyenmuccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22CC49B2-89E5-4D4E-AEE0-47DCD1485F9E}|CenIT.CMS.Module.BackEnd\\CenIT.CMS.Module.BackEnd.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.module.backend\\areas\\backend\\controllers\\vb_linhvuccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22CC49B2-89E5-4D4E-AEE0-47DCD1485F9E}|CenIT.CMS.Module.BackEnd\\CenIT.CMS.Module.BackEnd.csproj|solutionrelative:cenit.cms.module.backend\\areas\\backend\\controllers\\vb_linhvuccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.webapp\\controllers\\vanbancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A6C7DA0D-9C29-4E36-90EB-FA57158C9359}|CenIT.CMS.WebApp\\CenIT.CMS.WebApp.csproj|solutionrelative:cenit.cms.webapp\\controllers\\vanbancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{52149938-036E-435B-90E4-E49AB1363788}|CenIT.CMS.Controls.VanBanNewControl\\CenIT.CMS.Controls.VanBanNewControl.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.controls.vanbannewcontrol\\areas\\controls\\controllers\\vanbannewcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{52149938-036E-435B-90E4-E49AB1363788}|CenIT.CMS.Controls.VanBanNewControl\\CenIT.CMS.Controls.VanBanNewControl.csproj|solutionrelative:cenit.cms.controls.vanbannewcontrol\\areas\\controls\\controllers\\vanbannewcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{52149938-036E-435B-90E4-E49AB1363788}|CenIT.CMS.Controls.VanBanNewControl\\CenIT.CMS.Controls.VanBanNewControl.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.controls.vanbannewcontrol\\areas\\controls\\controlsarearegistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{52149938-036E-435B-90E4-E49AB1363788}|CenIT.CMS.Controls.VanBanNewControl\\CenIT.CMS.Controls.VanBanNewControl.csproj|solutionrelative:cenit.cms.controls.vanbannewcontrol\\areas\\controls\\controlsarearegistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{52149938-036E-435B-90E4-E49AB1363788}|CenIT.CMS.Controls.VanBanNewControl\\CenIT.CMS.Controls.VanBanNewControl.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.controls.vanbannewcontrol\\areas\\controls\\views\\vanbannew\\_configbody.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{52149938-036E-435B-90E4-E49AB1363788}|CenIT.CMS.Controls.VanBanNewControl\\CenIT.CMS.Controls.VanBanNewControl.csproj|solutionrelative:cenit.cms.controls.vanbannewcontrol\\areas\\controls\\views\\vanbannew\\_configbody.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{52149938-036E-435B-90E4-E49AB1363788}|CenIT.CMS.Controls.VanBanNewControl\\CenIT.CMS.Controls.VanBanNewControl.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.controls.vanbannewcontrol\\areas\\controls\\views\\vanbannew\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{52149938-036E-435B-90E4-E49AB1363788}|CenIT.CMS.Controls.VanBanNewControl\\CenIT.CMS.Controls.VanBanNewControl.csproj|solutionrelative:cenit.cms.controls.vanbannewcontrol\\areas\\controls\\views\\vanbannew\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{52149938-036E-435B-90E4-E49AB1363788}|CenIT.CMS.Controls.VanBanNewControl\\CenIT.CMS.Controls.VanBanNewControl.csproj|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\cenit.cms.controls.vanbannewcontrol\\areas\\controls\\views\\vanbannew\\_config.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{52149938-036E-435B-90E4-E49AB1363788}|CenIT.CMS.Controls.VanBanNewControl\\CenIT.CMS.Controls.VanBanNewControl.csproj|solutionrelative:cenit.cms.controls.vanbannewcontrol\\areas\\controls\\views\\vanbannew\\_config.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Logs\\2026-09-06_LogsFile.log||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CenIT.CMS.WebApp\\Logs\\2026-09-06_LogsFile.log||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Logs\\2026-09-08_LogsFile.log||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CenIT.CMS.WebApp\\Logs\\2026-09-08_LogsFile.log||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "language.xml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Lang\\language.xml",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Lang\\language.xml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Lang\\language.xml",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Lang\\language.xml",
+              "ViewState": "AgIAANwAAAAAAAAAAAAwwPoAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-08T10:06:08.329Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_SearchView.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.SearchVanBanControl\\Areas\\Controls\\Views\\SearchVanBan\\_SearchView.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.SearchVanBanControl\\Areas\\Controls\\Views\\SearchVanBan\\_SearchView.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.SearchVanBanControl\\Areas\\Controls\\Views\\SearchVanBan\\_SearchView.cshtml",
+              "RelativeToolTip": "CenIT.CMS.Controls.SearchVanBanControl\\Areas\\Controls\\Views\\SearchVanBan\\_SearchView.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-08T10:05:32.383Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.SearchVanBanControl\\Areas\\Controls\\Views\\SearchVanBan\\Index.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.SearchVanBanControl\\Areas\\Controls\\Views\\SearchVanBan\\Index.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.SearchVanBanControl\\Areas\\Controls\\Views\\SearchVanBan\\Index.cshtml",
+              "RelativeToolTip": "CenIT.CMS.Controls.SearchVanBanControl\\Areas\\Controls\\Views\\SearchVanBan\\Index.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-08T10:05:23.963Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_Menu.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Menu.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Menu.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Menu.cshtml",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Menu.cshtml",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAAFAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-08T09:51:19.12Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_Footer.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Footer.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Footer.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Footer.cshtml",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Footer.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-08T09:50:58.27Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "2026-09-08_LogsFile.log",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Logs\\2026-09-08_LogsFile.log",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Logs\\2026-09-08_LogsFile.log",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Logs\\2026-09-08_LogsFile.log",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Logs\\2026-09-08_LogsFile.log",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAuwJYAAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAF8SURBVDhPjVNLTgJBEG1lwpoFB3GNK9fieA48hD8iwT/ihwgSDAIHgAGXXsEV18CNzL/LquqZdsYM6kteXqcy3fWqpmpNRBgOhyABBEgpAFVKPIMUcYzUyOU\u002BXM/b2qtU3vkSfRjjZTCAMAw1A2LwzdFoBPP5HNqdzuL27n4juibWI\u002BUshBA1DIkhEx9iEorFotgslQqGYbxxAGFEqt1MxmPWJLbLZdZ\u002Bv89q5PMFPiTR6z2zdaxR0fXA0XTBcVywkb4fwHXjRteecIDNQ7UmExVYAdPcxYaqclN46na5WenMKjtlVnTYwcXlVYaDqImW9beD5N/TeGy32QHXm6hZ03ZgiSQHp2fnWQ4oBmJqWSqwAqZpZjt4aLXAD4J0VqyZsmoubfB8H2r1eoaD6NXZ9HcHO\u002BSA3f4AjifXl8rItOETM8ckB9WTWpYD9RdeZ1PWVWAHWXPQaDb59f/w8LiqHeh1pvGkCaP6qB8yXusoxmuNZ7XmII4O9vGuEF86osuDYRkpYQAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-09-08T09:34:23.433Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "robots.txt",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\robots.txt",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\robots.txt",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\robots.txt",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\robots.txt",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-09-08T09:23:14.07Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "LichCongTacController.cs",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Controllers\\LichCongTacController.cs",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Controllers\\LichCongTacController.cs",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Controllers\\LichCongTacController.cs",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Controllers\\LichCongTacController.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAEkAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-08T04:11:08.457Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Article\\Index.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Views\\Article\\Index.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Article\\Index.cshtml",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Views\\Article\\Index.cshtml",
+              "ViewState": "AgIAAIUBAAAAAAAAAAAuwJoBAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-08T03:09:18.916Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_TinBai.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Views\\DetailNews\\_TinBai.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Views\\DetailNews\\_TinBai.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Views\\DetailNews\\_TinBai.cshtml",
+              "RelativeToolTip": "CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Views\\DetailNews\\_TinBai.cshtml",
+              "ViewState": "AgIAAC4BAAAAAAAAAAAewEwBAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-08T03:08:32.926Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_Default.css",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Default.css",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Default.css",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Default.css",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Default.css",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAwwIsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-09-08T02:31:47.808Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "style.css",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.NewByOneCatListControl\\Contents\\Controls\\NewByOneCatList\\style.css",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.NewByOneCatListControl\\Contents\\Controls\\NewByOneCatList\\style.css",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.NewByOneCatListControl\\Contents\\Controls\\NewByOneCatList\\style.css",
+              "RelativeToolTip": "CenIT.CMS.Controls.NewByOneCatListControl\\Contents\\Controls\\NewByOneCatList\\style.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-09-07T07:13:13.912Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "_Config.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.NewByOneCatListControl\\Areas\\Controls\\Views\\NewByOneCatList\\_Config.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.NewByOneCatListControl\\Areas\\Controls\\Views\\NewByOneCatList\\_Config.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.NewByOneCatListControl\\Areas\\Controls\\Views\\NewByOneCatList\\_Config.cshtml",
+              "RelativeToolTip": "CenIT.CMS.Controls.NewByOneCatListControl\\Areas\\Controls\\Views\\NewByOneCatList\\_Config.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-07T07:13:03.757Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.SurveyControl\\Areas\\Controls\\Views\\SurveyControls\\Index.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.SurveyControl\\Areas\\Controls\\Views\\SurveyControls\\Index.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.SurveyControl\\Areas\\Controls\\Views\\SurveyControls\\Index.cshtml",
+              "RelativeToolTip": "CenIT.CMS.Controls.SurveyControl\\Areas\\Controls\\Views\\SurveyControls\\Index.cshtml",
+              "ViewState": "AgIAABkAAAAAAAAAAAAAADUAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-07T04:18:45.384Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "minify-survey.js",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.SurveyControl\\Contents\\Controls\\Survey\\minify-survey.js",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.SurveyControl\\Contents\\Controls\\Survey\\minify-survey.js",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.SurveyControl\\Contents\\Controls\\Survey\\minify-survey.js",
+              "RelativeToolTip": "CenIT.CMS.Controls.SurveyControl\\Contents\\Controls\\Survey\\minify-survey.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-09-07T04:18:28.396Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "_Default.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Default.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Default.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Default.cshtml",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Default.cshtml",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAhwBMAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-07T03:54:55.238Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "_Theme.css",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Theme.css",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Theme.css",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Theme.css",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Theme.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-09-07T03:41:36.466Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "_Header.css",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Header.css",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Header.css",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Header.css",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Views\\Skins\\_Default\\_Header.css",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAACEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-09-07T03:40:57.681Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "VB_ChuyenMucController.cs",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Controllers\\VB_ChuyenMucController.cs",
+              "RelativeDocumentMoniker": "CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Controllers\\VB_ChuyenMucController.cs",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Controllers\\VB_ChuyenMucController.cs",
+              "RelativeToolTip": "CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Controllers\\VB_ChuyenMucController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-07T01:14:22.943Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "VB_LinhVucController.cs",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Controllers\\VB_LinhVucController.cs",
+              "RelativeDocumentMoniker": "CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Controllers\\VB_LinhVucController.cs",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Controllers\\VB_LinhVucController.cs",
+              "RelativeToolTip": "CenIT.CMS.Module.BackEnd\\Areas\\BackEnd\\Controllers\\VB_LinhVucController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-07T01:14:21.916Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.NewByOneCatListControl\\Areas\\Controls\\Views\\NewByOneCatList\\Index.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.NewByOneCatListControl\\Areas\\Controls\\Views\\NewByOneCatList\\Index.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.NewByOneCatListControl\\Areas\\Controls\\Views\\NewByOneCatList\\Index.cshtml",
+              "RelativeToolTip": "CenIT.CMS.Controls.NewByOneCatListControl\\Areas\\Controls\\Views\\NewByOneCatList\\Index.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACEAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-06T09:41:12.083Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "VanBanController.cs",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Controllers\\VanBanController.cs",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Controllers\\VanBanController.cs",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Controllers\\VanBanController.cs",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Controllers\\VanBanController.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAAALQAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-06T10:13:30.105Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "2026-09-06_LogsFile.log",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Logs\\2026-09-06_LogsFile.log",
+              "RelativeDocumentMoniker": "CenIT.CMS.WebApp\\Logs\\2026-09-06_LogsFile.log",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.WebApp\\Logs\\2026-09-06_LogsFile.log",
+              "RelativeToolTip": "CenIT.CMS.WebApp\\Logs\\2026-09-06_LogsFile.log",
+              "ViewState": "AgIAAHIBAAAAAAAAAAAAAJ4BAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAF8SURBVDhPjVNLTgJBEG1lwpoFB3GNK9fieA48hD8iwT/ihwgSDAIHgAGXXsEV18CNzL/LquqZdsYM6kteXqcy3fWqpmpNRBgOhyABBEgpAFVKPIMUcYzUyOU\u002BXM/b2qtU3vkSfRjjZTCAMAw1A2LwzdFoBPP5HNqdzuL27n4juibWI\u002BUshBA1DIkhEx9iEorFotgslQqGYbxxAGFEqt1MxmPWJLbLZdZ\u002Bv89q5PMFPiTR6z2zdaxR0fXA0XTBcVywkb4fwHXjRteecIDNQ7UmExVYAdPcxYaqclN46na5WenMKjtlVnTYwcXlVYaDqImW9beD5N/TeGy32QHXm6hZ03ZgiSQHp2fnWQ4oBmJqWSqwAqZpZjt4aLXAD4J0VqyZsmoubfB8H2r1eoaD6NXZ9HcHO\u002BSA3f4AjifXl8rItOETM8ckB9WTWpYD9RdeZ1PWVWAHWXPQaDb59f/w8LiqHeh1pvGkCaP6qB8yXusoxmuNZ7XmII4O9vGuEF86osuDYRkpYQAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-09-06T10:13:11.323Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "ControlsAreaRegistration.cs",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\ControlsAreaRegistration.cs",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\ControlsAreaRegistration.cs",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\ControlsAreaRegistration.cs",
+              "RelativeToolTip": "CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\ControlsAreaRegistration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-06T10:06:36.602Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "VanBanNewController.cs",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Controllers\\VanBanNewController.cs",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Controllers\\VanBanNewController.cs",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Controllers\\VanBanNewController.cs",
+              "RelativeToolTip": "CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Controllers\\VanBanNewController.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADAAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-06T09:54:45.212Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "_Config.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\_Config.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\_Config.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\_Config.cshtml",
+              "RelativeToolTip": "CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\_Config.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-06T09:46:48.794Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\Index.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\Index.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\Index.cshtml",
+              "RelativeToolTip": "CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\Index.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-06T09:41:45.105Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "_ConfigBody.cshtml",
+              "DocumentMoniker": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\_ConfigBody.cshtml",
+              "RelativeDocumentMoniker": "CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\_ConfigBody.cshtml",
+              "ToolTip": "D:\\DuAnVNPT\\CMS_TayNhaTrang\\trunk\\source\\CenIT.CMS.Solution\\CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\_ConfigBody.cshtml",
+              "RelativeToolTip": "CenIT.CMS.Controls.VanBanNewControl\\Areas\\Controls\\Views\\VanBanNew\\_ConfigBody.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAADsAAABoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-06T09:41:32.011Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

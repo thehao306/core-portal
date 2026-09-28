@@ -1,0 +1,31 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Add"), AppProcessor.Messagor.GetMessage("NgayKhoaDangKy_Title"));
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="fa fa-plus"></i>
+}
+
+@section FormBody{
+
+    @using (Ajax.BeginForm("Add", "LCT_NgayKhoaDangKy", new { area = "BackEnd" }, new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "NgayKhoaDangKy_OnProcessSuccess(data, 'AddNgayKhoaDangKy')"
+    }, new { @class = "form-horizontal", id = "AddNgayKhoaDangKy" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_NgayKhoaDangKy")
+        </div>
+    }
+}
+
+@section ContinueForm{
+
+}

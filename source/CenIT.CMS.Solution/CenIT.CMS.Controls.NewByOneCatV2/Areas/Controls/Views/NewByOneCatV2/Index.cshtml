@@ -1,0 +1,121 @@
+﻿@using TSFramework.Core.Utils;
+@using System.IO;
+@model CenIT.CMS.Controls.NewByOneCatV2.Areas.Controls.Models.NewByOneCatV2ConfigModel
+
+@functions {
+    public static string GetHighResImage(string imageUrl)
+    {
+        if (string.IsNullOrWhiteSpace(imageUrl)) return imageUrl ?? "";
+        try
+        {
+            var fileName = Path.GetFileName(imageUrl);
+            if (string.IsNullOrEmpty(fileName)) return imageUrl;
+
+            var server = HttpContext.Current != null ? HttpContext.Current.Server : null;
+            if (server == null) return imageUrl;
+
+            // 1. Nếu có tiền tố 200_, tìm ảnh gốc (bỏ 200_) hoặc ảnh 400_
+            if (fileName.StartsWith("200_"))
+            {
+                var origName = fileName.Substring(4);
+                var pathOrig = imageUrl.Replace(fileName, origName);
+                if (System.IO.File.Exists(server.MapPath(pathOrig))) return pathOrig;
+
+                var path400 = imageUrl.Replace(fileName, "400_" + origName);
+                if (System.IO.File.Exists(server.MapPath(path400))) return path400;
+            }
+
+            // 2. Nếu có hậu tố _200 (ví dụ ..._200.jpg), lấy ảnh gốc bỏ _200
+            var reg = new System.Text.RegularExpressions.Regex(@"_(\d+x\d+|\d+)(?=\.[a-zA-Z0-9]+$)");
+            if (reg.IsMatch(fileName))
+            {
+                var origName = reg.Replace(fileName, "");
+                var pathOrig = imageUrl.Replace(fileName, origName);
+                if (System.IO.File.Exists(server.MapPath(pathOrig))) return pathOrig;
+            }
+
+            // 3. Kiểm tra xem có 400_fileName không
+            if (!fileName.StartsWith("400_"))
+            {
+                var path400 = imageUrl.Replace(fileName, "400_" + fileName);
+                if (System.IO.File.Exists(server.MapPath(path400))) return path400;
+            }
+        }
+        catch
+        {
+        }
+        return imageUrl;
+    }
+}
+
+@{
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? CenIT.CMS.Core.Helper.CultureHelper.GetCurrentCulture();
+    var isEnglish = culture.StartsWith("en", StringComparison.OrdinalIgnoreCase);
+    var title = isEnglish
+        ? (!string.IsNullOrEmpty(Model.CatTitleEN) ? Model.CatTitleEN : (!string.IsNullOrEmpty(Model.CatTitleVN) ? Model.CatTitleVN : Model.CatName))
+        : (!string.IsNullOrEmpty(Model.CatTitleVN) ? Model.CatTitleVN : (!string.IsNullOrEmpty(Model.CatTitleEN) ? Model.CatTitleEN : Model.CatName));
+
+    var seeMore = isEnglish ? "See more" : "Xem thêm";
+    var urlCat = $"/{culture}/chuyen-muc/{Model.CatID}";
+    var newsList = Model.SelectedNew ?? new System.Collections.Generic.List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBTinBaiMoiByCatModel>();
+    var heroItem = newsList.Count > 0 ? newsList[0] : null;
+    var subItems = newsList.Count > 1 ? newsList.Skip(1).ToList() : null;
+}
+
+<link href="~/Contents/Controls/NewByOneCatV2/style.css?v=@DateTime.Now.Ticks" rel="stylesheet" />
+
+@if (heroItem != null)
+{
+    <div class="card border-0 no-footer box-article nboc2-card">
+        @* --- HEADER CHUẨN WEBSITE: ICON CỜ ĐẢNG + TIÊU ĐỀ + XEM THÊM --- *@
+        <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+            <a href="@urlCat" class="ml-4 card-title text-95 no-underline" style="line-height: inherit">@title</a>
+            @*<div class="card-toolbar align-self-center mr-3">
+                <a href="@urlCat" class="card-toolbar-btn text-dark-m2 text-75 no-underline">
+                    @seeMore <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>*@
+        </div>
+
+        <div class="card-body px-0 py-2">
+            @{
+                var heroHeadlineName = EString.ConvertToUnSign((heroItem.Headline ?? "").Replace(" ", "-"));
+                var heroLink = $"/{culture}/tin-bai/{heroItem.CatID}/{heroHeadlineName}-{heroItem.ID}";
+                var heroImg = GetHighResImage(heroItem.ImageUrl);
+            }
+
+            @* --- ITEM 1: BÀI VIẾT LỚN (ẢNH NÉT CAO + TIÊU ĐỀ THEO FONT CHUẨN WEBSITE) --- *@
+            <a href="@heroLink" class="nboc2-hero-item" title="@heroItem.Headline">
+                <div class="nboc2-hero-img-wrap">
+                    <img src="@heroImg" alt="@heroItem.Headline"
+                         data-fallback="@heroItem.ImageUrl"
+                         onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; }" />
+                </div>
+                <h3 class="nboc2-hero-title">@heroItem.Headline</h3>
+            </a>
+
+            @* --- ITEMS 2..N: DANH SÁCH BÀI TIẾP THEO (HIỂN THỊ KHI DISPLAYNUMBER > 1) --- *@
+            @if (subItems != null && subItems.Count > 0)
+            {
+                <div class="nboc2-divider"></div>
+                <div class="nboc2-sub-list">
+                    @foreach (var sub in subItems)
+                    {
+                        var subHeadlineName = EString.ConvertToUnSign((sub.Headline ?? "").Replace(" ", "-"));
+                        var subLink = $"/{culture}/tin-bai/{sub.CatID}/{subHeadlineName}-{sub.ID}";
+                        var subImg = GetHighResImage(sub.ImageUrl);
+
+                        <a href="@subLink" class="nboc2-sub-item" title="@sub.Headline">
+                            <div class="nboc2-sub-thumb">
+                                <img src="@subImg" alt="@sub.Headline"
+                                     data-fallback="@sub.ImageUrl"
+                                     onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; }" />
+                            </div>
+                            <p class="nboc2-sub-title">@sub.Headline</p>
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+}

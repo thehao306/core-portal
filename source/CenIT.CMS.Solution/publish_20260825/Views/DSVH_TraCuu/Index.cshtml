@@ -1,0 +1,194 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.DSVH_TraCuuModel
+@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+    ViewBag.Title = @Lang.T("Disanvanhoa");
+}
+@section HeadCss{
+    <meta name="googlebot" content="noindex">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex">
+    <meta name="googlebot-news" content="nosnippet">
+    @*<link rel="stylesheet" type="text/css" href="@Url.Content("~/Views/DSVH_TraCuu/DSVH_TraCuu.css")">*@
+    @*<link rel="stylesheet" type="text/css" href="@Url.Content("~/Contents/Base/plugins/ace_v4/node_mod/datatables.net-bs4/css/datatables.bootstrap4.css")">*@
+}
+@section PageTitle{
+    <li id="brcr_0"><a href="/Home"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    <li id="brcr_1"><a href="/di-san-van-hoa/danh-sach"><span>@ViewBag.Title</span></a></li>
+}
+@section PageAction{
+}
+<style>
+    .rounded-circle {
+        background: #ebaa98;
+        width: 110px;
+        height: 110px;
+        display: block;
+        margin-bottom: 10px;
+        -webkit-transition: all 400ms ease-in-out;
+        -moz-transition: all 400ms ease-in-out;
+        -o-transition: all 400ms ease-in-out;
+        transition: all 400ms ease-in-out;
+        border-radius: 100%;
+        -moz-border-radius: 100%;
+        -webkit-border-radius: 100%;
+    }
+
+    .border-pink {
+        border: 5px solid #ebaa98;
+        display: block;
+        -webkit-transition: all 400ms ease-in-out !important;
+        -moz-transition: all 400ms ease-in-out !important;
+        -o-transition: all 400ms ease-in-out !important;
+        transition: all 400ms ease-in-out !important;
+    }
+
+    .content {
+        max-width: 787px
+    }
+
+    .keyword {
+        background-color: #FFFF77
+    }
+
+    .rounded-circle {
+        border-radius: 50% !important;
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: #9a4912;
+        border-color: #9a4912;
+    }
+
+    .pagination .page-link {
+        color: #9a4912;
+        font-family: "Roboto", serif !important;
+    }
+
+        .pagination .page-link:hover {
+            color: #9a4912;
+        }
+</style>
+
+<div class="card bcard col-12">
+    <div class="border-t-3 w-100 brc-danger-m1 radius-t-1"></div>
+    <div class="card-header">
+        <h5 class="card-title">
+            @Lang.T("Disanvanhoa")
+        </h5>
+        <div class="card-toolbar">
+            <a href="#" data-action="toggle" class="card-toolbar-btn text-grey-d1" title="@Lang.T("Hide")" data-toggle="tooltip">
+                <i class="fa fa-chevron-up"></i>
+            </a>
+        </div>
+    </div>
+    <div class="form-group col-12">
+        <div class="card acard mt-2">
+            <div class="card-body py-0 px-25" id="searchDSVH">
+                <form class="" autocomplete="off" method="POST" action="">
+                    <div class="form-horizontal">
+                        <div class="form-group row">
+                            <label class="col-md-3 col-form-label text-sm-right px-0">@Lang.T("Keyword")</label>
+                            <div class="col-sm-9">
+                                @Html.TextBoxFor(model => model.Keyword, new { @class = "form-control brc-on-focus brc-primary-m1", placeholder = Lang.T("Keyword"), onkeydown = "return event.key !== 'Enter';" })
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-3 col-form-label text-sm-right px-0">@Lang.T("TenCapDiTich_Label")</label>
+                            <div class="col-sm-9">
+                                @Html.DropDownListFor(model => model.CapDiTich_ID, new SelectList(Model.CapDiTichIDs, "CapDiTich_ID", "TenCapDiTich"), "", new { @class = "form-control", data_placeholder = Lang.T("Select_One_Label") })
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-3 col-form-label text-sm-right px-0">@Lang.T("TenLoaiHinhDiTich_Label")</label>
+                            <div class="col-sm-9">
+                                @Html.DropDownListFor(model => model.LoaiHinhDS_ID, new SelectList(Model.LoaiHinhDiTichIDs, "LoaiDiSanVH_ID", "TenLoaiDiSanVH"), "", new { @class = "form-control", data_placeholder = Lang.T("Select_One_Label") })
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-3 col-form-label text-sm-right px-0">@Lang.T("TenDiaBan_Label")</label>
+                            <div class="col-sm-9">
+                                @Html.DropDownListFor(model => model.DiaBan_ID, new SelectList(Model.DiaBanIDs, "DiaBan_ID", "TenDiaBan"), "", new { @class = "form-control", data_placeholder = Lang.T("Select_One_Label") })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-group-append d-flex justify-content-center">
+                        <button id="btnClear" type="button" class="btn btn-outline-lightgrey px-3 mr-2" onclick="btnClearClick()">
+                            <i class="fas fa-eraser"></i>&nbsp;@Lang.T("Clear")
+                        </button>
+                        <button type="button" class="btn btn-outline-primary px-3" onclick="btnSearchClick()">
+                            <i class="fas fa-search-plus"></i>&nbsp;@Lang.T("Search")
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <hr class="mb-0" />
+    </div>
+</div>
+<div class="col-12" id="dsvh-container">
+    @if (Model.lsCats != null && Model.lsCats.Count > 0)
+    {
+        @Html.Partial("_ArticlesInCate", Model.lsCats[0])
+    }
+</div>
+@section BottomScript{
+    @*<script src="@Url.Content("~/Views/DSVH_TraCuu/DSVH_TraCuu.js")"></script>
+        <script src="@Url.Content("~/Views/DSVH_TraCuu/datatableArticle.js")"></script>*@
+    <script>
+        $(document).ready(function () {
+            var i = $("#searchDSVH #Keyword").val();
+            _hightlight(i.toLowerCase(), "tieu_de_tin_bai"), _hightlight(i.toLowerCase(), "trich_dan_tin_bai")
+        });
+
+
+        function btnClearClick() {
+            $("#searchDSVH #Keyword").val("");
+            $("#searchDSVH #DiaBan_ID").val("");
+            $("#searchDSVH #DiaBan_ID").trigger('change');
+            $("#searchDSVH #LoaiHinhDS_ID").val("");
+            $("#searchDSVH #LoaiHinhDS_ID").trigger('change');
+            $("#searchDSVH #CapDiTich_ID").val("");
+            $("#searchDSVH #CapDiTich_ID").trigger('change');
+        }
+
+        function btnSearchClick(page) {
+            var url = "/DSVH_TraCuu/LoadDSVH?";
+            var TuKhoa = $("#searchDSVH #Keyword").val();
+            var LoaiDiTich_ID = $("#searchDSVH #LoaiHinhDS_ID").val();
+            var DiaBan_ID = $("#searchDSVH #DiaBan_ID").val();
+            var CapDiTich_ID = $("#searchDSVH #CapDiTich_ID").val();
+            url += "db=" + DiaBan_ID + "&cdt=" + CapDiTich_ID + "&ldt=" + LoaiDiTich_ID + "&tk=" + TuKhoa + "&lanKey=" + "@culture";
+            if (page != null) {
+                url += "&page=" + page
+            }
+            $.ajax({
+                url: url,
+                type: 'GET',
+                success: function (html) {
+                    console.log(html)
+                    $('#dsvh-container').html(html);
+                    _hightlight(TuKhoa.toLowerCase(), "tieu_de_tin_bai"), _hightlight(TuKhoa.toLowerCase(), "trich_dan_tin_bai")
+                },
+                error: function (err) {
+                    console.log(err);
+                }
+            });
+        }
+
+
+        function _hightlight(i, t) {
+            for (var e = $("[id=" + t + "]"), n = 0; n < e.length; n++) {
+                var a = e[n].innerHTML,
+                    r = a.toLowerCase().indexOf(i),
+                    h = r + i.length;
+                if (r >= 0) {
+                    var o = a.substring(r, h);
+                    e[n].innerHTML = a.replace(o, '<span class="keyword">' + o + "</span>")
+                }
+            }
+        }
+    </script>
+
+}

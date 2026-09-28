@@ -1,0 +1,10 @@
+﻿publish_20260828
+Built   : 2026-08-28 14:24:54
+From    : d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp
+Mode    : diff against server
+Cutoff  : 0001-01-01 00:00:00
+Reason  : server comparison - timestamps ignored
+Files   : 3
+
+Deploy this folder with:
+  Deploy-TayNhaTrang.ps1 -Source "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\publish_20260828"

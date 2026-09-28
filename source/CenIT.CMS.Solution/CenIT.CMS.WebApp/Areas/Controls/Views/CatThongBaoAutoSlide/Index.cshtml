@@ -1,0 +1,89 @@
+﻿@using TSFramework.App.Processors
+@using TSFramework.Core.Utils;
+@model CenIT.CMS.Controls.CatThongBaoAutoSlideControl.Areas.Controls.Models.CatThongBaoAutoSlideConfigModel
+
+<link href="~/Contents/Controls/CatThongBaoAutoSlide/minify-style.css" rel="stylesheet" />
+
+@{
+    var controlId = $"CatThongBaoAutoSlideControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+
+    if (Model.SelectedNew.Count > 0)
+    {
+        var urlCat = $"{culture}/chuyen-muc/" + Model.CatID;
+
+    <div class="card border-0 no-footer box-article">
+        <div class="card-header bgc-transparent radius-0 box-icon-titles-vb p-0">
+            <div class="ml-1 card-title text-95 no-underline" style="line-height: inherit; color: black">
+                @if (culture.Equals("vi-vn"))
+                {
+                    @Model.TitleVN
+                }
+                else
+                {
+                    @Model.TitleEN
+                }
+            </div>
+        </div>     
+        <div class="card-body p-0">
+            @*  Cuộn dọc bằng CSS animation (transform) thay cho <marquee>:
+                marquee nhảy từng bước theo scrolldelay nên bị giật trên mobile.
+                Nội dung được lặp 2 lần để vòng lặp liền mạch (seamless loop);
+                bản thứ 2 đánh aria-hidden để screen reader không đọc trùng.  *@
+            <div class="tb-autoslide w-100 p-2" id="@controlId">
+                <div class="tb-autoslide-viewport">
+                    <div class="tb-autoslide-track">
+                        @for (int pass = 0; pass < 2; pass++)
+                        {
+                            <div class="tb-autoslide-group text-justify py-2 pr-2" aria-hidden="@(pass == 1 ? "true" : null)">
+                                @foreach (CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBTinBaiMoiByCatModel m in Model.SelectedNew)
+                                {
+                                    var headlineName = EString.ConvertToUnSign(m.Headline.Replace(" ", "-"));
+                                    var linkBaiViet = $"{culture}/tin-bai/" + Model.CatID + "/" + headlineName + "-" + m.ID;
+
+                                    <div class="item">
+                                        <p class="h3-color">
+                                            <a href="@linkBaiViet" tabindex="@(pass == 1 ? "-1" : null)">
+                                                <i class="fa fa-circle text-danger" style="font-size: 9px; vertical-align: middle;"></i>
+                                                @m.Headline
+                                            </a>
+                                        </p>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            @*  Nếu nội dung ngắn hơn khung thì không cần cuộn: tắt animation
+                và ẩn bản lặp, tránh cảnh khoảng trống trôi qua.  *@
+            <script>
+                (function () {
+                    var root = document.getElementById("@controlId");
+                    if (!root) return;
+
+                    var viewport = root.querySelector(".tb-autoslide-viewport");
+                    var track = root.querySelector(".tb-autoslide-track");
+                    var groups = root.querySelectorAll(".tb-autoslide-group");
+                    if (!viewport || !track || groups.length < 2) return;
+
+                    function sync() {
+                        // Chiều cao 1 bản nội dung so với khung nhìn
+                        var oneGroup = groups[0].getBoundingClientRect().height;
+                        var fits = oneGroup <= viewport.clientHeight + 1;
+                        root.classList.toggle("tb-autoslide--static", fits);
+                    }
+
+                    sync();
+                    if (window.ResizeObserver) {
+                        new ResizeObserver(sync).observe(viewport);
+                    } else {
+                        window.addEventListener("resize", sync);
+                    }
+                })();
+            </script>
+        </div>
+    </div>
+    }
+}

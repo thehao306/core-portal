@@ -1,0 +1,76 @@
+﻿@charset "utf-8";
+
+/* ============================================================
+   Bộ nhận diện — Cổng TTĐT phường Tây Nha Trang
+   Font: Roboto Slab, có hỗ trợ tiếng Việt.
+   Màu: lấy từ site đang vận hành taynhatrang.khanhhoa.gov.vn.
+   ============================================================ */
+
+:root {
+    /* Xanh dương chủ đạo của cổng chính quyền */
+    --tnt-primary: #001fc1;
+    --tnt-primary-dark: #00164a;
+    --tnt-primary-deep: #004c80;
+    /* Vàng nhấn, dùng cho gạch chân và trạng thái hover */
+    --tnt-accent: #ffdd51;
+    --tnt-text: #1a1a1a;
+    --tnt-text-muted: #5a5a5a;
+    --tnt-border: #e3e6ef;
+    --tnt-surface: #ffffff;
+    --tnt-surface-alt: #f5f7fb;
+    /* Bậc chữ: tiêu đề 28/700, nội dung 16/1.3 */
+    --tnt-font: "Roboto Slab", serif;
+    --tnt-h1: 28px;
+    --tnt-body: 16px;
+    --tnt-lh: 1.35;
+}
+
+/* Áp font toàn trang. Đặt sau các thư viện nền (ace/bootstrap) nên thắng
+   được khai báo mặc định của chúng mà không cần !important ở mọi chỗ. */
+body,
+.modern-navbar,
+.site-footer,
+.nav-link,
+.submenu-link,
+h1, h2, h3, h4, h5, h6,
+p, a, span, li, td, th,
+input, select, textarea, button {
+    font-family: var(--tnt-font);
+}
+
+body {
+    font-size: var(--tnt-body);
+    line-height: var(--tnt-lh);
+    color: var(--tnt-text);
+}
+
+h1 { font-size: var(--tnt-h1); font-weight: 700; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 18px; font-weight: 600; }
+
+/* Tiêu đề bài viết trên trang chủ/danh sách — đậm như báo */
+.news-title, .article-title, .story-title,
+.dock-content h3, .footer-heading {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Màu nhấn ---------- */
+
+.language-header {
+    background: var(--tnt-primary-dark);
+}
+
+.site-footer {
+    background: var(--tnt-primary-dark);
+}
+
+.copyright-bar {
+    background: var(--tnt-primary-deep);
+}
+
+.footer-heading {
+    border-bottom: 2px solid var(--tnt-accent);
+    padding-bottom: 6px;
+    display: inline-block;
+}

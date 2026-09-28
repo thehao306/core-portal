@@ -1,0 +1,185 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbDetailVanBanMoiModel
+@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+    ViewBag.Title = (@Model.Detail != null ? @Model.Detail.TieuDe : "");
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+}
+@section HeadCss {
+    <link href="@Url.Content("~/Views/VanBan/minify-vanban-detail-style.css")" rel="stylesheet" />
+}
+
+@section PageTitle {
+    <li id="brcr_0"><a href="@culture/Home"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    <li id="brcr_1"><a href="@culture/VanBan"><span>@Lang.T("VanBan")</span></a></li>
+    @if (@Model.Detail != null)
+    {
+        <li id="brcr_2"><a href="/@culture/VanBan/Detail/@Model.Detail.VBID"><span>@Model.Detail.TieuDe</span></a></li>
+    }
+}
+
+@section PageAction {
+}
+
+@if (@Model.Detail != null)
+{
+    <div class="border-bottom-news col-12">
+        <h5 class="text-primary"><i class="fa fa-file-alt"></i>&nbsp;@Model.Detail.TieuDe</h5>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover">
+                <tbody>
+                    <tr>
+                        <td style="width:160px" class="text-right">@Lang.T("SoKyHieu")</td>
+                        <td class="text-left">@Model.Detail.SoKyHieu</td>
+                    </tr>
+                    <tr>
+                        <td class="text-right">@Lang.T("NgayPhatHanh")</td>
+                        <td class="text-left">@Model.Detail.NgayPhatHanh.ToString("dd/MM/yyyy")</td>
+                    </tr>
+                    <tr>
+                        <td class="text-right">@Lang.T("NgayHetHieuLuc")</td>
+                        @if (Model.Detail.NgayHetHieuLuc != null)
+                        {
+                            <td class="text-left">
+                                @Model.Detail.NgayHetHieuLuc.Value.ToString("dd/MM/yyyy") <!-- dùng thay cho Ngày hiệu lực -->
+                            </td>
+                        }
+                        else
+                        {
+                            <td class="text-left"></td>
+                        }
+                    </tr>
+                    <tr>
+                        <td class="text-right">@Lang.T("LinhVuc")</td>
+                        <td class="text-left">@Model.Detail.TenLinhVucs</td>
+                    </tr>
+                    <tr>
+                        <td class="text-right">@Lang.T("TheLoai")</td>
+                        <td class="text-left">@Model.Detail.TenLoaiVanBan</td>
+                    </tr>
+                    <tr>
+                        <td class="text-right">@Lang.T("CoQuanBanHanh")</td>
+                        <td class="text-left">@Model.Detail.TenNoiBanHanh</td>
+                    </tr>
+                    <tr>
+                        <td class="text-right">@Lang.T("TrichYeu")</td>
+                        <td class="text-left">@Model.Detail.TomTat</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <hr />
+        <h5 class="text-primary">
+            @Lang.T("NoiDung")
+        </h5>
+        <div class="table-responsive">
+            @Html.Raw(Model.Detail.NoiDung)
+        </div>
+        <div id="comment"></div>
+        <hr />
+        <h5 class="text-primary">
+            <i class="fas fa-paperclip"></i>&nbsp;@Lang.T("TaiFileDinhKem")
+        </h5>
+        <div class="list-group">
+            @{
+                var viTriTapTin = 0;
+                for (int i = 0; i <= Model.Detail.ListFileUploads.Count - 1; i++)
+                {
+                    var stt = i + 1;
+                    <div class="list-group-item">
+                        <a href="/VanBan/Download/@Model.Detail.ListFileUploads[i].FileID" title="">
+                            @if (Model.Detail.ListFileUploads.Count == 1) // khi có 1 file
+                            {
+                                <i class='fa fa-download'></i><span> </span>
+                            }
+                            else
+                            {
+                                <i class='fa fa-download'></i><span> @stt:</span>
+                            }
+                            @Model.Detail.ListFileUploads[i].Ten
+                        </a>
+                        @if (Model.Detail.ListFileUploads[i].KieuFile.Contains("application/pdf"))
+                        {
+                            var idHref = "pdf_" + Model.Detail.ListFileUploads[i].VBID;
+                            var imageData = ViewBag.ImageData.ToString().Split('|');
+                            int thutufile = 0;
+
+                            foreach (var img64 in imageData)
+                            {
+                                if (img64.Length > 0 && img64.Length < int.Parse(ViewBag.Base64Length) && viTriTapTin == thutufile)
+                                {
+                                    var fileid = idHref + Model.Detail.ListFileUploads[i].FileID.ToString();
+                                    <div class="circle">
+                                        <a role="button" data-toggle="collapse" href="#@fileid" aria-expanded="false" aria-controls="@fileid" class="collapsed">
+                                            <i class="fas fa-eye fa-2x text-green" data-toggle="tooltip" data-title="Xem trước tập tin PDF" data-original-title="" title="" aria-describedby="tooltip43535"></i>
+                                        </a>
+                                    </div>
+                                    <div class="collapse in mt-3" id="@fileid" data-src="@img64" data-toggle="collapsepdf" aria-expanded="true">
+                                        <div class="well">
+                                            <iframe class="fr_viewer" frameborder="0" scrolling="yes" src="@img64" title=""></iframe>
+                                        </div>
+                                    </div>
+                                }
+                                thutufile++;
+                            }
+                            viTriTapTin++;
+                        }
+                    </div>
+                }
+            }
+        </div>
+        <hr />
+        <h5 class="text-primary">
+            <strong>@Lang.T("VanBanKhac")</strong>
+        </h5>
+        <div class="row card-body m-0 p-1 ui-sortable">
+            <div class="table-responsive-md">
+                <table id="DSVanBan1" class="tb-vanban table table-striped table-bordered d-style w-100 table border-y-1 brc-black-tp11 collapsed dtr-table">
+                    <thead class="sticky-nav text-secondary-m1 text-uppercase text-85 text-primary-m1 brc-default-l3 bgc-blue-l4">
+                        <tr>
+                            <th class="align-top text-center">@Lang.T("STT")</th>
+                            <th class="align-top text-center">@Lang.T("SoKyHieu")</th>
+                            <th class="align-top text-center">@Lang.T("NgayPhatHanh")</th>
+                            <th class="align-top text-center">@Lang.T("TrichYeu")</th>
+                            <th class="align-top text-center">@Lang.T("TaiFile")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i <= Model.ListVanBan.Count - 1; i++)
+                        {
+                            var stt = i + 1;
+                            <tr class="d-style bgc-h-default-l4" role="row">
+                                <td style="width: 1%; text-align: center">@stt</td>
+                                <td style="width: 1%; white-space:nowrap;">
+                                    <a href="/@culture/VanBan/Detail/@Model.ListVanBan[i].VBID">@Model.ListVanBan[i].SoKyHieu</a>
+                                </td>
+                                <td style="width: 1%; white-space:nowrap;">
+                                    <a href="/@culture/VanBan/Detail/@Model.ListVanBan[i].VBID">@Model.ListVanBan[i].NgayPhatHanh.ToString("dd/MM/yyyy")</a>
+                                </td>
+                                <td style="width: 60%;">
+                                    <a href="/@culture/VanBan/Detail/@Model.ListVanBan[i].VBID">@Model.ListVanBan[i].TieuDe</a>
+                                </td>
+                                <td style="width: 1%; text-align: center">
+                                    @foreach (var file in Model.ListVanBan[i].ListFileUploads)
+                                    {
+                                        <a href="/VanBan/Download/@file.FileID" data-original-title="@file.Ten" data-rel="tooltip" data-toggle="tooltip" title=""><i class="fa fa-download"></i><span></span></a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="border-bottom-news col-12"> @Lang.T("VanBanKhongTonTai") </div>
+}
+
+@section BottomScript
+{
+    <script src="~/Views/VanBan/minify-vanban-js.js"></script>
+    <script src="~/Views/VanBan/minify-vanban-detail.js"></script>
+}

@@ -1,0 +1,66 @@
+﻿@using CenIT.CMS.Core.Models
+@model CenIT.CMS.Module.BackEnd.Cores.Models.Sys.SysPageModel
+@{
+    ViewBag.Title = Lang.T("Logo");
+}
+
+@section HeadCss{
+}
+
+@section PageTitle{
+}
+
+@section PageAction{
+
+}
+
+@Html.HiddenFor(model => model.PageId)
+@Html.HiddenFor(model => model.PageKey)
+
+@{
+    //bool isAuthenticated = User?.Identity.IsAuthenticated ?? false;
+    bool isAuthenticated = User?.IsEditor ?? false;
+
+    foreach (var p in Model.ListPanels)
+    {
+        <div class="col-sm-@p.Width p-0 card bgc-transparent panel @(isAuthenticated ? "" : "border-0")" panel="@p.PanelId" id="panel_@p.PanelId" page="@p.PageId" width="@p.Width">
+            <div class="card-header bgc-transparent ui-sortable-handle @(isAuthenticated ? "" : "hidden")">
+                <h5 class="card-title mb-2 mb-md-0 text-120 text-grey-d3"></h5>
+                <div class="card-toolbar">
+                    @Html.Button(true, "ResizePanel", Url.Action("ResizePanel", "Control", new { area = "", panelId = p.PanelId, width = p.Width }), "<i class='fas fa-expand-alt'></i>", "", new { @class = "card-toolbar-btn text-green ResizePanel", data_toggle = "tooltip", data_placement = "auto", title = "Kích thước" })
+                    <a href="#" data-action="close" class="card-toolbar-btn text-danger" data-toggle="tooltip" data-placement="auto" title="Xoá Panel" onclick="_onRemoveEle('@p.PanelId')">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="row card-body m-0 p-1 controls" style="min-height: 150px;" item-idx="0">
+                @{if (Model.ControlsViaPanel.ContainsKey(p.PanelId))
+                    {
+                        var controlsViaPanel = Model.ControlsViaPanel[p.PanelId];
+                        List<ControlSetting> Controls = ViewBag.Controls as List<ControlSetting>;
+                        if (Controls != null)
+                        {
+                            foreach (var control in controlsViaPanel)
+                            {
+                                var controlSetting = Controls.FirstOrDefault(c => c.ControlKey == control.TypeControl);
+                                if (controlSetting != null)
+                                {
+                                    controlSetting.ControlId = control.ControlId;
+                                    controlSetting.PanelId = p.PanelId;
+                                    controlSetting.Width = control.Width > 0 && control.Width <= 12 ? control.Width : 12;
+
+                                    Html.RenderPartial("~/Views/Control/_Control.cshtml", controlSetting);
+                                }
+                            }
+                        }
+                    }
+                }
+            </div>
+        </div>
+    }
+}
+
+
+@section BottomScript{
+
+}

@@ -1,0 +1,27 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Edit"), AppProcessor.Messagor.GetMessage("LoaiHinhDiTich_Title"));
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+
+    @using (Ajax.BeginForm("Edit", "DSVH_LoaiHinhDiTich", new { area = "BackEnd" }, new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "LoaiHinhDiTich_OnProcessSuccess(data, 'EditLoaiHinhDiTich')"
+    }, new { @class = "form-horizontal", id = "EditLoaiHinhDiTich" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_LoaiHinhDiTich")
+        </div>
+    }
+}

@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="CatThongBaoAutoSlideControl" controller="CatThongBaoAutoSlide" name="[TIN BÀI] Chuyên mục thông báo auto slide" desc="[TIN BÀI] Chuyên mục thông báo auto slide" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

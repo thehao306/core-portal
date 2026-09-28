@@ -1,0 +1,27 @@
+﻿@model CenIT.CMS.WebApp.Models.ContactModel
+@using TSFramework.App.Processors
+@using System.Configuration
+@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+    ViewBag.Title = AppProcessor.Messagor.GetMessage("Contact_PageTitle");
+}
+
+@section PageTitle
+{
+    <li id="brcr_0"><a href="/Home"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    <li id="brcr_1"><a href="/lien-he"><span>@Lang.T("ContactBox")</span></a></li>
+}
+
+@using (Html.BeginForm("SendEmail", "Contact", FormMethod.Post,
+    new { id = "Contact", @class = "form-horizontal w-100" }))
+{
+    <div id="bodyForm">
+        @Html.Partial("_ContactBody", Model)
+    </div>
+}
+
+@Html.Partial("_Success")
+@section BottomScript
+{
+    <script src="~/Views/Contact/minify-contact.js"></script>
+}

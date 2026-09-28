@@ -1,0 +1,62 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.Media_PictureModel
+@Html.AntiForgeryToken()
+<!-- các tt chỉ dùng khi edit 1 hình riêng lẻ -->
+@Html.HiddenFor(model => model.Picture_ID)
+@Html.HiddenFor(model => model.FileName)
+@Html.HiddenFor(model => model.PathURL)
+
+<div class="form-group row">
+    @Html.TitleFor(model => model.Album_ID, new { @class = "col-md-2 col-form-label text-sm-right pr-0 font-bold" })
+    <div class="col-md-10 col-12">
+        @Html.DropDownListFor(model => model.Album_ID, new SelectList(Model.ListAlbum, "Album_ID", "Album_Name"), "", new { @class = "col-12" })
+        @Html.ValidationMessageFor(model => model.Album_ID, "", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group row">
+    @Html.TitleFor(model => model.TitlePicture, new { @class = "col-md-2 col-form-label text-sm-right pr-0 font-bold" })
+    <div class="col-md-10 col-12">
+        @Html.TextBoxFor(model => model.TitlePicture, new { @class = "form-control col-12", placeholder = AppProcessor.Messagor.GetMessage("TitlePicture") })
+        @Html.ValidationMessageFor(model => model.TitlePicture, "", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group row">
+    <label class="col-md-2 col-form-label text-sm-right pr-0 font-bold" for="FileName"><span class="text-danger">Tập tin (*)</span></label>
+    <div class="col-md-10 col-12">
+        <div id="picContainer"></div>
+        @Html.ValidationMessageFor(model => model.FileName, "", new { @class = "text-danger" })
+    </div>
+</div>
+
+@Html.RenderScripts(ScriptPosition.BodyInside)
+<link href="@Url.Content("~/Contents/Base/plugins/image-uploader-master/dist/image-uploader.min.css")" rel="stylesheet" />
+<style>
+    .modal .modal-dialog {
+        max-width: 1020px;
+    }
+</style>
+<script src="@Url.Content("~/Contents/Base/plugins/image-uploader-master/dist/image-uploader.min.js")"></script>
+
+<script>
+    $(function () {
+        // hình tải lên frm khác nhau tùy chức năng add (multi-file) hay edit (single-file)
+        let lst_load = [];
+        let picID = $('#Picture_ID').val();
+        let pathURL = $("#PathURL").val();
+        if (pathURL != null && pathURL != undefined && pathURL.length > 0) {
+            lst_load.push({ id: picID, src: pathURL });
+        }
+        let fileName = $('#FileName').val();
+
+        $('#picContainer').imageUploader({
+            imagesInputName: 'ListFileUpload',
+            label: 'Nhấp hoặc kéo thả hình vào đây',
+            extensions: ['.jpg', '.jpeg', '.png', '.gif', '.JPG', '.JPEG', '.PNG', '.GIF'],
+            maxSize: 2 * 1024 * 1024,
+            maxFiles: (picID > 0 ? 1 : 10),  // nếu edit thì chỉ 1 file
+            preloaded: lst_load,
+        });
+
+    });
+
+</script>

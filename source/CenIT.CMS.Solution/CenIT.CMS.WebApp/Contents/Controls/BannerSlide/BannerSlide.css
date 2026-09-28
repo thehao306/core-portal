@@ -1,0 +1,143 @@
+﻿.banner-slide-owl.owl-carousel .owl-item img {
+  height: 100px !important;
+}
+
+.banner-slide-owl .owl-nav{
+  display:flex;
+  justify-content: space-between;
+  width:100%;
+}
+.banner-slide-owl .owl-prev{
+  position: absolute;
+  bottom: 0;
+  top:50%;
+  transform: translate(0,-50%);
+  left: 20px;
+}
+
+.banner-slide-owl .owl-next{
+  position: absolute;
+  bottom: 0;
+  top:50%;
+  transform: translate(0,-50%);
+  right: 20px;
+}
+
+
+.banner-slide-owl .owl-next i,
+.banner-slide-owl .owl-prev i{
+  font-size: 20px !important;
+  font-weight: bold;
+  color:#fff;
+  padding: 11px 15px; 
+  border: 1px solid #ccc;
+  background-color: rgba(39,39,39,0.2);
+  border:none;
+  
+}
+.banner-slide-owl .owl-next i:hover,
+.banner-slide-owl .owl-prev i:hover{
+  background-color: rgba(39,39,39,0.8)
+}
+
+
+.banner-slide-owl .owl-next,
+.banner-slide-owl .owl-prev{
+}
+
+
+
+/* =========================================================
+   [ViewAll] Nut "Xem them" + tieu de bam duoc
+   ========================================================= */
+
+/* news-header-tab von la block -> chuyen flex de nut nam ben phai */
+.bannerslide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+    /* Tieu de la the <a>: giu nguyen dang badge, bo gach chan.
+       QUAN TRONG: rule toan cuc "a:hover { color: var(--main) }" (_Header.css:24)
+       co --main = #4792d3 TRUNG mau nen badge -> chu mat khi hover.
+       Phai ep color:#fff cho ca 2 trang thai. */
+    .bannerslide-header a.news-title-badge,
+    .bannerslide-header a.news-title-badge:link,
+    .bannerslide-header a.news-title-badge:visited {
+        color: #fff !important;
+        text-decoration: none;
+        transition: filter .2s ease;
+    }
+
+        .bannerslide-header a.news-title-badge:hover,
+        .bannerslide-header a.news-title-badge:focus,
+        .bannerslide-header a.news-title-badge:active {
+            color: #fff !important;
+            filter: brightness(1.12);
+            text-decoration: none;
+        }
+
+    .bannerslide-header .card-toolbar-btn {
+        font-size: .8rem;
+        padding-bottom: 4px;
+    }
+
+        .bannerslide-header .card-toolbar-btn:hover {
+            color: #4792d3 !important;
+        }
+
+        .bannerslide-header .card-toolbar-btn i {
+            margin-left: 4px;
+            font-size: .9em;
+        }
+
+/* =========================================================
+   [ViewAll] Trang xem tat ca - luoi banner
+   ========================================================= */
+.bannerslide-viewall .bannerslide-cell {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e8ebef;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+
+    .bannerslide-viewall .bannerslide-cell:hover {
+        box-shadow: 0 6px 18px rgba(16,40,70,.12);
+        transform: translateY(-3px);
+    }
+
+    /* Anh chiem phan con lai -> cac o trong cung hang cao deu nhau
+       du o co caption hay khong */
+    .bannerslide-viewall .bannerslide-cell img {
+        width: 100%;
+        flex: 1 1 auto;
+        min-height: 110px;
+        object-fit: contain;
+        padding: 10px;
+        background: #fff;
+    }
+
+.bannerslide-viewall .bannerslide-cell-caption {
+    padding: 8px 10px;
+    border-top: 1px solid #f0f2f5;
+    font-size: .85rem;
+    line-height: 1.35;
+    color: #333;
+    text-align: center;
+}
+
+@media (max-width: 575.98px) {
+    .bannerslide-viewall .bannerslide-cell img {
+        height: 80px;
+    }
+
+    .bannerslide-viewall .bannerslide-cell-caption {
+        font-size: .78rem;
+    }
+}

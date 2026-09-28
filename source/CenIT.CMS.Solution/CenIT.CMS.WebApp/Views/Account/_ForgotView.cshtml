@@ -1,0 +1,12 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.WebApp.Models.LoginModel
+@Html.AntiForgeryToken()
+<div class="form-group col-sm-12 offset-sm-1 col-md-10 offset-md-2">
+    <label class="text-secondary-d3 mb-3">
+        @AppProcessor.Messagor.GetMessage("Authorize_RequireEmailForRecover")
+    </label>
+    <div class="d-flex align-items-center">
+        @Html.TextBoxFor(model => model.Email, new { @class = "form-control pr-4 shadow-none", placeholder = AppProcessor.Messagor.GetMessage("Authorize_Email") })
+        <i class="fa fa-envelope text-grey-m2 ml-n4"></i>
+    </div>
+</div>

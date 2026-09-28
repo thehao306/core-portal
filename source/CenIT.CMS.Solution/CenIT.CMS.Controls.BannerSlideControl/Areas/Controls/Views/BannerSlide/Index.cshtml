@@ -1,0 +1,69 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.BannerSlideControl.Areas.Controls.Models.BannerSlideConfigModel
+@{
+    var controlId = $"BannerSlideControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+    var title = culture.Equals("vi-vn") ? Model.TitleVN : Model.TitleEN;
+
+    // [ViewAll] Link sang trang "Xem tat ca" banner cung nhom (TagName).
+    // Route: /{culture}/nhom-banner?tag=...&titleVn=...&titleEn=...   (xem RouteConfig.cs)
+    // TagName co dau tieng Viet + khoang trang nen PHAI di qua query string,
+    // khong duoc dat vao path (IIS chan double-escape -> loi 404.11).
+    // BAT BUOC dung Url.RouteUrl voi TEN route cu the: Url.Action se chon route
+    // "Controls/{controller}/{action}/{id}" (khong co {culture}) vi route do duoc
+    // dang ky truoc trong bang route dung chung -> culture bi day xuong query string
+    // va bi bo qua khi request toi (RouteData.Values["culture"] = null -> luon vi-vn).
+    // Gui CA HAI tieu de VN/EN (khong chi ban dang xem): nut bam doi ngon ngu chi doi
+    // tien to /vi-vn/, /en-us/ va GIU NGUYEN query string, nen title cua ngon ngu con
+    // lai phai co san trong URL de trang ViewAll chon dung, khong bi "dinh" ngon ngu cu.
+    var urlViewAll = Url.RouteUrl("BannerSlideViewAllCulture", new
+    {
+       // culture = culture,
+        tag = Model.TagName,
+        titleVn = Model.TitleVN,
+        titleEn = Model.TitleEN
+    });
+}
+@if (Model.SelectedTag != null)
+{
+    <div class="clearfix">
+        <link href="~/Contents/Controls/BannerSlide/minify-BannerSlide.css" rel="stylesheet" />
+        <link href="~/Contents/Base/plugins/OwlCarousel2-2.3.4/dist/assets/owl.carousel.min.css" rel="stylesheet" />
+        <link href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/solid.css" rel="stylesheet" />
+        <link href="~/Contents/Base/plugins/animate.css-4.1.1/animate.css-4.1.1/animate.min.css" rel="stylesheet" />
+        <div class="card border-0 radius-0 hiddenInMobile">
+            @if (!string.IsNullOrEmpty(title))
+            {
+                @* [Format] Tiêu đề badge + đường line dưới (dùng class chung news-header-tab / news-title-badge, giống tin slide) *@
+                @* [ViewAll] Bấm tiêu đề HOẶC nút "Xem thêm" đều sang trang xem tất cả *@
+                <div class="news-header-tab bannerslide-header box-icon-titles-vb p-0">
+                    <a href="@urlViewAll" class="news-title-badge no-underline">@title</a>
+                    <div class="card-toolbar align-self-center">
+                        <a href="@urlViewAll" class="card-toolbar-btn text-dark-m2 text-75 no-underline text-nowrap">
+                            @Lang.T("SeeMore") <i class="fas fa-sign-out-alt"></i>
+                        </a>
+                    </div>
+                </div>
+            }
+            <div class="card-body p-0 overflow-hidden">
+                <div class="bannerslide-container " id="@controlId">
+                    <div class="banner_slide">
+                        <div class="owl-carousel banner-slide-owl py-1">
+                            @foreach (CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyBanner.TU_BannerModel m in Model.SelectedTag)
+                            {
+                                <div class="item">
+                                    <a href="@m.Link_Banner" title="" target="_blank">
+                                        <img src="@m.URL_Image" class="d-block" alt="@m.DescriptionBanner" style="height: auto; width: 100%;" />
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <script src="~/Contents/Controls/BannerSlide/minify-BannerSlide.js"></script>
+        <script src="~/Contents/Base/plugins/OwlCarousel2-2.3.4/dist/owl.carousel.min.js"></script>
+    </div>
+}

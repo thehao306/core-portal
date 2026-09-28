@@ -1,0 +1,57 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Edit"), AppProcessor.Messagor.GetMessage("MediaAlbum_Title"));
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Edit", "MediaAlbum", new { area = "BackEnd" }, FormMethod.Post, new { encType = "multipart/form-data", id = "EditAlbum", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_MediaAlbum")
+        </div>
+    }
+
+    <script type="text/javascript">
+
+        $('form#EditAlbum').ajaxForm({
+            success: function (response) {
+                if (response.status != undefined) {
+                    if ($("#ModalContent #modal_EditAlbum #chkNotDismissModal").is(":checked")) {
+                        if (response.status != undefined) {
+                            eval(response.message);
+                            _tableMediaAlbum.ajax.reload(null, false);
+                            response.status = undefined;
+                            $("#ModalContent #modal_EditAlbum form")[0].reset();
+                        }
+                    } else {
+                        if (!response.status && response.errorCode == 1) {
+                            eval(response.message);
+                            response.status = undefined;
+                        } else {
+                            $("#ModalContent #modal_EditAlbum").modal("hide");
+                            $("#ModalContent #modal_EditAlbum").on('hidden.bs.modal',
+                                function () {
+                                    if (response.status != undefined) {
+                                        eval(response.message);
+                                        _tableMediaAlbum.ajax.reload(null, true);
+                                        response.status = undefined;
+                                    }
+                                });
+                        }
+                    }
+                } else {
+                    $("#ModalContent #modal_EditAlbum" + " #bodyForm").html(response);
+                }
+            }
+        });
+    </script>
+}

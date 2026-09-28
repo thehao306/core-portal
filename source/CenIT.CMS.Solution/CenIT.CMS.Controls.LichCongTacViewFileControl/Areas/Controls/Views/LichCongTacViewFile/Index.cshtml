@@ -1,0 +1,17 @@
+﻿@using TSFramework.App.Processors
+@using TSFramework.Core.Utils;
+@model CenIT.CMS.Controls.LichCongTacViewFileControl.Areas.Controls.Models.LichCongTacViewFileConfigModel
+@{ 
+    var controlId = $"LichCongTacViewFileControl-{Model.ControlId ?? Guid.NewGuid()}";
+}
+
+<link href="~/Contents/Controls/LichCongTacViewFile/minify-style.css" rel="stylesheet" />
+
+@{
+    if (Model != null)
+    {
+        <div class="clearfix"></div>
+        <div class="clearfix">LICH CONG TAC VIEW FILE</div>
+        <div class="clearfix"></div>
+    }
+}

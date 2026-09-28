@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="TinTuyenTruyenQuangBaControl" controller="TinTuyenTruyenQuangBa" name="[TIN BÀI] Hiển thị tin tuyên truyền quảng bá" desc="[TIN BÀI] Hiển thị tin tuyên truyền quảng bá" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

@@ -1,0 +1,16 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.TinXemNhieuControl.Areas.Controls.Models.TinXemNhieuConfigModel
+
+@Html.AntiForgeryToken()
+
+<div id="Control">
+    @Html.HiddenFor(model => model.PanelId)
+    @Html.HiddenFor(model => model.ControlId)
+    <div class="form-group row">
+        @Html.TitleFor(model => model.PageSize, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.PageSize, new { @class = "form-control col-sm-4", type = "number" })
+            @Html.ValidationMessageFor(model => model.PageSize, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>

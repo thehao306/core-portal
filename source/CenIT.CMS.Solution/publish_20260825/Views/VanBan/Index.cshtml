@@ -1,0 +1,52 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.ModelView.VanBanSearchModel
+@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+    ViewBag.Title = AppProcessor.Messagor.GetMessage("VanBan_Title");
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+}
+
+@section HeadCss {
+    <link href="@Url.Content("~/Views/VanBan/minify-vanban-style.css")" rel="stylesheet" />
+}
+
+@section PageTitle
+{
+    <li id="brcr_0"><a href="/@culture/Home"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    <li id="brcr_1"><a href="/@culture/Van-Ban"><span>@Lang.T("VanBan")</span></a></li>
+}
+
+<div id="SearchData_Hidden">
+    @Html.HiddenFor(m => m.LinhVucID)
+    @Html.HiddenFor(m => m.LoaiVanBanID)
+    @Html.HiddenFor(m => m.NoiBanHanhID)
+    @Html.HiddenFor(m => m.Nam)
+    @Html.HiddenFor(m => m.TuKhoa)
+</div>
+<div class="col-12">
+    <div class="table-responsive-md">
+        <table id="DSVanBan" class="tb-vanban table table-striped table-bordered d-style w-100 table border-y-1 brc-black-tp11 collapsed dtr-table">
+            <thead class="sticky-nav text-secondary-m1 text-uppercase text-85">
+                <tr class="nowrap">
+                    <th><i class="fa fa-angle-double-down ml-2"></i></th>
+                    <th>@Lang.T("STT")</th>
+                    <th>@Lang.T("SoKyHieu")</th>
+                    <th>@Lang.T("NgayPhatHanh")</th>
+                    <th>@Lang.T("TrichYeu")</th>
+                    <th>@Lang.T("TaiFile")</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+<script>
+    window.App = window.App || {};
+    App.culture = '@culture';
+    console.log('@culture');
+</script>
+
+@section BottomScript
+{
+    <script src="@Url.Content("~/Views/VanBan/VanBan.js")"></script>
+    @*<script src="@Url.Content("~/Views/VanBan/minify-vanban-js.js")"></script>*@
+}

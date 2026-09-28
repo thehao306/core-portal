@@ -1,0 +1,47 @@
+﻿@{
+    Layout = "/Views/Shared/_PageLayout.cshtml";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+}
+@using TSFramework.Core.Utils
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.SearchArticleModel
+@using TSFramework.App.Processors
+@section HeadCss{
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Views/SearchArticle/searchArticle.css")">
+    @*<link rel="stylesheet" type="text/css" href="@Url.Content("~/Views/SearchArticle/minify-searchArticleStyle.css")">*@
+}
+@section PageTitle{
+    <li id="brcr_0"><a href="/Home"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a></li>
+    <li id="brcr_1"><a href="/tim-kiem"><span>@Lang.T("Search")</span></a></li>
+    <li id="brcr_2"><a href="/tim-kiem/tags/@ViewBag.TagID"><span>@ViewBag.Title</span></a></li>
+}
+
+@Html.HiddenFor(m => m.tg)
+<div class="boxTinBai">
+    <div class="clearfix tag">
+        <div class="card-body p-0 overflow-hidden">
+            <div class="news_column listpage">
+                <div class="table-responsive-md">
+                    <table id="DSArticle" class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table" width="100%">
+                        <thead class="hidden sticky-nav text-secondary-m1 text-uppercase text-85">
+                            <tr>
+                                <th>#</th>
+                                <th>Tin bài</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.App = window.App || {};
+    App.culture = '@culture';
+    console.log('@culture');
+</script>
+
+@section BottomScript{
+    @*<script src=@Url.Content("~/Views/SearchArticle/SearchArticelByTag.js")></script>*@
+    <script src=@Url.Content("~/Views/SearchArticle/minify-SearchArticelByTag.js")></script>
+}

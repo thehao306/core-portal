@@ -1,0 +1,48 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.BannerAutoSlideControl.Areas.Controls.Models.BannerAutoSlideConfigModel
+
+@{
+    ViewBag.Title = "Cấu hình Banner AutoSlide";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Config", "BannerAutoSlide", new { area = "Controls" }, FormMethod.Post, new { encType = "multipart/form-data", id = "ConfigBannerAutoSlideControl", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_ConfigBody")
+        </div>
+    }
+
+    <script type="text/javascript">
+        $('form#ConfigBannerAutoSlideControl').ajaxForm({
+            success: function (response) {
+                if (response.status != undefined) {
+                    $("#ModalContent #modal_ConfigBannerAutoSlideControl").modal("hide");
+                    $("#ModalContent #modal_ConfigBannerAutoSlideControl").on('hidden.bs.modal',
+                        function () {
+                            if (response.status != undefined) {
+                                eval(response.message);
+                                response.status = undefined;
+                                if (response.data != null) {
+                                    var control = $(("#{0}").format(response.data.ControlId));
+                                    _onLoad(control.find('.card-body'));
+                                }
+                            }
+                        });
+                } else {
+                    $("#ModalContent #modal_ConfigBannerAutoSlideControl" + " #bodyForm").html(response);
+                }
+            }
+        });
+
+    </script>
+}

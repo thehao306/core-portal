@@ -1,0 +1,38 @@
+﻿@using TSFramework.App.Processors
+@{
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Add"), AppProcessor.Messagor.GetMessage("VanBan_Title"));
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="fa fa-plus"></i>
+}
+@section FormBody{
+    @using (Html.BeginForm("Add", "VB_VanBan", new { area = "BackEnd" }, FormMethod.Post, new { encType = "multipart/form-data", id = "AddVanBan", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_VanBan")
+        </div>
+    }
+}
+@section ContinueForm{
+    <script>
+        // thay đổi type của button lưu
+        $("#btnSave").removeAttr("type");
+        $("#btnSave").attr("type", "button");
+        // Xử lý lưu
+        $("#btnSave").click(function () {
+            for (instance in CKEDITOR.instances) {
+                CKEDITOR.instances[instance].updateElement();
+            }
+            $("#AddVanBan").submit();
+        });
+        $('form#AddVanBan').ajaxForm({
+            success: function (response) { VanBan_OnProcessSuccess(response, 'AddVanBan'); }
+        });
+    </script>
+}

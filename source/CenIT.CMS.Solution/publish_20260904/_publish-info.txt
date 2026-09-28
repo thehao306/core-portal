@@ -1,0 +1,10 @@
+﻿publish_20260904
+Built   : 2026-09-04 15:37:12
+From    : d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp
+Mode    : incremental
+Cutoff  : 2026-09-04 09:45:40
+Reason  : newest file in backup Backup_20260904
+Files   : 7
+
+Deploy this folder with:
+  Deploy-TayNhaTrang.ps1 -Source "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\publish_20260904"

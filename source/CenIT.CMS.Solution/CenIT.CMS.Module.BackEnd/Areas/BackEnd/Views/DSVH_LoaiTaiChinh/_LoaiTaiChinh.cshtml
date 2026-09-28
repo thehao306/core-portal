@@ -1,0 +1,31 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.Cate_LoaiTaiChinhModel
+
+@Html.AntiForgeryToken()
+@Html.HiddenFor(model => model.LoaiTaiChinh_ID)
+<div class="form-group row">
+    @Html.TitleFor(model => model.MaLoaiTaiChinh, new { @class = "col-md-3 col-form-label pr-0 font-bold" })
+    <div class="col-md-9">
+        @Html.TextBoxFor(model => model.MaLoaiTaiChinh, new { @class = "form-control col-md-10", placeholder = AppProcessor.Messagor.GetMessage("MaLoaiTaiChinh_Label") })
+        @Html.ValidationMessageFor(model => model.MaLoaiTaiChinh, "", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group row">
+    @Html.TitleFor(model => model.TenLoaiTaiChinh, new { @class = "col-md-3 col-form-label pr-0 font-bold" })
+    <div class="col-md-9">
+        @Html.TextBoxFor(model => model.TenLoaiTaiChinh, new { @class = "form-control col-md-10", placeholder = AppProcessor.Messagor.GetMessage("TenLoaiTaiChinh_Label") })
+        @Html.ValidationMessageFor(model => model.TenLoaiTaiChinh, "", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group row">
+    @Html.TitleFor(model => model.ThuTu, new { @class = "col-md-3 col-form-label pr-0 font-bold" })
+    <div class="col-md-3">
+        @Html.TextBoxFor(model => model.ThuTu, new { @class = "form-control col-md-12", type = "number", placeholder = AppProcessor.Messagor.GetMessage("ThuTuLoaiTaiChinh_Label") })
+        @Html.ValidationMessageFor(model => model.ThuTu, "", new { @class = "text-danger" })
+    </div>
+    @Html.TitleFor(model => model.HienThi, new { @class = "col-md-2 col-form-label pr-0 font-bold" })
+    <div class="col-md-3">
+        @Html.CheckBoxFor(model => model.HienThi, new { style = "margin-top: 10px;" })
+        @Html.ValidationMessageFor(model => model.HienThi, "", new { @class = "text-danger" })
+    </div>
+</div>

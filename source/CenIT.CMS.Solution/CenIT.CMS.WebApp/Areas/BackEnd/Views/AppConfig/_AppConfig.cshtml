@@ -1,0 +1,47 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.AppConfigModel
+
+@Html.AntiForgeryToken()
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+@{
+    var id = string.Empty;
+    var isReadonly = string.Empty;
+    if (Model != null)
+    {
+        if (!string.IsNullOrEmpty(Model.AppValue) && !string.IsNullOrEmpty(Model.AppKey))
+        {
+            isReadonly = "readonly";
+            id = Model.AppValue + Model.AppKey;
+        }
+    }
+}
+@Html.Hidden("ID", id)
+<div id="Message">
+    <div class="form-group row">
+        @Html.TitleFor(model => model.AppKey, new { @class = "col-md-2 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(model => model.AppKey, new { @class = "form-control col-md-12", placeholder = AppProcessor.Messagor.GetMessage("Message_Label_AppKey") })
+            @Html.ValidationMessageFor(model => model.AppKey, "", new { @class = "text-danger" })
+        </div>
+
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.AppValue, new { @class = "col-md-2 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(model => model.AppValue, new { @class = "form-control col-md-12", placeholder = AppProcessor.Messagor.GetMessage("Message_Label_AppValue") })
+            @Html.ValidationMessageFor(model => model.AppValue, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        var readonly = "@isReadonly";
+
+        if (readonly.length > 0) {
+            //$("input[type='text'][id$='AppValue']").attr(readonly, "readonly");
+            $("input[type='text'][id$='AppKey']").attr(readonly, "readonly");
+        }
+    });
+</script>

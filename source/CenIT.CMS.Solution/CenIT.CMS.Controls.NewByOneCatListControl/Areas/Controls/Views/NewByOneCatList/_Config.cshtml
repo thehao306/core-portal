@@ -1,0 +1,57 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.NewByOneCatListControl.Areas.Controls.Models.NewByOneCatListConfigModel
+
+@{
+    ViewBag.Title = "Cấu hình tin bài danh sách văn bản điều hành";
+    Layout = "~/Views/Shared/_Form.cshtml";
+}
+
+@section FormType{
+    primary
+}
+
+@section FormIcon{
+    <i class="far fa-edit"></i>
+}
+
+@section FormBody{
+    @using (Html.BeginForm("Config", "NewByOneCatList", new { area = "Controls" }, FormMethod.Post, new { encType = "multipart/form-data", id = "ConfigNewByOneCatListControl", @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.Partial("_ConfigBody")
+        </div>
+    }
+
+    <script type="text/javascript">
+        $('form#ConfigNewByOneCatListControl').ajaxForm({
+            success: function (response) {
+                var $modal = $("#ModalContent #modal_ConfigNewByOneCatListControl");
+                if ($modal.length === 0) {
+                    $modal = $('form#ConfigNewByOneCatListControl').closest('.modal');
+                }
+                if (response.status != undefined) {
+                    $modal.modal("hide");
+                    $modal.one('hidden.bs.modal', function () {
+                        if (response.status != undefined) {
+                            eval(response.message);
+                            response.status = undefined;
+                            if (response.data != null && response.data.ControlId) {
+                                var control = $("[id='" + response.data.ControlId + "']");
+                                if (control.length > 0) {
+                                    _onLoad(control.find('.card-body'));
+                                }
+                            }
+                        }
+                    });
+                } else {
+                    var $bodyForm = $modal.find("#bodyForm");
+                    if ($bodyForm.length > 0) {
+                        $bodyForm.html(response);
+                    } else {
+                        $("#ModalContent #modal_ConfigNewByOneCatListControl #bodyForm").html(response);
+                    }
+                }
+            }
+        });
+    </script>
+}

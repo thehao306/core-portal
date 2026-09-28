@@ -1,0 +1,34 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBMucLucModel
+
+@Html.AntiForgeryToken()
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+@Html.HiddenFor(model => model.UniqueKey)
+
+<div id="muclucAdd">
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Mã mục lục</label>
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.MaMucLuc, new { @class = "form-control col-md-10" })
+            @Html.ValidationMessageFor(model => model.MaMucLuc, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Tên mục lục</label>
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.TenMucLuc, new { @class = "form-control col-md-10" })
+            @Html.ValidationMessageFor(model => model.TenMucLuc, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Mục lục cha</label>
+        <div class="col-md-9">
+            @Html.DropDownListFor(model => model.MucLuc_Cha_ID, new SelectList(Model.lst_MucLucCha, "MucLuc_ID", "TenMucLuc"), "", new { @class = "col-md-10" })
+        </div>
+    </div>
+    @*<div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Thứ tự</label>
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.ThuTu, new { @class = "form-control col-md-2", type = "number" })
+        </div>
+    </div>*@
+</div>

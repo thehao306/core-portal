@@ -1,0 +1,70 @@
+@model CenIT.CMS.Controls.VanBanTraCuuControl.Areas.Controls.Models.VanBanTraCuuConfigModel
+@{
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? CenIT.CMS.Core.Helper.CultureHelper.GetCurrentCulture();
+    var isEnglish = culture.StartsWith("en", StringComparison.OrdinalIgnoreCase);
+
+    var displayTitle = isEnglish
+        ? (!string.IsNullOrWhiteSpace(Model.TitleEN) ? Model.TitleEN : (!string.IsNullOrWhiteSpace(Model.TitleVN) ? Model.TitleVN : "DOCUMENT SEARCH"))
+        : (!string.IsNullOrWhiteSpace(Model.TitleVN) ? Model.TitleVN : (!string.IsNullOrWhiteSpace(Model.TitleEN) ? Model.TitleEN : "TRA CỨU VĂN BẢN"));
+}
+
+<link href="~/Contents/Controls/VanBanTraCuu/style.css" rel="stylesheet" />
+
+<div class="vanban-tracuu-wrapper">
+    @if (!string.IsNullOrWhiteSpace(displayTitle))
+    {
+        <h3 class="vanban-tracuu-title">@displayTitle</h3>
+    }
+
+    <div class="vanban-tracuu-card">
+        @if (Model.Items != null && Model.Items.Count > 0)
+        {
+            <div class="vanban-tracuu-list">
+                @foreach (var item in Model.Items)
+                {
+                    var tabText = isEnglish && !string.IsNullOrWhiteSpace(item.TenTabEN) ? item.TenTabEN : item.TenTabVN;
+
+                    var rawUrl = !string.IsNullOrWhiteSpace(item.Url)
+                        ? item.Url.Trim()
+                        : (!string.IsNullOrWhiteSpace(item.LoaiVanBanID) && item.LoaiVanBanID != "0"
+                            ? $"/van-ban/timkiem?id=0&tl={item.LoaiVanBanID}&bh=&n=&lv=&q="
+                            : "#");
+
+                    var isExternal = rawUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+                                     rawUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+                                     rawUrl.StartsWith("//");
+
+                    var targetUrl = rawUrl;
+                    if (!isExternal && rawUrl.StartsWith("/"))
+                    {
+                        if (rawUrl.StartsWith("/vi-vn/", StringComparison.OrdinalIgnoreCase) || rawUrl.StartsWith("/en-us/", StringComparison.OrdinalIgnoreCase))
+                        {
+                            targetUrl = $"/{culture}/" + rawUrl.Substring(7);
+                        }
+                        else if (!rawUrl.StartsWith($"/{culture}/", StringComparison.OrdinalIgnoreCase) && !rawUrl.Equals($"/{culture}", StringComparison.OrdinalIgnoreCase))
+                        {
+                            targetUrl = $"/{culture}" + rawUrl;
+                        }
+                    }
+
+                    <div class="vanban-tracuu-item">
+                        <a href="@targetUrl" class="vanban-tab-btn" title="@tabText" @(isExternal ? "target=\"_blank\" rel=\"noopener noreferrer\"" : "")>
+                            <div class="vanban-tab-icon">
+                                <svg viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2C2.89543 2 2 2.89543 2 4V24C2 25.1046 2.89543 26 4 26H20C21.1046 26 22 25.1046 22 24V9L15 2H4Z" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M15 2V9H22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <line x1="6.5" y1="14" x2="17.5" y2="14" stroke-width="2" stroke-linecap="round"/>
+                                    <line x1="6.5" y1="18" x2="17.5" y2="18" stroke-width="2" stroke-linecap="round"/>
+                                    <line x1="6.5" y1="22" x2="17.5" y2="22" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="vanban-tab-text">
+                                @tabText
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

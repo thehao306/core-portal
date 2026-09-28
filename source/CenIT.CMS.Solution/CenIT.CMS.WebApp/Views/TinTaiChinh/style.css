@@ -1,0 +1,132 @@
+﻿/* ITEM */
+.tin-tai-chinh-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e6e6e6;
+    margin: 0 5px 5px;
+}
+
+/* ẢNH */
+.news-thumb {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+}
+
+.news-thumb a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Viền tròn */
+.thumb-border {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 6px solid #f2b59d;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ảnh */
+.news-thumb-img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    transition: transform 0.35s ease;
+}
+
+/* Hover */
+.news-thumb a:hover .news-thumb-img {
+    transform: scale(1.12);
+}
+
+.news-thumb a:hover .thumb-border {
+    border-color: #e67e22;
+}
+
+/* NỘI DUNG */
+.news-content {
+    flex: 1;
+    padding-top: 6px;
+}
+
+/* TIÊU ĐỀ */
+.news-content h6 {
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: darkred;
+    margin-bottom: 1px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.news-content a {
+    color: #384c3f;
+}
+
+.news-content a:hover {
+    color: #dc3545;
+}
+
+/* NGÀY */
+.news-date {
+    font-size: 12px;
+    color: #6f6f6f;
+    width: 100%;
+}
+
+/* TRÍCH DẪN */
+.news-description {
+    font-size: 14px;
+    color: #333333;
+    width: 100%;
+}
+
+.news-content hr {
+    margin: 4px 0px 4px 0;
+}
+
+/* ====== PAGINATION ====== */
+.tin-tai-chinh-pagination {
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.tin-tai-chinh-pagination a,
+.tin-tai-chinh-pagination span {
+    min-width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    border: 1px solid #ddd;
+    color: #333;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.tin-tai-chinh-pagination a:hover {
+    background: #0094c6;
+    color: #fff;
+}
+
+.tin-tai-chinh-pagination .active {
+    background: #0094c6;
+    color: #fff;
+    border-color: #0094c6;
+    font-weight: bold;
+}

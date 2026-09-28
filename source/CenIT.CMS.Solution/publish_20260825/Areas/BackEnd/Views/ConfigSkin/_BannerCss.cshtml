@@ -1,0 +1,90 @@
+﻿@using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls
+@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls.BannerCssViewModel
+
+<div class="col-12 col-lg-12 mt-3 mt-lg-0">
+    <div class="bcard card h-100">
+        <div class="border-t-3 w-100 brc-info-m1 radius-t-1"></div>
+        <div class="card-header brc-secondary-l3 pos-rel">
+            <h4 class="card-title pl-0 text-110 text-uppercase">Danh sách tập tin Banner CSS</h4>
+            <div class="card-toolbar align-self-center no-border">
+                <a onclick="downFileCssTemplate()" class="card-toolbar-btn text-success text-95" title="Tải tập tin mẫu">
+                    <span class="btn-text-2 move-right">
+                        <span class="d-inline-block"><i class="fa fa-download text-success text-95"></i></span>
+                    </span>
+                    Tải tập tin mẫu
+                </a>
+                @*<div data-toggle="buttons" class="btn-group btn-group-toggle">
+                        @Html.Button(true, "AddBannerCss", Url.Action("AddBannerCss", new { area = "BackEnd" }), "<i class='fa fa-plus'></i>", "Upload Css", new { @class = "btn btn-light-blue btn-h-blue btn-a-blue border-0 radius-3 py-2 text-600 text-90 pull-right" })
+                        <label class="mr-2px btn btn-xs btn-bold border-0 btn-outline-lightgrey btn-h-light-secondary btn-a-light-blue radius-1 active">
+                                <input name="members" type="radio" value="1" checked="">
+                                Tháng @Model.Thang.ToString("MM/yyyy")
+                            </label>
+                    </div>*@
+            </div>
+            <div class="card-toolbar align-self-center">
+                @Html.Button(true, "AddBannerCss", Url.Action("AddBannerCss", new { area = "BackEnd" }), "<i class='fa fa-plus'></i>", "Upload Css", new { @class = "btn btn-light-blue btn-h-blue btn-a-blue border-0 radius-3 py-2 text-600 text-90 pull-right" })
+            </div>
+        </div>
+        <div class="card-body p-0 mt-n1px">
+            <div class="table-responsive-md">
+                <table id="" class="table table-border-x brc-secondary-l3 mb-0">
+                    <thead>
+                        <tr class="text-95 text-default-d3 bgc-default-l4 text-nowrap">
+                            <th class="pl-2 pl-lg-4" width="1%">
+                                #
+                            </th>
+                            <th>
+                                Tập tin
+                            </th>
+                            <th width="1%">
+                                Áp dụng
+                            </th>
+                            <th width="1%">
+                                Thao tác
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int STT = 0;
+                            foreach (var item in Model.ListBannerCss)
+                            {
+                                STT++;
+                                <tr class="bgc-h-secondary-l4">
+                                    <td class="pl-2 pl-lg-4">
+                                        @STT
+                                    </td>
+                                    <td class="text-dark-m2 text-95">
+                                        @item.FileName
+                                    </td>
+                                    <td class="text-dark-m2 text-95">
+                                        @if (item.Apply)
+                                        { <input type="checkbox" disabled checked /> }
+                                        else
+                                        { <input type="checkbox" disabled /> }
+                                    </td>
+                                    <td class="text-success-m2 text-95">
+                                        <span class="d-none d-lg-inline text-nowrap">
+                                            <a data-modal="" data-modal-id="UpdateBannerCss" class="btn btn-light-blue btn-h-blue btn-a-blue border-0 radius-3 py-2 text-600 text-90" data-rel="tooltip" data-toggle="tooltip" title="" href="/BackEnd/ConfigSkin/ApplyBannerCss?filename=@item.FileName" data-original-title="Chọn"><i class="fa fa-check text-success text-120"></i> &nbsp; Chọn</a>
+                                            <a data-modal="" data-modal-id="DeleteBannerCss" class="btn btn-light-blue btn-h-blue btn-a-blue border-0 radius-3 py-2 text-600 text-90" data-rel="tooltip" data-toggle="tooltip" title="" href="/BackEnd/ConfigSkin/RemoveBannerCss?filename=@item.FileName" data-original-title="Xoá"><i class="far fa-trash-alt text-danger text-120"></i> &nbsp; Xóa</a>
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function downFileCssTemplate() {
+        var link = document.createElement('a');
+        link.download = 'banner.css';
+        link.href = '/Views/Skins/_Default/_Banner.css';
+        link.click();
+    }
+</script>

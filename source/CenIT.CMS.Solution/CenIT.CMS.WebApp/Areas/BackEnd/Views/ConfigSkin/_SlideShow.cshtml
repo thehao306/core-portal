@@ -1,0 +1,141 @@
+﻿@using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls
+@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls.SlideShowModel
+
+<div class="col-12">
+    @Html.Button(true, "AddSlide", Url.Action("AddSlide", new { area = "BackEnd" }), "<i class='fa fa-plus'></i>", AppProcessor.Messagor.GetMessage("Button_Add"), new { @class = "btn btn-light-blue btn-h-blue btn-a-blue border-0 radius-3 py-2 text-600 text-90 pull-right" })
+    <hr />
+</div>
+<div class="py-3 mt-3" id="gallery">
+    <div class="row">
+        <div class="col-12 col-md-10 offset-md-1">
+            <div class="row mx-0 justify-content-center">
+                <!-- put images in 3 columns -->
+                @{
+                    if (Model.ListSlides != null && Model.ListSlides.Count > 0)
+                    {
+                        var listSlides = Model.ListSlides.Select((slide, idx) => new SlideModel
+                        {
+                            Image = slide.Image,
+                            FileName = slide.FileName,
+                            ViewIndex = idx,
+                            Ordinal = slide.Ordinal
+                        });
+                        <!-- column 1 -->
+                        <div class="col-6 col-sm-4 text-center px-2">
+                            @foreach (var slide in listSlides.Where(s => s.ViewIndex % 3 == 0))
+                            {
+                                <div class="pos-rel d-style my-3 radius-1 shadow-sm overflow-hidden bgc-primary-m3">
+                                    <a href="#" class="show-lightbox">
+                                        <img alt="Slide @slide.ViewIndex" src="@slide.Image" class="w-100 d-zoom-2 " data-size="1200x800" />
+                                    </a>
+                                    <div class="mt-hover position-tl w-100 bgc-black-tp5 p-25">
+                                        <div class="d-flex justify-content-center action-buttons text-110">
+                                            @*<a href="#" class="mx-2">
+                                                  <i class="fa fa-link text-success-m2"></i>
+                                                </a>
+                                                <a href="#" class="mx-2">
+                                                  <i class="fa fa-pen text-orange-m1"></i>
+                                                </a>*@
+                                            @Html.Button(true, "DeleteSlide", Url.Action("DeleteSlide", new { area = "BackEnd", img = slide.Image }), "<i class='fa fa-trash text-danger-m2'></i>", "", new { @class = "mx-2" })
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <!-- column 2 -->
+                        <div class="col-6 col-sm-4 text-center px-2">
+                            @foreach (var slide in listSlides.Where(s => s.ViewIndex % 3 == 1))
+                            {
+                                <div class="pos-rel d-style my-3 radius-1 shadow-sm overflow-hidden bgc-primary-m3">
+                                    <a href="#" class="show-lightbox">
+                                        <img alt="Slide @slide.ViewIndex" src="@slide.Image" class="w-100 d-zoom-2 " data-size="1200x800" />
+                                    </a>
+                                    <div class="mt-hover position-tl w-100 bgc-black-tp5 p-25">
+                                        <div class="d-flex justify-content-center action-buttons text-110">
+                                            @*<a href="#" class="mx-2">
+                                                  <i class="fa fa-link text-success-m2"></i>
+                                                </a>
+                                                <a href="#" class="mx-2">
+                                                  <i class="fa fa-pen text-orange-m1"></i>
+                                                </a>*@
+                                            @Html.Button(true, "DeleteSlide", Url.Action("DeleteSlide", new { area = "BackEnd", img = slide.Image }), "<i class='fa fa-trash text-danger-m2'></i>", "", new { @class = "mx-2" })
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <!-- column 3 -->
+                        <div class="col-6 col-sm-4 text-center px-2">
+                            @foreach (var slide in listSlides.Where(s => s.ViewIndex % 3 == 2))
+                            {
+                                <div class="pos-rel d-style my-3 radius-1 shadow-sm overflow-hidden bgc-primary-m3">
+                                    <a href="#" class="show-lightbox">
+                                        <img alt="Slide @slide.ViewIndex" src="@slide.Image" class="w-100 d-zoom-2 " data-size="1200x800" />
+                                    </a>
+                                    <div class="mt-hover position-tl w-100 bgc-black-tp5 p-25">
+                                        <div class="d-flex justify-content-center action-buttons text-110">
+                                            @*<a href="#" class="mx-2">
+                                                  <i class="fa fa-link text-success-m2"></i>
+                                                </a>
+                                                <a href="#" class="mx-2">
+                                                  <i class="fa fa-pen text-orange-m1"></i>
+                                                </a>*@
+                                            @Html.Button(true, "DeleteSlide", Url.Action("DeleteSlide", new { area = "BackEnd", img = slide.Image }), "<i class='fa fa-trash text-danger-m2'></i>", "", new { @class = "mx-2" })
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- for Photoswipe -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <!-- Background of PhotoSwipe.
+    It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+        <!-- Container that holds slides.
+        PhotoSwipe keeps only 3 of them in the DOM to save memory.
+        Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <!--  Controls are self-explanatory. Order can be changed. -->
+                <div class="pswp__counter"></div>
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+                <!-- Preloader demo http://codepen.io/dimsemenov/pen/yyBWoR -->
+                <!-- element will get class pswp__preloader--active when preloader is running -->
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>

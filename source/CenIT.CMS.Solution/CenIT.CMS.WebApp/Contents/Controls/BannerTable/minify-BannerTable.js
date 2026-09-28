@@ -1,0 +1,1 @@
+﻿$('div[controltype=BannerTableControl]').parent().attr('style', 'min-height:0px;');

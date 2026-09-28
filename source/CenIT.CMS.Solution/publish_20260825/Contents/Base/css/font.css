@@ -1,0 +1,17 @@
+@charset "utf-8";
+/*font embed*/
+
+@font-face {
+	font-family: "UTM Netsite";
+	src: url("fonts/UTM Bebas.ttf");
+	src: url("fonts/UTM Bebas.ttf?#iefix") format('embedded-opentype'), url("fonts/UTM Bebas.ttf") format('truetype');
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "NotoSerif-Bold";
+	src: url("fonts/NotoSerif-Bold.ttf");
+	src: url("fonts/NotoSerif-Bold.ttf?#iefix") format('embedded-opentype'), url("fonts/NotoSerif-Bold.ttf") format('truetype');
+	font-style: normal;
+}
+

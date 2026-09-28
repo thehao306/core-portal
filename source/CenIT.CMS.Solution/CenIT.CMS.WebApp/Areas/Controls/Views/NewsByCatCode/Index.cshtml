@@ -1,0 +1,33 @@
+﻿@using TSFramework.Core.Utils;
+@model CenIT.CMS.Controls.NewsByCatCodeControl.Areas.Controls.Models.NewsByCatCodeConfigModel
+
+@{
+    var controlId = $"NewsByCatCodeControl-{Model.ControlId ?? Guid.NewGuid()}";
+}
+
+<link href="~/Contents/Controls/NewsByCatCode/NewsByCatCode.css" rel="stylesheet" />
+@{
+    if (Model.SelectedNews.Count > 0)
+    {
+        <div class="card border-0 no-footer box-article">
+            <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+                <a href="#" class="ml-1 card-title text-95 no-underline" style="line-height: inherit">@Model.ModTitle</a>
+            </div>
+            <div class="card-body p-0" id="NewsViaCatCode">
+                @foreach (CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBTinBaiMoiByCatModel news in Model.SelectedNews)
+                {
+                    //var headlineName = EString.ConvertToUnSign(news.Headline.Replace(" ", "-"));
+                    var linkBaiViet = $"tin-bai/{news.CatID}/{EString.ConvertToUnSign(news.Headline.Replace(" ", "-"))}-{news.ID}";
+                    <div class="col-12 d-flex p-0 mb-2 clear CatCodeNews">
+                        <a href='@linkBaiViet' title="@news.Headline">
+                            <p class="CatCodeHeadline">
+                                <img class="img-thumbnail" alt="@news.Headline" src="@news.ImageUrl" />
+                                @news.Headline
+                            </p>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}

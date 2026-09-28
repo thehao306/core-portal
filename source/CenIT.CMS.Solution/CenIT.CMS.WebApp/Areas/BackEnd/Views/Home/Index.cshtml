@@ -1,0 +1,187 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.DashboardModel
+@{
+    ViewBag.Title = "Bảng thống kê";
+}
+@section PageTitle
+{
+    @ViewBag.Title
+}
+
+@*@section HeadCss{
+    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fullcalendar/main.css">
+    <style>
+        .fc-list-event-time {
+            display: none !important;
+        }
+        .fc-list-event-dot {
+            display: none !important;
+        }
+        .fc-header-toolbar .fc-toolbar-title {
+            font-size: 1em !important;
+        }
+
+        #calendar .fc-header-toolbar .btn {
+            font-size: 13px !important;
+            padding: 7px 10px !important;
+            line-height: 1 !important;
+            height: auto !important;
+            min-height: unset !important;
+        }
+
+        #calendar .fc-header-toolbar .btn .fa {
+            font-size: 12px !important;
+            vertical-align: middle;
+        }
+        #calendar .fc-header-toolbar .btn-group > .btn {
+            margin: 0 !important;
+        }
+        .fc-list-table {
+            width: 100% !important;
+            table-layout: fixed !important;
+        }
+
+
+        .fc-scroller {
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+        .fc-list-table,
+        .fc-list-table tbody,
+        .fc-list-table tr,
+        .fc-list-table th,
+        .fc-list-table td {
+            display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            border: none !important;
+        }
+
+        .fc-list-event-graphic,
+        .fc-list-event-time {
+            display: none !important;
+            padding: 0px;
+        }
+
+        .fc-list-event {
+            border-bottom: 1px solid #f0f0f0 !important;
+            margin: 0 !important;
+        }
+        .fc-list-event-title {
+            padding: 0 !important;
+        }
+
+        .fc-list-day th {
+            background-color: #f8f9fa !important;
+            border-bottom: 1px solid #e9ecef !important;
+        }
+
+        .fc-event-custom {
+            white-space: normal;
+            line-height: 1.3;
+            font-size: 13px;
+            padding: 4px;
+        }
+
+        .fc-event-school {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .fc-event-status {
+            font-size: 11px;
+        }
+
+        .fc-daygrid-event {
+            cursor: pointer;
+            transition: all .15s ease;
+        }
+
+        .fc-daygrid-event:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        .bg-duyet-custom {
+            background-color: #9a4912 !important;
+            color: #fff !important;
+        }
+        .bg-lock-custom {
+            background-color: #dc3545 !important;
+            color: #fff !important;
+        }
+    </style>
+
+}*@
+
+<div class="row">
+    <div class="col-12 mb-3">
+        <div>
+            <div class="d-flex align-items-center ml-auto">
+                <label class="mb-0 text-secondary-d1 text-90 mr-2 font-bold"><i class="fas fa-chart-pie text-blue-m1 mr-2"></i>Thống kê tháng:</label>
+                <div class="d-inline-block position-relative" style="width: 160px;">
+                    @Html.TextBoxFor(model => model.Thang, "{0:MM/yyyy}", new { @class = "form-control form-control-sm radius-round border-2 brc-primary-m2 text-center text-primary-d2 font-bold shadow-none", placeholder = "MM/yyyy" })
+                    <i class="far fa-calendar-alt text-primary-m2 position-absolute" style="right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row" id="dvDashboard">
+    <!-- Partial("_Dashboard") -->
+</div>
+
+@section BottomScript
+{
+    <!--<script src="~/Contents/Base/plugins/ace_v4/node_mod/fullcalendar/main.js"></script>
+    <script src="~/Contents/Base/plugins/ace_v4/node_mod/bootbox/bootbox.all.js"></script>-->
+    <script src="@Url.Content("~/Areas/BackEnd/Views/Home/Home.js")"></script>
+    <script>
+        ///// cấu hình lại datepicker: begin /////
+        $.fn.datepicker.dates["vi"] = {
+            days: ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy", "Chủ nhật"],
+            daysShort: ["CN", "T2", "T3", "T4", "T5", "T6", "T7", "CN"],
+            daysMin: ["CN", "T2", "T3", "T4", "T5", "T6", "T7", "CN"],
+            months: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
+            monthsShort: ["Th01", "Th02", "Th03", "Th04", "Th05", "Th06", "Th07", "Th08", "Th09", "Th10", "Th11", "Th12"],
+            today: "Hôm nay"
+        };
+
+        $("#Thang").datepicker({
+            viewMode: "months",
+            minViewMode: "months",
+            format: "MM/yyyy",
+            autoclose: true,
+            todayhighlight: true,
+            todaybtn: true,
+            minDate: null,
+            maxDate: null,
+            weekStart: 1,
+            orientation: "bottom",
+            language: "vi"
+        }).on('changeDate', function (e) {
+            //changeMonth(e.date);
+            ReloadDashboard();
+        });
+        ///// cấu hình lại datepicker: end /////
+
+        // khởi chạy thống kê lần đầu
+        ReloadDashboard();
+
+        function ReloadDashboard() {
+            //console.log("vô ReloadDashboard");
+            let mon = $("#Thang").datepicker('getDate');
+            if (mon == undefined) mon = new Date();
+            var urlStatisticForMonth = "@Url.Action("GetStatictis", "Home")" + "?forMonth=" + moment(mon).format("YYYY-MM");
+            $("div#dvDashboard").load(urlStatisticForMonth, function (data, textStatus, xhr) {
+                if (textStatus == "success") {
+                    console.log("HTML đã load xong: " + mon);
+                    //initCalendar(mon);
+                } else {
+                    console.error("Lỗi tải dashboard");
+                }
+            });
+        }
+
+    </script>
+}

@@ -1,0 +1,144 @@
+﻿@using TSFramework.Core.Utils
+@using System.Web.Mvc.Html
+@model CenIT.CMS.Controls.NewByMoreCatControl.Areas.Controls.Models.NewByMoreCatConfigModel
+
+@{
+    var controlId = $"NewByMoreCatControl-{Model.ControlId ?? Guid.NewGuid()}";
+}
+<link href="~/Contents/Base/plugins/OwlCarousel2-2.3.4/dist/assets/owl.carousel.min.css" rel="stylesheet" />
+<link href="~/Contents/Controls/NewByMoreCat/minify-NewByMoreCat.css" rel="stylesheet" />
+@{
+    if (Model.ObjectNewsModels.Count > 0)
+    {
+        @*<div class="bgc-transparent animate__animated animate__fadeInUp hidden768" id="newsviacat">*@
+        <div class="bgc-transparent NewByMoreCat-InDesktop" id="newsviacat">
+            <ul class="nav nav-tabs-simple box-icon-titles" role="tablist">
+                @{
+                    int idx = 0;
+                    foreach (var cateModel in Model.ObjectNewsModels)
+                    {
+                        <li class="nav-item mr-1px">
+                            <a class="@(idx == 0 ? "active" : "") btn btn-brc-tp border-0 btn-outline-light btn-h-white btn-a-text-dark btn-a-outline-light btn-a-bgc-white text-600 radius-b-0 radius-t-1 text-95" id="@cateModel.CatID-tab-btn" data-toggle="tab" href="#@cateModel.CatID" role="tab" aria-controls="@cateModel.CatID" aria-selected="true">
+                                @cateModel.CatName
+                            </a>
+                        </li>
+                        idx++;
+                    }
+                }
+            </ul>
+            <div class="tab-content bgc-white border-1 brc-grey-l1 p-0">
+                @{
+                    idx = 0;
+                    foreach (var cateModel in Model.ObjectNewsModels)
+                    {
+                        <div class="tab-pane owl-carousel fade @(idx == 0 ? "active show" : "") text-95" id="@cateModel.CatID" role="tabpanel" aria-labelledby="@cateModel.CatID-tab-btn">
+                            @{
+                                var articles = cateModel.News;
+                                for (int aIdx = 0; aIdx <= articles.Count - 1; aIdx += 2)
+                                {
+                                    <div class="col-12 d-md-flex p-0 h-100 my-1">
+                                        @Html.Partial("_ArticleView", articles[aIdx])
+                                        @if (aIdx + 1 < articles.Count)
+                                        {
+                                            @Html.Partial("_ArticleView", articles[aIdx + 1])
+                                        }
+                                    </div>
+                                }
+                            }
+                        </div>
+                        idx++;
+                    }
+                }
+            </div>
+        </div>
+    }
+}
+@{
+    if (Model.ObjectNewsModels.Count > 0)
+    {
+        foreach (var cateModel in Model.ObjectNewsModels)
+        {
+            <div class="card border-0 no-footer box-article NewByMoreCat-InMobile">
+                <div class="card-header bgc-transparent radius-0 box-icon-titles p-0">
+                    @{
+                        var urlCat = "/chuyen-muc/" + cateModel.CatID;
+                    }
+                    <a href="@urlCat" class="ml-4 card-title text-95 no-underline" style="line-height: inherit">@cateModel.CatName</a>
+                    <div class="card-toolbar align-self-center mr-3">
+                        <a href="@urlCat" class="card-toolbar-btn text-dark-m2 text-75 no-underline text-nowrap">
+                            @Lang.T("SeeMore") <i class="fas fa-sign-out-alt"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    @{
+                        var firstNews = cateModel.News[0];
+                        var headlineName = EString.ConvertToUnSign(firstNews.Headline.Replace(" ", "-"));
+                        var linkNews = "tin-bai/" + cateModel.CatID + "/" + headlineName + "-" + firstNews.ID;
+                        <div class="d-md-flex col-12 px-0 pb-0" id="firstNew">
+                            <div class="col-lg-5 py-0 pr-0 pl-1">
+                                <a href="@linkNews" title="@firstNews.Headline">
+                                    <img class="img-thumbnail" alt="@firstNews.Headline" src="@firstNews.ImageUrl" />
+                                </a>
+                            </div>
+                            <div class="col-lg-7 p-1 p-md-2">
+                                <h6><a class="font-bolder my-1 truncate-three-line" id="card-text" href="@linkNews" title="@firstNews.Headline">@firstNews.Headline</a></h6>
+                                <p class="p-trichDan16 m-0 px-2 px-md-0 text-justify truncate-three-line">@firstNews.DescriptionSub</p>
+                            </div>
+                        </div>
+                    }
+                    @if (cateModel.News.Count > 1)
+                    {
+                        <div class="col-12">
+                            <hr class="border-dashed" />
+                            <ul class="list-unstyled pb-1">
+                                @for (int i = 1; i < cateModel.News.Count; i++)
+                                {
+                                    firstNews = cateModel.News[i];
+                                    headlineName = EString.ConvertToUnSign(firstNews.Headline.Replace(" ", "-"));
+                                    linkNews = "tin-bai/" + firstNews.CatID + "/" + headlineName + "-" + firstNews.ID;
+                                    <li class="mb-2">
+                                        <h6>
+                                            <a class="font-bolder text-95 d-md-none" href="@linkNews" data-toggle="tooltip" title="@firstNews.Headline">
+                                                <i class="fa fa-angle-right text-template" aria-hidden="true"></i> @firstNews.Headline
+                                            </a>
+                                            <a class="font-bolder text-100 d-none d-md-block" href="@linkNews" data-toggle="tooltip" title="@firstNews.Headline">
+                                                <i class="fa fa-angle-right text-template" aria-hidden="true"></i> @firstNews.Headline
+                                            </a>
+                                        </h6>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+}
+<script defer src="~/Contents/Base/plugins/OwlCarousel2-2.3.4/dist/owl.carousel.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.owl-carousel').owlCarousel({
+            loop: true,
+            autoplay: true,
+            autoplayTimeout: 5000,
+            autopplaySpeed: 1000,
+            smartSpeed: 500,
+            autoplayHoverPause: true,
+            nav: true,
+            center: false,
+            mergeFit: true,
+            lazyLoad: true,
+            items: 1,
+            dots: false,
+            navText: ['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+        });
+    });
+    $(document).ready(() => {
+        $('.nav-tabs-simple li').on('click', function () {
+            $('.tab-content .tab-pane').removeClass('show');
+            $('.tab-content .tab-pane').eq($(this).index()).addClass('show');
+        });
+    });
+</script>

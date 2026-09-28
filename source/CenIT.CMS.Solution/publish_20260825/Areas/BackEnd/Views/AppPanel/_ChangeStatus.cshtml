@@ -1,0 +1,28 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.Sys.SysContentPanelModel
+
+@{
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Active"), AppProcessor.Messagor.GetMessage("AppLayout_Title"));
+    Layout = "~/Views/Shared/_FormConfirm.cshtml";
+}
+
+@section FormType{
+    info
+}
+
+@section FormBody{
+    @using (Ajax.BeginForm("ChangeActive", "AppLayout", new { area = "BackEnd" }, new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "AppLayout_OnProcessSuccess(data, 'ChangeActiveAppLayout')"
+    }, new { @class = "form-horizontal" }))
+    {
+        <div id="bodyForm">
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.ContentPanelId)
+            @Html.HiddenFor(model => model.ContentPanelName)
+            @Html.HiddenFor(model => model.IsActive)
+            <h4> @Html.Raw(ViewBag.ConfirmActiveMessage)</h4>
+        </div>
+    }
+}

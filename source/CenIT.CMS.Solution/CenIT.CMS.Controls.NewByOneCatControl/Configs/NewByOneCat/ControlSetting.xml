@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="NewByOneCatControl" controller="NewByOneCat" name="[TIN BÀI] Hiển thị tin bài một chuyên mục (1 hình lớn)" desc="[TIN BÀI] Hiển thị tin bài một chuyên mục (1 hình lớn)" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

@@ -1,0 +1,25 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyThongBao.QLTBThongBaoFile_UploadModel
+@Html.AntiForgeryToken()
+@Html.HiddenFor(model => model.ThongBaoId)
+@Html.HiddenFor(model => model.ListFileUploads)
+@Html.HiddenFor(model => model.UploadExtensions)
+
+<div class="form-group row">
+    <label class="col-md-2 col-form-label text-sm-right pr-0 font-bold">@AppProcessor.Messagor.GetMessage("FileName")</label>
+    <div class="col-md-10 col-12">
+        <input name="uploaderFile" class="col-12 fileuploader" type="file" title='Chọn tập tin..' accept="@Model.UploadExtensions" multiple />
+        @Html.ValidationMessageFor(model => model.ListFileUploads, "", new { @class = "text-danger" })
+    </div>
+</div>
+
+@Html.RenderScripts(ScriptPosition.BodyInside)
+<style>
+    .fileuploader {
+        border: dotted 1px #808080;
+    }
+
+    .modal .modal-dialog {
+        max-width: 1020px;
+    }
+</style>

@@ -1,0 +1,98 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.BannerSlideControl.Areas.Controls.Models.BannerSlideConfigModel
+@{
+    // KHONG dung _PageLayout.cshtml: layout do doc ViewBag.PageModel /
+    // ViewBag.DefaultPanels - chi duoc gan khi controller co PageKey tro toi
+    // mot trang da tao trong CMS. Control nay khong co trang tuong ung nen
+    // pageModel = null -> NullReferenceException.
+    // _PageContent.cshtml khong phu thuoc panel, van co header/menu/footer.
+    Layout = "/Views/Shared/_PageContent.cshtml";
+
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+    var title = culture.Equals("vi-vn") ? Model.TitleVN : Model.TitleEN;
+    if (string.IsNullOrWhiteSpace(title)) { title = Model.TagName; }
+
+    ViewBag.Title = title;
+}
+
+@section HeadCss{
+    @*  _PageLayout tu nap breakcum.css, nhung _PageContent thi khong
+        -> phai nap o day de breadcrumb hien dung.  *@
+    <link href="~/Contents/breakcum/css/breakcum.css" rel="stylesheet" />
+    <link href="~/Contents/Controls/BannerSlide/minify-BannerSlide.css" rel="stylesheet" />
+}
+
+@*  _PageContent render section PageTitle TRUC TIEP (khong boc <ul>)
+    khac voi _PageLayout - nen phai tu boc breadcrumb o day.  *@
+@section PageTitle{
+    <div class="form-group col-12">
+        <div class="third-nav mt-1">
+            <div class="row">
+                <div class="bg">
+                    <div class="clearfix">
+                        <div class="breadcrumbs-wrap">
+                            <div class="display">
+                                <div class="breadcrumbs-bg">
+                                    <ul class="breadcrumbs list-none">
+                                        @*  Toan bo style breadcrumb (padding + mui ten :before/:after)
+                                            gan vao ".breadcrumbs a" -> muc cuoi CUNG phai la <a>,
+                                            khong duoc dung <span> tran (se mat mui ten + padding).  *@
+                                        <li id="brcr_0">
+                                            <a href="/@culture"><i class="fa fa-lg fa-home"></i><span>@Lang.T("TrangChu")</span></a>
+                                        </li>
+                                        <li id="brcr_1">
+                                            <a href="@Request.RawUrl"><span>@title</span></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="card border-0 radius-0 bannerslide-viewall">
+    <div class="news-header-tab">
+        <span class="news-title-badge">@title</span>
+    </div>
+
+    <div class="card-body p-0 pt-3">
+        @if (Model.SelectedTag != null && Model.SelectedTag.Count > 0)
+        {
+            <div class="row bannerslide-grid">
+                @foreach (CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyBanner.TU_BannerModel m in Model.SelectedTag)
+                {
+                    <div class="col-6 col-sm-4 col-md-3 mb-3">
+                        <div class="bannerslide-cell h-100">
+                            @if (!string.IsNullOrEmpty(m.Link_Banner))
+                            {
+                                <a href="@m.Link_Banner" target="_blank" rel="noopener"
+                                   title="@m.DescriptionBanner">
+                                    <img src="@m.URL_Image" alt="@m.DescriptionBanner" loading="lazy" decoding="async" />
+                                </a>
+                            }
+                            else
+                            {
+                                <img src="@m.URL_Image" alt="@m.DescriptionBanner" loading="lazy" decoding="async" />
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(m.DescriptionBanner))
+                            {
+                                <div class="bannerslide-cell-caption">@m.DescriptionBanner</div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center text-muted py-5">
+                @Lang.T("NoData")
+            </div>
+        }
+    </div>
+</div>

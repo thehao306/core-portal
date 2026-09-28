@@ -1,0 +1,25 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.Cate_TinTaiChinhModel
+
+@{
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Delete"), AppProcessor.Messagor.GetMessage("TinTaiChinh_Title"));
+    Layout = "~/Views/Shared/_FormConfirm.cshtml";
+}
+
+@section FormType{
+    danger
+}
+
+@section FormBody{
+    @using (Ajax.BeginForm("Delete", "DSVH_TinTaiChinh", new { area = "BackEnd" }, new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "TinTaiChinh_OnProcessSuccess(data, 'DeleteTinTaiChinh')"
+    }, new { @class = "form-horizontal", id = "DeleteTinTaiChinh" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.TinTaiChinh_ID)
+        @Html.HiddenFor(model => model.TieuDe)
+        <h5> @Html.Raw(ViewBag.ConfirmMessage)</h5>
+    }
+}

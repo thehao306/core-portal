@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="CatAutoSlideControl" controller="CatAutoSlide" name="[TIN BÀI] Chuyên mục auto slide" desc="[TIN BÀI] Chuyên mục auto slide" actionConfig="Config" width-modal-config="1024"></control>
+</controls>

@@ -1,0 +1,21 @@
+﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.ManagerHTML.ManagerHTMLModel
+@{
+    ViewBag.Title = "Xóa Nội dung HTML";
+    Layout = "~/Views/Shared/_FormConfirm.cshtml";
+}
+
+@section FormType{danger}
+
+@section FormBody{
+    @using (Ajax.BeginForm("Delete", "ManagerHTML", new { area = "BackEnd" }, new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "HTML_OnProcessSuccess(data, 'DeleteHTML')"
+    }, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.HTML_ID)
+        @Html.HiddenFor(model => model.KeyHTML)
+        <h5> @Html.Raw(ViewBag.ConfirmMessage)</h5>
+    }
+}

@@ -1,0 +1,94 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyBanner.TU_BannerModel
+
+@Html.AntiForgeryToken()
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+@Html.HiddenFor(model => model.Banner_ID)
+
+<link rel="stylesheet" href="~/Contents/Modules/BackEnd/plugins/bootstrap-multiselect/css/bootstrap-multiselect.css" type="text/css" />
+<div id="Album">
+    <div class="col-12 col-md-12">
+        <div class="form-group row">
+            <label class="col-sm-2 col-form-label text-sm-right pr-0 font-bold"></label>
+            <div class="col-md-12">
+                <div class="ace-file-input ace-file-multiple">
+                    <div class="ace-file-container d-flex flex-column border-1 border-dashed brc-primary-m4 brc-h-warning-m1">
+                        <div class="ace-file-placeholder" style="width:100%;height:150px">
+                            @Html.ImageFor(model => model.ImageFileBase, Model.URL_Image, "", Model.UploadExtensions, new { @class = "col-sm-12 col-md-12 mx-auto my-1" })
+                            @Html.HiddenFor(model => model.URL_Image)
+                        </div>
+                    </div>
+                </div>
+                @Html.ValidationMessageFor(model => model.URL_Image, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.TagName, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.TagName, new { @class = "form-control col-md-10", placeholder = AppProcessor.Messagor.GetMessage("Banner_Label_TagName") })
+            @Html.ValidationMessageFor(model => model.TagName, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.Link_Banner, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextBoxFor(model => model.Link_Banner, new { @class = "form-control col-md-10", placeholder = AppProcessor.Messagor.GetMessage("Banner_Label_Link") })
+            @Html.ValidationMessageFor(model => model.Link_Banner, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.Type_Banner, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.DropDownListFor(model => model.Type_Banner, new SelectList(Model.ListTypeBanner, "Value", "Text"), new { @class = "col-md-10" })
+            @Html.ValidationMessageFor(model => model.Type_Banner, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.DescriptionBanner, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9">
+            @Html.TextAreaFor(model => model.DescriptionBanner, new { rows = "3", @class = "form-control col-md-10", placeholder = AppProcessor.Messagor.GetMessage("Banner_Label_Description") })
+            @Html.ValidationMessageFor(model => model.DescriptionBanner, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Vị trí</label>
+        <div class="col-md-3">
+            @Html.TextBoxFor(model => model.NumberOrder, new { @class = "form-control", type = "number", placeholder = "Vị trí" })
+        </div>
+        <div class="col-md-5">
+            <label class="p-2 ml-n2 bgc-h-success-l2 radius-1">
+                @Html.CheckBoxFor(model => model.Is_Show, new { @class = "bgc-success brc-h-success-m1 mr-2" })
+                @AppProcessor.Messagor.GetMessage("Banner_Label_Show")
+            </label>
+        </div>
+    </div>
+    <div class="form-group row">
+        @Html.TitleFor(model => model.LanguageKey, new { @class = "col-sm-3 col-form-label text-sm-right pr-0 font-bold" })
+        <div class="col-md-9 col-form-label">
+            <label class="pr-4">
+                @Html.RadioButtonFor(model => model.LanguageKey, "vi-VN", new { id = "BannerLanguageVi" })
+                <span>@AppProcessor.Messagor.GetMessage("Language_VietNam")</span>
+            </label>
+            <label>
+                @Html.RadioButtonFor(model => model.LanguageKey, "en-US", new { id = "BannerLanguageEn" })
+                <span>@AppProcessor.Messagor.GetMessage("Language_English")</span>
+            </label>
+        </div>
+        @Html.ValidationMessageFor(model => model.LanguageKey, "", new { @class = "text-danger" })
+    </div>
+</div>
+@Html.RenderScripts(ScriptPosition.BodyInside)
+<script>
+    var urlThumb = $("#URL_Image").val();
+    //console.log("urlThumb", urlThumb);
+    if (urlThumb == null || urlThumb.length == 0 || urlThumb == '') {
+        document.getElementById("ImageFileBase_Img").src = "/Contents/imgs/albums/default.jpg";
+    }
+
+    $(document).ready(function () {
+        $('#ImageFileBase_Img').css('max-height', '140px');
+        $('#ImageFileBase_Img').css('width', 'auto');
+    });
+</script>

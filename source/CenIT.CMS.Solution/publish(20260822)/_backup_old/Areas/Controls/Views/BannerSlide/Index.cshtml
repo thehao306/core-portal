@@ -1,0 +1,43 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.BannerSlideControl.Areas.Controls.Models.BannerSlideConfigModel
+@{
+    var controlId = $"BannerSlideControl-{Model.ControlId ?? Guid.NewGuid()}";
+    var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+    var title = culture.Equals("vi-vn") ? Model.TitleVN : Model.TitleEN;
+}
+@if (Model.SelectedTag != null)
+{
+    <div class="clearfix">
+        <link href="~/Contents/Controls/BannerSlide/minify-BannerSlide.css" rel="stylesheet" />
+        <link href="~/Contents/Base/plugins/OwlCarousel2-2.3.4/dist/assets/owl.carousel.min.css" rel="stylesheet" />
+        <link href="~/Contents/Base/plugins/ace_v4/node_mod/fortawesome/fontawesome-free/css/solid.css" rel="stylesheet" />
+        <link href="~/Contents/Base/plugins/animate.css-4.1.1/animate.css-4.1.1/animate.min.css" rel="stylesheet" />
+        <div class="card border-0 radius-0 hiddenInMobile">
+            @if (!string.IsNullOrEmpty(title))
+            {
+                <div class="card-header bg-transparent p-0 radius-0 box-icon-titles">
+                    <a class="ml-4 card-title text-95 no-underline" style="line-height: inherit">@title</a>
+                </div>
+            }
+            <div class="card-body p-0 overflow-hidden">
+                <div class="bannerslide-container " id="@controlId">
+                    <div class="banner_slide">
+                        <div class="owl-carousel py-1">
+                            @foreach (CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyBanner.TU_BannerModel m in Model.SelectedTag)
+                            {
+                                <div class="item">
+                                    <a href="@m.Link_Banner" title="" target="_blank">
+                                        <img src="@m.URL_Image" class="d-block" alt="@m.DescriptionBanner" style="height: auto; width: 100%;" />
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <script src="~/Contents/Controls/BannerSlide/minify-BannerSlide.js"></script>
+        <script src="~/Contents/Base/plugins/OwlCarousel2-2.3.4/dist/owl.carousel.min.js"></script>
+    </div>
+}

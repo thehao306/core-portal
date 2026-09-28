@@ -1,0 +1,23 @@
+﻿@using TSFramework.App.Processors
+@model CenIT.CMS.Controls.BannerControl.Areas.Controls.Models.BannerConfigModel
+@{
+    var controlId = $"BannerControl-{Model.ControlId ?? Guid.NewGuid()}";
+}
+
+@if (Model.SelectedBanner != null && Model.SelectedBanner.Is_Show == true)
+{
+    <div class="clearfix">
+        <div class="card border-0 radius-0 box-article hiddenInMobile">
+            <div class="card-body p-0 overflow-hidden">
+                <div class="top-news" id="@controlId">
+                    <div class="nv-block-banners">
+                        <a rel="nofollow" href="@Model.SelectedBanner.Link_Banner" target="_blank" title="@Model.SelectedBanner.TagName">
+                            <img src="@Model.SelectedBanner.URL_Image" alt="@Model.SelectedBanner.TagName" style="height: auto; width: 100%;" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+}

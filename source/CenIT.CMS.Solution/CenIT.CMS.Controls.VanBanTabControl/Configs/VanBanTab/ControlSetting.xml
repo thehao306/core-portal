@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="VanBanTabControl" controller="VanBanTab" name="[VĂN BẢN] Danh sách văn bản theo Tab" desc="[VĂN BẢN] Danh sách văn bản theo các Tab (Văn bản mới, Chuyên mục tùy chỉnh)" actionConfig="Config" width-modal-config="1050"></control>
+</controls>

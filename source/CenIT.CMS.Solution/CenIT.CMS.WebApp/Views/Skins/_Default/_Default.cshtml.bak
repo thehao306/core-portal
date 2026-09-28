@@ -1,0 +1,159 @@
+﻿@using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section HeadJs{
+    <script src="~/Contents/Base/plugins/ace_v4/node_mod/jquery/dist/jquery.js"></script>
+    @*<script src="~/Contents/Base/plugins/ace_v4/node_mod/jquery/dist/minify-jquery.js"></script>*@
+    <!--Script Header người dùng tự thêm-->
+    @Html.Raw(ViewData["ScriptHeader"])
+    @RenderSection("HeadJs", false)
+    @Html.RenderScripts(ScriptPosition.HeadEnd)
+}
+
+@section PluginCss{
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=1" name="viewport" />
+    <meta http-equiv="X-UA-Compatible" content="IE=100" />
+    <meta http-equiv="REFRESH" content="1800" />
+    <meta http-equiv="Content-Type" content="application/pdf">
+    <meta property="fb:app_id" content="@TempData["FaceboolAppId"]" />
+    <meta property="fb:admins" content="@TempData["FaceboolAdmins"]" />
+    <meta property="og:site_name" content="@TempData["SiteName"]" />
+    <meta property="og:rich_attachment" content="true" />
+    <meta property="og:type" content="@TempData["PageType"]" />
+    <meta property="og:title" content="@TempData["PageTitle"]" itemprop="headline" />
+    <meta property="og:description" content="@TempData["Description"]" itemprop="description" />
+    <meta property="og:url" itemprop="url" content="@TempData["Url"]" />
+    <meta property="og:image" itemprop="thumbnailUrl" content="@TempData["Image"]" />
+    <meta property="og:image" content="@TempData["Image"]" />
+    <meta property="og:image:secure_url" content="@TempData["ImageSecureUrl"]" />
+    <meta property="og:image:width" content="@TempData["ImageWidth"]" />
+    <meta property="og:image:height" content="@TempData["ImageHeight"]" />
+    <meta name="description" content="@TempData["PageTitle"]" />
+    <meta name="keywords" content="@TempData["Keywords"]" />
+    <meta name="news_keywords" content="@TempData["Keywords"]" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="@TempData["SiteName"]" />
+    <meta name="tt_article_id" content="1000000" />
+    <meta name="tt_category_id" content="1000000" />
+    <meta name="tt_site_id" content="1000000" />
+    <meta name="tt_site_id_new" content="1000000" />
+    <meta name="tt_list_folder" content="1000000" />
+    <meta name="tt_page_type" content="site" />
+    <meta name="tt_page_type_new" content="1" />
+    <meta name="medium" content="@TempData["PageType"]" itemprop="genre" />
+    <meta content="vi-VN" itemprop="inLanguage" />
+    <meta content="" itemprop="articleSection" />
+    <meta name="source" content="@TempData["Copyright"]" itemprop="sourceOrganization" />
+    <meta name="copyright" content="@TempData["Copyright"]" />
+    <meta name="author" content="@TempData["Copyright"]" />
+    <meta name="robots" content="index,follow" />
+    <meta name="geo.placename" content="Khanh Hoa, Viet Nam" />
+    <meta name="geo.region" content="VN-34" />
+    <meta name="geo.position" content="12.24577;109.194707" />
+    <meta name="ICBM" content="12.24577, 109.194707" />
+    <meta name="revisit-after" content="days" />
+    @*<link href="~/Contents/Base/font.css" rel="stylesheet" />*@
+    @*-----------MINIFY CSS--------------*@
+    <link async rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/nouislider/distribute/nouislider.min.css">
+    <link async rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/ion-rangeslider/css/ion.rangeSlider.min.css">
+    <link async rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/aos/dist/aos.css">
+    @*<link rel="stylesheet" type="text/css" href="~/Contents/Base/font.css">*@
+    <link async rel="stylesheet" type="text/css" href="~/Contents/Base/minify-font.css">
+    <link defer rel="stylesheet" type="text/css" href="~/Views/Skins/_Default/_Default.css">
+    @*-----------END MINIFY CSS--------------*@
+    <!--HEADER &FOOTER-->
+    @*<link rel="stylesheet" type="text/css" href="~/Contents/Base/css/style.css">*@
+    @*<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">*@
+    @RenderSection("PluginCss", false)
+}
+
+@section HeadCss{
+
+    @{
+        TemplateModel templateConfig = (TemplateModel)ViewData["TemplateConfig"];
+    }
+
+    <style type="text/css">
+        :root {
+            --main: @(templateConfig !=null? templateConfig.MainColor : "#ff6903");
+        }
+    </style>
+
+    <!--Style HTML Dùng Chung-->
+    @Html.Raw(ViewData["StyleDungChung"])
+
+    @RenderSection("HeadCss", false)
+}
+
+<body>
+    <div id="fb-root"></div>
+    @*<script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v15.0&appId=670478831394397&autoLogAppEvents=1" nonce="1K7hbxJu"></script>*@
+<div class="body-container">
+    @*@Html.Partial("~/Views/Skins/_Default/_Menu.cshtml")*@
+    @Html.Partial("~/Views/Skins/_Default/_Header.cshtml")
+
+
+
+    <div class="main-container">
+        <div role="main" class="main-content">
+            <div class="page-content container container-plus px-0 px-md-2 px-xl-2 bgc-white-tp1">
+                @RenderBody()
+            </div>
+            @Html.Partial("~/Views/Skins/_Default/_Footer.cshtml")
+            <div class="footer-tools">
+                <a href="#" class="btn-scroll-up btn btn-template px-25 py-2 text-95 radius-1 mb-2 mr-2">
+                    <i class="fa fa-angle-double-up w-2 h-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- the hoverable 4 button menu on right -->
+    <div class="modal modal-nb ace-aside aside-right aside-offset aside-m aside-hover" id="aside-tools" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog d-none d-lg-block" role="document" style="width: 240px; height: 220px;">
+            <div class="modal-content visible radius-l-2 radius-r-0 bgc-white-tp2 overflow-hidden border-0 shadow bgc-white-tp1 h-auto">
+                <div class="modal-body pl-2 pr-1 py-2">
+                    <div class="btn-group btn-group-vertical w-100">
+                        <a href="/rss" class="btn btn-outline-lightgrey btn-h-lighter-green btn-a-light-green border-0 text-left radius-1 mb-2 shadow-none">
+                            <i class="fas fa-rss-square text-green text-120 w-4"></i>
+                            <span class="text-95 font-bolder">RSS</span>
+                        </a>
+                        <a href="/sitemap.xml" class="btn btn-outline-lightgrey btn-h-lighter-orange btn-a-light-orange border-0 text-left radius-1 mb-2 shadow-none">
+                            <i class="fa fa-sitemap text-orange text-120 w-4"></i>
+                            <span class="text-95 font-bolder">SiteMap</span>
+                        </a>
+                        <a href="/Home/urlShortcutToDesktop" class="hidden_func btn btn-outline-lightgrey btn-h-lighter-blue btn-a-light-blue border-0 text-left radius-1 mb-2 shadow-none">
+                            <i class="fa fa-bookmark text-blue text-120 w-4"></i>
+                            <span class="text-95 font-bolder">Bookmark</span>
+                        </a>
+                    </div>
+                </div>
+            </div><!-- .modal-content -->
+        </div><!-- .modal-dialog -->
+    </div><!-- .ace-aside -->
+</div>
+
+    <!-- include common vendor scripts used in demo pages -->
+    @*<script src="~/Contents/Base/plugins/ace_v4/node_mod/jquery/dist/jquery.js"></script>*@
+    @*-----------------------------------------------------*@
+    <script src="~/Contents/Base/plugins/ace_v4/node_mod/popperjs/dist/umd/minify-popper.js"></script>
+    <script src="~/Contents/Base/plugins/ace_v4/node_mod/bootstrap/dist/js/minify-bootstrap.js"></script>
+    <script defer src="~/Contents/Base/plugins/ace_v4/node_mod/holderjs/minify-holder.js"></script>
+    <script defer src="~/Contents/Base/plugins/moment/moment.js"></script>
+    @*<script src="~/Contents/Base/plugins/ace_v4/node_mod/sortablejs/Sortable.js"></script>*@
+    <script defer src="~/Contents/Base/plugins/widget/jquery-ui.custom.js"></script>
+    <script defer src="~/Contents/Base/plugins/ace_v4/node_mod/nouislider/distribute/nouislider.js"></script>
+    <script defer src="~/Contents/Base/plugins/ace_v4/node_mod/ion-rangeslider/js/ion.rangeSlider.js"></script>
+
+    @RenderSection("PluginJs", false)
+
+    <script src="~/Contents/Base/plugins/ace_v4/dist/js/ace.min.js"></script>
+    <script defer src="~/Views/Skins/_Default/_Default.js"></script>
+
+    @RenderSection("BottomScript", false)
+
+</body>
+
