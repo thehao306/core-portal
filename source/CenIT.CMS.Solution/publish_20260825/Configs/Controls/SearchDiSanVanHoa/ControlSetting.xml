@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="SearchDiSanVanHoaControl" controller="SearchDiSanVanHoa" name="[DI SẢN VĂN HÓA] Hiển thị khung tìm kiếm di sản văn hóa" desc="[DI SẢN VĂN HÓA] Hiển thị khung tìm kiếm di sản văn hóa" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

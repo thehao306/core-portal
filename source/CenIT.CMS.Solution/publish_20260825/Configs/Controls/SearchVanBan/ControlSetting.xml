@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="SearchVanBanControl" controller="SearchVanBan" name="[VĂN BẢN] Hiển thị khung tìm kiếm văn bản" desc="[VĂN BẢN] Hiển thị khung tìm kiếm văn bản" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

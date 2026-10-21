@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="BannerTableControl" controller="BannerTable" name="[BANNER] Hiển thị banner dạng lưới" desc="[BANNER] Hiển thị banner dạng lưới" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

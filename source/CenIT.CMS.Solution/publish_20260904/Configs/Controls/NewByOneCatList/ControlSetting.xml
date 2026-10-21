@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="NewByOneCatListControl" controller="NewByOneCatList" name="[TIN BÀI] Danh sách tin bài dạng văn bản điều hành" desc="Hiển thị danh sách tin bài dạng text gạch đầu dòng kèm header tab" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="NewByMoreCatControl" controller="NewByMoreCat" name="[TIN BÀI] Hiển thị tin bài nhiều chuyên mục" desc="[TIN BÀI] Hiển thị tin bài nhiều chuyên mục" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

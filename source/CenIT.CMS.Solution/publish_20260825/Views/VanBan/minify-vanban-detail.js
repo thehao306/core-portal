@@ -1,1 +1,0 @@
-﻿$(document).ready(function () { $("#DSVanBan_filter").remove(), $("#DSVanBan_length").remove(), $("#DSVanBan_paginate").remove(), $("#DSVanBan_processing").remove() });

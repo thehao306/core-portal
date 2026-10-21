@@ -1,3 +1,0 @@
-  Sys_Functions co SysLog: 0 dong
-  Sys_Permissions cho SysLog: 0 dong
-  -> Rollback neu can: DELETE Sys_Permissions cho FunctionId cua SysLog, roi DELETE Sys_Functions WHERE Name=SysLog

@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="BannerCarouselControl" controller="BannerCarousel" name="[BANNER] Slide 1 Hình" desc="[Banner] Slide 1 Hình" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

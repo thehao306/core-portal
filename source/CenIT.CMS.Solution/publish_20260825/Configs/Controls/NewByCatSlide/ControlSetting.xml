@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="NewByCatSlideControl" controller="NewByCatSlide" name="[TIN BÀI] Hiển thị tin bài theo dạng slide" desc="[TIN BÀI] Hiển thị tin bài theo dạng slide" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

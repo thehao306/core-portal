@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="DiSanVanHoaControl" controller="DiSanVanHoa" name="[DI SẢN VĂN HÓA] Hiển thị di sản văn hóa theo dạng slide" desc="[DI SẢN VĂN HÓA] Hiển thị di sản văn hóa theo dạng slide" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

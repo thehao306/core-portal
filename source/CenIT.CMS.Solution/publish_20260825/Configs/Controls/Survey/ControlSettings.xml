@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-	<control key="SurveyControls" controller="SurveyControls" name="[SURVEY] Hiển thị mẫu khảo sát" desc="[SURVEY] Hiển thị mẫu khảo sát" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

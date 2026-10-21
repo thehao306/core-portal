@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="TinXemNhieuControl" controller="TinXemNhieuControl" name="[TIN BÀI] Hiển thị tin xem nhiều" desc="[TIN BÀI] Hiển thị tin xem nhiều" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="ThongBaoSlideControl" controller="ThongBaoSlideControl" name="[THÔNG BÁO] Hiển thị thông báo dạng slide" desc="[THÔNG BÁO] Hiển thị thông báo dạng slide" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

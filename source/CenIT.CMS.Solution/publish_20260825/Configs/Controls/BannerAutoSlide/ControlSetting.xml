@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="BannerAutoSlideControl" controller="BannerAutoSlide" name="[BANNER] Hiển thị banner lớn theo dạng auto slide" desc="[BANNER] Hiển thị banner lớn theo dạng auto slide" actionConfig="Config" width-modal-config="1024"></control>
-</controls>

@@ -1,4 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<controls>
-  <control key="VanBanNewControl" controller="VanBanNew" name="[VĂN BẢN] Hiển thị văn bản mới" desc="[VĂN BẢN] Hiển thị văn bản mới" actionConfig="Config" width-modal-config="1024"></control>
-</controls>
