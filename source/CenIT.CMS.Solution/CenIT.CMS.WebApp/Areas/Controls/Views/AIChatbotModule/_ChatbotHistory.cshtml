@@ -1,0 +1,44 @@
+﻿@model CenIT.CMS.WebApp.Models.AI.AIChatbotViewModel
+
+<div class="gov-specialized-module ai-chatbot-historyview">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-dark text-white py-3">
+            <h5 class="mb-0 font-weight-bold"><i class="fa fa-history mr-2"></i>Nhật Ký Phiên Hỏi Đáp Trợ Lý Ảo AI</h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="alert alert-info">
+                <i class="fa fa-info-circle mr-1"></i>Phiên hội thoại hiện tại: <strong class="text-monospace">@(Model.Session != null ? Model.Session.SessionGuid.ToString() : "N/A")</strong>
+            </div>
+
+            <h6 class="font-weight-bold text-primary mb-3">Các câu hỏi thường gặp nhất từ người dân:</h6>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="thead-light">
+                        <tr>
+                            <th style="width: 60px;" class="text-center">STT</th>
+                            <th>Nội dung câu hỏi phổ biến</th>
+                            <th style="width: 150px;">Lĩnh vực</th>
+                            <th style="width: 120px;" class="text-center">Tác vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int idx = 1; }
+                        @foreach (var q in Model.SampleQuestions)
+                        {
+                            <tr>
+                                <td class="text-center font-weight-bold">@(idx++)</td>
+                                <td><strong>@q</strong></td>
+                                <td><span class="badge badge-info">Dịch vụ công</span></td>
+                                <td class="text-center">
+                                    <a href="@Url.Action("Index", "AIChatbotModule", new { area = "Controls", viewTemplate = "_ChatbotFull" })" class="btn btn-sm btn-outline-primary">
+                                        <i class="fa fa-comments mr-1"></i>Hỏi ngay
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

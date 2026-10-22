@@ -1,0 +1,5 @@
+﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.BaseGovControlConfig
+@{
+    string template = !string.IsNullOrWhiteSpace(Model.ViewTemplate) ? Model.ViewTemplate : "_ContentAssistant";
+}
+@Html.Partial($"~/Areas/Controls/Views/AIAdminModule/{template}.cshtml", Model)

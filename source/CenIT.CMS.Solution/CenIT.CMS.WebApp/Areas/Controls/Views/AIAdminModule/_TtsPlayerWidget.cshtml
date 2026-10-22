@@ -1,0 +1,145 @@
+﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.BaseGovControlConfig
+@{
+    int targetId = ViewBag.TargetId != null ? (int)ViewBag.TargetId : 1;
+    string targetType = ViewBag.TargetType != null ? (string)ViewBag.TargetType : "ARTICLE";
+    string docTitle = ViewBag.DocumentTitle != null ? (string)ViewBag.DocumentTitle : "Bản tin tổng hợp tình hình kinh tế - xã hội";
+}
+
+<!-- AI Text-to-Speech Smart Audio Player Widget (E9-02) -->
+<div class="gov-ai-tts-widget p-3 bg-light rounded border mb-4 shadow-sm" id="govAiTtsPlayer_@targetId">
+    <div class="d-flex flex-wrap align-items-center justify-content-between">
+        <!-- Left: Audio info & Play button -->
+        <div class="d-flex align-items-center mb-2 mb-md-0">
+            <button type="button" class="btn btn-primary rounded-circle mr-3 tts-play-btn shadow-sm" id="ttsPlayBtn_@targetId" style="width: 46px; height: 46px; padding: 0;">
+                <i class="fa fa-play text-white fa-lg" id="ttsPlayIcon_@targetId"></i>
+            </button>
+            <div>
+                <div class="font-weight-bold text-dark mb-0" style="font-size: 14px;">
+                    <i class="fa fa-volume-up text-primary mr-1"></i>Nghe đọc bài viết tự động (AI Voice)
+                </div>
+                <small class="text-muted" id="ttsStatusText_@targetId">Bấm để nghe giọng đọc truyền cảm</small>
+            </div>
+        </div>
+
+        <!-- Right: Speed controls & Duration -->
+        <div class="d-flex align-items-center">
+            <div class="btn-group btn-group-sm mr-3" role="group">
+                <button type="button" class="btn btn-outline-secondary active tts-speed-btn" data-speed="1.0">1.0x</button>
+                <button type="button" class="btn btn-outline-secondary tts-speed-btn" data-speed="1.25">1.25x</button>
+                <button type="button" class="btn btn-outline-secondary tts-speed-btn" data-speed="1.5">1.5x</button>
+            </div>
+            <span class="badge badge-light border text-monospace py-2 px-2" id="ttsTimeDisplay_@targetId" style="font-size: 13px;">00:00 / 00:00</span>
+        </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress mt-2" style="height: 5px; cursor: pointer;" id="ttsProgressBar_@targetId">
+        <div class="progress-bar bg-primary" id="ttsProgressFill_@targetId" style="width: 0%;"></div>
+    </div>
+
+    <audio id="ttsAudioElem_@targetId" preload="none" class="d-none"></audio>
+</div>
+
+<script>
+    (function () {
+        var widgetId = @targetId;
+        var playBtn = document.getElementById("ttsPlayBtn_" + widgetId);
+        var playIcon = document.getElementById("ttsPlayIcon_" + widgetId);
+        var audio = document.getElementById("ttsAudioElem_" + widgetId);
+        var statusText = document.getElementById("ttsStatusText_" + widgetId);
+        var timeDisplay = document.getElementById("ttsTimeDisplay_" + widgetId);
+        var progressFill = document.getElementById("ttsProgressFill_" + widgetId);
+        var progressBar = document.getElementById("ttsProgressBar_" + widgetId);
+        var isLoaded = false;
+
+        if (!playBtn || !audio) return;
+
+        playBtn.addEventListener("click", function () {
+            if (!isLoaded) {
+                statusText.innerText = "Đang tải tệp âm thanh số...";
+                playIcon.className = "fa fa-spinner fa-spin text-white";
+
+                var targetType = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(targetType));
+                var docTitle = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(docTitle));
+                var url = "/Controls/AIAdminModule/GetAudio?targetType=" + encodeURIComponent(targetType) + "&targetId=" + widgetId + "&title=" + encodeURIComponent(docTitle);
+
+                var xhr = new XMLHttpRequest();
+                xhr.open("GET", url, true);
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState === 4) {
+                        if (xhr.status === 200) {
+                            try {
+                                var res = JSON.parse(xhr.responseText);
+                                if (res.success && res.audioUrl) {
+                                    audio.src = res.audioUrl;
+                                    isLoaded = true;
+                                    audio.play();
+                                    playIcon.className = "fa fa-pause text-white";
+                                    statusText.innerText = "Đang phát giọng đọc (FPT/Vbee AI)";
+                                } else {
+                                    statusText.innerText = "Chưa thể phát âm thanh";
+                                    playIcon.className = "fa fa-play text-white";
+                                }
+                            } catch (e) {
+                                playIcon.className = "fa fa-play text-white";
+                            }
+                        } else {
+                            playIcon.className = "fa fa-play text-white";
+                        }
+                    }
+                };
+                xhr.send();
+            } else {
+                if (audio.paused) {
+                    audio.play();
+                    playIcon.className = "fa fa-pause text-white";
+                    statusText.innerText = "Đang phát âm thanh...";
+                } else {
+                    audio.pause();
+                    playIcon.className = "fa fa-play text-white";
+                    statusText.innerText = "Tạm dừng";
+                }
+            }
+        });
+
+        audio.addEventListener("timeupdate", function () {
+            if (audio.duration) {
+                var pct = (audio.currentTime / audio.duration) * 100;
+                progressFill.style.width = pct + "%";
+                timeDisplay.innerText = formatSeconds(audio.currentTime) + " / " + formatSeconds(audio.duration);
+            }
+        });
+
+        audio.addEventListener("ended", function () {
+            playIcon.className = "fa fa-play text-white";
+            statusText.innerText = "Đã phát xong bản tin";
+            progressFill.style.width = "0%";
+        });
+
+        // Speed buttons
+        var speedButtons = document.querySelectorAll("#govAiTtsPlayer_" + widgetId + " .tts-speed-btn");
+        for (var i = 0; i < speedButtons.length; i++) {
+            speedButtons[i].addEventListener("click", function () {
+                for (var j = 0; j < speedButtons.length; j++) speedButtons[j].classList.remove("active");
+                this.classList.add("active");
+                var spd = parseFloat(this.getAttribute("data-speed"));
+                audio.playbackRate = spd;
+            });
+        }
+
+        // Click on progress bar to seek
+        progressBar.addEventListener("click", function (e) {
+            if (audio.duration) {
+                var rect = progressBar.getBoundingClientRect();
+                var clickPos = (e.clientX - rect.left) / rect.width;
+                audio.currentTime = clickPos * audio.duration;
+            }
+        });
+
+        function formatSeconds(sec) {
+            var m = Math.floor(sec / 60);
+            var s = Math.floor(sec % 60);
+            return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+        }
+    })();
+</script>

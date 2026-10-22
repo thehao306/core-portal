@@ -1,0 +1,65 @@
+﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.BaseGovControlConfig
+@{
+    var providers = ViewBag.Providers as List<CenIT.CMS.WebApp.Models.AI.AIProviderConfigModel> ?? new List<CenIT.CMS.WebApp.Models.AI.AIProviderConfigModel>();
+}
+
+<div class="gov-specialized-module ai-providers-view">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+            <h5 class="mb-0 font-weight-bold"><i class="fa fa-sliders mr-2"></i>Trung Tâm Cấu Hình Tham Số AI Đa Nền Tảng (E9-01)</h5>
+            <span class="badge badge-success px-3 py-2">Multi-Provider Factory</span>
+        </div>
+
+        <div class="card-body p-4">
+            <p class="text-muted small mb-4">Quản lý danh sách các nhà cung cấp AI LLM, Text-to-Speech (TTS), Speech-to-Text (STT) và OCR Doc Intelligence. Hệ thống hỗ trợ chuyển mạch dự phòng tự động (Auto-Fallback) sang Sandbox nội bộ khi mất kết nối mạng ngoài.</p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="thead-light">
+                        <tr>
+                            <th style="width: 140px;">Mã Provider</th>
+                            <th>Tên Nhà Cung Cấp & Mô Tả</th>
+                            <th style="width: 100px;" class="text-center">Loại Tác Vụ</th>
+                            <th style="width: 180px;">Model / Voice Mặc Định</th>
+                            <th style="width: 110px;" class="text-center">Trạng Thái</th>
+                            <th style="width: 110px;" class="text-center">Mặc Định</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in providers)
+                        {
+                            <tr>
+                                <td class="font-weight-bold text-monospace text-primary">@p.ProviderCode</td>
+                                <td>
+                                    <strong>@p.ProviderName</strong>
+                                    <small class="d-block text-muted">@p.Description</small>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge badge-secondary">@p.ProviderType</span>
+                                </td>
+                                <td>
+                                    <code class="text-dark">@(string.IsNullOrWhiteSpace(p.ModelName) ? p.VoiceCode : p.ModelName)</code>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge @(p.IsActive ? "badge-success" : "badge-danger")">
+                                        @(p.IsActive ? "Kích hoạt" : "Tạm dừng")
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge @(p.IsDefault ? "badge-primary" : "badge-light border")">
+                                        @(p.IsDefault ? "Mặc định" : "Dự phòng")
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert alert-warning mt-3">
+                <i class="fa fa-info-circle mr-1"></i>
+                <strong>Cơ chế bảo vệ (Fail-safe):</strong> Khi không có API key hoặc kết nối ra ngoài bị gián đoạn, hệ thống tự động kích hoạt <strong>Bộ Xử Lý AI Nội Bộ Cổng (SANDBOX_MOCK)</strong> để đảm bảo 100% tính liên tục của các dịch vụ công dân và quản trị.
+            </div>
+        </div>
+    </div>
+</div>

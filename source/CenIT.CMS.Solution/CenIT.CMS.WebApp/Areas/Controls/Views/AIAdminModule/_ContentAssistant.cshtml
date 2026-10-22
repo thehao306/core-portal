@@ -1,0 +1,215 @@
+﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.BaseGovControlConfig
+@{
+    string moduleTitle = !string.IsNullOrWhiteSpace(Model.ModuleTitle) ? Model.ModuleTitle : "Trợ Lý Biên Tập AI (Chính Tả, Nhạy Cảm, Tag SEO, Sapo)";
+    string customCss = Model.CustomCssClass ?? "";
+}
+
+<div class="gov-specialized-module ai-assistant-view @customCss" id="aiAssistantContainer">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+            <h5 class="mb-0 font-weight-bold"><i class="fa fa-magic mr-2"></i>@moduleTitle</h5>
+            <span class="badge badge-light text-primary font-weight-bold">Google Gemini & Local NLP Engine</span>
+        </div>
+
+        <div class="card-body p-3 p-md-4">
+            <div class="row">
+                <!-- Left: Text Input & Actions -->
+                <div class="col-12 col-lg-7 mb-4 mb-lg-0">
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold text-dark"><i class="fa fa-edit mr-1"></i>Nội dung văn bản / Tin bài cần xử lý:</label>
+                        <textarea id="aiInputContent" class="form-control" rows="10" placeholder="Dán nội dung tin bài, văn bản hành chính cần rà soát chính tả, tóm tắt Sapo hoặc kiểm duyệt nhạy cảm tại đây..."></textarea>
+                    </div>
+
+                    <!-- Action Buttons Toolbar -->
+                    <div class="d-flex flex-wrap mb-3">
+                        <button type="button" class="btn btn-outline-primary mr-2 mb-2" id="btnSpellCheck">
+                            <i class="fa fa-check-square-o mr-1"></i> Sửa chính tả (E9-04)
+                        </button>
+                        <button type="button" class="btn btn-outline-danger mr-2 mb-2" id="btnModeration">
+                            <i class="fa fa-shield mr-1"></i> Rà soát nhạy cảm (E9-05)
+                        </button>
+                        <button type="button" class="btn btn-outline-success mr-2 mb-2" id="btnAutoTag">
+                            <i class="fa fa-tags mr-1"></i> Gợi ý Tag SEO (E9-06)
+                        </button>
+                        <button type="button" class="btn btn-outline-info mr-2 mb-2" id="btnSummarize">
+                            <i class="fa fa-align-left mr-1"></i> Tóm tắt Sapo (E9-07)
+                        </button>
+                        <button type="button" class="btn btn-primary mb-2 font-weight-bold" id="btnAnalyzeAll">
+                            <i class="fa fa-bolt mr-1"></i> Chạy Toàn Bộ AI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Analysis Results Panel -->
+                <div class="col-12 col-lg-5">
+                    <div class="card bg-light border-0 h-100">
+                        <div class="card-header bg-dark text-white font-weight-bold py-2 px-3">
+                            <i class="fa fa-dashboard mr-1"></i> Kết Quả Đánh Giá & Đề Xuất
+                        </div>
+                        <div class="card-body p-3 overflow-auto" id="aiResultsBody" style="max-height: 480px; font-size: 13.5px;">
+                            <div class="text-center text-muted py-5" id="aiEmptyNotice">
+                                <i class="fa fa-mouse-pointer fa-2x mb-2 d-block"></i>
+                                Chọn một tác vụ bên trái để xem kết quả phân tích AI tức thời.
+                            </div>
+
+                            <div id="aiResultBox" class="d-none">
+                                <!-- Moderation Alert -->
+                                <div id="boxModeration" class="mb-3 d-none">
+                                    <h6 class="font-weight-bold text-dark border-bottom pb-1 mb-2"><i class="fa fa-shield mr-1"></i>Rà Soát Vi Phạm / Nhạy Cảm</h6>
+                                    <div id="moderationContent"></div>
+                                </div>
+
+                                <!-- Spelling Correction -->
+                                <div id="boxSpelling" class="mb-3 d-none">
+                                    <h6 class="font-weight-bold text-dark border-bottom pb-1 mb-2"><i class="fa fa-check-circle mr-1"></i>Kiểm Tra Chính Tả Tiếng Việt</h6>
+                                    <div id="spellingContent"></div>
+                                </div>
+
+                                <!-- SEO Tags -->
+                                <div id="boxTags" class="mb-3 d-none">
+                                    <h6 class="font-weight-bold text-dark border-bottom pb-1 mb-2"><i class="fa fa-tags mr-1"></i>Thẻ Tag Đề Xuất (SEO)</h6>
+                                    <div id="tagsContent" class="d-flex flex-wrap"></div>
+                                </div>
+
+                                <!-- Sapo Summary -->
+                                <div id="boxSummary" class="mb-3 d-none">
+                                    <h6 class="font-weight-bold text-dark border-bottom pb-1 mb-2"><i class="fa fa-quote-left mr-1"></i>Đoạn Tóm Tắt (Sapo)</h6>
+                                    <div id="summaryContent" class="p-2 bg-white rounded border font-italic text-secondary"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var input = document.getElementById("aiInputContent");
+        var btnAll = document.getElementById("btnAnalyzeAll");
+        var btnSpell = document.getElementById("btnSpellCheck");
+        var btnMod = document.getElementById("btnModeration");
+        var btnTag = document.getElementById("btnAutoTag");
+        var btnSum = document.getElementById("btnSummarize");
+
+        var emptyNotice = document.getElementById("aiEmptyNotice");
+        var resultBox = document.getElementById("aiResultBox");
+
+        var boxMod = document.getElementById("boxModeration");
+        var boxSpell = document.getElementById("boxSpelling");
+        var boxTag = document.getElementById("boxTags");
+        var boxSum = document.getElementById("boxSummary");
+
+        var modContent = document.getElementById("moderationContent");
+        var spellContent = document.getElementById("spellingContent");
+        var tagContent = document.getElementById("tagsContent");
+        var sumContent = document.getElementById("summaryContent");
+
+        // Demo sample text if empty
+        if (!input.value) {
+            input.value = "Ủy ban nhân dân tỉnh ban hành kế hoạch triển khai đề án phát triển đô thị thông minh và chuyển đổi số giai đoạn 2026-2030. Các cơ quan hành chính tập trung cải cách thủ tực hành chính, công khai số liệu ngân sach nhà nước và tạo điều kiện cho doang nghiệp phát triển.";
+        }
+
+        function triggerAnalyze(actionType) {
+            var text = input.value.trim();
+            if (!text) {
+                alert("Vui lòng nhập nội dung văn bản.");
+                return;
+            }
+
+            emptyNotice.classList.add("d-none");
+            resultBox.classList.remove("d-none");
+
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "/Controls/AIAdminModule/AnalyzeText", true);
+            xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    try {
+                        var res = JSON.parse(xhr.responseText);
+                        if (res.Success) {
+                            renderResults(res, actionType);
+                        } else {
+                            alert(res.ErrorMessage || "Có lỗi xảy ra.");
+                        }
+                    } catch (e) {
+                        console.error(e);
+                    }
+                }
+            };
+            xhr.send(JSON.stringify({
+                TextContent: text,
+                AnalysisType: actionType
+            }));
+        }
+
+        function renderResults(res, actionType) {
+            // Moderation
+            if (actionType === "ALL" || actionType === "MODERATION") {
+                boxMod.classList.remove("d-none");
+                if (res.IsContentSafe) {
+                    modContent.innerHTML = '<div class="alert alert-success py-2 px-3 mb-0"><i class="fa fa-check-circle mr-1"></i>Nội dung an toàn, không chứa từ ngữ nhạy cảm vi phạm chính sách.</div>';
+                } else {
+                    var html = '<div class="alert alert-danger py-2 px-3 mb-2"><i class="fa fa-warning mr-1"></i>Phát hiện từ ngữ nhạy cảm cần rà soát!</div><ul class="mb-0 pl-3">';
+                    for (var i = 0; i < res.Violations.length; i++) {
+                        var v = res.Violations[i];
+                        html += '<li><strong>' + v.Keyword + '</strong> (' + v.Category + ') -> Đề xuất: <em>' + (v.SuggestedCorrection || "Xóa bỏ") + '</em></li>';
+                    }
+                    html += '</ul>';
+                    modContent.innerHTML = html;
+                }
+            } else {
+                boxMod.classList.add("d-none");
+            }
+
+            // Spelling
+            if (actionType === "ALL" || actionType === "SPELLCHECK") {
+                boxSpell.classList.remove("d-none");
+                if (res.SpellingErrorsFound && res.SpellingErrorsFound.length > 0) {
+                    var sHtml = '<div class="p-2 bg-white rounded border mb-2"><span class="badge badge-warning mr-1">' + res.SpellingErrorsFound.length + ' lỗi</span> Đã tự động hiệu đính:</div>';
+                    sHtml += '<div class="small p-2 bg-light rounded text-success font-weight-bold mb-2">' + res.CorrectedText + '</div>';
+                    sHtml += '<ul class="mb-0 pl-3 small text-muted">';
+                    for (var j = 0; j < res.SpellingErrorsFound.length; j++) {
+                        sHtml += '<li>' + res.SpellingErrorsFound[j] + '</li>';
+                    }
+                    sHtml += '</ul>';
+                    spellContent.innerHTML = sHtml;
+                } else {
+                    spellContent.innerHTML = '<div class="text-success small"><i class="fa fa-check mr-1"></i>Chính tả tiếng Việt hoàn toàn chuẩn xác.</div>';
+                }
+            } else {
+                boxSpell.classList.add("d-none");
+            }
+
+            // Tags
+            if (actionType === "ALL" || actionType === "AUTOTAG") {
+                boxTag.classList.remove("d-none");
+                var tHtml = '';
+                if (res.SuggestedTags && res.SuggestedTags.length > 0) {
+                    for (var k = 0; k < res.SuggestedTags.length; k++) {
+                        tHtml += '<span class="badge badge-info p-2 mr-1 mb-1 font-weight-normal"><i class="fa fa-tag mr-1"></i>' + res.SuggestedTags[k] + '</span>';
+                    }
+                }
+                tagContent.innerHTML = tHtml;
+            } else {
+                boxTag.classList.add("d-none");
+            }
+
+            // Summary Sapo
+            if (actionType === "ALL" || actionType === "SUMMARIZE") {
+                boxSum.classList.remove("d-none");
+                sumContent.innerText = res.SummarySapo || "Chưa có đoạn tóm tắt.";
+            } else {
+                boxSum.classList.add("d-none");
+            }
+        }
+
+        if (btnAll) btnAll.addEventListener("click", function () { triggerAnalyze("ALL"); });
+        if (btnSpell) btnSpell.addEventListener("click", function () { triggerAnalyze("SPELLCHECK"); });
+        if (btnMod) btnMod.addEventListener("click", function () { triggerAnalyze("MODERATION"); });
+        if (btnTag) btnTag.addEventListener("click", function () { triggerAnalyze("AUTOTAG"); });
+        if (btnSum) btnSum.addEventListener("click", function () { triggerAnalyze("SUMMARIZE"); });
+    })();
+</script>

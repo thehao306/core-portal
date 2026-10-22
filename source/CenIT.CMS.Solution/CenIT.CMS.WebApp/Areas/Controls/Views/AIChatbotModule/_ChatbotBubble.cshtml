@@ -1,0 +1,288 @@
+﻿@model CenIT.CMS.WebApp.Models.AI.AIChatbotViewModel
+@{
+    string botName = !string.IsNullOrWhiteSpace(Model.Config?.BotName) ? Model.Config.BotName : "Trợ Lý Ảo PortalT";
+    string welcomeMsg = !string.IsNullOrWhiteSpace(Model.Config?.WelcomeMessage) 
+        ? Model.Config.WelcomeMessage 
+        : "Xin chào Quý công dân! Tôi là Trợ lý ảo AI của Portal Trung tâm. Tôi có thể hỗ trợ tra cứu Thủ tục hành chính, Văn bản quy phạm pháp luật, Bản đồ quy hoạch đô thị và Dự án đầu tư.";
+    string primaryColor = !string.IsNullOrWhiteSpace(Model.Config?.PrimaryColor) ? Model.Config.PrimaryColor : "#0284c7";
+    string sessionGuid = Model.Session != null ? Model.Session.SessionGuid.ToString() : Guid.NewGuid().ToString();
+}
+
+<!-- Floating AI Chatbot Widget (E9-09) -->
+<div class="gov-ai-chatbot-widget" id="govAiChatbotContainer">
+    <!-- Floating Trigger Bubble Button -->
+    <button type="button" class="btn btn-primary rounded-circle shadow-lg d-flex align-items-center justify-content-center ai-bubble-btn" id="aiChatbotToggleBtn" title="Trò chuyện với Trợ lý ảo AI" style="position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; z-index: 9999; background-color: @primaryColor; border: none; cursor: pointer;">
+        <i class="fa fa-comments fa-2x text-white"></i>
+        <span class="ai-pulse-ring"></span>
+    </button>
+
+    <!-- Chatbox Panel Window -->
+    <div class="card shadow-lg border-0 rounded-lg ai-chatbox-window d-none" id="aiChatboxWindow" style="position: fixed; bottom: 95px; right: 25px; width: 380px; max-width: calc(100vw - 30px); height: 550px; max-height: calc(100vh - 120px); z-index: 10000; display: flex; flex-direction: column;">
+        
+        <!-- Header -->
+        <div class="card-header text-white d-flex justify-content-between align-items-center py-2 px-3" style="background-color: @primaryColor;">
+            <div class="d-flex align-items-center">
+                <div class="rounded-circle bg-white text-primary p-2 mr-2 d-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+                    <i class="fa fa-android font-weight-bold"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 font-weight-bold">@botName</h6>
+                    <small class="text-light"><i class="fa fa-circle text-success mr-1 font-size-xs"></i>Trực tuyến | RAG AI</small>
+                </div>
+            </div>
+            <div>
+                <button type="button" class="btn btn-sm text-white" id="aiChatboxCloseBtn" style="background: transparent; border: none; font-size: 18px;">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat History Area -->
+        <div class="card-body p-3 overflow-auto flex-grow-1 bg-light" id="aiChatMessagesList" style="font-size: 13.5px;">
+            <!-- Welcome message from bot -->
+            <div class="chat-message bot-message d-flex mb-3">
+                <div class="avatar mr-2">
+                    <span class="badge badge-primary rounded-circle p-2"><i class="fa fa-android"></i></span>
+                </div>
+                <div class="message-bubble p-3 bg-white rounded shadow-sm" style="max-width: 85%;">
+                    <p class="mb-1 text-dark">@welcomeMsg</p>
+                    <div class="quick-samples mt-2">
+                        <small class="text-muted d-block font-weight-bold mb-1">Gợi ý câu hỏi nhanh:</small>
+                        @foreach (var q in Model.SampleQuestions)
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-info text-left mb-1 py-1 px-2 d-block w-100 quick-question-btn" data-question="@q">
+                                <i class="fa fa-question-circle mr-1"></i>@q
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area Footer -->
+        <div class="card-footer bg-white p-2 border-top">
+            <form id="aiChatForm" class="d-flex align-items-center m-0" onsubmit="return false;">
+                <input type="text" id="aiChatInput" class="form-control mr-1" placeholder="Nhập câu hỏi hoặc bấm micro..." autocomplete="off" style="font-size: 13px;" />
+                <button type="button" class="btn btn-outline-secondary mr-1" id="aiVoiceBtn" title="Hỏi bằng giọng nói">
+                    <i class="fa fa-microphone"></i>
+                </button>
+                <button type="submit" class="btn btn-primary" id="aiSendBtn" style="background-color: @primaryColor; border-color: @primaryColor;">
+                    <i class="fa fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ai-pulse-ring {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px solid rgba(2, 132, 199, 0.7);
+        animation: ai-pulse 2s infinite;
+    }
+    @@keyframes ai-pulse {
+        0% { transform: scale(1); opacity: 0.8; }
+        100% { transform: scale(1.4); opacity: 0; }
+    }
+    .user-message {
+        justify-content: flex-end;
+    }
+    .user-message .message-bubble {
+        background-color: @primaryColor !important;
+        color: #ffffff !important;
+    }
+    .bot-citation-item {
+        font-size: 12px;
+        background: #f1f5f9;
+        border-left: 3px solid #0284c7;
+        padding: 5px 8px;
+        margin-top: 6px;
+        border-radius: 3px;
+    }
+</style>
+
+<script>
+    (function () {
+        var toggleBtn = document.getElementById("aiChatbotToggleBtn");
+        var chatWindow = document.getElementById("aiChatboxWindow");
+        var closeBtn = document.getElementById("aiChatboxCloseBtn");
+        var chatForm = document.getElementById("aiChatForm");
+        var chatInput = document.getElementById("aiChatInput");
+        var messagesList = document.getElementById("aiChatMessagesList");
+        var voiceBtn = document.getElementById("aiVoiceBtn");
+        var sessionGuid = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(sessionGuid));
+
+        if (!toggleBtn || !chatWindow) return;
+
+        toggleBtn.addEventListener("click", function () {
+            chatWindow.classList.toggle("d-none");
+            if (!chatWindow.classList.contains("d-none")) {
+                chatInput.focus();
+            }
+        });
+
+        closeBtn.addEventListener("click", function () {
+            chatWindow.classList.add("d-none");
+        });
+
+        // Click on sample questions
+        document.addEventListener("click", function (e) {
+            var target = e.target.closest(".quick-question-btn");
+            if (target) {
+                var q = target.getAttribute("data-question");
+                if (q) {
+                    sendMessage(q);
+                }
+            }
+        });
+
+        chatForm.addEventListener("submit", function () {
+            var msg = chatInput.value.trim();
+            if (msg.length > 0) {
+                sendMessage(msg);
+                chatInput.value = "";
+            }
+        });
+
+        // Voice Input (Web Speech API)
+        if (voiceBtn && ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+            var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            var recognition = new SpeechRecognition();
+            recognition.lang = 'vi-VN';
+            recognition.continuous = false;
+
+            voiceBtn.addEventListener("click", function () {
+                voiceBtn.classList.add("btn-danger");
+                voiceBtn.classList.remove("btn-outline-secondary");
+                recognition.start();
+            });
+
+            recognition.onresult = function (event) {
+                var transcript = event.results[0][0].transcript;
+                if (transcript) {
+                    chatInput.value = transcript;
+                    sendMessage(transcript);
+                }
+            };
+
+            recognition.onend = function () {
+                voiceBtn.classList.remove("btn-danger");
+                voiceBtn.classList.add("btn-outline-secondary");
+            };
+        } else if (voiceBtn) {
+            voiceBtn.style.display = "none";
+        }
+
+        function sendMessage(text) {
+            appendMessage("USER", text);
+
+            // Typing indicator
+            var typingId = "typing_" + Date.now();
+            var typingHtml = '<div class="chat-message bot-message d-flex mb-3" id="' + typingId + '">' +
+                '<div class="avatar mr-2"><span class="badge badge-primary rounded-circle p-2"><i class="fa fa-android"></i></span></div>' +
+                '<div class="message-bubble p-2 bg-white rounded shadow-sm text-muted"><em><i class="fa fa-spinner fa-spin mr-1"></i>Trợ lý ảo đang tra cứu dữ liệu...</em></div>' +
+                '</div>';
+            messagesList.insertAdjacentHTML("beforeend", typingHtml);
+            messagesList.scrollTop = messagesList.scrollHeight;
+
+            // AJAX call to AIChatbotModule/Ask
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "/Controls/AIChatbotModule/Ask", true);
+            xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) {
+                    var typingElem = document.getElementById(typingId);
+                    if (typingElem) typingElem.remove();
+
+                    if (xhr.status === 200) {
+                        try {
+                            var resp = JSON.parse(xhr.responseText);
+                            if (resp.Success) {
+                                appendBotReply(resp);
+                            } else {
+                                appendMessage("BOT", "Xin lỗi Quý công dân, " + (resp.ErrorMessage || "hệ thống đang bận."));
+                            }
+                        } catch (err) {
+                            appendMessage("BOT", "Có lỗi xử lý dữ liệu. Vui lòng thử lại sau.");
+                        }
+                    } else {
+                        appendMessage("BOT", "Không thể kết nối máy chủ AI. Vui lòng thử lại sau.");
+                    }
+                }
+            };
+
+            xhr.send(JSON.stringify({
+                SessionGuid: sessionGuid,
+                UserMessage: text,
+                PortalId: 0
+            }));
+        }
+
+        function appendMessage(sender, text) {
+            var isUser = (sender === "USER");
+            var html = '<div class="chat-message ' + (isUser ? 'user-message' : 'bot-message') + ' d-flex mb-3">' +
+                (!isUser ? '<div class="avatar mr-2"><span class="badge badge-primary rounded-circle p-2"><i class="fa fa-android"></i></span></div>' : '') +
+                '<div class="message-bubble p-3 rounded shadow-sm" style="max-width: 80%;">' +
+                escapeHtml(text) +
+                '</div>' +
+                '</div>';
+            messagesList.insertAdjacentHTML("beforeend", html);
+            messagesList.scrollTop = messagesList.scrollHeight;
+        }
+
+        function appendBotReply(resp) {
+            var html = '<div class="chat-message bot-message d-flex mb-3">' +
+                '<div class="avatar mr-2"><span class="badge badge-primary rounded-circle p-2"><i class="fa fa-android"></i></span></div>' +
+                '<div class="message-bubble p-3 bg-white rounded shadow-sm" style="max-width: 85%;">' +
+                '<div class="bot-text mb-2">' + formatMarkdown(resp.BotReply) + '</div>';
+
+            if (resp.Citations && resp.Citations.length > 0) {
+                html += '<div class="bot-citations border-top pt-2 mt-2">';
+                html += '<small class="text-muted font-weight-bold d-block mb-1"><i class="fa fa-bookmark text-primary mr-1"></i>Tài liệu trích dẫn chính thức:</small>';
+                for (var i = 0; i < resp.Citations.length; i++) {
+                    var cit = resp.Citations[i];
+                    html += '<div class="bot-citation-item">' +
+                        '<strong>' + escapeHtml(cit.TopicTitle) + '</strong><br>' +
+                        '<small class="text-muted">' + escapeHtml(cit.SummaryContent.substring(0, 100)) + '...</small><br>' +
+                        '<a href="' + escapeHtml(cit.DirectUrl) + '" class="font-weight-bold text-primary" style="font-size:11px;"><i class="fa fa-external-link mr-1"></i>Xem chi tiết</a>' +
+                        '</div>';
+                }
+                html += '</div>';
+            }
+
+            if (resp.SuggestedQuestions && resp.SuggestedQuestions.length > 0) {
+                html += '<div class="quick-samples mt-2 border-top pt-2">';
+                html += '<small class="text-muted font-weight-bold d-block mb-1">Câu hỏi liên quan:</small>';
+                for (var j = 0; j < resp.SuggestedQuestions.length; j++) {
+                    var sq = resp.SuggestedQuestions[j];
+                    html += '<button type="button" class="btn btn-sm btn-outline-info text-left mb-1 py-1 px-2 d-block w-100 quick-question-btn" data-question="' + escapeHtml(sq) + '">' +
+                        '<i class="fa fa-angle-right mr-1"></i>' + escapeHtml(sq) +
+                        '</button>';
+                }
+                html += '</div>';
+            }
+
+            html += '</div></div>';
+            messagesList.insertAdjacentHTML("beforeend", html);
+            messagesList.scrollTop = messagesList.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function formatMarkdown(text) {
+            if (!text) return '';
+            var s = escapeHtml(text);
+            s = s.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            s = s.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            s = s.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" class="text-primary font-weight-bold">$1</a>');
+            s = s.replace(/\n/g, '<br>');
+            return s;
+        }
+    })();
+</script>

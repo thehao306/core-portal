@@ -1,0 +1,5 @@
+﻿@model CenIT.CMS.WebApp.Models.AI.AIChatbotViewModel
+@{
+    string template = !string.IsNullOrWhiteSpace(Model.Config?.ViewTemplate) ? Model.Config.ViewTemplate : "_ChatbotBubble";
+}
+@Html.Partial($"~/Areas/Controls/Views/AIChatbotModule/{template}.cshtml", Model)

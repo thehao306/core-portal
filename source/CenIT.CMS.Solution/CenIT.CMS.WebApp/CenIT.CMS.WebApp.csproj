@@ -300,6 +300,10 @@
     <Compile Include="Areas\Controls\Controllers\ScienceTopicModuleController.cs" />
     <Compile Include="Areas\Controls\Controllers\AdminProcedureModuleController.cs" />
     <Compile Include="Areas\Controls\Controllers\OfficialGazetteModuleController.cs" />
+    <Compile Include="Models\AI\AIModels.cs" />
+    <Compile Include="Services\AI\AIService.cs" />
+    <Compile Include="Areas\Controls\Controllers\AIChatbotModuleController.cs" />
+    <Compile Include="Areas\Controls\Controllers\AIAdminModuleController.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Contents\Base\plugins\ace_v4\views\layouts\coming-soon\" />

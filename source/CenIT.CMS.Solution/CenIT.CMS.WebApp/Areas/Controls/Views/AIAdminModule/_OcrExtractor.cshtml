@@ -1,0 +1,91 @@
+﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.BaseGovControlConfig
+
+<div class="gov-specialized-module ai-ocr-view">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-dark text-white py-3">
+            <h5 class="mb-0 font-weight-bold"><i class="fa fa-file-text-o mr-2"></i>Bóc Tách Dữ Liệu PDF Văn Bản & Công Báo Tự Động (E9-08)</h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-12 col-md-6 mb-3">
+                    <label class="font-weight-bold">Tên tệp văn bản / Đoạn văn bản bóc tách:</label>
+                    <input type="text" id="ocrFileName" class="form-control mb-2" value="45-2026-QD-UBND_KeHoachPhatTrienDoThiThongMinh.pdf" placeholder="Nhập tên tệp văn bản..." />
+                    <textarea id="ocrSnippet" class="form-control mb-3" rows="6" placeholder="Dán nội dung quét OCR nếu có...">Ủy ban nhân dân tỉnh ban hành Quyết định số 45/2026/QĐ-UBND ngày 15 tháng 03 năm 2026 về việc phê duyệt kế hoạch phát triển đô thị thông minh và chính quyền số tỉnh giai đoạn 2026 - 2030. Người ký: Chủ tịch UBND tỉnh.</textarea>
+                    <button type="button" class="btn btn-primary btn-block font-weight-bold" id="btnRunOcr">
+                        <i class="fa fa-search-plus mr-1"></i> Bóc Tách Tự Động Bằng AI
+                    </button>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="font-weight-bold">Trường dữ liệu đã bóc tách:</label>
+                    <div class="p-3 bg-light rounded border" id="ocrResultBox">
+                        <table class="table table-sm table-borderless mb-0">
+                            <tr>
+                                <th style="width: 140px;">Số ký hiệu:</th>
+                                <td id="resDocNumber" class="text-primary font-weight-bold text-monospace">--</td>
+                            </tr>
+                            <tr>
+                                <th>Cơ quan ban hành:</th>
+                                <td id="resAgency" class="font-weight-bold">--</td>
+                            </tr>
+                            <tr>
+                                <th>Ngày ban hành:</th>
+                                <td id="resDate" class="text-danger font-weight-bold">--</td>
+                            </tr>
+                            <tr>
+                                <th>Người ký:</th>
+                                <td id="resSigner">--</td>
+                            </tr>
+                            <tr>
+                                <th>Trích yếu:</th>
+                                <td id="resSummary" class="small text-muted">--</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var btn = document.getElementById("btnRunOcr");
+        var fileName = document.getElementById("ocrFileName");
+        var snippet = document.getElementById("ocrSnippet");
+
+        var docNumber = document.getElementById("resDocNumber");
+        var agency = document.getElementById("resAgency");
+        var date = document.getElementById("resDate");
+        var signer = document.getElementById("resSigner");
+        var summary = document.getElementById("resSummary");
+
+        if (!btn) return;
+
+        btn.addEventListener("click", function () {
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin mr-1"></i> Đang bóc tách...';
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "/Controls/AIAdminModule/ExtractPdf", true);
+            xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) {
+                    btn.innerHTML = '<i class="fa fa-search-plus mr-1"></i> Bóc Tách Tự Động Bằng AI';
+                    if (xhr.status === 200) {
+                        try {
+                            var res = JSON.parse(xhr.responseText);
+                            if (res.Success) {
+                                docNumber.innerText = res.DocNumber || "N/A";
+                                agency.innerText = res.IssuingAgency || "N/A";
+                                date.innerText = res.IssueDate ? new Date(res.IssueDate).toLocaleDateString('vi-VN') : "N/A";
+                                signer.innerText = res.Signer || "N/A";
+                                summary.innerText = res.SummaryContent || "N/A";
+                            }
+                        } catch (e) {
+                            console.error(e);
+                        }
+                    }
+                }
+            };
+            xhr.send("fileName=" + encodeURIComponent(fileName.value) + "&snippet=" + encodeURIComponent(snippet.value));
+        });
+    })();
+</script>

@@ -1,0 +1,49 @@
+﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.BaseGovControlConfig
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        @using (Html.BeginForm("SaveConfig", "AIAdminModule", new { area = "Controls" }, FormMethod.Post, new { id = "frmConfigAIAdmin" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.ControlId)
+            
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title font-weight-bold"><i class="fa fa-cogs mr-2"></i>Cấu Hình Module Quản Trị AI (E9-01..08)</h5>
+                <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+            </div>
+            
+            <div class="modal-body p-4">
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label font-weight-bold">Tiêu Đề Module:</label>
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(m => m.ModuleTitle, new { @class = "form-control", placeholder = "Ví dụ: Trợ Lý Biên Tập AI" })
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label font-weight-bold">Mẫu Giao Diện:</label>
+                    <div class="col-sm-9">
+                        <select name="ViewTemplate" class="form-control">
+                            <option value="_ContentAssistant" @(Model.ViewTemplate == "_ContentAssistant" ? "selected" : "")>_ContentAssistant (Trợ lý biên tập: Chính tả, Sapo, Tag SEO, Nhạy cảm)</option>
+                            <option value="_TtsPlayerWidget" @(Model.ViewTemplate == "_TtsPlayerWidget" ? "selected" : "")>_TtsPlayerWidget (Thanh nghe đọc tin tự động kèm điều tốc)</option>
+                            <option value="_ProviderSettings" @(Model.ViewTemplate == "_ProviderSettings" ? "selected" : "")>_ProviderSettings (Trung tâm cấu hình Provider AI)</option>
+                            <option value="_OcrExtractor" @(Model.ViewTemplate == "_OcrExtractor" ? "selected" : "")>_OcrExtractor (Bóc tách dữ liệu văn bản PDF tự động)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label font-weight-bold">Lớp CSS Tùy Biến:</label>
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(m => m.CustomCssClass, new { @class = "form-control", placeholder = "Ví dụ: ai-admin-custom" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                <button type="submit" class="btn btn-primary"><i class="fa fa-save mr-1"></i>Lưu cấu hình</button>
+            </div>
+        }
+    </div>
+</div>

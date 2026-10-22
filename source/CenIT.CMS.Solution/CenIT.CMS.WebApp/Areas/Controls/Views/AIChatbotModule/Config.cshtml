@@ -1,0 +1,65 @@
+﻿@model CenIT.CMS.WebApp.Models.AI.AIChatbotWidgetConfigModel
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        @using (Html.BeginForm("SaveConfig", "AIChatbotModule", new { area = "Controls" }, FormMethod.Post, new { id = "frmConfigAIChatbot" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.ControlId)
+            
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title font-weight-bold"><i class="fa fa-cogs mr-2"></i>Cấu Hình Trợ Lý Ảo AI Chatbot (E9-09)</h5>
+                <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+            </div>
+            
+            <div class="modal-body p-4">
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label font-weight-bold">Tên Trợ Lý Ảo:</label>
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(m => m.BotName, new { @class = "form-control", placeholder = "Ví dụ: Trợ Lý Ảo PortalT" })
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label font-weight-bold">Mẫu Giao Diện:</label>
+                    <div class="col-sm-9">
+                        <select name="ViewTemplate" class="form-control">
+                            <option value="_ChatbotBubble" @(Model.ViewTemplate == "_ChatbotBubble" ? "selected" : "")>_ChatbotBubble (Bong bóng nổi góc phải - Toàn cổng)</option>
+                            <option value="_ChatbotFull" @(Model.ViewTemplate == "_ChatbotFull" ? "selected" : "")>_ChatbotFull (Chuyên trang ChatGPT toàn màn hình)</option>
+                            <option value="_ChatbotHistory" @(Model.ViewTemplate == "_ChatbotHistory" ? "selected" : "")>_ChatbotHistory (Lịch sử & Câu hỏi thường gặp)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label font-weight-bold">Lời Chào Khởi Đầu:</label>
+                    <div class="col-sm-9">
+                        @Html.TextAreaFor(m => m.WelcomeMessage, new { @class = "form-control", rows = 3 })
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label font-weight-bold">Màu Chủ Đạo:</label>
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(m => m.PrimaryColor, new { @class = "form-control", type = "color" })
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label font-weight-bold">Tính Năng Giọng Nói:</label>
+                    <div class="col-sm-9">
+                        <div class="custom-control custom-checkbox mt-2">
+                            @Html.CheckBoxFor(m => m.EnableVoiceInput, new { @class = "custom-control-input", id = "chkVoiceInput" })
+                            <label class="custom-control-label" for="chkVoiceInput">Cho phép người dân hỏi bằng giọng nói (Micro Web Speech API)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                <button type="submit" class="btn btn-primary"><i class="fa fa-save mr-1"></i>Lưu cấu hình</button>
+            </div>
+        }
+    </div>
+</div>
