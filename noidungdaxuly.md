@@ -228,3 +228,8 @@
       - Biên soạn tài liệu HDSD chi tiết: `docs/HDSD_06_HE_THONG_MODULE_VA_VIEW_TEMPLATE.md`.
       - Biên soạn báo cáo nghiệm thu kỹ thuật chi tiết: `docs/BaoCao_NghiemThu_GiaiDoan3_P3.md`.
     * [x] **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận đầy đủ kết quả nghiệm thu P3 vào `noidungdaxuly.md`, commit rõ ràng và BẮT BUỘC thực hiện `git push origin main`.
+  - [ ] **Giai đoạn 4 (`P4`):** Dynamic Menu & Breadcrumb Service (`NAV-01..05`) (Đang tiếp tục thực thi để hoàn tất bộ Core).
+  - [ ] **Giai đoạn 5 (`F1` - Epic 7):** Tiện Ích Tương Tác Công Dân & Dynamic Form Builder (`E7-01..09`).
+  - [ ] **Giai đoạn 6 (`F2` - Epic 8):** Phân Hệ Chuyên Ngành Chính Quyền Số theo Nghị định 42 (`E8-01..07`).
+  - [ ] **Giai đoạn 7 (`F3` - Epic 9):** Hệ Sinh Thái Trí Tuệ Nhân Tạo (AI) & Thông Minh Hóa Portal (`E9-01..09`).
+  - [ ] **Giai đoạn 8 (`F4` - Epic 10):** Mạng Lưới Đa Cổng, Tạp Chí Số & Nhuận Bút (`E10-01..07`).

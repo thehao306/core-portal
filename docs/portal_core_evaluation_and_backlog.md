@@ -154,16 +154,98 @@ Backlog được chia làm **6 Epic** sắp xếp theo thứ tự ưu tiên từ
 
 ---
 
-## Phần 4: Lộ Trình Triển Khai Đề Xuất (Roadmap)
+---
+
+## Phần 5: Product Backlog Chức Năng Bổ Sung Sau Khi Hoàn Thành Bộ Core (Từ 123 Use Cases)
+
+> **Căn cứ nghiệp vụ:** Rà soát 123 Use Cases trong tài liệu `docs/USECASE CTTĐT.docx` (Xem chi tiết tại [docs/BaoCao_Rasoat_UseCase_Va_ChucNangBoSung.md](file:///d:/MyProject/core_PortalWebsite/docs/BaoCao_Rasoat_UseCase_Va_ChucNangBoSung.md)).  
+> **Nguyên tắc triển khai:** Sau khi hoàn thành xong các hạng mục cốt lõi của bộ Core Engine (Epic 1..6), toàn bộ các tính năng nghiệp vụ dưới đây sẽ lần lượt được thực hiện theo đúng **Quy trình 8 bước bắt buộc** (Làm rõ -> Code -> Test Responsive -> Unit Test / SQL -> ATTT -> Fix Loop -> Sinh ảnh & HDSD 300 DPI -> Cập nhật tiến độ & Git push).
+
+---
+
+### EPIC 7: Hệ Thống Tiện Ích Tương Tác Công Dân & Form Builder Động
+*Mục tiêu: Hoàn thiện các kênh tương tác hai chiều, tiếp nhận ý kiến nhân dân, sơ đồ tổ chức và phát thanh số.*
+
+| ID | Hạng mục (User Story / Task) | Chi tiết kỹ thuật & Use Case liên quan | Độ ưu tiên | Ước lượng |
+| :--- | :--- | :--- | :---: | :---: |
+| **E7-01** | **Quản trị & Module Hiển thị Danh bạ điện tử / Sơ đồ tổ chức** | Quản trị phòng ban, đơn vị trực thuộc (`UC 15`); danh bạ cán bộ, chức vụ, máy lẻ, email công vụ (`UC 39`); hiển thị sơ đồ tổ chức trực quan OrgChart và chia sẻ dữ liệu nhân sự giữa các cổng (`UC 104`). | P1 | 3 ngày |
+| **E7-02** | **Quản trị & Module Hiển thị Lịch tiếp công dân** | Quản trị lịch tiếp dân định kỳ của Lãnh đạo (`UC 49`); phân phòng tiếp, cán bộ tiếp, ghi nhận kết quả; hiển thị lịch tiếp dân theo tháng/năm (`UC 108`). | P1 | 2 ngày |
+| **E7-03** | **Phân hệ Lấy ý kiến Dự thảo Văn bản quy phạm** | Đăng tải dự thảo nghị quyết/quyết định có thời hạn (`UC 66`); form tiếp nhận góp ý trực tuyến cho toàn văn hoặc từng điều khoản; hiển thị danh sách góp ý đã duyệt (`UC 95`). | P1 | 3 ngày |
+| **E7-04** | **Phân hệ Đối thoại trực tuyến với Lãnh đạo & Khách mời** | Quản trị chủ đề đối thoại (`UC 42`); danh sách khách mời (`UC 43`); tiếp nhận câu hỏi của công dân (`UC 44`); module hiển thị phiên đối thoại, form gửi câu hỏi (`UC 113, UC 114`) và biên tập xuất bản câu trả lời sau đối thoại. | P1 | 3.5 ngày |
+| **E7-05** | **Quản trị & Trình phát Thư viện Audio / Podcast** | Quản trị album audio, bản tin phát thanh số địa phương (`UC 34`); module hiển thị thư viện audio kèm trình phát trực tuyến (`UC 99`). | P2 | 2 ngày |
+| **E7-06** | **Quản trị Dòng sự kiện nổi bật (Timeline Events)** | Gom nhóm các bài viết theo chuyên đề sự kiện lớn (`UC 45`); module hiển thị dòng thời gian sự kiện trực quan (`UC 106`). | P2 | 1.5 ngày |
+| **E7-07** | **Tích hợp Nhắn tin SMS Brandname chỉ đạo điều hành** | Tích hợp cổng SMS Brandname Viettel/VNPT (`UC 41`); quản lý danh bạ phòng ban, gửi SMS thông báo khẩn cấp, tra cứu lịch sử gửi SMS. | P2 | 2.5 ngày |
+| **E7-08** | **Nâng cấp Dynamic Form Builder tạo biểu mẫu tùy biến** | Trình thiết kế biểu mẫu động kéo-thả trường dữ liệu (Text, Dropdown, Checkbox, File) (`UC 7`); module hiển thị biểu mẫu nạp động và lưu dữ liệu người dùng gửi (`UC 103`). | P1 | 3 ngày |
+| **E7-09** | **Quản trị Khách hàng, Đối tác liên kết** | Danh sách logo liên kết cơ quan hợp tác, nhà tài trợ (`UC 40`); module hiển thị danh sách đối tác (`UC 105`). | P3 | 1 ngày |
+
+---
+
+### EPIC 8: Phân Hệ Chuyên Ngành Chính Quyền Điện Tử & Dịch Vụ Công
+*Mục tiêu: Đáp ứng chuẩn cổng thông tin cơ quan nhà nước theo Nghị định 42/2022/NĐ-CP và công khai minh bạch số liệu.*
+
+| ID | Hạng mục (User Story / Task) | Chi tiết kỹ thuật & Use Case liên quan | Độ ưu tiên | Ước lượng |
+| :--- | :--- | :--- | :---: | :---: |
+| **E8-01** | **Quản trị & Module Hiển thị Công khai Ngân sách nhà nước** | Quản trị danh mục và hồ sơ dự toán, quyết toán ngân sách (`UC 50, UC 51`); biểu mẫu thu-chi chuẩn Bộ Tài chính, xuất file XML chuẩn và tệp đính kèm; module hiển thị tra cứu ngân sách (`UC 92`). | P1 | 3 ngày |
+| **E8-02** | **Quản trị & Tra cứu Bản đồ quy hoạch số hóa (GIS/WebMap)** | Quản trị danh mục đồ án quy hoạch tổng thể/phân khu (`UC 52`); tích hợp bản đồ quy hoạch số hóa tương tác, tệp bản vẽ CAD/PDF; module hiển thị tra cứu quy hoạch (`UC 109`). | P1 | 3.5 ngày |
+| **E8-03** | **CSDL Doanh nghiệp địa phương & Tra cứu** | Quản trị hồ sơ doanh nghiệp trên địa bàn (`UC 53`); import hàng loạt từ Excel; module hiển thị danh sách và tra cứu doanh nghiệp (`UC 110`). | P2 | 2 ngày |
+| **E8-04** | **Quản lý Đề án, Dự án Đầu tư công & Tiến độ** | Quản trị danh mục đề án, dự án đầu tư công, chủ đầu tư, tổng mức vốn, tiến độ (`UC 54`); import Excel; module hiển thị theo dõi dự án (`UC 111`). | P2 | 2 ngày |
+| **E8-05** | **Quản lý Đề tài Khoa học Công nghệ & Ứng dụng** | Quản trị đề tài nghiên cứu KH&CN, lĩnh vực, loại đề tài, chủ nhiệm đề tài, nghiệm thu và kết quả ứng dụng (`UC 55, UC 56, UC 57`). | P2 | 2 ngày |
+| **E8-06** | **CSDL Hướng dẫn Thủ tục hành chính & Dịch vụ công** | Quản trị danh mục cơ quan, lĩnh vực TTHC (`UC 59, UC 60`); hướng dẫn quy trình, hồ sơ, lệ phí, mẫu đơn đính kèm (`UC 58`); module hiển thị tra cứu TTHC và liên kết Cổng DVC (`UC 101`). | P1 | 3 ngày |
+| **E8-07** | **Quản trị Ấn phẩm Công báo & Trình đọc lật trang Flipbook** | Quản trị số Công báo theo năm, mục lục công báo (`UC 68`); danh sách văn bản công báo (`UC 67`); module hiển thị ấn phẩm công báo điện tử lật trang (Flipbook PDF Viewer) (`UC 96`). | P1 | 3 ngày |
+
+---
+
+### EPIC 9: Hệ Sinh Thái Trí Tuệ Nhân Tạo (AI) & Thông Minh Hóa Portal
+*Mục tiêu: Đưa trí tuệ nhân tạo vào tự động hóa biên tập báo chí, hỗ trợ người khiếm thị đọc báo, bóc tách tài liệu và trợ lý ảo.*
+
+| ID | Hạng mục (User Story / Task) | Chi tiết kỹ thuật & Use Case liên quan | Độ ưu tiên | Ước lượng |
+| :--- | :--- | :--- | :---: | :---: |
+| **E9-01** | **Trung tâm Cấu hình Tham số AI đa nền tảng** | Màn hình quản trị cấu hình API Endpoint, Model Name (Gemini / OpenAI / FPT AI / Vbee), API Keys mã hóa an toàn, ngưỡng tin cậy (`UC 8, UC 116`). | P1 | 2 ngày |
+| **E9-02** | **Chuyển văn bản thành giọng đọc tự động (Text-to-Speech)** | Tự động sinh file audio MP3 đọc bài viết tin tức và dự thảo văn bản với đa dạng giọng đọc Bắc/Trung/Nam (`UC 19.8, UC 66.6, UC 117`); tích hợp audio player trên giao diện chi tiết (`UC 76.7, UC 95.8`). | P1 | 3 ngày |
+| **E9-03** | **Chuyển file ghi âm thành văn bản bài viết (Speech-to-Text)** | Upload file ghi âm cuộc họp/phỏng vấn (MP3/WAV/M4A), AI tự động nhận dạng giọng nói và điền văn bản vào khung soạn thảo tin bài (`UC 118`). | P1 | 2.5 ngày |
+| **E9-04** | **Kiểm tra chính tả & ngữ pháp tiếng Việt tự động** | Nút quét chính tả trên trình soạn thảo bài viết, phát hiện từ sai ngữ cảnh và hiển thị gợi ý sửa lỗi 1-click (`UC 119`). | P2 | 2 ngày |
+| **E9-05** | **Rà soát & Cảnh báo nội dung nhạy cảm, tiêu cực** | Quét nội dung vi phạm thuần phong mỹ tục, an ninh chính trị; cảnh báo biên tập viên và giải thích lý do vi phạm (`UC 120`). | P1 | 2 ngày |
+| **E9-06** | **Tự động Gợi ý Từ khóa và Thẻ Tag (Auto Tagging)** | Phân tích ngữ nghĩa bài viết tự động sinh danh sách Tags và Keywords chuẩn SEO cho biên tập viên chọn (`UC 121`). | P2 | 1.5 ngày |
+| **E9-07** | **Tự động Tóm tắt nội dung bài viết (Auto Summarization)** | Tự động sinh đoạn tóm tắt Sapo cô đọng (2-3 câu) từ toàn văn bài viết (`UC 122`). | P2 | 1.5 ngày |
+| **E9-08** | **Bóc tách dữ liệu PDF văn bản & Công báo tự động (OCR)** | OCR nhận diện file scan PDF, tự động bóc tách Số/Ký hiệu, Ngày ban hành, Cơ quan, Trích yếu, Người ký và điền vào form văn bản (`UC 61.4, UC 68.4`). | P1 | 3.5 ngày |
+| **E9-09** | **Trợ lý ảo AI (Chatbot thông minh) tiếp nhận văn bản & giọng nói** | Widget Chatbot ở góc phải cổng, tiếp nhận câu hỏi bằng chữ viết hoặc giọng nói, truy vấn tri thức toàn portal trả lời công dân (`UC 123`). | P2 | 4 ngày |
+
+---
+
+### EPIC 10: Mạng Lưới Cổng Thành Viên, Ký Số Token, Tạp Chí Số & Nhuận Bút
+*Mục tiêu: Nâng cao năng lực báo chí điện tử hiện đại, liên thông mạng lưới sở ngành quận huyện và quản lý tài chính nhuận bút.*
+
+| ID | Hạng mục (User Story / Task) | Chi tiết kỹ thuật & Use Case liên quan | Độ ưu tiên | Ước lượng |
+| :--- | :--- | :--- | :---: | :---: |
+| **E10-01** | **Quản trị Bài viết dạng Tạp chí điện tử (Emagazine / Long-form)** | Quản trị mẫu bài viết tạp chí (`UC 20`); trình soạn thảo bài viết đa phương tiện tràn viền Visual Storytelling / Parallax (`UC 21`). | P2 | 3.5 ngày |
+| **E10-02** | **Tự động tổng hợp & Đồng bộ tin từ Cổng thành viên** | Thiết lập mạng lưới cổng con (`UC 94`); cơ chế tự động feed tin hoặc chọn lọc bài viết từ cổng thành viên về cổng chính (`UC 23, UC 100`). | P1 | 3 ngày |
+| **E10-03** | **Dashboard Báo cáo thống kê toàn mạng lưới cổng thành viên** | Dashboard thống kê tần suất đăng bài, tình hình nhập liệu của các cổng thành viên (`UC 25`); báo cáo tin bài xuất Excel/PDF (`UC 24`). | P2 | 2 ngày |
+| **E10-04** | **Quản lý Định ngạch & Quy trình Duyệt chi Nhuận bút nhiều cấp** | Bảng định khoán nhuận bút theo loại bài (`UC 28, UC 29`); thể loại ảnh chụp/minh họa (`UC 30`); luồng gửi duyệt nhuận bút nhiều cấp, duyệt chi và xuất phiếu chi tài chính (`UC 31`). | P1 | 3.5 ngày |
+| **E10-05** | **Tích hợp Ký số Điện tử USB Token / SmartCA** | Ký số điện tử số hóa bài viết và văn bản quy phạm trước khi xuất bản bằng USB Token / Chữ ký số Ban Cơ yếu / SmartCA (`UC 19.7`). | P1 | 2.5 ngày |
+| **E10-06** | **Tự động Crawl RSS Feed 2.0 theo lịch ngầm định kỳ** | Bộ lập lịch chạy ngầm tự động crawl tin từ các nguồn RSS định kỳ hàng ngày (`UC 9`); màn hình hàng đợi duyệt tin trước khi xuất bản. | P2 | 2 ngày |
+| **E10-07** | **Sơ đồ Cổng Trực quan tương tác đa cấp** | Hiển thị cây chuyên mục toàn bộ cổng dạng sơ đồ đồ họa tương tác cho khách truy cập (`UC 112`). | P3 | 1.5 ngày |
+
+---
+
+## Phần 6: Lộ Trình Triển Khai Toàn Diện 2 Giai Đoạn Lớn (Master Roadmap)
 
 ```mermaid
-flowchart LR
-    P1["Giai đoạn 1 (Tuần 1-2)<br/>Chuẩn hóa Core & Dynamic Page"] --> P2["Giai đoạn 2 (Tuần 3-4)<br/>Skin/Container & Gộp Control"]
-    P2 --> P3["Giai đoạn 3 (Tuần 5)<br/>RBAC & Page Template"]
-    P3 --> P4["Giai đoạn 4 (Tuần 6-7)<br/>Multi-Portal Engine"]
-```
+flowchart TD
+    subgraph PhaseCore["GIAI ĐOẠN I: HOÀN THIỆN TOÀN BỘ CORE ENGINE DNN"]
+        P0["P0: Vá 11 Chốt Chặn ATTT & Dọn Dẹp Core<br/>(✅ ĐÃ HOÀN THÀNH 100%)"]
+        P1["P1: Nâng Cấp Schema SQL, Phân Quyền 5 Tầng & 5 Chốt Chặn<br/>(✅ ĐÃ HOÀN THÀNH 100%)"]
+        P2["P2: Dynamic Page Router, 5 Skin Layouts & Visual Page Builder<br/>(✅ ĐÃ HOÀN THÀNH 100%)"]
+        P3["P3: Chuẩn Hóa Module & ViewTemplate Cốt Lõi<br/>(✅ ĐÃ HOÀN THÀNH 100%)"]
+        P4["P4: Dynamic Menu & Breadcrumb Service<br/>(⏳ Đang thực hiện)"]
+    end
 
-1. **Giai đoạn 1 (Nền móng DNN Page Engine):** Thực hiện **Epic 1** + **Epic 2** + **E3-04** (loại bỏ phụ thuộc Session khi lưu cấu hình Control, bỏ hardcode `DefaultPanels`, làm Dynamic Page Routing). Sau giai đoạn này, Admin đã có thể tự tạo trang với URL bất kỳ và dàn trang kéo thả hoàn toàn tự do.
-2. **Giai đoạn 2 (Chuẩn hóa Giao diện & Module):** Thực hiện **Epic 3** + **Epic 4** (hệ thống Skin/Layout nhiều kiểu cột, Container cho Control, gộp 36 Control trùng lặp thành các Core Control dùng Razor Template).
-3. **Giai đoạn 3 (Quản trị & Bảo mật):** Thực hiện **Epic 5** (Phân quyền cấp Trang/Control, nhân bản trang và xuất/nhập mẫu trang).
-4. **Giai đoạn 4 (Mở rộng Đa cổng):** Thực hiện **Epic 6** (Multi-Portal theo tên miền, cô lập Media `/Portals/{id}` và trình khởi tạo Portal tự động).
+    subgraph PhaseFeatures["GIAI ĐOẠN II: TRIỂN KHAI CÁC CHỨC NĂNG NGHIỆP VỤ BỔ SUNG (123 USE CASES)"]
+        F1["Giai đoạn 5 (Epic 7): Tiện Ích Tương Tác Công Dân & Dynamic Form Builder"]
+        F2["Giai đoạn 6 (Epic 8): Phân Hệ Chuyên Ngành Chính Quyền Số (Nghị định 42)"]
+        F3["Giai đoạn 7 (Epic 9): Hệ Sinh Thái Trí Tuệ Nhân Tạo (AI) & Smart Portal"]
+        F4["Giai đoạn 8 (Epic 10): Mạng Lưới Đa Cổng, Tạp Chí Số & Nhuận Bút"]
+    end
+
+    P0 --> P1 --> P2 --> P3 --> P4
+    P4 ==> F1 --> F2 --> F3 --> F4
+```

@@ -52,3 +52,47 @@
 ## 🔵 Giai đoạn 4: Dynamic Menu & Breadcrumb Service (`P4`)
 - [ ] **[NAV-01..03]** Xây dựng `DynamicMenuService` (Đa cấp, đa vị trí, tự động đồng bộ theo cây `Sys_Pages` và phân quyền hiển thị).
 - [ ] **[NAV-04..05]** Xây dựng `BreadcrumbService` & Cấu trúc SEO Schema.org BreadcrumbList.
+
+---
+
+# 🚀 PHẦN 2: CÁC CHỨC NĂNG NGHIỆP VỤ BỔ SUNG (THỰC HIỆN SAU KHI XONG CORE)
+
+## 🟣 Giai đoạn 5: Tiện Ích Tương Tác Công Dân & Dynamic Form Builder (`F1`)
+- [ ] **[E7-01]** Quản trị & Module Hiển thị Danh bạ điện tử / Sơ đồ tổ chức phân cấp (`UC 15, UC 39, UC 104`).
+- [ ] **[E7-02]** Quản trị & Module Hiển thị Lịch tiếp công dân định kỳ của Lãnh đạo (`UC 49, UC 108`).
+- [ ] **[E7-03]** Phân hệ Lấy ý kiến Dự thảo Văn bản quy phạm & tiếp nhận góp ý từng điều khoản (`UC 66, UC 95`).
+- [ ] **[E7-04]** Phân hệ Đối thoại trực tuyến với Lãnh đạo & Khách mời giao lưu (`UC 42, UC 43, UC 44, UC 113, UC 114`).
+- [ ] **[E7-05]** Quản trị & Trình phát Thư viện Audio / Podcast bản tin số địa phương (`UC 34, UC 99`).
+- [ ] **[E7-06]** Quản trị Dòng sự kiện nổi bật (Timeline Events gom nhóm bài viết) (`UC 45, UC 106`).
+- [ ] **[E7-07]** Tích hợp Nhắn tin SMS Brandname chỉ đạo điều hành khẩn cấp (`UC 41`).
+- [ ] **[E7-08]** Nâng cấp Dynamic Form Builder tạo biểu mẫu khảo sát tùy biến trường dữ liệu (`UC 7, UC 103`).
+- [ ] **[E7-09]** Quản trị Khách hàng, Đối tác liên kết và mạng lưới đơn vị (`UC 40, UC 105`).
+
+## 🟤 Giai đoạn 6: Phân Hệ Chuyên Ngành Chính Quyền Số (Nghị Định 42) (`F2`)
+- [ ] **[E8-01]** Quản trị & Module Hiển thị Công khai Ngân sách nhà nước (chuẩn Bộ Tài chính, xuất XML) (`UC 50, UC 51, UC 92`).
+- [ ] **[E8-02]** Quản trị & Tra cứu Bản đồ quy hoạch số hóa (GIS/WebMap, tệp bản vẽ CAD/PDF) (`UC 52, UC 109`).
+- [ ] **[E8-03]** CSDL Doanh nghiệp địa phương & Import danh mục từ Excel (`UC 53, UC 110`).
+- [ ] **[E8-04]** Quản lý Đề án, Dự án Đầu tư công, tiến độ giải ngân & Import Excel (`UC 54, UC 111`).
+- [ ] **[E8-05]** Quản lý Đề tài Khoa học Công nghệ & Ứng dụng thực tế (`UC 55, UC 56, UC 57`).
+- [ ] **[E8-06]** CSDL Hướng dẫn Thủ tục hành chính & Dịch vụ công trực tuyến (`UC 58, UC 59, UC 60, UC 101`).
+- [ ] **[E8-07]** Quản trị Ấn phẩm Công báo & Trình đọc lật trang Flipbook PDF Viewer (`UC 67, UC 68, UC 96`).
+
+## ⚪ Giai đoạn 7: Hệ Sinh Thái Trí Tuệ Nhân Tạo (AI) & Thông Minh Hóa Portal (`F3`)
+- [ ] **[E9-01]** Trung tâm Cấu hình Tham số AI đa nền tảng (Gemini / OpenAI / FPT AI / Vbee) (`UC 8, UC 116`).
+- [ ] **[E9-02]** Chuyển văn bản thành giọng đọc tự động (Text-to-Speech) tin bài & văn bản (`UC 19.8, UC 66.6, UC 76.7, UC 95.8, UC 117`).
+- [ ] **[E9-03]** Chuyển file ghi âm thành văn bản bài viết (Speech-to-Text) (`UC 118`).
+- [ ] **[E9-04]** Kiểm tra chính tả & ngữ pháp tiếng Việt tự động trên trình soạn thảo (`UC 119`).
+- [ ] **[E9-05]** Rà soát & Cảnh báo nội dung nhạy cảm, tiêu cực vi phạm chính sách (`UC 120`).
+- [ ] **[E9-06]** Tự động Gợi ý Từ khóa và Thẻ Tag chuẩn SEO (Auto Tagging) (`UC 121`).
+- [ ] **[E9-07]** Tự động Tóm tắt nội dung bài viết (Auto Summarization tạo Sapo) (`UC 122`).
+- [ ] **[E9-08]** Bóc tách dữ liệu PDF văn bản & Công báo tự động (OCR Doc Intelligence) (`UC 61.4, UC 68.4`).
+- [ ] **[E9-09]** Trợ lý ảo AI (Chatbot thông minh) tiếp nhận văn bản & giọng nói trả lời công dân (`UC 123`).
+
+## 🟡 Giai đoạn 8: Mạng Lưới Cổng Thành Viên, Ký Số Token, Tạp Chí Số & Nhuận Bút (`F4`)
+- [ ] **[E10-01]** Quản trị Bài viết dạng Tạp chí điện tử (Emagazine / Long-form visual storytelling) (`UC 20, UC 21`).
+- [ ] **[E10-02]** Tự động tổng hợp & Đồng bộ tin bài từ mạng lưới Cổng thành viên (`UC 23, UC 94, UC 100`).
+- [ ] **[E10-03]** Dashboard Báo cáo thống kê toàn mạng lưới cổng thành viên (`UC 24, UC 25`).
+- [ ] **[E10-04]** Quản lý Định ngạch & Quy trình Duyệt chi Nhuận bút nhiều cấp (`UC 28, UC 29, UC 30, UC 31`).
+- [ ] **[E10-05]** Tích hợp Ký số Điện tử USB Token / SmartCA xác thực trước xuất bản (`UC 19.7`).
+- [ ] **[E10-06]** Tự động Crawl RSS Feed 2.0 theo lịch ngầm định kỳ hàng ngày (`UC 9`).
+- [ ] **[E10-07]** Sơ đồ Cổng Trực quan tương tác đa cấp cho khách truy cập (`UC 112`).
