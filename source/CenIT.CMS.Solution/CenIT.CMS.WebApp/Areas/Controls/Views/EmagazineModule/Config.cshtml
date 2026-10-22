@@ -1,0 +1,49 @@
+﻿@model CenIT.CMS.WebApp.Models.Network.EmagazineConfigModel
+
+<div class="modal-header">
+    <h5 class="modal-title font-weight-bold">
+        <i class="fa fa-cogs mr-1"></i>Cấu Hình Module Tạp Chí Số (Emagazine)
+    </h5>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+
+@using (Html.BeginForm("SaveConfig", "EmagazineModule", FormMethod.Post, new { id = "frmConfigEmagazine", area = "Controls" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.ControlId)
+
+    <div class="modal-body">
+        <div class="form-group">
+            <label class="font-weight-bold">Tiêu đề Module:</label>
+            @Html.TextBoxFor(m => m.ModuleTitle, new { @class = "form-control", placeholder = "Nhập tiêu đề hiển thị" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Mẫu hiển thị (ViewTemplate):</label>
+            @Html.DropDownListFor(m => m.ViewTemplate, new List<SelectListItem>
+            {
+                new SelectListItem { Text = "Lưới thẻ ấn phẩm (_EmagazineGrid)", Value = "_EmagazineGrid" },
+                new SelectListItem { Text = "Trang đọc Long-form chi tiết (_EmagazineViewer)", Value = "_EmagazineViewer" }
+            }, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Số lượng bài hiển thị mỗi trang:</label>
+            @Html.TextBoxFor(m => m.PageSize, new { @class = "form-control", type = "number", min = "1", max = "24" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Lớp CSS tùy biến (Custom CSS Class):</label>
+            @Html.TextBoxFor(m => m.CustomCssClass, new { @class = "form-control", placeholder = "Ví dụ: custom-emagazine-theme" })
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-primary font-weight-bold">
+            <i class="fa fa-save mr-1"></i>Lưu cấu hình
+        </button>
+    </div>
+}

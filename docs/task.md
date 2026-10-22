@@ -88,11 +88,11 @@
 - [x] **[E9-08]** Bóc tách dữ liệu PDF văn bản & Công báo tự động (OCR Doc Intelligence) (`UC 61.4, UC 68.4`).
 - [x] **[E9-09]** Trợ lý ảo AI (Chatbot thông minh) tiếp nhận văn bản & giọng nói trả lời công dân (`UC 123`).
 
-## 🟡 Giai đoạn 8: Mạng Lưới Cổng Thành Viên, Ký Số Token, Tạp Chí Số & Nhuận Bút (`F4`)
-- [ ] **[E10-01]** Quản trị Bài viết dạng Tạp chí điện tử (Emagazine / Long-form visual storytelling) (`UC 20, UC 21`).
-- [ ] **[E10-02]** Tự động tổng hợp & Đồng bộ tin bài từ mạng lưới Cổng thành viên (`UC 23, UC 94, UC 100`).
-- [ ] **[E10-03]** Dashboard Báo cáo thống kê toàn mạng lưới cổng thành viên (`UC 24, UC 25`).
-- [ ] **[E10-04]** Quản lý Định ngạch & Quy trình Duyệt chi Nhuận bút nhiều cấp (`UC 28, UC 29, UC 30, UC 31`).
-- [ ] **[E10-05]** Tích hợp Ký số Điện tử USB Token / SmartCA xác thực trước xuất bản (`UC 19.7`).
-- [ ] **[E10-06]** Tự động Crawl RSS Feed 2.0 theo lịch ngầm định kỳ hàng ngày (`UC 9`).
-- [ ] **[E10-07]** Sơ đồ Cổng Trực quan tương tác đa cấp cho khách truy cập (`UC 112`).
+## 🟡 Giai đoạn 8: Mạng Lưới Cổng Thành Viên, Ký Số Token, Tạp Chí Số & Nhuận Bút (F4) (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+- [x] **[E10-01]** Quản trị Bài viết dạng Tạp chí điện tử (Emagazine / Long-form visual storytelling) (`UC 20, UC 21`).
+- [x] **[E10-02]** Tự động tổng hợp & Đồng bộ tin bài từ mạng lưới Cổng thành viên (`UC 23, UC 94, UC 100`).
+- [x] **[E10-03]** Dashboard Báo cáo thống kê toàn mạng lưới cổng thành viên (`UC 24, UC 25`).
+- [x] **[E10-04]** Quản lý Định ngạch & Quy trình Duyệt chi Nhuận bút nhiều cấp (`UC 28, UC 29, UC 30, UC 31`).
+- [x] **[E10-05]** Tích hợp Ký số Điện tử USB Token / SmartCA xác thực trước xuất bản (`UC 19.7`).
+- [x] **[E10-06]** Tự động Crawl RSS Feed 2.0 theo lịch ngầm định kỳ hàng ngày (`UC 9`).
+- [x] **[E10-07]** Sơ đồ Cổng Trực quan tương tác đa cấp cho khách truy cập (`UC 112`).

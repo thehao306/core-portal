@@ -1,0 +1,96 @@
+﻿@model CenIT.CMS.WebApp.Models.Network.NetworkDashboardViewModel
+
+<div class="network-portals-view my-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <h3 class="font-weight-bold text-primary mb-1">
+                <i class="fa fa-sitemap mr-2"></i>Danh Bạ Mạng Lưới Cổng Thành Viên
+            </h3>
+            <p class="text-muted small mb-0">Quản trị các kết nối Hub-and-Spoke, Token bảo mật và kích hoạt đồng bộ tin bài</p>
+        </div>
+        <div>
+            <a href="/Controls/NetworkHubModule?viewTemplate=_NetworkDashboard" class="btn btn-outline-secondary btn-sm">
+                <i class="fa fa-arrow-left mr-1"></i>Quay lại Dashboard
+            </a>
+        </div>
+    </div>
+
+    @if (Model != null && Model.AllPortals != null && Model.AllPortals.Count > 0)
+    {
+        <div class="row">
+            @foreach (var p in Model.AllPortals)
+            {
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-lg">
+                        <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                            <span class="badge @(p.PortalType == "SO_BAN_NGANH" ? "badge-info" : "badge-secondary")">
+                                @(p.PortalType == "SO_BAN_NGANH" ? "Sở / Ban / Ngành" : "Quận / Huyện")
+                            </span>
+                            <span class="badge @(p.Status == "CONNECTED" ? "badge-success" : "badge-danger")">
+                                @p.Status
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title font-weight-bold text-dark">@p.PortalName</h5>
+                            <p class="card-text text-muted small mb-2">
+                                <i class="fa fa-link mr-1"></i><a href="@p.EndpointUrl" target="_blank" class="text-truncate d-inline-block text-secondary" style="max-width: 250px;">@p.EndpointUrl</a>
+                            </p>
+                            <div class="bg-light p-2 rounded small mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted">Tin bài đã đăng:</span>
+                                    <strong class="text-success">@p.TotalArticlesPublished.ToString("N0")</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted">Lượt khách/tháng:</span>
+                                    <strong class="text-info">@p.MonthlyVisitors.ToString("N0")</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">Chế độ đồng bộ:</span>
+                                    <span class="font-weight-bold">@p.SyncMode</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top text-right">
+                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="syncPortalNews(@p.PortalNodeId, this)">
+                                <i class="fa fa-refresh mr-1"></i>Đồng bộ tin bài
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-light text-center py-5 border rounded">
+            <p class="text-muted mb-0">Chưa có Cổng thành viên nào trong danh bạ.</p>
+        </div>
+    }
+</div>
+
+<script>
+function syncPortalNews(nodeId, btn) {
+    var $btn = $(btn);
+    var oldHtml = $btn.html();
+    $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin mr-1"></i>Đang kéo tin...');
+
+    $.ajax({
+        url: '/Controls/NetworkHubModule/SyncNews',
+        type: 'POST',
+        data: { portalNodeId: nodeId },
+        success: function(res) {
+            $btn.prop('disabled', false).html(oldHtml);
+            if (res.success) {
+                alert(res.message);
+                location.reload();
+            } else {
+                alert('Lỗi: ' + res.message);
+            }
+        },
+        error: function(err) {
+            $btn.prop('disabled', false).html(oldHtml);
+            alert('Không thể kết nối máy chủ để đồng bộ.');
+        }
+    });
+}
+</script>

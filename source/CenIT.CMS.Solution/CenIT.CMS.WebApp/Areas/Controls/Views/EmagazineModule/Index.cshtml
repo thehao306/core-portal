@@ -1,0 +1,9 @@
+﻿@model CenIT.CMS.WebApp.Models.Network.EmagazineViewModel
+
+@{
+    var template = Model != null && Model.Config != null && !string.IsNullOrWhiteSpace(Model.Config.ViewTemplate)
+        ? Model.Config.ViewTemplate
+        : "_EmagazineGrid";
+}
+
+@Html.Partial("~/Areas/Controls/Views/EmagazineModule/" + template + ".cshtml", Model)

@@ -1,0 +1,181 @@
+﻿@model CenIT.CMS.WebApp.Models.Network.RoyaltyViewModel
+
+<div class="royalty-admin-container my-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <h3 class="font-weight-bold text-primary mb-1">
+                <i class="fa fa-calculator mr-2"></i>Quản Lý & Duyệt Chi Nhuận Bút (Quy Trình 3 Cấp)
+            </h3>
+            <p class="text-muted small mb-0">Cấp 1: Biên tập đề xuất &rarr; Cấp 2: Trưởng ban duyệt định ngạch &rarr; Cấp 3: Kế toán thanh toán</p>
+        </div>
+        <div class="mt-2 mt-md-0">
+            <a href="@Url.Action("ExportCsv", "RoyaltyAdminModule", new { area = "Controls" })" class="btn btn-outline-success btn-sm">
+                <i class="fa fa-file-excel-o mr-1"></i>Xuất bảng kê thanh toán (CSV)
+            </a>
+        </div>
+    </div>
+
+    <!-- 3 Summary Financial Cards -->
+    <div class="row mb-4">
+        <div class="col-12 col-md-4 mb-3">
+            <div class="card border-0 shadow-sm rounded-lg bg-warning text-dark h-100">
+                <div class="card-body">
+                    <h6 class="text-uppercase small mb-1 opacity-75">Chờ Trưởng Ban Duyệt (Cấp 2)</h6>
+                    <h3 class="font-weight-bold mb-0">@(Model != null ? Model.TotalPendingAmount.ToString("N0") : "0") đ</h3>
+                    <small class="text-muted">Đang chờ thẩm định định ngạch K</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4 mb-3">
+            <div class="card border-0 shadow-sm rounded-lg bg-primary text-white h-100">
+                <div class="card-body">
+                    <h6 class="text-uppercase small mb-1 opacity-75">Đã Duyệt - Chờ Kế Toán Chi (Cấp 3)</h6>
+                    <h3 class="font-weight-bold mb-0">@(Model != null ? Model.TotalApprovedAmount.ToString("N0") : "0") đ</h3>
+                    <small class="text-white-50">Sẵn sàng lập lệnh chuyển khoản</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4 mb-3">
+            <div class="card border-0 shadow-sm rounded-lg bg-success text-white h-100">
+                <div class="card-body">
+                    <h6 class="text-uppercase small mb-1 opacity-75">Đã Hoàn Tất Chi Trả</h6>
+                    <h3 class="font-weight-bold mb-0">@(Model != null ? Model.TotalPaidAmount.ToString("N0") : "0") đ</h3>
+                    <small class="text-white-50">Đã quyết toán ngân sách</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Records Table -->
+    <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+        <div class="card-header bg-white py-3 font-weight-bold d-flex justify-content-between align-items-center">
+            <span><i class="fa fa-list-alt mr-2 text-primary"></i>Danh Sách Hồ Sơ Nhuận Bút Bài Viết</span>
+            <div class="btn-group btn-group-sm">
+                <a href="@Url.Action("Index", "RoyaltyAdminModule", new { area = "Controls" })" class="btn btn-outline-secondary">Tất cả</a>
+                <a href="@Url.Action("Index", "RoyaltyAdminModule", new { area = "Controls", status = "DRAFT" })" class="btn btn-outline-warning">Chờ duyệt</a>
+                <a href="@Url.Action("Index", "RoyaltyAdminModule", new { area = "Controls", status = "EDITOR_APPROVED" })" class="btn btn-outline-primary">Đã duyệt</a>
+                <a href="@Url.Action("Index", "RoyaltyAdminModule", new { area = "Controls", status = "ACCOUNTANT_PAID" })" class="btn btn-outline-success">Đã chi</a>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="thead-light small text-uppercase">
+                    <tr>
+                        <th>Bài Viết / Tác Phẩm</th>
+                        <th>Tác Giả & Tài Khoản</th>
+                        <th>Thể Loại & Định Ngạch</th>
+                        <th class="text-center">Hệ Số K</th>
+                        <th class="text-right">Tổng Tiền (VND)</th>
+                        <th class="text-center">Trạng Thái</th>
+                        <th class="text-center" style="width: 140px;">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Records != null && Model.Records.Count > 0)
+                    {
+                        foreach (var item in Model.Records)
+                        {
+                            <tr>
+                                <td>
+                                    <strong class="text-dark">@item.ArticleTitle</strong>
+                                    <small class="d-block text-muted">Ngày đề xuất: @item.ProposedDate.ToString("dd/MM/yyyy") (Bởi: @item.ProposedBy)</small>
+                                </td>
+                                <td>
+                                    <span class="font-weight-bold text-primary">@item.AuthorName</span>
+                                    @if (!string.IsNullOrWhiteSpace(item.AuthorBankAccount))
+                                    {
+                                        <small class="d-block text-muted">STK: @item.AuthorBankAccount (@item.AuthorBankName)</small>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge badge-light border text-dark">@item.CategoryName</span>
+                                    <small class="d-block text-muted">Cơ sở: @item.BaseRateAmount.ToString("N0") đ</small>
+                                </td>
+                                <td class="text-center font-weight-bold">
+                                    <span class="badge badge-info px-2 py-1">@item.CoefficientK.ToString("F1")</span>
+                                </td>
+                                <td class="text-right font-weight-bold text-success">
+                                    @item.TotalAmount.ToString("N0") đ
+                                </td>
+                                <td class="text-center">
+                                    @if (item.Status == "DRAFT")
+                                    {
+                                        <span class="badge badge-warning px-2 py-1">Chờ Trưởng Ban</span>
+                                    }
+                                    else if (item.Status == "EDITOR_APPROVED")
+                                    {
+                                        <span class="badge badge-primary px-2 py-1">Chờ Kế Toán</span>
+                                    }
+                                    else if (item.Status == "ACCOUNTANT_PAID")
+                                    {
+                                        <span class="badge badge-success px-2 py-1">Đã Thanh Toán</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-danger px-2 py-1">Từ Chối</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @if (item.Status == "DRAFT")
+                                    {
+                                        <button type="button" class="btn btn-xs btn-outline-primary mr-1" title="Trưởng ban duyệt định ngạch" onclick="approveRoyalty(@item.RecordId, 'APPROVE_EDITOR')">
+                                            <i class="fa fa-check"></i> Duyệt
+                                        </button>
+                                        <button type="button" class="btn btn-xs btn-outline-danger" title="Từ chối" onclick="approveRoyalty(@item.RecordId, 'REJECT')">
+                                            <i class="fa fa-times"></i>
+                                        </button>
+                                    }
+                                    else if (item.Status == "EDITOR_APPROVED")
+                                    {
+                                        <button type="button" class="btn btn-xs btn-outline-success" title="Kế toán xác nhận chi trả" onclick="approveRoyalty(@item.RecordId, 'APPROVE_PAYMENT')">
+                                            <i class="fa fa-money"></i> Chi trả
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small"><i class="fa fa-lock mr-1"></i>Hoàn tất</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">Không có hồ sơ nhuận bút nào.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+function approveRoyalty(recordId, actionType) {
+    var promptMsg = actionType === 'APPROVE_EDITOR' 
+        ? 'Xác nhận phê duyệt định ngạch nhuận bút cho bài viết này?'
+        : (actionType === 'APPROVE_PAYMENT' ? 'Xác nhận chuyển sang trạng thái đã chi trả?' : 'Xác nhận từ chối hồ sơ nhuận bút?');
+        
+    if (!confirm(promptMsg)) return;
+
+    $.ajax({
+        url: '/Controls/RoyaltyAdminModule/Approve',
+        type: 'POST',
+        data: { recordId: recordId, actionType: actionType },
+        success: function(res) {
+            if (res.success) {
+                alert(res.message);
+                location.reload();
+            } else {
+                alert('Lỗi: ' + res.message);
+            }
+        },
+        error: function() {
+            alert('Lỗi kết nối máy chủ.');
+        }
+    });
+}
+</script>

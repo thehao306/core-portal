@@ -1,0 +1,153 @@
+﻿@model CenIT.CMS.WebApp.Models.Network.NetworkDashboardViewModel
+
+<div class="network-dashboard-view">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <h3 class="font-weight-bold text-primary mb-1">
+                <i class="fa fa-dashboard mr-2"></i>Bảng Điều Khiển Mạng Lưới Cổng Thành Viên (Hub-and-Spoke)
+            </h3>
+            <p class="text-muted small mb-0">Giám sát tổng thể dữ liệu số hóa, lưu lượng truy cập và chỉ số vận hành toàn mạng lưới</p>
+        </div>
+        <div class="mt-2 mt-md-0">
+            <a href="/Controls/NetworkHubModule?viewTemplate=_NetworkPortalList" class="btn btn-outline-primary btn-sm mr-2">
+                <i class="fa fa-sitemap mr-1"></i>Danh bạ Cổng thành viên
+            </a>
+            <a href="/Controls/NetworkHubModule?viewTemplate=_VisualSitemap" class="btn btn-outline-info btn-sm">
+                <i class="fa fa-map-signs mr-1"></i>Sơ đồ Cổng trực quan
+            </a>
+        </div>
+    </div>
+
+    <!-- 4 KPI Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-12 col-sm-6 col-xl-3 mb-3">
+            <div class="card border-0 shadow-sm rounded-lg bg-primary text-white h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="rounded-circle p-3 bg-white bg-opacity-25 mr-3">
+                        <i class="fa fa-sitemap fa-2x"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-uppercase small mb-1 opacity-75">Cổng Kết Nối</h6>
+                        <h3 class="font-weight-bold mb-0">@(Model != null ? Model.TotalNodes : 0)</h3>
+                        <small class="text-white-50"><i class="fa fa-check-circle mr-1"></i>@(Model != null ? Model.ActiveNodes : 0) đang hoạt động</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3 mb-3">
+            <div class="card border-0 shadow-sm rounded-lg bg-success text-white h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="rounded-circle p-3 bg-white bg-opacity-25 mr-3">
+                        <i class="fa fa-newspaper-o fa-2x"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-uppercase small mb-1 opacity-75">Tin Bài Toàn Mạng Lưới</h6>
+                        <h3 class="font-weight-bold mb-0">@(Model != null ? Model.TotalNetworkArticles.ToString("N0") : "0")</h3>
+                        <small class="text-white-50"><i class="fa fa-arrow-up mr-1"></i>Tự động đồng bộ</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3 mb-3">
+            <div class="card border-0 shadow-sm rounded-lg bg-info text-white h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="rounded-circle p-3 bg-white bg-opacity-25 mr-3">
+                        <i class="fa fa-users fa-2x"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-uppercase small mb-1 opacity-75">Lượt Khách Hàng Tháng</h6>
+                        <h3 class="font-weight-bold mb-0">@(Model != null ? Model.TotalNetworkVisitors.ToString("N0") : "0")</h3>
+                        <small class="text-white-50"><i class="fa fa-globe mr-1"></i>Toàn tỉnh</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3 mb-3">
+            <div class="card border-0 shadow-sm rounded-lg bg-warning text-dark h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="rounded-circle p-3 bg-white bg-opacity-50 mr-3">
+                        <i class="fa fa-check-square-o fa-2x text-dark"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-uppercase small mb-1 text-dark opacity-75">Tỷ Lệ Duyệt Tin Chuẩn</h6>
+                        <h3 class="font-weight-bold mb-0">@(Model != null ? Model.AvgApprovalRate.ToString("F1") : "0.0")%</h3>
+                        <small class="text-muted"><i class="fa fa-shield mr-1"></i>Kiểm soát ATTT</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Active Portals Table -->
+    <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+        <div class="card-header bg-white font-weight-bold py-3 d-flex justify-content-between align-items-center">
+            <span><i class="fa fa-trophy text-warning mr-2"></i>Top 5 Cổng Hoạt Động Tích Cực Nhất</span>
+            <span class="badge badge-light border text-muted">Hub-and-Spoke Sync</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="thead-light small text-uppercase">
+                    <tr>
+                        <th style="width: 50px;">#</th>
+                        <th>Cổng Thành Viên</th>
+                        <th>Phân Cấp Quản Lý</th>
+                        <th class="text-center">Số Tin Đã Đăng</th>
+                        <th class="text-center">Khách Hàng Tháng</th>
+                        <th class="text-center">Trạng Thái Kết Nối</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.TopActivePortals != null && Model.TopActivePortals.Count > 0)
+                    {
+                        int idx = 1;
+                        foreach (var portal in Model.TopActivePortals)
+                        {
+                            <tr>
+                                <td class="font-weight-bold text-muted">@(idx++)</td>
+                                <td>
+                                    <strong class="text-primary">@portal.PortalName</strong>
+                                    <small class="d-block text-muted">Mã: @portal.PortalCode</small>
+                                </td>
+                                <td>
+                                    @if (portal.PortalType == "SO_BAN_NGANH")
+                                    {
+                                        <span class="badge badge-info">Sở / Ban / Ngành</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-secondary">Quận / Huyện / Thị xã</span>
+                                    }
+                                </td>
+                                <td class="text-center font-weight-bold text-success">
+                                    @portal.TotalArticlesPublished.ToString("N0")
+                                </td>
+                                <td class="text-center font-weight-bold text-info">
+                                    @portal.MonthlyVisitors.ToString("N0")
+                                </td>
+                                <td class="text-center">
+                                    @if (portal.Status == "CONNECTED")
+                                    {
+                                        <span class="badge badge-success px-2 py-1"><i class="fa fa-circle mr-1 small"></i>Trực tuyến</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-danger px-2 py-1"><i class="fa fa-circle mr-1 small"></i>Mất kết nối</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">Chưa có dữ liệu thống kê cổng thành viên.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -304,6 +304,13 @@
     <Compile Include="Services\AI\AIService.cs" />
     <Compile Include="Areas\Controls\Controllers\AIChatbotModuleController.cs" />
     <Compile Include="Areas\Controls\Controllers\AIAdminModuleController.cs" />
+    <Compile Include="Models\Network\NetworkModels.cs" />
+    <Compile Include="Services\Network\NetworkService.cs" />
+    <Compile Include="Areas\Controls\Controllers\EmagazineModuleController.cs" />
+    <Compile Include="Areas\Controls\Controllers\NetworkHubModuleController.cs" />
+    <Compile Include="Areas\Controls\Controllers\RoyaltyAdminModuleController.cs" />
+    <Compile Include="Areas\Controls\Controllers\DigitalSignatureModuleController.cs" />
+    <Compile Include="Areas\Controls\Controllers\RssCrawlerModuleController.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Contents\Base\plugins\ace_v4\views\layouts\coming-soon\" />

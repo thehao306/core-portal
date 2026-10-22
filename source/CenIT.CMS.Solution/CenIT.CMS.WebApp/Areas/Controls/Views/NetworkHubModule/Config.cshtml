@@ -1,0 +1,55 @@
+﻿@model CenIT.CMS.WebApp.Models.Network.NetworkHubConfigModel
+
+<div class="modal-header">
+    <h5 class="modal-title font-weight-bold">
+        <i class="fa fa-cogs mr-1"></i>Cấu Hình Module Mạng Lưới Đa Cổng & Sơ Đồ Cổng
+    </h5>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+
+@using (Html.BeginForm("SaveConfig", "NetworkHubModule", FormMethod.Post, new { id = "frmConfigNetworkHub", area = "Controls" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.ControlId)
+
+    <div class="modal-body">
+        <div class="form-group">
+            <label class="font-weight-bold">Tiêu đề Module:</label>
+            @Html.TextBoxFor(m => m.ModuleTitle, new { @class = "form-control", placeholder = "Nhập tiêu đề hiển thị" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Mẫu hiển thị (ViewTemplate):</label>
+            @Html.DropDownListFor(m => m.ViewTemplate, new List<SelectListItem>
+            {
+                new SelectListItem { Text = "Bảng điều khiển KPI toàn mạng lưới (_NetworkDashboard)", Value = "_NetworkDashboard" },
+                new SelectListItem { Text = "Danh bạ Cổng thành viên (_NetworkPortalList)", Value = "_NetworkPortalList" },
+                new SelectListItem { Text = "Sơ đồ Cổng trực quan tương tác (_VisualSitemap)", Value = "_VisualSitemap" }
+            }, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Lọc theo phân cấp Cổng (Tùy chọn):</label>
+            @Html.DropDownListFor(m => m.FilterPortalType, new List<SelectListItem>
+            {
+                new SelectListItem { Text = "Tất cả các cổng", Value = "" },
+                new SelectListItem { Text = "Sở / Ban / Ngành", Value = "SO_BAN_NGANH" },
+                new SelectListItem { Text = "Quận / Huyện / Thị xã", Value = "QUAN_HUYEN" }
+            }, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Lớp CSS tùy biến (Custom CSS Class):</label>
+            @Html.TextBoxFor(m => m.CustomCssClass, new { @class = "form-control", placeholder = "Ví dụ: custom-network-theme" })
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-primary font-weight-bold">
+            <i class="fa fa-save mr-1"></i>Lưu cấu hình
+        </button>
+    </div>
+}
