@@ -13,7 +13,7 @@ using CenIT.CMS.Controls.VanBanTraCuuControl.Areas.Controls.Models;
 
 namespace CenIT.CMS.Controls.Controllers
 {
-    [AllowAnonymous]
+    // [ATTT SEC-01] Gỡ [AllowAnonymous] cấp class, bảo vệ action Config
     public class VanBanTraCuuController : AppController
     {
         private readonly SysControlConfigCache _configCache;

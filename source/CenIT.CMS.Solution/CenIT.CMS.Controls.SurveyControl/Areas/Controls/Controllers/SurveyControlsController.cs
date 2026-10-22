@@ -12,7 +12,7 @@ using TSFramework.Core.Enums;
 
 namespace CenIT.CMS.Controls.Controllers
 {
-    [AllowAnonymous]
+    // [ATTT SEC-01] Gỡ [AllowAnonymous] cấp class, bảo vệ action Config
     public class SurveyControlsController : AppController
     {
         private readonly SurveysCache _surveysCache;

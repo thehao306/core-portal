@@ -11,7 +11,7 @@ using CenIT.CMS.Controls.BannerCarouselControl.Areas.Controls.Models;
 
 namespace CenIT.CMS.Controls.Controllers
 {
-    [AllowAnonymous]
+    // [ATTT SEC-01] Gỡ [AllowAnonymous] cấp class, bảo vệ action Config
     public class BannerCarouselController : AppController
     {
         private readonly TU_BannerCache _bannerCache;

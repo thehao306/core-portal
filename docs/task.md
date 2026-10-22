@@ -1,33 +1,33 @@
 # Checklist Tiến Độ Xây Dựng Core Portal & Đảm Bảo ATTT
 
 ## 🔴 Giai đoạn 0: Vá lỗi ATTT khẩn cấp & Dọn dẹp Core (`P0`)
-- [ ] **[SEC-01]** Gỡ `[AllowAnonymous]` ở cấp Class trên các Control (`CenIT.CMS.Controls.*`), bắt buộc kiểm tra quyền sửa trên hàm `Config` (GET/POST).
-- [ ] **[SEC-02]** Chặn lỗi IDOR / Bypass quyền Trang khi gọi trực tiếp Child Action / AJAX của Control.
-- [ ] **[SEC-03 / PERM-01]** Vá lỗi leo thang đặc quyền `Roles.Any(role.Contains)` và bỏ fix cứng `UserCanEditPage` trong [`AppPrincipal.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/TSFramework.App/Principals/AppPrincipal.cs#L34-L46) & [`AppSettings.config`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Configs/AppSettings.config#L86).
-- [ ] **[SEC-04]** Vá lỗi Path Traversal & XPath Injection gây xóa file tùy ý trong [`ConfigSkinController.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.Module.BackEnd/Areas/BackEnd/Controllers/ConfigSkinController.cs).
-- [ ] **[SEC-05]** Xóa `.cshtml`, `.js` khỏi `ExtensionSkin` trong [`AppSettings.config`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Configs/AppSettings.config#L73) (chống RCE qua upload giao diện).
-- [ ] **[SEC-06]** Xây dựng `SafeFileValidator` (kiểm tra đuôi chính xác + Magic Bytes + khóa thực thi script bằng `web.config` trong `/Contents/` và `/Portals/`).
-- [ ] **[SEC-07]** Bổ sung `[ValidateAntiForgeryToken]` cho các hàm POST đang thiếu trong [`PageController.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.Module.BackEnd/Areas/BackEnd/Controllers/PageController.cs) và [`ConfigSkinController.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.Module.BackEnd/Areas/BackEnd/Controllers/ConfigSkinController.cs).
-- [ ] **[SEC-08]** Vá lỗi XXE (`XmlResolver = null`, `DtdProcessing.Prohibit`) và cố định `TypeNameHandling.None` cho JSON Deserialization.
-- [ ] **[SEC-09]** Tích hợp bộ lọc chống Stored XSS cho nội dung HTML, bình luận, góp ý và khóa bảo mật `StyleDungChung`/`ScriptHeader`.
-- [ ] **[SEC-10]** Chống Brute-Force Login qua Cache/DB theo `(IPAddress, UserName)` trong [`AccountController.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Controllers/AccountController.cs) và bật lại khóa IP trong [`Global.asax.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Global.asax.cs).
-- [ ] **[SEC-11]** Gia cố [`Web.config`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Web.config): hạ `maxAllowedContentLength` mặc định chống DoS, nâng `machineKey` lên `HMACSHA256`, bỏ `Access-Control-Allow-Origin: *`, bật `httpOnlyCookies="true"`.
-- [ ] **[SQL-01..04]** Xóa 10 bảng `DSVH_*`/`INNO_*`, 4 bảng Backup, 36 thủ tục dự án cũ và 111 object rác bị gãy trong SQL Server.
-- [ ] **[MOD-01..02]** Xóa 4 thư mục Control chết (ngoài `.sln`) và tách bỏ các Control/Controller `DiSanVanHoa`, `TinTaiChinh`, `DangKyThamQuan`, `DangKyDuAn`.
+- [x] **[SEC-01]** Gỡ `[AllowAnonymous]` ở cấp Class trên các Control (`CenIT.CMS.Controls.*`), bắt buộc kiểm tra quyền sửa trên hàm `Config` (GET/POST).
+- [x] **[SEC-02]** Chặn lỗi IDOR / Bypass quyền Trang khi gọi trực tiếp Child Action / AJAX của Control.
+- [x] **[SEC-03 / PERM-01]** Vá lỗi leo thang đặc quyền `Roles.Any(role.Contains)` và bỏ fix cứng `UserCanEditPage` trong [`AppPrincipal.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/TSFramework.App/Principals/AppPrincipal.cs#L34-L46) & [`AppSettings.config`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Configs/AppSettings.config#L86).
+- [x] **[SEC-04]** Vá lỗi Path Traversal & XPath Injection gây xóa file tùy ý trong [`ConfigSkinController.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.Module.BackEnd/Areas/BackEnd/Controllers/ConfigSkinController.cs).
+- [x] **[SEC-05]** Xóa `.cshtml`, `.js` khỏi `ExtensionSkin` trong [`AppSettings.config`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Configs/AppSettings.config#L73) (chống RCE qua upload giao diện).
+- [x] **[SEC-06]** Xây dựng `SafeFileValidator` (kiểm tra đuôi chính xác + Magic Bytes + khóa thực thi script bằng `web.config` trong `/Contents/` và `/Portals/`).
+- [x] **[SEC-07]** Bổ sung `[ValidateAntiForgeryToken]` cho các hàm POST đang thiếu trong [`PageController.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.Module.BackEnd/Areas/BackEnd/Controllers/PageController.cs) và [`ConfigSkinController.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.Module.BackEnd/Areas/BackEnd/Controllers/ConfigSkinController.cs).
+- [x] **[SEC-08]** Vá lỗi XXE (`XmlResolver = null`, `DtdProcessing.Prohibit`) và cố định `TypeNameHandling.None` cho JSON Deserialization.
+- [x] **[SEC-09]** Tích hợp bộ lọc chống Stored XSS cho nội dung HTML, bình luận, góp ý và khóa bảo mật `StyleDungChung`/`ScriptHeader`.
+- [x] **[SEC-10]** Chống Brute-Force Login qua Cache/DB theo `(IPAddress, UserName)` trong [`AccountController.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Controllers/AccountController.cs) và bật lại khóa IP trong [`Global.asax.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Global.asax.cs).
+- [x] **[SEC-11]** Gia cố [`Web.config`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Web.config): hạ `maxAllowedContentLength` mặc định chống DoS, nâng `machineKey` lên `HMACSHA256`, bỏ `Access-Control-Allow-Origin: *`, bật `httpOnlyCookies="true"`.
+- [x] **[SQL-01..04]** Xóa 10 bảng `DSVH_*`/`INNO_*`, 4 bảng Backup, 36 thủ tục dự án cũ và 111 object rác bị gãy trong SQL Server.
+- [x] **[MOD-01..02]** Xóa 4 thư mục Control chết (ngoài `.sln`) và tách bỏ các Control/Controller `DiSanVanHoa`, `TinTaiChinh`, `DangKyThamQuan`, `DangKyDuAn`.
 
 ## 🟠 Giai đoạn 1: Nâng cấp SQL Portal & Core Engine (`P1`)
-- [ ] **[SQL-05..10]** Tạo các bảng mới: `Sys_Portals`, `Sys_PortalAliases`, `Sys_PagePermissions`, `Sys_ControlPermissions`, `Sys_PageTemplates`, `Sys_SecurityAuditLogs`, `Sys_LoginAttempts`.
-- [ ] **[SQL-11..14]** `ALTER TABLE` mở rộng cột cho `Sys_Pages` (cây trang, URL động, Skin, SEO), `Sys_PagePanels` (`PaneName`), `Sys_PagePanelControls` (`ControlTitle`, `ContainerSrc`, `ViewTemplate`, `DisplayOnAllPages`) và thêm `PortalId` cho các bảng nghiệp vụ.
-- [ ] **[SQL-15..18]** Cập nhật Table Type `Controls`, các thủ tục `p_Sys_Page_*`, `p_Sys_ControlConfig_Save` và rà soát chống SQL Injection bậc 2 ở các proc tìm kiếm/sắp xếp.
-- [ ] **[CORE-01..03]** Mở rộng `ControlSettingModel`, xây dựng `PortalContext` và lớp cơ sở `BaseControlController<T>` (lưu cấu hình thẳng xuống DB, bỏ lưu tạm trong `Session`).
-- [ ] **[CORE-04..05]** Nâng cấp `AppController` và `PageController` (Quản lý trang dạng cây TreeView, phân quyền trang/module, nhân bản trang từ Template).
-- [ ] **[PERM-02..06]** Xây dựng kiến trúc **Phân quyền 5 tầng chuẩn DNN**:
+- [x] **[SQL-05..10]** Tạo các bảng mới: `Sys_Portals`, `Sys_PortalAliases`, `Sys_PagePermissions`, `Sys_ControlPermissions`, `Sys_PageTemplates`, `Sys_SecurityAuditLogs`, `Sys_LoginAttempts`.
+- [x] **[SQL-11..14]** `ALTER TABLE` mở rộng cột cho `Sys_Pages` (cây trang, URL động, Skin, SEO), `Sys_PagePanels` (`PaneName`), `Sys_PagePanelControls` (`ControlTitle`, `ContainerSrc`, `ViewTemplate`, `DisplayOnAllPages`) và thêm `PortalId` cho các bảng nghiệp vụ.
+- [x] **[SQL-15..18]** Cập nhật Table Type `Controls`, các thủ tục `p_Sys_Page_*`, `p_Sys_ControlConfig_Save` và rà soát chống SQL Injection bậc 2 ở các proc tìm kiếm/sắp xếp.
+- [x] **[CORE-01..03]** Mở rộng `ControlSettingModel`, xây dựng `PortalContext` và lớp cơ sở `BaseControlController<T>` (lưu cấu hình thẳng xuống DB, bỏ lưu tạm trong `Session`).
+- [x] **[CORE-04..05]** Nâng cấp `AppController` và `PageController` (Quản lý trang dạng cây TreeView, phân quyền trang/module, nhân bản trang từ Template).
+- [x] **[PERM-02..06]** Xây dựng kiến trúc **Phân quyền 5 tầng chuẩn DNN**:
   - Tầng 1: Tách `SuperUser (Host)` vs `Portal Admin` + hỗ trợ Pseudo-Roles (`All Users`, `Authenticated Users`, `Unauthenticated Users`).
   - Tầng 2: Ma trận quyền cấp Trang (`Sys_PagePermissions`: `VIEW`, `EDIT_LAYOUT`, `MANAGE_PAGE` với quy tắc `Deny Wins` + kế thừa từ Trang cha).
   - Tầng 3: Ma trận quyền cấp Module/Control (`Sys_ControlPermissions`: `VIEW`, `CONFIG`, `EDIT_CONTENT` + kế thừa từ Trang).
   - Tầng 4: Mở rộng `EnumActionType` (`Approve`, `Publish`, `Permission`, `Export`) và Cache RAM cho `SQLServerProcedureAuthority` (bỏ gọi SQL trên mỗi request).
   - Tầng 5: Phân quyền đến từng Chuyên mục & Quy trình biên tập (`Sys_CategoryPermissions`: Phóng viên → Biên tập viên → Duyệt/Xuất bản).
-- [ ] **[GOV-01..05]** Thiết lập **5 Chốt Chặn Kiểm Soát Nội Dung Chặt Chẽ (Defense-in-Depth Governance)**:
+- [x] **[GOV-01..05]** Thiết lập **5 Chốt Chặn Kiểm Soát Nội Dung Chặt Chẽ (Defense-in-Depth Governance)**:
   - **`[GOV-01]` Chốt chặn ở tầng SQL Server:** Hàm `fn_Sys_HasCategoryPermission` & `fn_Sys_HasPagePermission` kiểm tra quyền ngay trong Stored Procedure (nếu code C# quên kiểm tra, SQL vẫn chặn đứng và trả lỗi `-403`).
   - **`[GOV-02]` Máy trạng thái xuất bản cứng (Workflow State Machine):** Khoá cứng bài đã `Published` (không cho phép sửa đè trực tiếp lên bài đang đăng; muốn sửa phải qua Bản sửa đổi chờ duyệt lại hoặc Hạ bài trước).
   - **`[GOV-03]` Chống Mass Assignment / Over-Posting:** Tách bạch InputModel giữa người soạn bài và người duyệt bài.

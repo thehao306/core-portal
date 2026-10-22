@@ -13,7 +13,7 @@ using System.Reflection;
 
 namespace CenIT.CMS.Controls.Controllers
 {
-    [AllowAnonymous]
+    // [ATTT SEC-01] Gỡ [AllowAnonymous] cấp class, bảo vệ action Config
     public class ThongBaoSlideControlController : AppController
     {
         private readonly QTTBNewsCache _ThongBaoSlideCache;

@@ -1,3 +1,4 @@
+using CenIT.CMS.WebApp.Services;
 ﻿using CaptchaMvc.HtmlHelpers;
 using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using CenIT.CMS.Module.BackEnd.Cores.Biz.Sys;
@@ -86,6 +87,13 @@ namespace CenIT.CMS.WebApp.Controllers
         [ValidateAntiForgeryToken] // [ATTT SEC-17] Chống CSRF: form Login đã phát hành @Html.AntiForgeryToken(), ajaxForm gửi kèm token.
         public ActionResult Login(LoginModel model, string returnUrl = "")
         {
+            var clientIp = Request.UserHostAddress ?? "";
+            // [ATTT SEC-10] Chống Brute-Force: Kiểm tra IP / Tài khoản có bị khóa tạm thời 15 phút không
+            if (LoginAttemptManager.IsLocked(clientIp, model?.UserName))
+            {
+                SendResponseNotify("MsgLoginFail", "Địa chỉ IP hoặc tài khoản đã bị khóa tạm thời 15 phút do nhập sai quá 5 lần liên tiếp.", EnumProcessType.NonFormat, EnumMsgIcon.Error);
+                return PartialView("_LoginBody", model);
+            }
             //if (model.NeedCaptcha)
                 if (!this.IsCaptchaValid("Captcha không chính xác"))
                 {
@@ -126,6 +134,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     var msgAuthIncorrect = AppProcessor.Messagor.GetMessage("Authorize_LoginIncorrect");
                     SendResponseNotify("MsgLoginFail", msgAuthIncorrect, EnumProcessType.NonFormat, EnumMsgIcon.Error);
                     _userCache.SaveLogin(model.UserName, false, model.SenderIP, model.SenderHeader);
+                    LoginAttemptManager.RecordFailedAttempt(clientIp, model.UserName);
                     //model.NeedCaptcha = iRequestCount >= 3;
 
                     return PartialView("_LoginBody", model);
@@ -146,6 +155,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 }
 
                 _userCache.SaveLogin(model.UserName, true, model.SenderIP, model.SenderHeader);
+                LoginAttemptManager.ResetAttempts(clientIp, model.UserName);
                 // [ATTT SEC-AUTH-04] KHONG luu mat khau tho vao Session. Chi danh dau da xac thuc buoc 1.
                 Session[$"{SESSION_VARIABLE_NAME}-{md5UserName}-{model.UserName}"] = "1";
 
@@ -175,6 +185,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 var msgAuthIncorrect = AppProcessor.Messagor.GetMessage("Authorize_LoginIncorrect");
                 SendResponseNotify("MsgLoginFail", msgAuthIncorrect, EnumProcessType.NonFormat, EnumMsgIcon.Error);
                 _userCache.SaveLogin(model.UserName, false, model.SenderIP, model.SenderHeader);
+                    LoginAttemptManager.RecordFailedAttempt(clientIp, model.UserName);
                 // model.NeedCaptcha = iRequestCount >= 3;
 
                 return PartialView("_LoginBody", model);
@@ -1295,6 +1306,13 @@ namespace CenIT.CMS.WebApp.Controllers
         //[ValidateAntiForgeryToken]
         public ActionResult Login(LoginModel model, string returnUrl = "")
         {
+            var clientIp = Request.UserHostAddress ?? "";
+            // [ATTT SEC-10] Chống Brute-Force: Kiểm tra IP / Tài khoản có bị khóa tạm thời 15 phút không
+            if (LoginAttemptManager.IsLocked(clientIp, model?.UserName))
+            {
+                SendResponseNotify("MsgLoginFail", "Địa chỉ IP hoặc tài khoản đã bị khóa tạm thời 15 phút do nhập sai quá 5 lần liên tiếp.", EnumProcessType.NonFormat, EnumMsgIcon.Error);
+                return PartialView("_LoginBody", model);
+            }
             if (model.NeedCaptcha)
                 if (!this.IsCaptchaValid("Captcha không chính xác"))
                     return PartialView("_LoginBody", model);
@@ -1332,6 +1350,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     var msgAuthIncorrect = AppProcessor.Messagor.GetMessage("Authorize_LoginIncorrect");
                     SendResponseNotify("MsgLoginFail", msgAuthIncorrect, EnumProcessType.NonFormat, EnumMsgIcon.Error);
                     _userCache.SaveLogin(model.UserName, false, model.SenderIP, model.SenderHeader);
+                    LoginAttemptManager.RecordFailedAttempt(clientIp, model.UserName);
                     model.NeedCaptcha = iRequestCount >= 3;
 
                     return PartialView("_LoginBody", model);
@@ -1352,6 +1371,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 }
 
                 _userCache.SaveLogin(model.UserName, true, model.SenderIP, model.SenderHeader);
+                LoginAttemptManager.ResetAttempts(clientIp, model.UserName);
                 Session[$"{SESSION_VARIABLE_NAME}-{md5UserName}-{model.UserName}"] = model.Password;
 
                 var sKey = EString.RandomStringNumber(20);
@@ -1380,6 +1400,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 var msgAuthIncorrect = AppProcessor.Messagor.GetMessage("Authorize_LoginIncorrect");
                 SendResponseNotify("MsgLoginFail", msgAuthIncorrect, EnumProcessType.NonFormat, EnumMsgIcon.Error);
                 _userCache.SaveLogin(model.UserName, false, model.SenderIP, model.SenderHeader);
+                    LoginAttemptManager.RecordFailedAttempt(clientIp, model.UserName);
                 model.NeedCaptcha = iRequestCount >= 3;
 
                 return PartialView("_LoginBody", model);

@@ -7,7 +7,7 @@ using System.Web.Mvc;
 
 namespace CenIT.CMS.Controls.Controllers
 {
-    [AllowAnonymous]
+    // [ATTT SEC-01] Gỡ [AllowAnonymous] cấp class, bảo vệ action Config
     public class VerticalMenuController : AppController
     {
         private readonly MenuHeaderCache _menuHeaderCache;

@@ -12,7 +12,7 @@ using CenIT.CMS.Module.BackEnd.Cores.Caches.QuanLyBanner;
 
 namespace CenIT.CMS.Controls.Controllers
 {
-    [AllowAnonymous]
+    // [ATTT SEC-01] Gỡ [AllowAnonymous] cấp class, bảo vệ action Config
     public class ThongBaoControlController : AppController
     {
         private readonly TU_BannerCache _ThongBaoCache;

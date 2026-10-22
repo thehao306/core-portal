@@ -171,6 +171,8 @@
     <Compile Include="OAuth\AppOAuthProvider.cs" />
     <Compile Include="OAuth\Audience.cs" />
     <Compile Include="OAuth\AudiencesStore.cs" />
+    <Compile Include="Portal\PortalSettings.cs" />
+    <Compile Include="Portal\PortalContext.cs" />
     <Compile Include="Principals\AppPrincipal.cs" />
     <Compile Include="Principals\AppPrincipalSerializeModel.cs" />
     <Compile Include="Processors\AppProcessor.cs" />

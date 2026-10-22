@@ -72,6 +72,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
 
         [AjaxOnly]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Add)]
         public ActionResult Add(SysPageModel model)
         {
@@ -167,6 +168,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
 
         [AjaxOnly]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Delete)]
         public ActionResult Delete(SysPageModel model)
         {
@@ -179,6 +181,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
 
         [AjaxOnly]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Edit)]
         public ActionResult SaveContentPage(SysPageModel model)
         {
@@ -237,6 +240,16 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
             var response = CreateMessage(string.Empty, EnumProcessType.Edit, ret > 0 ? EnumMsgIcon.Success : EnumMsgIcon.Error);
 
             return Json(new { status = true, message = response });
+        }
+
+        // [P1 CORE-04] API lay danh sach cay trang theo Portal cho giao dien TreeView
+        [AjaxOnly]
+        [HttpGet]
+        [ActionType(Type = EnumActionType.View)]
+        public ActionResult Tree(int? portalId)
+        {
+            var tree = _pageCache.GetTree(portalId ?? 0);
+            return Json(new { status = true, data = tree }, JsonRequestBehavior.AllowGet);
         }
     }
 }

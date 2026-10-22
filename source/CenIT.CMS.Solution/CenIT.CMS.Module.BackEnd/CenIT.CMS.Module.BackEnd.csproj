@@ -1661,6 +1661,7 @@
     <Compile Include="Areas\BackEnd\Models\Xmls\SlideModel.cs" />
     <Compile Include="Areas\BackEnd\Models\Xmls\TemplateModel.cs" />
     <Compile Include="Cores\Apps\AppController.cs" />
+    <Compile Include="Cores\Apps\BaseControlController.cs" />
     <Compile Include="Cores\Biz\DiSanVanHoa\Cate_CapDiTichBiz.cs" />
     <Compile Include="Cores\Biz\DiSanVanHoa\Cate_DiaBanBiz.cs" />
     <Compile Include="Cores\Biz\DiSanVanHoa\Cate_LoaiTaiChinhBiz.cs" />
@@ -1711,6 +1712,7 @@
     <Compile Include="Cores\Biz\Sys\SysConfigBiz.cs" />
     <Compile Include="Cores\Biz\Sys\SysContentPanelBiz.cs" />
     <Compile Include="Cores\Biz\Sys\SysControlConfigBiz.cs" />
+    <Compile Include="Cores\Biz\Sys\SysContentRevisionBiz.cs" />
     <Compile Include="Cores\Biz\Sys\SysFunctionActionBiz.cs" />
     <Compile Include="Cores\Biz\Sys\SysFunctionBiz.cs" />
     <Compile Include="Cores\Biz\Sys\SysIPRequestBiz.cs" />
@@ -1855,6 +1857,10 @@
     <Compile Include="Cores\Models\Sys\SysConfigModel.cs" />
     <Compile Include="Cores\Models\Sys\SysContentPanelModel.cs" />
     <Compile Include="Cores\Models\Sys\SysControlConfigModel.cs" />
+    <Compile Include="Cores\Models\Sys\SysPagePermissionModel.cs" />
+    <Compile Include="Cores\Models\Sys\SysControlPermissionModel.cs" />
+    <Compile Include="Cores\Models\Sys\SysCategoryPermissionModel.cs" />
+    <Compile Include="Cores\Models\Sys\SysContentRevisionModel.cs" />
     <Compile Include="Cores\Models\Sys\SysFunctionActionModel.cs" />
     <Compile Include="Cores\Models\Sys\SysFunctionModel.cs" />
     <Compile Include="Cores\Models\Sys\SysIPRequestModel.cs" />

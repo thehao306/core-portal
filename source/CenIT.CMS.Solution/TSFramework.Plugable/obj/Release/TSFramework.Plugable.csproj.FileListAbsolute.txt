@@ -16,3 +16,12 @@ d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Rel
 d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.csproj.CopyComplete
 d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.dll
 d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.pdb
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.pdb
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\TSFramework.Plugable.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\TSFramework.Plugable.pdb
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\TiSun.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\Interop.DAO.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.csproj.AssemblyReference.cache
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.csproj.CoreCompileInputs.cache
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramew.33487EC0.Up2Date

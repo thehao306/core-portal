@@ -14,7 +14,7 @@ using CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai;
 
 namespace CenIT.CMS.Controls.Controllers
 {
-    [AllowAnonymous]
+    // [ATTT SEC-01] Gỡ [AllowAnonymous] cấp class, bảo vệ action Config
     public class CatAutoSlideController : AppController
     {
         private readonly SysControlConfigCache _configCache; 

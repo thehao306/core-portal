@@ -15,7 +15,7 @@ using CenIT.CMS.Controls.VanBanTabControl.Areas.Controls.Models;
 
 namespace CenIT.CMS.Controls.Controllers
 {
-    [AllowAnonymous]
+    // [ATTT SEC-01] Gỡ [AllowAnonymous] cấp class, bảo vệ action Config
     public class VanBanTabController : AppController
     {
         private readonly SysControlConfigCache _configCache;

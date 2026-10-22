@@ -178,6 +178,7 @@
     <Compile Include="Utils\EString.cs" />
     <Compile Include="Utils\EStringCipher.cs" />
     <Compile Include="Utils\EValid.cs" />
+    <Compile Include="Utils\SafeFileValidator.cs" />
     <Compile Include="Utils\SetDefaultImge.cs" />
   </ItemGroup>
   <ItemGroup>

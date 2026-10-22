@@ -6,7 +6,7 @@ using CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.ModelView;
 
 namespace CenIT.CMS.Controls.Controllers
 {
-    [AllowAnonymous]
+    // [ATTT SEC-01] Gỡ [AllowAnonymous] cấp class, bảo vệ action Config
     public class SearchVanBanController : AppController
     {
         private readonly VbVanBanCache _vanBanCache;

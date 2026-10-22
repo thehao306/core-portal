@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Xml.Serialization;
 
@@ -40,5 +40,24 @@ namespace CenIT.CMS.Core.Models
 
         [XmlIgnore]
         public Guid? PanelId { get; set; }
+
+        // [P1 CORE-01] Mở rộng thuộc tính Module theo mô hình DNN
+        [XmlIgnore]
+        public string ControlTitle { get; set; }
+
+        [XmlIgnore]
+        public string ContainerSrc { get; set; }
+
+        [XmlIgnore]
+        public string ViewTemplate { get; set; }
+
+        [XmlIgnore]
+        public bool DisplayOnAllPages { get; set; }
+
+        [XmlIgnore]
+        public string CustomCssClass { get; set; }
+
+        [XmlIgnore]
+        public int CacheDuration { get; set; } = 60;
     }
 }

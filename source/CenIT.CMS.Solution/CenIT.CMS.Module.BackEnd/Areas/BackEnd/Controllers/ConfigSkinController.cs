@@ -65,6 +65,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
 
         [AjaxOnly]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Delete)]
         public ActionResult ConfirmDelSlide(string img = null)
         {
@@ -85,6 +86,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
 
         [AjaxOnly]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Add)]
         public ActionResult AddSlide(SlideShowModel model)
         {
@@ -242,6 +244,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
 
         [AjaxOnly]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Edit)]
         public ActionResult ConfigTemplate(TemplateViewModel model)
         {
@@ -297,6 +300,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
 
         [AjaxOnly]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Add)]
         public ActionResult AddBannerCss(BannerCssViewModel model)
         {
@@ -475,6 +479,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
 
         [AjaxOnly]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Delete)]
         public ActionResult DeleteBannerCss(string filename = "")
         {
@@ -499,6 +504,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
 
         [AjaxOnly]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Edit)]
         public ActionResult UpdateBannerCss(string filename = "")
         {
@@ -555,7 +561,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
             var xmlConfigPath = HostingEnvironment.MapPath(_headSlideShowConfigPath);
             if (string.IsNullOrEmpty(xmlConfigPath)) return false;
 
-            XmlDocument doc = new XmlDocument();
+            XmlDocument doc = new XmlDocument(); doc.XmlResolver = null;
             doc.Load(xmlConfigPath);
 
             // get a list of nodes - in this case, I'm selecting all <AID> nodes under
@@ -610,7 +616,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
             var xmlConfigPath = HostingEnvironment.MapPath(_fileConfigPath);
             if (string.IsNullOrEmpty(xmlConfigPath)) return false;
 
-            XmlDocument doc = new XmlDocument();
+            XmlDocument doc = new XmlDocument(); doc.XmlResolver = null;
             doc.Load(xmlConfigPath);
 
             // get a list of nodes - in this case, I'm selecting all <AID> nodes under the <GroupAIDs> node - change to suit your needs
@@ -656,7 +662,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
             var xmlConfigPath = HostingEnvironment.MapPath(xmlFilePath);
             if (string.IsNullOrEmpty(xmlConfigPath)) return false;
 
-            XmlDocument doc = new XmlDocument();
+            XmlDocument doc = new XmlDocument(); doc.XmlResolver = null;
             doc.LoadXml(dataXml);
             doc.Save(xmlConfigPath);
 
@@ -689,7 +695,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         {
             var xmlConfigPath = HostingEnvironment.MapPath(_bannerCssConfigPath);
             if (string.IsNullOrEmpty(xmlConfigPath)) return false;
-            XmlDocument doc = new XmlDocument();
+            XmlDocument doc = new XmlDocument(); doc.XmlResolver = null;
             doc.Load(xmlConfigPath);
             // tìm node bằng filename
             XmlNodeList lstNodes = doc.SelectNodes($"/CssBanners/CssFile[@filename='{key}']");
@@ -721,7 +727,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         {
             var xmlConfigPath = HostingEnvironment.MapPath(_bannerCssConfigPath);
             if (string.IsNullOrEmpty(xmlConfigPath)) return false;
-            XmlDocument doc = new XmlDocument();
+            XmlDocument doc = new XmlDocument(); doc.XmlResolver = null;
             doc.Load(xmlConfigPath);
             // tìm các cột Apply cũ có giá trị [true] sửa thành [false]
             XmlNodeList lstNodes = doc.SelectNodes($"/CssBanners/CssFile[@apply='true']");

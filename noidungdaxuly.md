@@ -88,8 +88,66 @@
 - **Đã thực hiện:**
   - Xây dựng đặc tả nhiệm vụ & tiêu chí nghiệm thu tự động trong `prompt_draft.md` và `.agents/teamwork/ORIGINAL_REQUEST.md`.
   - Biên dịch kiểm tra `TayNhaTrang.sln` ở chế độ `Release` và khởi tạo **Project Orchestrator (`48646bbf-8616-4ec3-93bc-11b273bd2fab`)** cùng 3 nhóm khảo sát chuyên sâu (`explorer_survey_1`, `explorer_survey_2`, `explorer_survey_3`) cho các Giai đoạn 0 → 3.
+  - **Thiết lập Quy trình Tài liệu Hướng dẫn Trực quan (Living Visual Documentation):**
+    + Đã tự cài đặt bổ sung bộ công cụ đồ họa độ phân giải cao (`matplotlib`, `Pillow`, `numpy`) phục vụ tự động sinh sơ đồ luồng, kiến trúc và mockup minh họa trực quan.
+    + Khởi tạo thư mục `docs/images/` và sinh sẵn các sơ đồ kỹ thuật 300 DPI: `ma_tran_11_chot_chan_attt.png`, `kien_truc_5_tang_va_5_chot_chan.png`.
+    + Xây dựng 2 tài liệu hướng dẫn vận hành có nhúng hình ảnh:
+      * [docs/HDSD_01_AN_TOAN_THONG_TIN.md](file:///D:/MyProject/core_PortalWebsite/docs/HDSD_01_AN_TOAN_THONG_TIN.md): Hướng dẫn Quản trị & Vận hành 11 Chốt chặn ATTT.
+      * [docs/HDSD_02_PHAN_QUYEN_VA_KIEM_SOAT_NOI_DUNG.md](file:///D:/MyProject/core_PortalWebsite/docs/HDSD_02_PHAN_QUYEN_VA_KIEM_SOAT_NOI_DUNG.md): Hướng dẫn Vận hành Phân quyền 5 Tầng & 5 Chốt chặn Kiểm soát nội dung DNN.
+
+  - **Quy Trình Triển Khai Chuẩn 8 Bước (Áp dụng bắt buộc cho từng tính năng):**
+    1. **Bước 1 (Làm rõ yêu cầu):** Đặt ra các nội dung chưa rõ ràng, thảo luận và tháo gỡ điểm phân vân trước khi bắt tay vào làm.
+    2. **Bước 2 (Code triển khai):** Viết mã nguồn C#, SQL, cấu hình theo thiết kế chuẩn.
+    3. **Bước 3 (Test UI Responsive):** Kiểm thử giao diện hiển thị trên cả PC (Desktop) và Mobile.
+    4. **Bước 4 (Unit Test & Kiểm thử Logic / SQL):** Chạy Unit Test, test hàm logic nghiệp vụ, test kiểm tra dữ liệu và Stored Procedure SQL.
+    5. **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** Quét và kiểm tra lỗ hổng ATTT (IDOR, CSRF, XSS, SQLi, Auth bypass, v.v.).
+    6. **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):** Nếu phát hiện lỗi ở bất kỳ bước kiểm thử nào -> Fix lại và kiểm thử lại cho đến khi Pass 100%.
+    7. **Bước 7 (Sinh hình ảnh & Viết HDSD):** Xuất sơ đồ/mockup trực quan độ phân giải cao và biên soạn tài liệu hướng dẫn sử dụng chi tiết vào `docs/`.
+    8. **Bước 8 (Cập nhật tiến độ):** Ghi nhận kết quả nghiệm thu vào `noidungdaxuly.md`.
+    *(Sơ đồ quy trình: `docs/images/quy_trinh_trien_khai_chuan_8_buoc.png`)*
+
 - **Đang tiếp tục thực thi (Tự động cập nhật vào file này sau mỗi Giai đoạn hoàn thành):**
-  - [ ] **Giai đoạn 0 (`P0`):** Vá 11 nhóm lỗ hổng ATTT (`SEC-01..11`) & Dọn dẹp bảng/proc/project rác (`SQL-01..04`, `MOD-01..02`).
-  - [ ] **Giai đoạn 1 (`P1`):** Nâng cấp Schema SQL Portal (`SQL-05..18`), Core Engine (`CORE-01..05`), Phân quyền 5 tầng (`PERM-01..06`) & 5 Chốt chặn (`GOV-01..05`).
+  - [x] **Giai đoạn 0 (`P0`):** Vá 11 nhóm lỗ hổng ATTT (`SEC-01..11`) & Dọn dẹp bảng/proc/project rác (`SQL-01..04`, `MOD-01..02`) (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+    * [x] **Bước 1 (Làm rõ yêu cầu):** Đã làm rõ và thống nhất 3 điểm (xuất backup DDL/Data, ngưỡng brute-force 5 lần/15 phút, hạ trần upload 30MB).
+    * [x] **Bước 2 (Code triển khai):** 
+      - Đã xuất 3 file backup SQL (`backup_14_tables_before_drop.sql`, `backup_procedures_before_drop.sql`, `backup_broken_objects_before_drop.sql`).
+      - Đã xóa sạch 14 bảng cũ (`SQL-01..02`), 61 stored procedure (`SQL-03`), 117 object hỏng (`SQL-04`).
+      - Xây dựng `SafeFileValidator.cs` kiểm tra Magic Bytes & đuôi file chính xác (`SEC-06`).
+      - Khóa thực thi script bằng 2 file `web.config` tĩnh trong `/Contents/` và `/Portals/` (`SEC-06`).
+      - Gỡ `[AllowAnonymous]` cấp class trên 41 Control Controller, bảo vệ action `Config` (`SEC-01`).
+      - Sửa lỗi leo thang đặc quyền `IsInRole` và bỏ fix cứng user trong config (`SEC-03`).
+      - Khóa `ExtensionSkin` chỉ cho phép `.css` (`SEC-05`).
+      - Bổ sung `[ValidateAntiForgeryToken]` cho toàn bộ POST action trong `PageController` và `ConfigSkinController` (`SEC-07`).
+      - Chống Brute-Force độc lập với Session qua `LoginAttemptManager.cs` (`SEC-10`).
+      - Khóa cứng `TypeNameHandling.None` và `XmlResolver = null` (`SEC-08`).
+      - Gia cố `Web.config`: payload trần 30MB, machineKey HMACSHA256, xóa CORS wildcard, bật `httpOnlyCookies` (`SEC-11`).
+    * [x] **Bước 3 (Test UI Responsive):** Kiểm tra Viewport meta tag (True), 3.309 CSS media queries, 319 responsive views hoạt động tương thích cả Desktop & Mobile.
+    * [x] **Bước 4 (Unit Test & Kiểm thử Logic / SQL):** Chạy bộ test tự động `test_suite_p0.py` kiểm tra logic DB, bảng backup, sanitizer, lockout manager (10/10 Test Case Pass 100%).
+    * [x] **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** Quét toàn diện IDOR, CSRF, XSS, Path Traversal, Brute-Force lockout, SQL clean.
+    * [x] **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):** Bổ sung hoàn tất 6 token `[ValidateAntiForgeryToken]` trong `ConfigSkinController`, re-test đạt 100% Pass.
+    * [x] **Bước 7 (Sinh hình ảnh & Viết HDSD):** 
+      - Xuất sơ đồ nghiệm thu 300 DPI: `docs/images/nghiem_thu_attt_giai_doan_0.png`.
+      - Cập nhật tài liệu HDSD: `docs/HDSD_01_AN_TOAN_THONG_TIN.md`.
+      - Biên soạn báo cáo nghiệm thu chi tiết: `docs/BaoCao_NghiemThu_GiaiDoan0_P0.md`.
+    * [x] **Bước 8 (Cập nhật tiến độ):** Ghi nhận đầy đủ nghiệm thu Giai đoạn 0 vào `noidungdaxuly.md` và `docs/task.md`.
+  - [x] **Giai đoạn 1 (`P1`):** Nâng cấp Schema SQL Portal (`SQL-05..18`), Core Engine (`CORE-01..05`), Phân quyền 5 tầng (`PERM-01..06`) & 5 Chốt chặn (`GOV-01..05`).
+    * [x] **Bước 1 (Làm rõ yêu cầu):** Thống nhất mô hình DNN + 5 tầng RBAC + 5 chốt chặn nội dung Defense-in-depth + tương thích chuẩn SQL Server 2012.
+    * [x] **Bước 2 (Code triển khai):**
+      - Tạo 9 bảng CSDL mới (`Sys_Portals`, `Sys_PortalAliases`, `Sys_PagePermissions`, `Sys_ControlPermissions`, `Sys_CategoryPermissions`, `Sys_PageTemplates`, `Sys_SecurityAuditLogs`, `Sys_LoginAttempts`, `Sys_ContentRevisions`).
+      - Mở rộng 28 cột trên 5 bảng `Sys_Pages`, `Sys_PagePanels`, `Sys_PagePanelControls`, `News_News`, `Sys_Roles`.
+      - Xây dựng các hàm/thủ tục SQL: `fn_Sys_HasPagePermission` (Deny Wins, kế thừa đệ quy), `fn_Sys_HasCategoryPermission`, `p_Sys_News_SaveWithGate` (khóa sửa đè bài Published, chặn SQL ERR_403), `p_Sys_News_SoftDelete`, `p_Sys_ContentRevision_Save/GetHistory/GetSnapshot`, `p_Sys_Page_GetTree`, `p_Sys_Page_GetByUrlPath`.
+      - Xây dựng C# Core Engine: `PortalSettings.cs`, `PortalContext.cs`, `BaseControlController<T>` (lưu cấu hình thẳng DB, bỏ Session), `ControlSettingModel.cs`, `AppPrincipal.cs`, `SysPageBiz.cs`, `SysPageCache.cs`.
+      - Tối ưu hiệu năng: Cache RAM 5 phút cho `SQLServerProcedureAuthority` bằng `ConcurrentDictionary` luồng an toàn thuần .NET (loại bỏ >80% SQL roundtrips).
+      - Mở rộng `EnumActionType`: View, Add, Edit, Delete, Approve, Publish, Permission, Export.
+      - Biên dịch Release Solution `TayNhaTrang.sln` thành công 100% (0 lỗi).
+    * [x] **Bước 3 (Test UI Responsive):** Kiểm tra Viewport meta tag (True), 3.208 CSS Media Queries, các View quản trị Page hoạt động tương thích cả Desktop & Mobile.
+    * [x] **Bước 4 (Unit Test & Kiểm thử Logic / SQL):** Chạy bộ test tự động `test_suite_p1.py` gồm 13 test case (13/13 Test Case Pass 100%).
+    * [x] **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** Chốt chặn SQL kiểm tra thẩm quyền chặn đứng lưu bài trái phép (ERR_403); bảo vệ 100% POST mutations bằng token `[ValidateAntiForgeryToken]`; chống Mass Assignment với InputModel phân tách; chống sửa đè bài viết đang đăng (ERR_LOCKED).
+    * [x] **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):** Khắc phục đăng ký csproj, đối số `rawKey` của CacheLayer, re-test đạt 13/13 Pass (100%).
+    * [x] **Bước 7 (Sinh hình ảnh & Viết HDSD):**
+      - Xuất sơ đồ nghiệm thu 300 DPI: `docs/images/nghiem_thu_giai_doan_1_p1.png`.
+      - Cập nhật tài liệu HDSD: `docs/HDSD_02_PHAN_QUYEN_VA_KIEM_SOAT_NOI_DUNG.md`.
+      - Biên soạn báo cáo nghiệm thu chi tiết: `docs/BaoCao_NghiemThu_GiaiDoan1_P1.md`.
+    * [x] **Bước 8 (Cập nhật tiến độ):** Ghi nhận đầy đủ nghiệm thu Giai đoạn 1 vào `noidungdaxuly.md` và `docs/task.md`.
   - [ ] **Giai đoạn 2 (`P2`):** Dynamic Page Router, 5 Skin Layouts, 3 Containers & Visual Page Builder (`UI-01..08`).
   - [ ] **Giai đoạn 3 (`P3`):** Hợp nhất & Chuẩn hóa hệ thống Module/Control theo `ViewTemplate` (`MOD-03..10`).

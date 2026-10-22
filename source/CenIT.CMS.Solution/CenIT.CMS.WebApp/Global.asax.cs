@@ -1,3 +1,4 @@
+using CenIT.CMS.WebApp.Services;
 using System;
 using System.Configuration;
 using System.Globalization;
@@ -27,6 +28,8 @@ namespace CenIT.CMS.WebApp
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+            // [ATTT SEC-08] Khóa cứng TypeNameHandling.None chống lỗ hổng JSON Insecure Deserialization
+            Newtonsoft.Json.JsonConvert.DefaultSettings = () => new Newtonsoft.Json.JsonSerializerSettings { TypeNameHandling = Newtonsoft.Json.TypeNameHandling.None };
             GlobalHost.DependencyResolver.Register(typeof(IUserIdProvider), () => new SignalRUserProvider());
             ////chạy job gửi tin bài mới đến email đăng ký nhận tin
             //JobSendNewsForRegisterEmailSchedule.Start();

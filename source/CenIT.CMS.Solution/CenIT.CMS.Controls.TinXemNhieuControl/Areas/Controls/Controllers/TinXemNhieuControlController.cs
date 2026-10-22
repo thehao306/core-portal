@@ -14,7 +14,7 @@ using TSFramework.Core.Utils;
 
 namespace CenIT.CMS.Controls.Controllers
 {
-    [AllowAnonymous]
+    // [ATTT SEC-01] Gỡ [AllowAnonymous] cấp class, bảo vệ action Config
     public class TinXemNhieuControlController : AppController
     {
         private readonly QTTBNewsCache _newsCache;

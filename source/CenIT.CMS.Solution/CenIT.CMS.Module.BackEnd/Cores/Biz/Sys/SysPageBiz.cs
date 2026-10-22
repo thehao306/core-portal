@@ -17,6 +17,8 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.Sys
         private readonly string _sysPageSave = "Sys_Page_Save";
         private readonly string _sysPageGetHomePage = "Sys_Page_GetHomePage";
         private readonly string _sysPageSavePanels = "Sys_Page_SavePanels";
+        private readonly string _sysPageGetByUrlPath = "Sys_Page_GetByUrlPath";
+        private readonly string _sysPageGetTree = "Sys_Page_GetTree";
 
         private List<SysPageModel> Get(out int total, BaseSearchModel search)
         {
@@ -115,6 +117,20 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.Sys
             );
 
             return result.GetValueOrDefault(0);
+        }
+
+        // [P1 CORE-04] Lay trang theo Url dong
+        public SysPageModel GetByUrlPath(int portalId, string urlPath)
+        {
+            var page = AppProcessor.ProcedureProvider.ExecuteScalarObject<SysPageModel>(_sysPageGetByUrlPath, DATA_PROVIDER_NAME, portalId, urlPath);
+            return page;
+        }
+
+        // [P1 CORE-04] Lay cay danh muc trang da cap cho Portal
+        public List<SysPageModel> GetTree(int portalId)
+        {
+            var list = AppProcessor.ProcedureProvider.ExecuteTypedList<SysPageModel>(_sysPageGetTree, DATA_PROVIDER_NAME, portalId);
+            return list ?? new List<SysPageModel>();
         }
     }
 }

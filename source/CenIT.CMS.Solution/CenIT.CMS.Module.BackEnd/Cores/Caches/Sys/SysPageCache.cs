@@ -132,5 +132,35 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.Sys
             return ret;
         }
 
+        // [P1 CORE-04] Cache cay trang Portal
+        [DataObjectMethod(DataObjectMethodType.Select, false)]
+        public List<SysPageModel> GetTree(int portalId)
+        {
+            var rawKey = string.Concat("PageTree-Portal-", portalId);
+            var tree = GetCacheItem(rawKey) as List<SysPageModel>;
+            if (tree != null) return tree;
+
+            tree = Api.GetTree(portalId);
+            AddCacheItem(rawKey, tree);
+            return tree;
+        }
+
+        // [P1 CORE-04] Cache trang theo Url dong
+        [DataObjectMethod(DataObjectMethodType.Select, false)]
+        public SysPageModel GetByUrlPath(int portalId, string urlPath)
+        {
+            if (string.IsNullOrEmpty(urlPath)) return null;
+            var rawKey = string.Concat("PageByUrl-", portalId, "-", urlPath.ToLowerInvariant());
+            var page = GetCacheItem(rawKey) as SysPageModel;
+            if (page != null) return page;
+
+            page = Api.GetByUrlPath(portalId, urlPath);
+            if (page != null)
+            {
+                AddCacheItem(rawKey, page);
+            }
+            return page;
+        }
+
     }
 }

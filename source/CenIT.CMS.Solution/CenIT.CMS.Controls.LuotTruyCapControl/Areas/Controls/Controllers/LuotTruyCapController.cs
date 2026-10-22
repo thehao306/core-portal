@@ -8,7 +8,7 @@ using TSFramework.App.Processors;
 
 namespace CenIT.CMS.Controls.Controllers
 {
-    [AllowAnonymous]
+    // [ATTT SEC-01] Gỡ [AllowAnonymous] cấp class, bảo vệ action Config
     public class LuotTruyCapController : AppController
     {
         private readonly LuotTruyCapCache _luotTruyCapCache;
