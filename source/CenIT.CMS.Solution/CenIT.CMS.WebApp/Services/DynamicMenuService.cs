@@ -249,20 +249,24 @@ namespace CenIT.CMS.WebApp.Services
                     foreach (var c in cats.Where(x => string.IsNullOrEmpty(x.ParentID) || x.ParentID == "0").OrderBy(x => x.OrderNumber))
                     {
                         string catKey = !string.IsNullOrEmpty(c.CategoryCode) ? c.CategoryCode : c.CatID;
+                        string safeCatKey = Uri.EscapeUriString(catKey);
                         var item = new MenuItemModel
                         {
                             Id = "cat_" + c.CatID,
                             Title = c.CatName,
-                            Url = $"/{culture}/chuyen-muc/{catKey}",
+                            Url = $"/{culture}/chuyen-muc/{safeCatKey}",
                             Level = 0,
                             Children = cats.Where(sub => sub.ParentID == c.CatID)
                                            .OrderBy(sub => sub.OrderNumber)
-                                           .Select(sub => new MenuItemModel
-                                           {
-                                               Id = "cat_" + sub.CatID,
-                                               Title = sub.CatName,
-                                               Url = $"/{culture}/chuyen-muc/{(!string.IsNullOrEmpty(sub.CategoryCode) ? sub.CategoryCode : sub.CatID)}",
-                                               Level = 1
+                                           .Select(sub => {
+                                               string subKey = !string.IsNullOrEmpty(sub.CategoryCode) ? sub.CategoryCode : sub.CatID;
+                                               return new MenuItemModel
+                                               {
+                                                   Id = "cat_" + sub.CatID,
+                                                   Title = sub.CatName,
+                                                   Url = $"/{culture}/chuyen-muc/{Uri.EscapeUriString(subKey)}",
+                                                   Level = 1
+                                               };
                                            }).ToList()
                         };
                         result.Add(item);
@@ -334,20 +338,35 @@ namespace CenIT.CMS.WebApp.Services
             if (rawUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
                 rawUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
                 rawUrl.StartsWith("mailto:", StringComparison.OrdinalIgnoreCase) ||
-                rawUrl.StartsWith("tel:", StringComparison.OrdinalIgnoreCase))
+                rawUrl.StartsWith("tel:", StringComparison.OrdinalIgnoreCase) ||
+                rawUrl.StartsWith("javascript:", StringComparison.OrdinalIgnoreCase))
             {
                 return rawUrl;
             }
 
-            string clean = rawUrl.Trim();
-            if (clean.StartsWith("/"))
+            string clean = rawUrl.Trim().TrimStart('/');
+            if (string.IsNullOrEmpty(clean)) return $"/{culture}";
+
+            // Tách bỏ culture prefix hiện có nếu đã tồn tại để tránh duplicate /vi-vn/vi-vn/...
+            string[] knownCultures = new[] { "vi-vn", "en-us" };
+            foreach (var c in knownCultures)
             {
-                if (clean.StartsWith("/" + culture + "/", StringComparison.OrdinalIgnoreCase) ||
-                    clean.Equals("/" + culture, StringComparison.OrdinalIgnoreCase))
+                if (clean.StartsWith(c + "/", StringComparison.OrdinalIgnoreCase))
                 {
-                    return clean;
+                    clean = clean.Substring(c.Length + 1);
+                    break;
                 }
-                return $"/{culture}{clean}";
+                else if (clean.Equals(c, StringComparison.OrdinalIgnoreCase))
+                {
+                    clean = string.Empty;
+                    break;
+                }
+            }
+
+            clean = clean.TrimStart('/');
+            if (string.IsNullOrEmpty(clean))
+            {
+                return $"/{culture}";
             }
 
             return $"/{culture}/{clean}";

@@ -1,4 +1,4 @@
-﻿@charset "utf-8";
+@charset "utf-8";
 
 /* ============================================================
    Bộ nhận diện — Cổng TTĐT phường Portal Trung tâm
@@ -151,3 +151,23 @@ h3 { font-size: 18px; font-weight: 600; }
 .gov-accordion-nav .btn-link {
     text-decoration: none !important;
 }
+
+/* Responsive Mobile Optimizations */
+@media (max-width: 767.98px) {
+    .container-default-box .card-header,
+    .container-gov-accent-box .card-header {
+        padding: 8px 12px !important;
+        flex-wrap: wrap;
+    }
+    .gov-breadcrumb-nav .breadcrumb {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+    .gov-panel-head {
+        display: flex !important;
+    }
+    .table-responsive {
+        border: 0;
+    }
+}
+

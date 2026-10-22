@@ -1,0 +1,1965 @@
+@charset "utf-8";
+
+/* ==========================================================================
+   PORTAL FRONTEND UNIFIED STYLESHEET
+   Core Portal Website — Views/Skins/_Default/portal-frontend-unified.css
+   Tập trung hóa 100% CSS FrontEnd theo chuẩn Cổng TTĐT Chính Quyền
+   
+   MỤC LỤC:
+   SECTION 1: RESET / BASE & NORMALIZATION
+   SECTION 2: GOVHEADER & NATIONAL IDENTITY
+   SECTION 3: BANNER & BRANDING HEADER
+   SECTION 4: MULTI-LEVEL HORIZONTAL NAVIGATION MENU
+   SECTION 5: LAYOUT CONTAINER & GRID
+   SECTION 6: MODULES & WIDGETS
+   SECTION 7: PORTAL FOOTER & SUB-FOOTER
+   SECTION 8: RESPONSIVE MEDIA QUERIES & OVERFLOW GUARDS
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 1: RESET / BASE & NORMALIZATION
+   ========================================================================== */
+
+:root {
+    /* Bộ nhận diện chính quyền địa phương */
+    --gov-gold: #f7ce6f;
+    --gov-red: #ff0000;
+    --gov-blue: #014cbd;
+    --gov-menu-bg: #f8f8f8;
+    --gov-menu-text: #034ea2;
+    --gov-header-h: 185px;
+    --gov-cover-h: 200px;
+
+    /* Màu sắc chủ đạo hệ thống Portal */
+    --tnt-primary: #001fc1;
+    --tnt-primary-dark: #00164a;
+    --tnt-primary-deep: #004c80;
+    --tnt-accent: #ffdd51;
+    --tnt-text: #1a1a1a;
+    --tnt-text-muted: #5a5a5a;
+    --tnt-border: #e3e6ef;
+    --tnt-surface: #ffffff;
+    --tnt-surface-alt: #f5f7fb;
+
+    /* Typography chuẩn mực */
+    --tnt-font: "Roboto Slab", serif;
+    --tnt-h1: 28px;
+    --tnt-body: 15px;
+    --tnt-lh: 1.45;
+
+    /* Palette tương thích ngược */
+    --main: #0066FF;
+    --primary: #0066FF;
+    --primary-gold: #4792d3;
+    --bright-yellow: #4792d3;
+    --dark: #0c0c0c;
+    --gray: #e9e9e9;
+    --gray-dark: #808080;
+    --white: #ffffff;
+    --orange: #ff6903;
+    --deep-blue: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --text-color: #333333;
+    --text-light: #666666;
+    --slidetop-height: 121px;
+    --navbar-height: 40px;
+}
+
+/* Strict Box-sizing Guard */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* HTML & Body Anti-overflow Guard */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--tnt-font);
+    font-size: var(--tnt-body);
+    line-height: var(--tnt-lh);
+    color: var(--tnt-text);
+    background-color: #f0f2f5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body.no-scroll {
+    overflow: visible !important;
+    height: auto !important;
+    position: static !important;
+    width: auto !important;
+}
+
+/* Global Font Application */
+body, .modern-navbar, .site-footer, .nav-link, .submenu-link,
+h1, h2, h3, h4, h5, h6, p, a, span, li, td, th,
+input, select, textarea, button {
+    font-family: var(--tnt-font);
+}
+
+/* Typography Hierarchy */
+h1 { font-size: var(--tnt-h1); font-weight: 700; line-height: 1.25; margin-bottom: 0.5rem; }
+h2 { font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 0.5rem; }
+h3 { font-size: 18px; font-weight: 600; line-height: 1.35; margin-bottom: 0.5rem; }
+h4 { font-size: 16px; font-weight: 600; line-height: 1.4; margin-bottom: 0.5rem; }
+h5 { font-size: 14px; font-weight: 600; line-height: 1.4; margin-bottom: 0.5rem; }
+h6 { font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 0.5rem; }
+
+/* Media Elements Fluidness */
+img, video, iframe, embed, object {
+    max-width: 100%;
+    height: auto;
+}
+
+table {
+    max-width: 100%;
+}
+
+/* Anchor Base */
+a {
+    color: var(--gov-menu-text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--gov-red);
+    text-decoration: none;
+}
+
+a.more {
+    color: var(--gov-menu-text);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* Base Utility Classes */
+.btn-template, .btn-template:hover {
+    color: var(--white);
+    background-color: var(--main);
+    border-color: var(--main);
+}
+
+.text-template {
+    color: var(--dark) !important;
+}
+
+.btn-h-outline-template:hover, .btn-outline-template {
+    color: var(--main);
+    border-color: var(--main);
+    background-color: transparent;
+}
+
+.bgc-template {
+    background-color: var(--main) !important;
+}
+
+.box-shadow {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Text Truncation Utilities */
+.truncate-single-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.truncate-two-line {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.truncate-three-line {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.truncate-four-line {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+
+/* ==========================================================================
+   SECTION 2: GOVHEADER & NATIONAL IDENTITY
+   ========================================================================== */
+
+.gov-panel-head {
+    display: none;
+}
+
+/* Khung bao ngoài tràn viền 100%, chống rò rỉ thanh cuộn */
+.gov-header {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    background: var(--gov-gold);
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+.gov-banner {
+    position: relative;
+    height: var(--gov-header-h);
+    background: var(--gov-gold);
+}
+
+/* Nền vàng full-bleed an toàn, không dùng calc(50% - 50vw) làm tràn scrollbar */
+.gov-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -50vw;
+    right: -50vw;
+    left: calc(50% - 50cqi);
+    right: calc(50% - 50cqi);
+    background: var(--gov-gold);
+    z-index: 0;
+}
+
+/* Ảnh slide ở nửa phải màn hình */
+.gov-cover {
+    position: absolute;
+    top: 0;
+    right: -50vw;
+    right: calc(50% - 50cqi);
+    left: 265px;
+    height: var(--gov-cover-h);
+    z-index: 1;
+    overflow: hidden;
+}
+
+.gov-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .8s ease;
+}
+
+.gov-slide.active {
+    opacity: 1;
+}
+
+.gov-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Lớp gradient vàng che mờ ảnh về phía bên trái */
+.gov-bg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -50vw;
+    right: -50vw;
+    left: calc(50% - 50cqi);
+    right: calc(50% - 50cqi);
+    z-index: 3;
+    background: linear-gradient(to right,
+                var(--gov-gold) 0%,
+                var(--gov-gold) 30%,
+                rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+}
+
+/* Khối Quốc huy và Tiêu đề cơ quan */
+.gov-hero {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 27px 15px 0;
+}
+
+.gov-logo {
+    flex: 0 0 auto;
+    display: block;
+    line-height: 0;
+}
+
+.gov-logo img {
+    width: 135px;
+    height: 131px;
+    object-fit: contain;
+}
+
+.gov-desc {
+    min-width: 0;
+}
+
+.gov-title-1,
+.gov-title-2 {
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: .2px;
+}
+
+.gov-title-1 {
+    color: var(--gov-red);
+}
+
+.gov-title-2 {
+    color: var(--gov-blue);
+    margin-top: 6px;
+}
+
+/* Cờ chuyển đổi ngôn ngữ */
+.gov-languages {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    z-index: 20;
+    display: flex;
+    gap: 6px;
+}
+
+.gov-languages img {
+    width: 25px;
+    height: auto;
+    display: block;
+}
+
+/* Nút hamburger mở menu trên mobile */
+.gov-burger {
+    display: none;
+    position: absolute;
+    top: 14px;
+    left: 15px;
+    z-index: 20;
+    background: var(--gov-menu-text);
+    border: 0;
+    border-radius: 4px;
+    padding: 9px 11px;
+    cursor: pointer;
+}
+
+.gov-burger .bars,
+.gov-burger .bars::before,
+.gov-burger .bars::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #fff;
+    position: relative;
+}
+
+.gov-burger .bars::before,
+.gov-burger .bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.gov-burger .bars::before { top: -6px; }
+.gov-burger .bars::after  { top: 6px; }
+
+
+/* ==========================================================================
+   SECTION 3: BANNER & BRANDING HEADER
+   ========================================================================== */
+
+.banner {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    background-image: url(/Contents/Base/imgs/banner-top.png);
+    background-position: center;
+    background-size: cover;
+}
+
+.banner img {
+    object-position: center;
+    width: 100%;
+    height: auto;
+    display: block;
+    max-width: 100%;
+    max-height: 106px;
+}
+
+.navbar-intro {
+    position: relative;
+    margin: 0;
+    padding: 5px;
+    width: 25%;
+    z-index: 15;
+}
+
+.navbar-intro .gif {
+    height: 74%;
+    width: 54%;
+    background-image: url(/Contents/Base/imgs/logo-phuong.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: left center;
+}
+
+.site-name-gov {
+    position: absolute;
+    top: 6px;
+    right: 54px;
+    z-index: 15;
+    width: 88%;
+    min-width: 300px;
+    padding: 3px;
+    text-align: right;
+}
+
+.site-name-gov div.sn {
+    font-family: var(--tnt-font);
+    font-size: 1rem;
+    color: white;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    text-shadow: -3px 2px 4px #000000;
+}
+
+.site-name-gov div.sd {
+    font-family: var(--tnt-font);
+    font-size: 0.75rem;
+    color: white;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    text-shadow: -3px 2px 4px #000000;
+}
+
+.slidetop {
+    width: 50%;
+    height: var(--slidetop-height);
+    float: right;
+}
+
+.slidetop .logo {
+    cursor: pointer;
+    font-size: 0;
+    right: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-52%);
+    height: var(--slidetop-height);
+    margin-left: 5px;
+    width: 300px;
+}
+
+/* Modern Navbar Component */
+.modern-navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 50px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.4s ease;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.44) 60%, transparent 100%);
+    border-bottom: none;
+}
+
+.modern-navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 10px 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.brand-logo {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.1px;
+    font-size: 1.9rem;
+    max-width: 303px;
+    -webkit-text-stroke: 0.3px #ffffff;
+    color: #4792d3 !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 12px rgba(0, 0, 0, 0.4);
+    padding-top: 12px;
+}
+
+.brand-logo img {
+    height: 50px;
+    transition: transform 0.3s;
+}
+
+.hero-features-dock {
+    position: relative;
+    width: 100%;
+    z-index: 20;
+    height: 122px;
+    background: #f5f1ec;
+    box-sizing: border-box;
+}
+
+.container-dock {
+    position: absolute;
+    top: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.dock-item {
+    flex-direction: column;
+    flex: 1;
+    background: linear-gradient(135deg, #4792d3 0%, #4792d3 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    overflow: hidden;
+    max-width: 250px;
+    box-sizing: border-box;
+}
+
+.dock-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    filter: brightness(1.08);
+}
+
+.dock-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+}
+
+.dock-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.dock-content {
+    flex: 1;
+    max-width: 188px;
+}
+
+.dock-content h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.dock-content p {
+    margin: 5px 0 0 0;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    text-align: center;
+}
+
+.dock-arrow {
+    display: none;
+}
+
+
+/* ==========================================================================
+   SECTION 4: MULTI-LEVEL HORIZONTAL NAVIGATION MENU
+   ========================================================================== */
+
+#sidebar.sidebar,
+#sidebar.sidebar-fixed {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    transform: none !important;
+}
+
+#sidebar .sidebar-inner {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+    background: var(--gov-menu-bg) !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+/* Ghim menu khi cuộn qua header */
+#sidebar.gov-affix {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1020 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+
+#sidebar.gov-affix .sidebar-inner {
+    box-shadow: none !important;
+}
+
+#sidebar.gov-affix .container,
+#sidebar.gov-affix .container-plus {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.gov-affix-spacer {
+    display: none;
+}
+
+.gov-affix-spacer.active {
+    display: block;
+}
+
+/* Danh sách menu chính */
+#sidebar ul.nav {
+    min-height: 50px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#sidebar ul.nav > .nav-link,
+#sidebar ul.nav > .nav-item-group > .nav-link {
+    padding: 10px 14px;
+    color: var(--gov-menu-text) !important;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 20px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 40px;
+    flex: 0 0 auto;
+    text-decoration: none;
+}
+
+#sidebar ul.nav > .nav-item-group {
+    flex: 0 0 auto;
+    position: relative;
+}
+
+#sidebar ul.nav .nav-text,
+#sidebar ul.nav .nav-text > span {
+    display: inline !important;
+    white-space: nowrap;
+}
+
+#sidebar ul.nav > .nav-item-group > .nav-link .fa-angle-down {
+    display: inline-block;
+    font-size: .75em;
+    line-height: 1;
+    margin-left: 2px;
+}
+
+/* Hiệu ứng hover menu cấp 1 */
+#sidebar ul.nav > .nav-link:hover,
+#sidebar ul.nav > .nav-link:focus,
+#sidebar ul.nav > .nav-item-group:hover > .nav-link,
+#sidebar ul.nav > .nav-item-group:focus-within > .nav-link {
+    background: var(--gov-menu-text);
+    color: #fff !important;
+}
+
+#sidebar ul.nav > .nav-link:hover .nav-text,
+#sidebar ul.nav > .nav-link:hover .nav-text > span,
+#sidebar ul.nav > .nav-link:hover i,
+#sidebar ul.nav > .nav-item-group:hover > .nav-link .nav-text,
+#sidebar ul.nav > .nav-item-group:hover > .nav-link .nav-text > span,
+#sidebar ul.nav > .nav-item-group:hover > .nav-link i {
+    color: #fff !important;
+}
+
+/* Menu thả xuống đa cấp trên Desktop */
+#sidebar .modern-submenu,
+#sidebar .submenu {
+    min-width: 250px;
+    max-width: 320px;
+    text-align: left !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    padding: 6px 0;
+    z-index: 1025;
+    list-style: none;
+    margin: 0;
+}
+
+#sidebar .submenu-item-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#sidebar .submenu-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding: 9px 16px;
+    color: #333 !important;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    line-height: 1.35;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+#sidebar .submenu-link:hover,
+#sidebar .submenu-item-wrapper:hover > .submenu-link {
+    background-color: #f8f8f8 !important;
+    color: var(--gov-menu-text) !important;
+    border-left-color: var(--gov-menu-text) !important;
+}
+
+#sidebar .submenu-link.has-child {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px;
+}
+
+#sidebar .submenu-link.has-child > .nav-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left !important;
+}
+
+#sidebar .submenu-link.has-child > i {
+    flex: 0 0 auto;
+    margin-left: auto;
+    float: none !important;
+}
+
+/* Menu cấp 3 (Submenu Side) */
+#sidebar .modern-submenu.side {
+    position: absolute;
+    top: -6px;
+    left: calc(100% + 4px);
+    width: 250px;
+    background: #fff;
+    border: 1px solid #e8ebef;
+    box-shadow: 0 8px 24px rgba(16, 40, 70, 0.14);
+    border-radius: 4px;
+    padding: 6px 0;
+    z-index: 1026;
+    color: #333;
+}
+
+/* Hover dropdown trên màn hình lớn */
+@media (min-width: 992px) {
+    #sidebar .modern-submenu,
+    #sidebar .submenu {
+        display: none;
+    }
+
+    #sidebar .nav-item-group:hover > .modern-submenu,
+    #sidebar .nav-item-group:hover > .submenu,
+    #sidebar .nav-item-group:focus-within > .modern-submenu {
+        display: block !important;
+    }
+
+    #sidebar .submenu-item-wrapper:hover > .modern-submenu.side {
+        display: block !important;
+    }
+}
+
+/* Nút & Ô tìm kiếm trong thanh điều hướng */
+#sidebar #menuSearch,
+#sidebar #searchArea .btn {
+    color: var(--gov-menu-text) !important;
+    background: transparent !important;
+    border: 0 !important;
+    cursor: pointer;
+}
+
+#sidebar #menuSearch i,
+#sidebar #searchArea .btn i {
+    color: var(--gov-menu-text) !important;
+    margin-right: 0 !important;
+}
+
+#sidebar #menuSearch:hover,
+#sidebar #searchArea .btn:hover {
+    background: var(--gov-menu-text) !important;
+}
+
+#sidebar #menuSearch:hover i,
+#sidebar #searchArea .btn:hover i {
+    color: #fff !important;
+}
+
+#searchArea {
+    justify-content: center;
+    height: 100%;
+    position: relative;
+    width: auto;
+    align-items: center;
+    display: flex;
+    min-height: 40px;
+}
+
+#searchArea .dropdown-menu {
+    width: 22rem;
+    max-width: 90vw;
+}
+
+#searchArea #btnSearch {
+    color: var(--main) !important;
+    border-color: transparent;
+}
+
+#searchArea #txtKeyWord:focus {
+    border-color: var(--main);
+}
+
+
+/* ==========================================================================
+   SECTION 5: LAYOUT CONTAINER & GRID
+   ========================================================================== */
+
+/* Thống nhất độ rộng container chuẩn 1280px cho toàn bộ trang */
+.container,
+.container-plus {
+    width: 100%;
+    max-width: 1280px !important;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.body-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+}
+
+.page-content {
+    padding: 8px 15px !important;
+    background-color: var(--white);
+    border-radius: 4px;
+}
+
+/* Các layout skin chính của Portal */
+.skin-layout {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.skin-layout .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.layout-home,
+.layout-fullwidth,
+.layout-twocol-left,
+.layout-twocol-right,
+.layout-threecol {
+    width: 100%;
+}
+
+/* Dynamic Panes */
+.portal-pane {
+    width: 100%;
+    min-height: 20px;
+}
+
+.portal-pane .control {
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================================================
+   SECTION 6: MODULES & WIDGETS
+   ========================================================================== */
+
+/* Container DefaultBox */
+.container-default-box {
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.container-default-box .card-header {
+    background: #f8fafc;
+    border-bottom: 2px solid var(--gov-menu-text);
+    padding: 10px 15px;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--gov-menu-text);
+}
+
+/* Container GovAccentBox */
+.container-gov-accent-box {
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ffcdd2;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.container-gov-accent-box .card-header {
+    background: #fff8f8;
+    border-bottom: 2px solid var(--gov-red);
+    padding: 10px 15px;
+    font-weight: 700;
+    font-size: 16px;
+    color: #b71c1c;
+    position: relative;
+}
+
+.container-gov-accent-box .gov-accent-bar {
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background: var(--gov-red);
+    margin-right: 8px;
+    vertical-align: middle;
+    border-radius: 2px;
+}
+
+/* Container Blank */
+.container-blank {
+    margin-bottom: 15px;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Slideshow Module (Khắc phục kích thước cố định gây tràn) */
+.slideshow {
+    position: relative;
+    height: var(--slidetop-height);
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.slideshow div {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 8;
+}
+
+.slideshow div.active {
+    z-index: 10;
+}
+
+.slideshow div.lastactive {
+    z-index: 9;
+}
+
+.slideshow div img {
+    max-width: 100%;
+    height: var(--slidetop-height);
+    object-fit: cover;
+}
+
+/* Box Article & News Layouts */
+.box-article {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 0;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+    background: #fff;
+}
+
+.box-article .card-body a:link:hover:not(.btn),
+.box-icon-titles a:hover,
+.h2 a:hover,
+.sbox-article .card-body a:hover:not(.btn) {
+    color: #ff0000;
+    text-decoration: none !important;
+}
+
+.box-icon-titles {
+    margin: 0 5px 8px;
+    line-height: 27px;
+    font-size: 18px;
+    font-weight: bold;
+    padding-left: 22px;
+    background: url(/Contents/Base/imgs/codang.png) left center/18px no-repeat;
+    border-bottom: 2px solid var(--primary);
+    font-family: var(--tnt-font);
+    color: var(--dark);
+}
+
+.box-icon-titles span {
+    float: right;
+    font-size: 12px;
+    text-transform: initial;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: normal;
+    color: var(--tnt-text-muted);
+    line-height: 1;
+}
+
+.box-icon-titles-vb {
+    margin: 0 0 8px;
+    line-height: 27px;
+    font-size: 16px;
+    font-weight: bold;
+    padding-left: 45px;
+    background-size: 41px;
+    border-bottom: 2px solid var(--main);
+    font-family: var(--tnt-font);
+}
+
+.news-header-tab {
+    border-bottom: 2px solid #4792d3;
+    margin-bottom: 15px;
+}
+
+.news-title-badge {
+    background-color: #4792d3;
+    color: white !important;
+    padding: 8px 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+    font-size: 14px;
+    border-radius: 8px 8px 0 0;
+}
+
+a.news-title-badge:hover,
+a.news-title-badge:focus {
+    color: #fff !important;
+    filter: brightness(1.12);
+    text-decoration: none;
+}
+
+/* Breadcrumb Component */
+.gov-breadcrumb-nav {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 8px 14px;
+    margin-bottom: 12px;
+}
+
+.gov-breadcrumb-nav .breadcrumb {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-size: 13.5px;
+}
+
+.gov-breadcrumb-nav .breadcrumb-item + .breadcrumb-item::before {
+    content: "›";
+    font-size: 15px;
+    color: #94a3b8;
+    padding: 0 8px;
+    font-weight: 600;
+}
+
+.gov-breadcrumb-nav .breadcrumb-item a {
+    color: #1e3a8a;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.gov-breadcrumb-nav .breadcrumb-item a:hover {
+    color: #dc2626;
+    text-decoration: underline;
+}
+
+.gov-breadcrumb-nav .breadcrumb-item.active {
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Module Điều hướng Cột Dọc */
+.gov-navigation-module {
+    background: #ffffff;
+    border: 1px solid #e3e6ef;
+    border-radius: 4px;
+    padding: 12px;
+}
+
+.gov-nav-header h5 {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px;
+}
+
+.gov-nav-tree .nav-link {
+    padding: 8px 10px;
+    color: #1e293b;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    border-bottom: 1px dashed #f1f5f9;
+    display: block;
+}
+
+.gov-nav-tree .nav-link:hover {
+    background: #eff6ff;
+    color: var(--tnt-primary);
+}
+
+.gov-accordion-nav .card {
+    border: 1px solid #e2e8f0 !important;
+}
+
+.gov-accordion-nav .btn-link {
+    text-decoration: none !important;
+}
+
+.box-icon-body > ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.box-icon-body > ul > li img {
+    margin: 4px 15px 0 0;
+}
+
+.video-other {
+    margin: .25rem;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: .25rem;
+    overflow: hidden;
+}
+
+.video-other img {
+    width: 120px;
+    max-width: 100%;
+    float: left;
+    padding: 0 10px 10px 0;
+}
+
+.chuyenmuc .cat_imgin {
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+}
+
+.chuyenmuc .cat_img {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+}
+
+#NewDocs marquee {
+    height: 350px;
+    max-width: 100%;
+}
+
+#NewsViaCat .text-95 {
+    font-size: 15px !important;
+    max-height: 64px;
+    overflow: hidden;
+}
+
+.p-trichDan16 {
+    max-height: 70px;
+    overflow: hidden;
+    font-size: 15px !important;
+    line-height: 22px;
+}
+
+.headline18 {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    line-height: 25px;
+}
+
+.headline15 {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 20px;
+}
+
+.img-thumbnail {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.simple-control .panel-border-title {
+    border: 1px solid #adadad;
+}
+
+.simple-control .panel-heading {
+    padding: 0;
+    margin: 0 10px;
+    border-bottom: 1px solid #5e5e5d;
+    font-family: var(--tnt-font);
+}
+
+.simple-control .panel-heading div {
+    padding-left: .5rem !important;
+}
+
+.simple-control .panel-border-title .panel-heading > div {
+    padding: 8px 0 7px;
+    border-bottom: 2px solid #868686;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.simple-control .panel-body {
+    padding: 10px;
+}
+
+.simple-control .content_options {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.simple-control .button {
+    margin: auto;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    min-height: 15px;
+    min-width: 75px;
+    text-decoration: none !important;
+    display: inline-block;
+}
+
+.simple-control .bt1 {
+    background-color: #f2f2f2;
+}
+
+.simple-control .bt1:hover {
+    background-color: #00b33c;
+    color: #fff;
+    transition: .3s;
+}
+
+.bt2 {
+    background-color: #9cf;
+}
+
+.bt2:hover {
+    background-color: #0059b3;
+    color: #fff;
+    transition: .3s;
+}
+
+/* Khôi phục đầy đủ bóng đổ Card và Components (Đã gỡ bỏ rule xóa box-shadow phá hoại) */
+.card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s ease;
+}
+
+.shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+}
+
+.shadow {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+
+/* ==========================================================================
+   SECTION 7: PORTAL FOOTER & SUB-FOOTER
+   ========================================================================== */
+
+.site-footer {
+    background: var(--tnt-primary-dark, #00164a);
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.6;
+    padding-top: 35px;
+    width: 100%;
+}
+
+.site-footer .container {
+    width: 100%;
+    max-width: 1280px !important;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    padding-bottom: 30px;
+    gap: 30px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-heading {
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--tnt-accent, #ffdd51);
+    display: inline-block;
+    width: 100%;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+/* Cột 1: Thông tin liên hệ */
+.contact-info .org-name {
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--tnt-accent, #ffdd51);
+}
+
+.contact-info p {
+    margin-bottom: 6px;
+    word-break: break-word;
+}
+
+.contact-info a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    color: var(--tnt-accent, #ffdd51);
+    text-decoration: underline;
+}
+
+/* Cột 2: Thống kê truy cập */
+.statistics ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.statistics ul li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
+}
+
+.statistics ul li i {
+    width: 20px;
+    margin-right: 5px;
+}
+
+.statistics ul li:last-child {
+    border-bottom: none;
+}
+
+/* Cột 3: Tag Cloud */
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-cloud a {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.tag-cloud a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+}
+
+.network-badge {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.network-badge img {
+    max-height: 80px;
+    max-width: 100%;
+    background: white;
+    border-radius: 5px;
+    padding: 2px;
+}
+
+/* Dải bản quyền đáy trang */
+.copyright-bar {
+    background-color: var(--tnt-primary-deep, #001133);
+    padding: 15px 0;
+    color: #cbd5e1;
+    font-size: 13px;
+    width: 100%;
+}
+
+.copyright-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.copyright-text {
+    flex-grow: 1;
+    text-align: center;
+    padding: 0 15px;
+}
+
+.copyright-text p {
+    margin-bottom: 0;
+}
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    background-color: #fff;
+    color: #222;
+    border-radius: 50%;
+    margin-right: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background-color: var(--tnt-accent, #ffdd51);
+    color: #000;
+}
+
+.icon-zalo {
+    display: inline-block;
+    width: 0.95em;
+    height: 1em;
+    vertical-align: -0.125em;
+    background-color: currentColor;
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512"><path d="M0 115.2C0 92.5 18.5 74 41.1 74H310.9C333.5 74 352 92.5 352 115.2C352 129.5 344.5 142.7 332.2 149.9L119.8 274.3H310.9C333.5 274.3 352 292.8 352 315.5C352 338.2 333.5 356.7 310.9 356.7H41.1C18.5 356.7 0 338.2 0 315.5C0 301.2 7.5 288 19.8 280.8L232.2 156.4H41.1C18.5 156.4 0 137.9 0 115.2Z"/></svg>') no-repeat center;
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512"><path d="M0 115.2C0 92.5 18.5 74 41.1 74H310.9C333.5 74 352 92.5 352 115.2C352 129.5 344.5 142.7 332.2 149.9L119.8 274.3H310.9C333.5 274.3 352 292.8 352 315.5C352 338.2 333.5 356.7 310.9 356.7H41.1C18.5 356.7 0 338.2 0 315.5C0 301.2 7.5 288 19.8 280.8L232.2 156.4H41.1C18.5 156.4 0 137.9 0 115.2Z"/></svg>') no-repeat center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.footer-tools .btn-scroll-up {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==========================================================================
+   SECTION 8: RESPONSIVE MEDIA QUERIES & OVERFLOW GUARDS
+   ========================================================================== */
+
+/* Breakpoint 1: Màn hình Laptop / Desktop vừa (<= 1199.98px) */
+@media (max-width: 1199.98px) {
+    .banner {
+        background-image: url(/Contents/Base/imgs/banner_mobile.png);
+    }
+
+    .gov-title-1,
+    .gov-title-2 {
+        font-size: 24px;
+    }
+
+    .gov-logo img {
+        width: 110px;
+        height: 107px;
+    }
+}
+
+/* Breakpoint 2: Tablet & Mobile Drawer (<= 991.98px) */
+@media (max-width: 991.98px) {
+    /* GovHeader trên màn hình di động */
+    .gov-cover,
+    .gov-bg {
+        display: none !important;
+    }
+
+    .gov-banner {
+        height: auto !important;
+        min-height: 0;
+        padding-bottom: 10px;
+    }
+
+    .gov-languages {
+        top: 6px;
+        right: 12px;
+    }
+
+    .gov-hero {
+        padding: 12px 14px !important;
+        gap: 10px;
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+
+    .gov-desc {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .gov-logo img {
+        width: 62px;
+        height: 60px;
+    }
+
+    .gov-title-1,
+    .gov-title-2 {
+        font-size: 16px;
+        line-height: 1.25;
+    }
+
+    .gov-burger {
+        display: flex !important;
+        position: static !important;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 42px;
+        height: 38px;
+        margin-left: auto;
+        padding: 0;
+        z-index: 20;
+    }
+
+    /* Chuyển Menu sang dạng Ngăn kéo trượt (Off-canvas Drawer) */
+    #sidebar.sidebar,
+    #sidebar.sidebar-fixed {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        height: 100% !important;
+        width: auto !important;
+        z-index: 1045 !important;
+    }
+
+    #sidebar .sidebar-inner {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 280px !important;
+        max-width: 85vw !important;
+        height: 100% !important;
+        overflow-y: auto !important;
+        background: #ffffff !important;
+        box-shadow: 2px 0 12px rgba(0, 0, 0, .25) !important;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #sidebar.sidebar:not(.sidebar-visible) {
+        pointer-events: none;
+    }
+
+    #sidebar.sidebar:not(.sidebar-visible) .sidebar-inner {
+        transform: translateX(-100%) !important;
+        transition: transform .25s ease;
+    }
+
+    #sidebar.sidebar.sidebar-visible {
+        pointer-events: auto;
+    }
+
+    #sidebar.sidebar.sidebar-visible .sidebar-inner {
+        transform: translateX(0) !important;
+        transition: transform .25s ease;
+    }
+
+    /* Header của Drawer panel */
+    .gov-panel-head {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        background: var(--gov-menu-text);
+        color: #fff;
+    }
+
+    .gov-panel-logo {
+        flex: 0 0 auto;
+        width: 38px;
+        height: 37px;
+        object-fit: contain;
+    }
+
+    .gov-panel-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding-right: 4px;
+    }
+
+    .gov-panel-title .t1 {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-transform: uppercase;
+        color: #ff4d4d;
+    }
+
+    .gov-panel-title .t2 {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-transform: uppercase;
+        color: #fff;
+    }
+
+    .gov-panel-close {
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .gov-panel-close:hover {
+        background: rgba(255, 255, 255, .15);
+        border-radius: 4px;
+    }
+
+    /* Menu dọc trong Drawer */
+    #sidebar ul.nav {
+        display: block !important;
+        min-height: 0;
+        text-align: left !important;
+    }
+
+    #sidebar ul.nav > .nav-link,
+    #sidebar ul.nav > .nav-item-group {
+        display: block !important;
+        width: 100%;
+    }
+
+    #sidebar ul.nav > .nav-link,
+    #sidebar ul.nav > .nav-item-group > .nav-link {
+        height: auto !important;
+        padding: 12px 14px !important;
+        border-bottom: 1px solid #eee;
+        white-space: normal !important;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    #sidebar ul.nav > .nav-item-group > .nav-link i,
+    #sidebar .submenu-link i {
+        margin-left: auto;
+    }
+
+    #sidebar ul.nav > .nav-item-caption {
+        display: block !important;
+        width: 100%;
+        padding: 10px 12px;
+        box-sizing: border-box;
+    }
+
+    #sidebar ul.nav > .nav-item-caption .input-group {
+        width: 100%;
+    }
+
+    /* Submenu Accordion: gỡ bỏ hoàn toàn min-width: 18rem gây tràn */
+    #sidebar .modern-submenu,
+    #sidebar .submenu {
+        display: none !important;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        background: #fafbfd !important;
+        padding: 0 !important;
+    }
+
+    #sidebar .nav-item-group.is-open > .modern-submenu,
+    #sidebar .nav-item-group.is-open > .submenu,
+    #sidebar .submenu-item-wrapper.is-open > .modern-submenu,
+    #sidebar .submenu-item-wrapper.is-open > .submenu {
+        display: block !important;
+    }
+
+    #sidebar .submenu-link {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 14px 11px 26px !important;
+        border-bottom: 1px solid #eef1f6;
+        color: #333 !important;
+        font-size: 14px;
+        font-weight: 500;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    #sidebar .submenu-link .nav-text,
+    #sidebar .submenu-link .nav-text > span,
+    #sidebar .submenu-link > span,
+    #sidebar ul.nav > .nav-item-group > .nav-link .nav-text,
+    #sidebar ul.nav > .nav-item-group > .nav-link .nav-text > span,
+    #sidebar ul.nav > .nav-link .nav-text,
+    #sidebar ul.nav > .nav-link .nav-text > span {
+        display: block !important;
+        flex: 1 1 auto;
+        min-width: 0;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    #sidebar .submenu-link > i {
+        flex: 0 0 auto;
+        margin-left: auto;
+    }
+
+    #sidebar .modern-submenu .modern-submenu .submenu-link,
+    #sidebar .submenu .submenu .submenu-link {
+        padding-left: 40px !important;
+        background: #f3f5f9;
+    }
+
+    #sidebar .submenu-link:hover {
+        background: var(--gov-menu-text) !important;
+        color: #fff !important;
+    }
+
+    #sidebar ul.nav > .nav-item-group.is-open > .nav-link,
+    #sidebar .submenu-item-wrapper.is-open > .submenu-link {
+        background: var(--gov-menu-text) !important;
+        color: #fff !important;
+    }
+
+    #sidebar ul.nav > .nav-item-group.is-open > .nav-link .nav-text,
+    #sidebar ul.nav > .nav-item-group.is-open > .nav-link .nav-text > span,
+    #sidebar ul.nav > .nav-item-group.is-open > .nav-link i,
+    #sidebar .submenu-item-wrapper.is-open > .submenu-link i {
+        color: #fff !important;
+    }
+
+    #sidebar .nav-item-group > .nav-link i,
+    #sidebar .submenu-link.has-child i {
+        transition: transform .2s ease;
+    }
+
+    #sidebar .nav-item-group.is-open > .nav-link i,
+    #sidebar .submenu-item-wrapper.is-open > .submenu-link i {
+        transform: rotate(90deg);
+    }
+
+    #sidebar.gov-affix {
+        position: fixed !important;
+    }
+
+    .gov-affix-spacer {
+        display: none !important;
+    }
+
+    /* Footer Mobile */
+    .footer-top {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .copyright-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .network-badge {
+        text-align: center;
+    }
+}
+
+/* Breakpoint 3: Tablet nhỏ & Điện thoại nằm ngang (<= 767.98px) */
+@media (max-width: 767.98px) {
+    .container-default-box .card-header,
+    .container-gov-accent-box .card-header {
+        padding: 8px 12px !important;
+        flex-wrap: wrap;
+    }
+
+    .gov-breadcrumb-nav .breadcrumb {
+        font-size: 12px;
+        padding: 4px 6px;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 0;
+    }
+
+    button[data-toggle-mobile="sidebar"] {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 999;
+    }
+
+    .tintucnoibat .item-tinmoi p {
+        font-size: 13px;
+    }
+
+    .hiddenInMobile {
+        display: none !important;
+    }
+
+    .page-content {
+        padding: 4px 6px !important;
+    }
+
+    #NewDocs marquee {
+        height: 220px;
+    }
+}
+
+/* Breakpoint 4: Điện thoại di động chuẩn Mobile & 375x812 (<= 575.98px) */
+@media (max-width: 575.98px) {
+    .gov-title-1,
+    .gov-title-2 {
+        font-size: 14px;
+        line-height: 1.2;
+    }
+
+    .gov-logo img {
+        width: 50px;
+        height: 49px;
+    }
+
+    .page-content {
+        padding: 2px 4px !important;
+    }
+
+    /* Chống tràn ngang tuyệt đối cho chữ dài, link URL */
+    p, h1, h2, h3, h4, h5, h6, a, span, td, th {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* Đảm bảo hình ảnh co giãn 100% trong khung hiển thị */
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    .box-icon-titles {
+        font-size: 15px;
+    }
+
+    .box-icon-titles-vb {
+        font-size: 14px !important;
+        padding-left: 36px;
+        background-size: 32px;
+    }
+}

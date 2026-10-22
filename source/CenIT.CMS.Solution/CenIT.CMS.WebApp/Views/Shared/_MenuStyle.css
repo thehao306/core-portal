@@ -1,4 +1,4 @@
-﻿.sidebar .sidebar-inner {
+.sidebar .sidebar-inner {
     -ms-flex-direction: column;
     display: -ms-flexbox;
     display: flex;
@@ -9,7 +9,7 @@
     padding: inherit;
     visibility: visible;
     width: inherit;
-    position: fixed;
+    position: relative;
 }
 
 .nav-link {

@@ -1,4 +1,4 @@
-﻿var _VanBanActionURLs = {
+var _VanBanActionURLs = {
     VanBan_GetData: "/BackEnd/VB_VanBan/Get"
 };
 var _tableVanBan;
@@ -66,7 +66,7 @@ function search() {
                 //"style": "width:100px;",
                 "orderable": false,
                 "render": function (data, type, row, meta) {
-                    var html = '<span class="d-none d-lg-inline">';
+                    var html = '<span class="table-actions">';
                     if (type === "display") {
                         html += _renderButton(true,
                             "EditVanBan",

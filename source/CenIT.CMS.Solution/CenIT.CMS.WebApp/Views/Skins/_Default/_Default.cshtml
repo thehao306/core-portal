@@ -66,14 +66,12 @@
     <link async rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/aos/dist/aos.css">
     @*<link rel="stylesheet" type="text/css" href="~/Contents/Base/font.css">*@
     <link async rel="stylesheet" type="text/css" href="~/Contents/Base/minify-font.css">
-    <link defer rel="stylesheet" type="text/css" href="~/Views/Skins/_Default/_Default.css">
     @* Roboto Slab: ho tro tieng Viet *@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;500;600;700&display=swap&subset=vietnamese">
     @* Nap sau cac thu vien nen de ghi de duoc font/mau mac dinh cua chung. *@
-    <link rel="stylesheet" type="text/css" href="~/Views/Skins/_Default/_Theme.css?v=2">
-    <link rel="stylesheet" type="text/css" href="~/Views/Skins/_Default/_GovHeader.css?v=2">
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Views/Skins/_Default/portal-frontend-unified.css")" />
     @*-----------END MINIFY CSS--------------*@
     <!--HEADER &FOOTER-->
     @*<link rel="stylesheet" type="text/css" href="~/Contents/Base/css/style.css">*@
@@ -131,6 +129,7 @@
         </div>
     </div>
 
+</div>
     <!-- the hoverable 4 button menu on right -->
     <div class="modal modal-nb ace-aside aside-right aside-offset aside-m aside-hover" id="aside-tools" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog d-none d-lg-block" role="document" style="width: 240px; height: 220px;">
@@ -154,7 +153,6 @@
             </div><!-- .modal-content -->
         </div><!-- .modal-dialog -->
     </div><!-- .ace-aside -->
-</div>
 
     <!-- include common vendor scripts used in demo pages -->
     @*<script src="~/Contents/Base/plugins/ace_v4/node_mod/jquery/dist/jquery.js"></script>*@

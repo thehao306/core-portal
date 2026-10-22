@@ -1,4 +1,4 @@
-﻿var _tableNews;
+var _tableNews;
 var _UserId = $("#UserId").val();
 var _checkQuyenChinhSua = $('#checkQuyenChinhSua').val();
 
@@ -140,7 +140,7 @@ function search() {
                 "className": "text-center",
                 "orderable": false,
                 "render": function (data, type, row, meta) {
-                    var html = '<span class="text-nowrap d-none d-lg-inline">';
+                    var html = '<span class="text-nowrap table-actions">';
                     if (type === "display") {
                         // btn xem
                         html += _renderButton(true,

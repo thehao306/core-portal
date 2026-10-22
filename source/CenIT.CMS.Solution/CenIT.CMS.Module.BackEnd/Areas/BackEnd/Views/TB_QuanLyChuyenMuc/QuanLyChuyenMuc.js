@@ -1,4 +1,4 @@
-﻿var _tableChuyenMuc;
+var _tableChuyenMuc;
 
 $(document).ready(function () {
     InitTableChuyenMuc();
@@ -56,7 +56,7 @@ function InitTableChuyenMuc() {
                 "data": "CatID",
                 "orderable": false,
                 "render": function (data, type, row, meta) {
-                    var html = '<span class="d-none d-lg-inline">';
+                    var html = '<span class="table-actions">';
                     if (type === "display") {
 
                         html += _renderButton(true,

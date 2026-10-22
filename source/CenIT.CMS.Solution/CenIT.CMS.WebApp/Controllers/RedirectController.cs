@@ -1,4 +1,4 @@
-﻿using CenIT.CMS.Module.BackEnd.Cores.Apps;
+using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using CenIT.CMS.Module.BackEnd.Cores.Caches.QuanTriTinBai;
 using CenIT.CMS.Module.BackEnd.Cores.Caches.QuanTriVanBan;
 using CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai;
@@ -25,7 +25,7 @@ namespace CenIT.CMS.WebApp.Controllers
 
         string DomainName()
         {
-            return HttpContext.Request.Url.Scheme + "://" + HttpContext.Request.Url.Host;
+            return HttpContext.Request.Url.Scheme + "://" + HttpContext.Request.Url.Authority;
         }
         
         #region Menu ngang 
@@ -94,7 +94,7 @@ namespace CenIT.CMS.WebApp.Controllers
 
         public ActionResult Login(string RedirectRedirect)
         {
-            return Redirect(DomainName() + "/Login");
+            return Redirect("/Login");
         }
     }
 }

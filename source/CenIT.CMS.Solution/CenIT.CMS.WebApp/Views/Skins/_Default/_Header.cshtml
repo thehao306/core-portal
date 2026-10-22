@@ -25,8 +25,13 @@
     var lstSlides = (List<SlideModel>)ViewData["SlidesOnTop"];
 }
 
-<link href="~/Views/Skins/_Default/_Header.css?v=16" rel="stylesheet" />
-<link href="@ViewData["BannerCssFile"]" rel="stylesheet" />
+@{
+    var bannerCss = ViewData["BannerCssFile"] as string;
+    if (!string.IsNullOrEmpty(bannerCss) && !bannerCss.EndsWith("/Views/Skins/_Default/_Banner.css", StringComparison.OrdinalIgnoreCase) && !bannerCss.EndsWith("\\Views\\Skins\\_Default\\_Banner.css", StringComparison.OrdinalIgnoreCase))
+    {
+        <link href="@bannerCss" rel="stylesheet" />
+    }
+}
 
 <div class="gov-header">
     <div class="container">

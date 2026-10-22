@@ -7,9 +7,14 @@ namespace CenIT.CMS.WebApp
     {
         public static void RegisterRoutes(RouteCollection routes)
         {
-            // Bỏ qua tất cả các request gửi đến thư mục .well-known
+            // Bỏ qua tất cả các request gửi đến thư mục tĩnh và .well-known
             routes.IgnoreRoute(".well-known/{*pathInfo}");
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
+            routes.IgnoreRoute("assets/{*pathInfo}");
+            routes.IgnoreRoute("Contents/{*pathInfo}");
+            routes.IgnoreRoute("Portals/{*pathInfo}");
+            routes.IgnoreRoute("Scripts/{*pathInfo}");
+            routes.IgnoreRoute("favicon.ico");
             routes.MapMvcAttributeRoutes();
 
             // [P3 MOD-03..10] Định tuyến thống nhất ưu tiên cao nhất cho hệ thống Controls/Modules
@@ -38,6 +43,10 @@ namespace CenIT.CMS.WebApp
             unifiedDefaultRoute.DataTokens["Namespaces"] = new[] { "CenIT.CMS.WebApp.Areas.Controls.Controllers", "CenIT.CMS.Controls.Controllers" };
             unifiedDefaultRoute.DataTokens["UseNamespaceFallback"] = true;
 
+            routes.Add("ControlsWithCulture_Unified", unifiedCultureRoute);
+            routes.Add("ControlsDefault_Unified", unifiedDefaultRoute);
+            routes.Remove(unifiedCultureRoute);
+            routes.Remove(unifiedDefaultRoute);
             routes.Insert(0, unifiedCultureRoute);
             routes.Insert(1, unifiedDefaultRoute);
 

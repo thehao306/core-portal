@@ -22,11 +22,30 @@ namespace CenIT.CMS.WebApp.Helper
                 dict["area"] = "Controls";
             }
 
-            // Dùng tên route cụ thể, fallback tuần tự
-            var result = url.RouteUrl("ControlsWithCulture_Unified", dict)
-                         ?? url.RouteUrl("Controls_WebApp_with_culture", dict)
-                         ?? url.RouteUrl("ControlsWithCulture", dict)
-                         ?? url.Action(action, controller, dict);
+            // Dùng tên route cụ thể, kiểm tra an toàn chống crash nếu route chưa đăng ký tên
+            string result = null;
+            string[] candidateRouteNames = new[] { "ControlsWithCulture_Unified", "Controls_WebApp_with_culture", "ControlsWithCulture" };
+            foreach (var rName in candidateRouteNames)
+            {
+                try
+                {
+                    if (RouteTable.Routes[rName] != null)
+                    {
+                        result = url.RouteUrl(rName, dict);
+                        if (!string.IsNullOrEmpty(result)) break;
+                    }
+                }
+                catch { }
+            }
+
+            if (string.IsNullOrEmpty(result))
+            {
+                try
+                {
+                    result = url.Action(action, controller, dict);
+                }
+                catch { }
+            }
 
             return result ?? $"/{culture}/Controls/{controller}/{action}";
         }

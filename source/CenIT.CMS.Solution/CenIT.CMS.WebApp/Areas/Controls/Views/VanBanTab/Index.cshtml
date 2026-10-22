@@ -1,4 +1,4 @@
-﻿﻿﻿﻿@model CenIT.CMS.Controls.VanBanTabControl.Areas.Controls.Models.VanBanTabConfigModel
+﻿@model CenIT.CMS.Controls.VanBanTabControl.Areas.Controls.Models.VanBanTabConfigModel
 @{
     var culture = (string)ViewContext.RouteData.Values["culture"] ?? CenIT.CMS.Core.Helper.CultureHelper.GetCurrentCulture();
     var isEnglish = culture.StartsWith("en", StringComparison.OrdinalIgnoreCase);

@@ -6,8 +6,8 @@
 }
 
 .breadcrumbs-wrap .display{
-    height: 35px;
-    overflow: hidden;
+    height: auto;
+    overflow: visible;
 }
 
 .breadcrumbs {

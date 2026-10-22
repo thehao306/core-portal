@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8">
@@ -35,11 +35,6 @@
     <!--Header-->
 
 
-    <style type="text/css">
-        .ace-toaster-container {
-            z-index: 1080 !important;
-        }
-    </style>
     @RenderSection("PluginCss", false)
 
     <!-- include vendor stylesheets used in "Login" page. see "/views//pages/partials/page-login/vendor-stylesheets.hbs" -->
@@ -50,11 +45,11 @@
     @*<link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/dist/css/ace.css">*@
     <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/dist/css/ace.min.css">
 
-
-    <!-- "Dashboard 2" page styles, specific to this page for demo only -->
-    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/views/pages/horizontal/page-style.css">
     @*<link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/dist/css/ace-themes.css">*@
     <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/dist/css/ace-themes.min.css">
+
+    <!-- Centralized BackEnd Unified Stylesheet -->
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Contents/Base/css/portal-backend-unified.css")" />
 
     @RenderSection("HeadCss", false)
     @RenderSection("HeadJs", false)
