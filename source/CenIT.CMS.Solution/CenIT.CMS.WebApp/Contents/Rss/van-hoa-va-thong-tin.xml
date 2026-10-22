@@ -2,21 +2,35 @@
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Văn hóa và thông tin</title>
-    <link>http://portaldemo.cenit.vn/Contents/Rss/van-hoa-va-thong-tin.xml</link>
+    <link>http://portal.tdt.vn/Contents/Rss/van-hoa-va-thong-tin.xml</link>
     <description>RSS</description>
+    <item>
+      <title>Certificate of Eligibility for the provision of public video game services to the business community CYBERKING ADAM</title>
+      <description>Certificate of Eligibility for the provision of public video game services to the business community CYBERKING ADAM
+</description>
+      <pubDate>Fri, 27 Feb 2026 16:40:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/van-hoa-va-thong-tin/certificate-of-eligibility-for-the-provision-of-public-video-game-services-to-the-business-community-cyberking-adam-3168" />
+    </item>
     <item>
       <title>Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng đối với hộ kinh doanh CYBERKING ADAM</title>
       <description>Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng đối với hộ kinh doanh CYBERKING ADAM
 </description>
       <pubDate>Fri, 27 Feb 2026 16:40:00 +0700</pubDate>
-      <a10:link href="http://portaldemo.cenit.vn/tin-bai/van-hoa-va-thong-tin/giay-chung-nhan-du-dieu-kien-hoat-dong-diem-cung-cap-dich-vu-tro-choi-dien-tu-cong-cong-doi-voi-ho-kinh-doanh-cyberking-adam-2376" />
+      <a10:link href="http://portal.tdt.vn/tin-bai/van-hoa-va-thong-tin/giay-chung-nhan-du-dieu-kien-hoat-dong-diem-cung-cap-dich-vu-tro-choi-dien-tu-cong-cong-doi-voi-ho-kinh-doanh-cyberking-adam-2376" />
+    </item>
+    <item>
+      <title>Report on cultural, scientific and information activities for May 2025</title>
+      <description>Report on cultural, scientific and information activities for May 2025
+</description>
+      <pubDate>Thu, 22 May 2025 15:52:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/van-hoa-va-thong-tin/report-on-cultural-scientific-and-information-activities-for-may-2025-3169" />
     </item>
     <item>
       <title>Báo cáo công tác văn hóa, khoa học và thông tin tháng 5 năm 2025</title>
       <description>Báo cáo công tác văn hóa, khoa học và thông tin tháng 5 năm 2025
 </description>
       <pubDate>Thu, 22 May 2025 15:52:00 +0700</pubDate>
-      <a10:link href="http://portaldemo.cenit.vn/tin-bai/van-hoa-va-thong-tin/bao-cao-cong-tac-van-hoa-khoa-hoc-va-thong-tin-thang-5-nam-2025-2377" />
+      <a10:link href="http://portal.tdt.vn/tin-bai/van-hoa-va-thong-tin/bao-cao-cong-tac-van-hoa-khoa-hoc-va-thong-tin-thang-5-nam-2025-2377" />
     </item>
   </channel>
 </rss>

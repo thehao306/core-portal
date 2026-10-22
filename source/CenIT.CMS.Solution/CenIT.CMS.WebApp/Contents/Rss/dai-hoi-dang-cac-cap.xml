@@ -2,49 +2,77 @@
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Đại hội đảng các cấp</title>
-    <link>http://portaldemo.cenit.vn/Contents/Rss/dai-hoi-dang-cac-cap.xml</link>
+    <link>http://portal.tdt.vn/Contents/Rss/dai-hoi-dang-cac-cap.xml</link>
     <description>RSS</description>
+    <item>
+      <title>Results of the XIV Congress of the Party</title>
+      <description>Results of the XIV Congress of the Party
+</description>
+      <pubDate>Fri, 13 Mar 2026 10:55:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/dai-hoi-dang-cac-cap/results-of-the-xiv-congress-of-the-party-3175" />
+    </item>
     <item>
       <title>Kết quả Đại hội XIV của Đảng</title>
       <description>Kết quả Đại hội XIV của Đảng
 </description>
       <pubDate>Fri, 13 Mar 2026 10:55:00 +0700</pubDate>
-      <a10:link href="http://portaldemo.cenit.vn/tin-bai/dai-hoi-dang-cac-cap/ket-qua-dai-hoi-xiv-cua-dang-2383" />
+      <a10:link href="http://portal.tdt.vn/tin-bai/dai-hoi-dang-cac-cap/ket-qua-dai-hoi-xiv-cua-dang-2383" />
     </item>
     <item>
       <title>Nghị quyết Đại hội đại biểu Đảng bộ tỉnh Khánh Hòa lần thứ I, nhiệm kỳ 2025 - 2030</title>
       <description>Nghị quyết Đại hội đại biểu Đảng bộ tỉnh Khánh Hòa lần thứ I, nhiệm kỳ 2025 - 2030
 </description>
       <pubDate>Wed, 31 Dec 2025 09:22:00 +0700</pubDate>
-      <a10:link href="http://portaldemo.cenit.vn/tin-bai/dai-hoi-dang-cac-cap/nghi-quyet-dai-hoi-dai-bieu-dang-bo-tinh-khanh-hoa-lan-thu-i-nhiem-ky-2025-2030-2385" />
+      <a10:link href="http://portal.tdt.vn/tin-bai/dai-hoi-dang-cac-cap/nghi-quyet-dai-hoi-dai-bieu-dang-bo-tinh-khanh-hoa-lan-thu-i-nhiem-ky-2025-2030-2385" />
+    </item>
+    <item>
+      <title>Resolution of the Congress of the Party of the Khung Hoa Province for the first time, term 2025-2030</title>
+      <description>Resolution of the Congress of the Party of the Khung Hoa Province for the first time, term 2025-2030
+</description>
+      <pubDate>Wed, 31 Dec 2025 09:22:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/dai-hoi-dang-cac-cap/resolution-of-the-congress-of-the-party-of-the-khung-hoa-province-for-the-first-time-term-2025-2030-3177" />
+    </item>
+    <item>
+      <title>Determination to achieve victory, comprehensive objectives and tasks for the period 2025-2030 (*)</title>
+      <description>Determination to achieve victory, comprehensive objectives and tasks for the period 2025-2030 (*)
+</description>
+      <pubDate>Wed, 31 Dec 2025 09:21:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/dai-hoi-dang-cac-cap/determination-to-achieve-victory-comprehensive-objectives-and-tasks-for-the-period-2025-2030-3178" />
     </item>
     <item>
       <title>Quyết tâm phấn đấu hoàn thành thắng lợi, toàn diện các mục tiêu, nhiệm vụ của giai đoạn 2025 - 2030 (*)</title>
       <description>Quyết tâm phấn đấu hoàn thành thắng lợi, toàn diện các mục tiêu, nhiệm vụ của giai đoạn 2025 - 2030 (*)
 </description>
       <pubDate>Wed, 31 Dec 2025 09:21:00 +0700</pubDate>
-      <a10:link href="http://portaldemo.cenit.vn/tin-bai/dai-hoi-dang-cac-cap/quyet-tam-phan-dau-hoan-thanh-thang-loi-toan-dien-cac-muc-tieu-nhiem-vu-cua-giai-doan-2025-2030-2386" />
+      <a10:link href="http://portal.tdt.vn/tin-bai/dai-hoi-dang-cac-cap/quyet-tam-phan-dau-hoan-thanh-thang-loi-toan-dien-cac-muc-tieu-nhiem-vu-cua-giai-doan-2025-2030-2386" />
     </item>
     <item>
       <title>Khai mạc trọng thể Đại hội đại biểu Đảng bộ tỉnh Khánh Hòa lần thứ I, nhiệm kỳ 2025 - 2030</title>
       <description>Khai mạc trọng thể Đại hội đại biểu Đảng bộ tỉnh Khánh Hòa lần thứ I, nhiệm kỳ 2025 - 2030
 </description>
       <pubDate>Wed, 31 Dec 2025 09:19:00 +0700</pubDate>
-      <a10:link href="http://portaldemo.cenit.vn/tin-bai/dai-hoi-dang-cac-cap/khai-mac-trong-the-dai-hoi-dai-bieu-dang-bo-tinh-khanh-hoa-lan-thu-i-nhiem-ky-2025-2030-2387" />
+      <a10:link href="http://portal.tdt.vn/tin-bai/dai-hoi-dang-cac-cap/khai-mac-trong-the-dai-hoi-dai-bieu-dang-bo-tinh-khanh-hoa-lan-thu-i-nhiem-ky-2025-2030-2387" />
     </item>
     <item>
-      <title>Chào mừng Đại hội đại biểu Đảng bộ phường Portal Trung tâm lần thứ nhất, nhiệm kỳ 2025 - 2030: Phát triển phường Portal Trung tâm thành đô thị hiện đại, phồn vinh và bản sắc</title>
-      <description>Chào mừng Đại hội đại biểu Đảng bộ phường Portal Trung tâm lần thứ nhất, nhiệm kỳ 2025 - 2030: Phát triển phường Portal Trung tâm thành đô thị hiện đại, phồn vinh và bản sắc
+      <title>The Congress of the Party of the Khánh Hòa Province for the first time, term 2025-2030</title>
+      <description>The Congress of the Party of the Khánh Hòa Province for the first time, term 2025-2030
+</description>
+      <pubDate>Wed, 31 Dec 2025 09:19:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/dai-hoi-dang-cac-cap/the-congress-of-the-party-of-the-khanh-hoa-province-for-the-first-time-term-2025-2030-3179" />
+    </item>
+    <item>
+      <title>Welcome to the first congress of the Xinjiang People's Party, term 2025-2030: Development of Xinjiang People's Square into a modern, prosperous and identity-driven urban</title>
+      <description>Welcome to the first congress of the Xinjiang People's Party, term 2025-2030: Development of Xinjiang People's Square into a modern, prosperous and identity-driven urban area
 </description>
       <pubDate>Wed, 31 Dec 2025 09:13:00 +0700</pubDate>
-      <a10:link href="http://portaldemo.cenit.vn/tin-bai/dai-hoi-dang-cac-cap/chao-mung-dai-hoi-dai-bieu-dang-bo-phuong-tay-nha-trang-lan-thu-nhat-nhiem-ky-2025-2030-phat-trien-phuong-tay-nha-trang-thanh-do-thi-hien-dai-phon-vinh-va-ban-sac-2388" />
+      <a10:link href="http://portal.tdt.vn/tin-bai/dai-hoi-dang-cac-cap/welcome-to-the-first-congress-of-the-xinjiang-peoples-party-term-2025-2030-development-of-xinjiang-peoples-square-into-a-modern-prosperous-and-identity-driven-urban-3180" />
     </item>
     <item>
-      <title>Đại hội đại biểu Đảng bộ phường Portal Trung tâm lần thứ nhất, nhiệm kỳ 2025 - 2030</title>
-      <description>Đại hội đại biểu Đảng bộ phường Portal Trung tâm lần thứ nhất, nhiệm kỳ 2025 - 2030
+      <title>Chào mừng Đại hội đại biểu Đảng bộ phường Tây Nha Trang lần thứ nhất, nhiệm kỳ 2025 - 2030: Phát triển phường Tây Nha Trang thành đô thị hiện đại, phồn vinh và bản sắc</title>
+      <description>Chào mừng Đại hội đại biểu Đảng bộ phường Tây Nha Trang lần thứ nhất, nhiệm kỳ 2025 - 2030: Phát triển phường Tây Nha Trang thành đô thị hiện đại, phồn vinh và bản sắc
 </description>
-      <pubDate>Wed, 31 Dec 2025 08:57:00 +0700</pubDate>
-      <a10:link href="http://portaldemo.cenit.vn/tin-bai/dai-hoi-dang-cac-cap/dai-hoi-dai-bieu-dang-bo-phuong-tay-nha-trang-lan-thu-nhat-nhiem-ky-2025-2030-2389" />
+      <pubDate>Wed, 31 Dec 2025 09:13:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/dai-hoi-dang-cac-cap/chao-mung-dai-hoi-dai-bieu-dang-bo-phuong-tay-nha-trang-lan-thu-nhat-nhiem-ky-2025-2030-phat-trien-phuong-tay-nha-trang-thanh-do-thi-hien-dai-phon-vinh-va-ban-sac-2388" />
     </item>
   </channel>
 </rss>

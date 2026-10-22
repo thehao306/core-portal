@@ -2,7 +2,7 @@
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Tin tức</title>
-    <link>http://portaldemo.cenit.vn/Contents/Rss/tin-tuc.xml</link>
+    <link>http://portal.tdt.vn/Contents/Rss/tin-tuc.xml</link>
     <description>RSS</description>
   </channel>
 </rss>

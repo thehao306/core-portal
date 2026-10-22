@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
-    <title>Khoa học</title>
-    <link>http://portaldemo.cenit.vn/Contents/Rss/khoa-hoc.xml</link>
+    <title>한국어</title>
+    <link>http://portal.tdt.vn/Contents/Rss/%ED%95%9C%EA%B5%AD%EC%96%B4.xml</link>
     <description>RSS</description>
   </channel>
 </rss>

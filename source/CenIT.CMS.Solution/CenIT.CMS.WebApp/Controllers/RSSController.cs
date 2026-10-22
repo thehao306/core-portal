@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.ServiceModel.Syndication;
@@ -38,51 +38,52 @@ namespace CenIT.CMS.WebApp.Controllers
 
         public ActionResult Index()
         {
-            AppProcessor.Logger.Message("Rss check file");
-            DirectoryInfo di = new DirectoryInfo(Server.MapPath("~/Contents/Rss"));
-            FileInfo[] files = di.GetFiles();
-            foreach (FileInfo file in files)
-            {
-                file.Delete();
-            }
-
+            var lstCates = new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBChuyenMucModel>();
             try
             {
+                string rssDir = Server.MapPath("~/Contents/Rss");
+                if (!Directory.Exists(rssDir))
+                {
+                    Directory.CreateDirectory(rssDir);
+                }
+                DirectoryInfo di = new DirectoryInfo(rssDir);
+                FileInfo[] files = di.GetFiles();
+                foreach (FileInfo file in files)
+                {
+                    try { file.Delete(); } catch { }
+                }
+
                 AppProcessor.Logger.Message("Rss get category public");
-                var lstCates = _chuyenMucCl.GetAllPublicRss(culture);
+                lstCates = _chuyenMucCl.GetAllPublicRss(culture) ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBChuyenMucModel>();
 
                 AppProcessor.Logger.Message("generate rss xml");
-
                 foreach (var cate in lstCates)
                 {
-                    RssFeed(cate);
+                    try { RssFeed(cate); } catch { }
                 }
-                return View(lstCates);
-
             }
             catch (Exception ex)
             {
                 AppProcessor.Logger.Message("RSS ERROR: " + ex.ToString());
-               
             }
 
             #region Infor meta
-            var anhDaiDien = _sysConfigCache.GetViaKey("meta_image_default").ConfigValue;
-            TempData["PageType"] = _sysConfigCache.GetViaKey("meta_RSS_PageType").ConfigValue;
-            TempData["PageTitle"] = _sysConfigCache.GetViaKey("meta_RSS_PageTitle").ConfigValue;
-            TempData["Description"] = _sysConfigCache.GetViaKey("meta_RSS_Description").ConfigValue;
-            TempData["Keywords"] = _sysConfigCache.GetViaKey("meta_RSS_Keywords").ConfigValue;
+            var anhDaiDien = _sysConfigCache.GetViaKey("meta_image_default")?.ConfigValue ?? "";
+            TempData["PageType"] = _sysConfigCache.GetViaKey("meta_RSS_PageType")?.ConfigValue ?? "article";
+            TempData["PageTitle"] = _sysConfigCache.GetViaKey("meta_RSS_PageTitle")?.ConfigValue ?? "RSS Feed";
+            TempData["Description"] = _sysConfigCache.GetViaKey("meta_RSS_Description")?.ConfigValue ?? "RSS Feed";
+            TempData["Keywords"] = _sysConfigCache.GetViaKey("meta_RSS_Keywords")?.ConfigValue ?? "RSS";
             TempData["Url"] = Request.Url.AbsoluteUri;
             TempData["SiteName"] = Request.Url.Host;
             TempData["Image"] = $"{Request.Url.GetLeftPart(System.UriPartial.Authority)}{anhDaiDien}";
             TempData["ImageSecureUrl"] = $"{Request.Url.GetLeftPart(System.UriPartial.Authority)}{anhDaiDien}";
-            TempData["ImageHeight"] = _sysConfigCache.GetViaKey("meta_ImageHeight").ConfigValue;
-            TempData["ImageWidth"] = _sysConfigCache.GetViaKey("meta_ImageWidth").ConfigValue;
-            TempData["Copyright"] = _sysConfigCache.GetViaKey("meta_Copyright").ConfigValue;
-            TempData["FaceboolAppId"] = _sysConfigCache.GetViaKey("meta_FB_AppID").ConfigValue;
+            TempData["ImageHeight"] = _sysConfigCache.GetViaKey("meta_ImageHeight")?.ConfigValue ?? "600";
+            TempData["ImageWidth"] = _sysConfigCache.GetViaKey("meta_ImageWidth")?.ConfigValue ?? "800";
+            TempData["Copyright"] = _sysConfigCache.GetViaKey("meta_Copyright")?.ConfigValue ?? "Portal";
+            TempData["FaceboolAppId"] = _sysConfigCache.GetViaKey("meta_FB_AppID")?.ConfigValue ?? "";
             #endregion
 
-            return View();
+            return View(lstCates);
         }
 
         public void RssFeed(QTTBChuyenMucModel chuyenmucdetail)

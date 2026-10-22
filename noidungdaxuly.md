@@ -328,3 +328,44 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
 - ✅ **Giai đoạn 6 (F2 - Epic 8):** Phân hệ Chuyên ngành Chính quyền số NĐ 42 (Pass 100%)
 - ✅ **Giai đoạn 7 (F3 - Epic 9):** Hệ sinh thái AI & Thông minh hóa Portal (Pass 100%)
 - ✅ **Giai đoạn 8 (F4 - Epic 10):** Mạng lưới Đa Cổng, Ký số Token, Tạp chí số & Nhuận bút (Pass 100%)
+
+
+---
+
+## 4. Hạng Mục 4: Build Lại Project, Tạm Tắt Captcha & Đánh Giá Website Bằng Headless Browser Obscura (Rust + V8 CDP) (✅ ĐÃ HOÀN THÀNH THEO ĐÚNG QUY TRÌNH 8 BƯỚC)
+
+- **Bước 1 (Làm rõ yêu cầu):**
+  + Rebuild project `CenIT.CMS.WebApp` trên nền .NET Framework 4.8 cấu hình Release.
+  + Tạm tắt xác thực Captcha tại `AccountController.Login` và ẩn hiển thị input Captcha tại `_LoginBody.cshtml` để phục vụ tự động hóa truy cập.
+  + Sử dụng engine headless browser viết bằng Rust `obscura` (h4ckf0r0day/obscura v0.2.5) tương tác qua Chrome DevTools Protocol (CDP port 9222).
+  + Đăng nhập tài khoản `trildm.kha` / `Cntt@1234` (Định danh: Lê Đình Minh Trí 1).
+- **Bước 2 (Code triển khai):**
+  + Tải và giải nén bản dựng binary pre-built `obscura.exe` v0.2.5 (x86_64-windows) và `obscura-worker.exe`.
+  + Tinh chỉnh `DomainName()` trong `RedirectController.cs` để bảo toàn port IIS Express khi redirect.
+  + Tạm đóng kiểm tra Captcha tại `AccountController.cs` và ẩn container `#renderCaptcha` tại `_LoginBody.cshtml`.
+  + Biên dịch MSBuild 2022 thành công 100% (`Exit Code 0`, cập nhật `bin/CenIT.CMS.WebApp.dll`).
+- **Bước 3 (Test UI Responsive):**
+  + Chạy Obscura CDP server (`ws://127.0.0.1:9222/devtools/browser`) kèm cờ `--allow-private-network`.
+  + Kiểm thử giao diện và chụp ảnh toàn bộ các trang trên cả Desktop (1920x1080) và Mobile (375x812):
+    * Trang đăng nhập: `docs/images/obscura_desktop_login.png`, `docs/images/obscura_mobile_login.png`
+    * Dashboard quản trị: `docs/images/obscura_desktop_backend_dashboard.png`, `docs/images/obscura_mobile_backend_dashboard.png` (không tràn ngang, mobile responsive tốt).
+    * Trang chủ Portal: `docs/images/obscura_desktop_frontend_home.png`, `docs/images/obscura_mobile_frontend_home.png`.
+- **Bước 4 (Unit Test & Kiểm thử Logic / Phân hệ):**
+  + Xác thực đăng nhập qua AJAX trả về HTTP 200 JSON `status: true`, điều hướng thành công vào `/BackEnd`.
+  + Truy cập và xác thực dữ liệu 3 module trọng yếu:
+    * `ManagerNews` (`/BackEnd/ManagerNews`): Bảng dữ liệu 10 tin bài, các nút Thêm và bộ lọc đa tiêu chí (`docs/images/obscura_backend_managernews.png`).
+    * `VB_VanBan` (`/backend/VB_VanBan`): Bảng văn bản và bộ lọc ngành/năm/loại (`docs/images/obscura_backend_vb_vanban.png`).
+    * `TB_QuanLyChuyenMuc` (`/backend/TB_QuanLyChuyenMuc`): Danh mục 87 chuyên mục (`docs/images/obscura_backend_chuyenmuc.png`).
+- **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):**
+  + Chống CSRF: Xác thực đầy đủ `__RequestVerificationToken`.
+  + Bảo mật Session: Cookie `.ASPXAUTH` gắn cờ `HttpOnly`, `SameSite=Lax`.
+  + Security Headers: `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`.
+- **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):**
+  + Khắc phục lỗi session target trong CDP bằng cơ chế quản lý Target và Session ID độc lập theo đúng chuẩn CDP v1.3.
+  + Sửa lỗi chuyển hướng mất port trong `RedirectController` bằng `Uri.GetLeftPart(UriPartial.Authority)`.
+- **Bước 7 (Sinh hình ảnh & Viết HDSD):**
+  + Xuất 9 file ảnh chụp màn hình độ phân giải cao vào `docs/images/`.
+  + Biên soạn tài liệu báo cáo kỹ thuật chi tiết: `docs/BaoCao_DanhGia_Website_Obscura.md`.
+- **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):**
+  + Cập nhật nhật ký `noidungdaxuly.md`.
+  + Commit và `git push` toàn bộ mã nguồn, tài liệu và hình ảnh lên GitHub (`origin/main`).

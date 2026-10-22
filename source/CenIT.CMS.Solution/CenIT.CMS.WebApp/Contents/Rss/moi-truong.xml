@@ -2,14 +2,21 @@
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Môi trường</title>
-    <link>http://portaldemo.cenit.vn/Contents/Rss/moi-truong.xml</link>
+    <link>http://portal.tdt.vn/Contents/Rss/moi-truong.xml</link>
     <description>RSS</description>
+    <item>
+      <title>100 practitioners participate in oil spill prevention and response training</title>
+      <description>100 practitioners participate in oil spill prevention and response training
+</description>
+      <pubDate>Fri, 23 May 2025 09:27:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/moi-truong/100-practitioners-participate-in-oil-spill-prevention-and-response-training-3148" />
+    </item>
     <item>
       <title>100 học viên tham gia tập huấn phòng ngừa, ứng phó sự cố tràn dầu</title>
       <description>100 học viên tham gia tập huấn phòng ngừa, ứng phó sự cố tràn dầu
 </description>
       <pubDate>Fri, 23 May 2025 09:27:00 +0700</pubDate>
-      <a10:link href="http://portaldemo.cenit.vn/tin-bai/moi-truong/100-hoc-vien-tham-gia-tap-huan-phong-ngua-ung-pho-su-co-tran-dau-2347" />
+      <a10:link href="http://portal.tdt.vn/tin-bai/moi-truong/100-hoc-vien-tham-gia-tap-huan-phong-ngua-ung-pho-su-co-tran-dau-2347" />
     </item>
   </channel>
 </rss>

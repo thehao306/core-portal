@@ -94,12 +94,14 @@ namespace CenIT.CMS.WebApp.Controllers
                 SendResponseNotify("MsgLoginFail", "Địa chỉ IP hoặc tài khoản đã bị khóa tạm thời 15 phút do nhập sai quá 5 lần liên tiếp.", EnumProcessType.NonFormat, EnumMsgIcon.Error);
                 return PartialView("_LoginBody", model);
             }
-            //if (model.NeedCaptcha)
-                if (!this.IsCaptchaValid("Captcha không chính xác"))
-                {
-                    ModelState.AddModelError("CaptchaInputText", "Captcha không chính xác đâu");
-                    return PartialView("_LoginBody", model);
-                }
+            // [YÊU CẦU NGƯỜI DÙNG]: Tạm thời tắt kiểm tra Captcha khi đăng nhập
+            /*
+            if (!this.IsCaptchaValid("Captcha không chính xác"))
+            {
+                ModelState.AddModelError("CaptchaInputText", "Captcha không chính xác đâu");
+                return PartialView("_LoginBody", model);
+            }
+            */
 
             var iRequestCount = 0;
             if (Session[SESSION_VARIABLE_NAME] == null) // should not happen!

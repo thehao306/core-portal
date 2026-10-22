@@ -1,4 +1,4 @@
-﻿@using CenIT.CMS.Core.Models
+@using CenIT.CMS.Core.Models
 @using CenIT.CMS.Module.BackEnd.Cores.Models.Sys
 @{
     Layout = "_Main.cshtml";
@@ -38,8 +38,8 @@
 
 @RenderSection("PageAction", false)
 
-@Html.Hidden("PageId", pageModel.PageId)
-@Html.Hidden("PageKey", pageModel.PageKey)
+@Html.Hidden("PageId", pageModel?.PageId)
+@Html.Hidden("PageKey", pageModel?.PageKey)
 
 @{
     //bool isAuthenticated = User?.Identity.IsAuthenticated ?? false;
