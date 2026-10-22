@@ -1,0 +1,33 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.NavigationConfigModel
+@{
+    string template = Model.ViewTemplate ?? "_TreeMenu";
+    if (!template.StartsWith("_")) { template = "_" + template; }
+}
+
+<div class="gov-navigation-module @Model.CssClass">
+    @if (!string.IsNullOrWhiteSpace(Model.CustomTitle) && template != "_QuickLinks" && template != "_FooterLinks")
+    {
+        <div class="gov-nav-header mb-2 pb-1 border-bottom-2 brc-primary-tp2 d-flex align-items-center">
+            <h5 class="m-0 text-primary font-bold text-uppercase text-95">
+                <i class="fa fa-bars mr-1"></i> @Model.CustomTitle
+            </h5>
+        </div>
+    }
+
+    @switch (template)
+    {
+        case "_AccordionMenu":
+            @Html.Partial("~/Areas/Controls/Views/Navigation/_AccordionMenu.cshtml", Model)
+            break;
+        case "_QuickLinks":
+            @Html.Partial("~/Areas/Controls/Views/Navigation/_QuickLinks.cshtml", Model)
+            break;
+        case "_FooterLinks":
+            @Html.Partial("~/Areas/Controls/Views/Navigation/_FooterLinks.cshtml", Model)
+            break;
+        case "_TreeMenu":
+        default:
+            @Html.Partial("~/Areas/Controls/Views/Navigation/_TreeMenu.cshtml", Model)
+            break;
+    }
+</div>

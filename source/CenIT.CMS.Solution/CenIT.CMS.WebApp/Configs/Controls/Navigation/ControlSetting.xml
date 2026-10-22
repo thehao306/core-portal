@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="NavigationControl" controller="Navigation" name="[NAV] Module Điều Hướng &amp; Menu Đa Năng (4 ViewTemplate)" desc="Hợp nhất VerticalMenu và MenuLienKet: menu cây dọc, menu accordion gập mở, hộp liên kết nhanh, liên kết chân trang" actionConfig="Config" width-modal-config="800"></control>
+</controls>

@@ -74,3 +74,80 @@ h3 { font-size: 18px; font-weight: 600; }
     padding-bottom: 6px;
     display: inline-block;
 }
+
+
+/* ============================================================
+   [P4 NAV-01..05] Breadcrumb & Navigation Components
+   ============================================================ */
+
+.gov-breadcrumb-nav {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 8px 14px;
+}
+
+.gov-breadcrumb-nav .breadcrumb {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-size: 13.5px;
+}
+
+.gov-breadcrumb-nav .breadcrumb-item + .breadcrumb-item::before {
+    content: "›";
+    font-size: 15px;
+    color: #94a3b8;
+    padding: 0 8px;
+    font-weight: 600;
+}
+
+.gov-breadcrumb-nav .breadcrumb-item a {
+    color: #1e3a8a;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.gov-breadcrumb-nav .breadcrumb-item a:hover {
+    color: #dc2626;
+    text-decoration: underline;
+}
+
+.gov-breadcrumb-nav .breadcrumb-item.active {
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Vertical Menu & Navigation Module */
+.gov-navigation-module {
+    background: #ffffff;
+    border: 1px solid #e3e6ef;
+    border-radius: 4px;
+    padding: 12px;
+}
+
+.gov-nav-header h5 {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.gov-nav-tree .nav-link {
+    padding: 8px 10px;
+    color: #1e293b;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    border-bottom: 1px dashed #f1f5f9;
+}
+
+.gov-nav-tree .nav-link:hover {
+    background: #eff6ff;
+    color: var(--tnt-primary);
+}
+
+.gov-accordion-nav .card {
+    border: 1px solid #e2e8f0 !important;
+}
+
+.gov-accordion-nav .btn-link {
+    text-decoration: none !important;
+}

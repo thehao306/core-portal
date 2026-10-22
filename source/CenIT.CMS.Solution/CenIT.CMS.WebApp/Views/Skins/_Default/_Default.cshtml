@@ -1,6 +1,9 @@
 ﻿@using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls
+@using CenIT.CMS.WebApp.Services
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentCulture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+    var breadcrumbData = BreadcrumbService.BuildBreadcrumb(Context, ViewContext.RouteData, 0, currentCulture);
 }
 
 @section HeadJs{
@@ -8,6 +11,7 @@
     @*<script src="~/Contents/Base/plugins/ace_v4/node_mod/jquery/dist/minify-jquery.js"></script>*@
     <!--Script Header người dùng tự thêm-->
     @Html.Raw(ViewData["ScriptHeader"])
+    @Html.Raw(breadcrumbData.JsonLd)
     @RenderSection("HeadJs", false)
     @Html.RenderScripts(ScriptPosition.HeadEnd)
 }
@@ -108,6 +112,14 @@
     <div class="main-container">
         <div role="main" class="main-content">
             <div class="page-content container container-plus px-0 px-md-2 px-xl-2 bgc-white-tp1">
+                @if (!string.IsNullOrEmpty(breadcrumbData.Html))
+                {
+                    <div class="row m-0 px-2 pt-2">
+                        <div class="col-12 p-0">
+                            @Html.Raw(breadcrumbData.Html)
+                        </div>
+                    </div>
+                }
                 @RenderBody()
             </div>
             @Html.Partial("~/Views/Skins/_Default/_Footer.cshtml")
@@ -164,4 +176,5 @@
     @RenderSection("BottomScript", false)
 
 </body>
+
 

@@ -1,8 +1,12 @@
 ﻿@using TSFramework.App.Processors
+@using CenIT.CMS.WebApp.Services
 <link href="~/Views/Skins/_Default/_Menu.css?v=2" rel="stylesheet" />
 
 @{
     var currentCulture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+    int currentUserId = User != null && User.Identity.IsAuthenticated ? ((TSFramework.App.Principals.AppPrincipal)User).UserId : 0;
+    var dynamicMenuItems = DynamicMenuService.GetMenuTree(0, currentCulture, "HORIZONTAL", currentUserId, "Hybrid");
+    string renderedMenuHtml = DynamicMenuService.RenderHorizontalMenu(dynamicMenuItems, Request.RawUrl);
 }
 <div id="sidebar" class="sidebar sidebar-fixed sidebar-hover sidebar-h sidebar-top" data-swipe="true" data-backdrop="true" data-dismiss="true">
     <div class="sidebar-inner">
@@ -41,7 +45,14 @@
                             </div>
                         </form>
                     </li>
-                    @Html.Raw(ViewBag.HeadMenus)
+                    @if (!string.IsNullOrEmpty(renderedMenuHtml))
+{
+    @Html.Raw(renderedMenuHtml)
+}
+else
+{
+    @Html.Raw(ViewBag.HeadMenus)
+}
 
                     <li class="nav-item d-none d-xl-inline">
                         <div class="btn-group dropdown dd-backdrop dd-backdrop-none-md" id="searchArea">
@@ -176,3 +187,4 @@
         });
     })();
 </script>
+

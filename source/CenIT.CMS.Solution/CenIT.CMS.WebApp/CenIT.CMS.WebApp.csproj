@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
@@ -348,6 +348,12 @@
     <Compile Include="Controllers\PortalPageController.cs" />
     <Compile Include="Routing\PortalPageRoute.cs" />
     <Compile Include="Services\PagePermissionService.cs" />
+    <Compile Include="Services\DynamicMenuService.cs" />
+    <Compile Include="Services\BreadcrumbService.cs" />
+    <Compile Include="Models\Navigation\MenuItemModel.cs" />
+    <Compile Include="Models\Navigation\BreadcrumbItem.cs" />
+    <Compile Include="Areas\Controls\Models\NavigationConfigModel.cs" />
+    <Compile Include="Areas\Controls\Controllers\NavigationController.cs" />
     <Compile Include="Areas\Controls\ControlsAreaRegistration.cs" />
     <Compile Include="Areas\Controls\Models\ArticleListConfigModel.cs" />
     <Compile Include="Areas\Controls\Models\NotificationConfigModel.cs" />
@@ -2883,9 +2889,9 @@
     <Content Include="Contents\imgs\news\202601\400_ditichkh_200.jpg" />
     <Content Include="Contents\imgs\news\202601\400_DSC01226-1_200.jpg" />
     <Content Include="Contents\imgs\news\202601\400_DSC_0361-1_200.jpg" />
-    <Content Include="Contents\imgs\news\202601\400_hon-chồng_200.jpg" />
-    <Content Include="Contents\imgs\news\202601\400_hon-chồng_200_200.jpg" />
-    <Content Include="Contents\imgs\news\202601\400_hon-chồng_200_200_200.jpg" />
+    <Content Include="Contents\imgs\news\202601\400_hon-chá»“ng_200.jpg" />
+    <Content Include="Contents\imgs\news\202601\400_hon-chá»“ng_200_200.jpg" />
+    <Content Include="Contents\imgs\news\202601\400_hon-chá»“ng_200_200_200.jpg" />
     <Content Include="Contents\imgs\news\202601\400_image-20250718141005-1_200.png" />
     <Content Include="Contents\imgs\news\202601\400_img_19_200.jpg" />
     <Content Include="Contents\imgs\news\202601\400_IMG_5836_200.jpg" />
@@ -2896,11 +2902,11 @@
     <Content Include="Contents\imgs\news\202601\400_Lung linh huyn thoi - bn_200_200_200_200.png" />
     <Content Include="Contents\imgs\news\202601\400_Lung linh huyn thoi - bn_200_200_200_200_200.png" />
     <Content Include="Contents\imgs\news\202601\400_Lung linh huyn thoi - bn_200_200_200_200_200_200.png" />
-    <Content Include="Contents\imgs\news\202601\400_LĂNG-ÔNG-ĐỀN-BÀ-CAM-XUÂN_0138_200.jpg" />
+    <Content Include="Contents\imgs\news\202601\400_LÄ‚NG-Ã”NG-Äá»€N-BÃ€-CAM-XUÃ‚N_0138_200.jpg" />
     <Content Include="Contents\imgs\news\202601\400_manh-vo-tau-C235_200.jpg" />
     <Content Include="Contents\imgs\news\202601\400_manh-vo-tau-C235_200_200.jpg" />
-    <Content Include="Contents\imgs\news\202601\400_Miếu-Trịnh-Phong-_200.jpg" />
-    <Content Include="Contents\imgs\news\202601\400_Miếu-Trịnh-Phong-_200_200.jpg" />
+    <Content Include="Contents\imgs\news\202601\400_Miáº¿u-Trá»‹nh-Phong-_200.jpg" />
+    <Content Include="Contents\imgs\news\202601\400_Miáº¿u-Trá»‹nh-Phong-_200_200.jpg" />
     <Content Include="Contents\imgs\news\202601\400_NA-9_200.jpg" />
     <Content Include="Contents\imgs\news\202601\400_NA-9_200_200.jpg" />
     <Content Include="Contents\imgs\news\202601\400_NA-9_200_200_200.jpg" />
@@ -2926,7 +2932,7 @@
     <Content Include="Contents\imgs\news\202601\ditichkh_200.jpg" />
     <Content Include="Contents\imgs\news\202601\DSC01226-1_200.jpg" />
     <Content Include="Contents\imgs\news\202601\DSC_0361-1_200.jpg" />
-    <Content Include="Contents\imgs\news\202601\hon-chồng_200_200_200.jpg" />
+    <Content Include="Contents\imgs\news\202601\hon-chá»“ng_200_200_200.jpg" />
     <Content Include="Contents\imgs\news\202601\image-20250718141005-1_200.png" />
     <Content Include="Contents\imgs\news\202601\img_0050.jpg" />
     <Content Include="Contents\imgs\news\202601\img_0080.jpg" />
@@ -2953,9 +2959,9 @@
     <Content Include="Contents\imgs\news\202601\Lung linh huyn thoi - bn.png" />
     <Content Include="Contents\imgs\news\202601\Lung linh huyn thoi - bn_200.png" />
     <Content Include="Contents\imgs\news\202601\Lung linh huyn thoi - bn_200_200_200_200_200_200.png" />
-    <Content Include="Contents\imgs\news\202601\LĂNG-ÔNG-ĐỀN-BÀ-CAM-XUÂN_0138_200.jpg" />
+    <Content Include="Contents\imgs\news\202601\LÄ‚NG-Ã”NG-Äá»€N-BÃ€-CAM-XUÃ‚N_0138_200.jpg" />
     <Content Include="Contents\imgs\news\202601\manh-vo-tau-C235_200_200.jpg" />
-    <Content Include="Contents\imgs\news\202601\Miếu-Trịnh-Phong-_200_200.jpg" />
+    <Content Include="Contents\imgs\news\202601\Miáº¿u-Trá»‹nh-Phong-_200_200.jpg" />
     <Content Include="Contents\imgs\news\202601\NA-9_200_200_200.jpg" />
     <Content Include="Contents\imgs\news\202601\pakn.png" />
     <Content Include="Contents\imgs\news\202601\pakn_200.png" />

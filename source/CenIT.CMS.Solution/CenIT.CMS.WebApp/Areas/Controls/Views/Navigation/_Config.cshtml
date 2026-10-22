@@ -1,0 +1,109 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.NavigationConfigModel
+
+@using (Html.BeginForm("SaveConfig", "Navigation", new { area = "Controls" }, FormMethod.Post, new { id = "frmNavigationConfig" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.PanelId)
+    @Html.HiddenFor(m => m.ControlId)
+
+    <div class="modal-header bgc-primary-d1 text-white py-2">
+        <h5 class="modal-title text-110 font-bold">
+            <i class="fa fa-compass mr-1"></i> Cấu hình Module Điều Hướng (Navigation)
+        </h5>
+        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div class="modal-body py-3">
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label text-sm-right font-bold">Nguồn dữ liệu:</label>
+            <div class="col-sm-8">
+                @Html.DropDownListFor(m => m.SourceType, new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Cây trang động (Sys_Pages)", Value = "Pages" },
+                    new SelectListItem { Text = "Chuyên mục tin tức (Categories)", Value = "Categories" },
+                    new SelectListItem { Text = "Menu tùy biến (TU_Menu_Header)", Value = "CustomMenu" },
+                    new SelectListItem { Text = "Liên kết nhanh ngoài (QuickLinks)", Value = "QuickLinks" }
+                }, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label text-sm-right font-bold">Mẫu hiển thị (ViewTemplate):</label>
+            <div class="col-sm-8">
+                @Html.DropDownListFor(m => m.ViewTemplate, new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Menu cây dọc phân cấp (_TreeMenu)", Value = "_TreeMenu" },
+                    new SelectListItem { Text = "Menu Accordion gập mở (_AccordionMenu)", Value = "_AccordionMenu" },
+                    new SelectListItem { Text = "Hộp chọn liên kết nhanh (_QuickLinks)", Value = "_QuickLinks" },
+                    new SelectListItem { Text = "Danh sách liên kết chân trang (_FooterLinks)", Value = "_FooterLinks" }
+                }, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label text-sm-right font-bold">Tiêu đề khối:</label>
+            <div class="col-sm-8">
+                @Html.TextBoxFor(m => m.CustomTitle, new { @class = "form-control", placeholder = "VD: Danh mục chuyên môn, Liên kết website..." })
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label text-sm-right font-bold">Độ sâu tối đa:</label>
+            <div class="col-sm-8">
+                @Html.TextBoxFor(m => m.MaxDepth, new { @class = "form-control", type = "number", min = "0", max = "10", placeholder = "0 = Không giới hạn" })
+                <small class="form-text text-muted">Mức độ phân cấp menu con tối đa cần hiển thị.</small>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label text-sm-right font-bold">Vị trí tương thích:</label>
+            <div class="col-sm-8">
+                @Html.DropDownListFor(m => m.MenuLocation, new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Cột bên / Dọc (VERTICAL)", Value = "VERTICAL" },
+                    new SelectListItem { Text = "Đỉnh trang / Ngang (HORIZONTAL)", Value = "HORIZONTAL" },
+                    new SelectListItem { Text = "Chân trang (FOOTER)", Value = "FOOTER" }
+                }, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label text-sm-right font-bold">CSS Class tùy biến:</label>
+            <div class="col-sm-8">
+                @Html.TextBoxFor(m => m.CssClass, new { @class = "form-control", placeholder = "VD: my-custom-nav shadow-sm" })
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer bgc-light py-2">
+        <button type="button" class="btn btn-secondary px-3" data-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-primary px-4 font-bold" id="btnSaveNavConfig">
+            <i class="fa fa-check mr-1"></i> Lưu cấu hình
+        </button>
+    </div>
+}
+
+<script>
+    $('#frmNavigationConfig').on('submit', function (e) {
+        e.preventDefault();
+        var form = $(this);
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: form.serialize(),
+            success: function (res) {
+                if (res.success) {
+                    alert(res.message);
+                    location.reload();
+                } else {
+                    alert(res.message);
+                }
+            },
+            error: function () {
+                alert('Có lỗi xảy ra khi lưu cấu hình.');
+            }
+        });
+    });
+</script>

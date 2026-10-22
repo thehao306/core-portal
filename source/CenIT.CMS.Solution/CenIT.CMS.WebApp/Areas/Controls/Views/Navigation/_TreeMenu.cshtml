@@ -1,0 +1,13 @@
+@using CenIT.CMS.WebApp.Services
+@model CenIT.CMS.WebApp.Areas.Controls.Models.NavigationConfigModel
+
+@if (Model.ListMenuItems != null && Model.ListMenuItems.Count > 0)
+{
+    @Html.Raw(DynamicMenuService.RenderVerticalMenu(Model.ListMenuItems, Request.RawUrl, Model.CssClass))
+}
+else
+{
+    <div class="text-muted text-center py-2 text-85">
+        <i class="fa fa-info-circle mr-1"></i> Chưa có dữ liệu liên kết điều hướng.
+    </div>
+}

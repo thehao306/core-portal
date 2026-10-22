@@ -1,0 +1,16 @@
+@using CenIT.CMS.WebApp.Services
+@model CenIT.CMS.WebApp.Areas.Controls.Models.NavigationConfigModel
+
+@{
+    string selectId = "quickSelect_" + (Model.ControlId.HasValue ? Model.ControlId.Value.ToString("N") : "main");
+}
+
+<div class="gov-quicklinks-box p-2 bgc-default-l4 radius-1 border-1 brc-default-l2">
+    @if (!string.IsNullOrWhiteSpace(Model.CustomTitle))
+    {
+        <label for="@selectId" class="text-primary font-bold text-90 mb-1 d-block">
+            <i class="fa fa-external-link-alt mr-1"></i> @Model.CustomTitle
+        </label>
+    }
+    @Html.Raw(DynamicMenuService.RenderQuickLinks(Model.ListMenuItems, selectId))
+</div>

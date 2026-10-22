@@ -1,0 +1,17 @@
+@using CenIT.CMS.WebApp.Services
+@model CenIT.CMS.WebApp.Areas.Controls.Models.NavigationConfigModel
+
+@{
+    string accId = "navAcc_" + (Model.ControlId.HasValue ? Model.ControlId.Value.ToString("N") : "main");
+}
+
+@if (Model.ListMenuItems != null && Model.ListMenuItems.Count > 0)
+{
+    @Html.Raw(DynamicMenuService.RenderAccordionMenu(Model.ListMenuItems, Request.RawUrl, accId))
+}
+else
+{
+    <div class="text-muted text-center py-2 text-85">
+        <i class="fa fa-info-circle mr-1"></i> Chưa có dữ liệu liên kết Accordion.
+    </div>
+}
