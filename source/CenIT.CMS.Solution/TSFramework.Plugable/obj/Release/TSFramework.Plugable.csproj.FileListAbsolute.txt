@@ -7,3 +7,12 @@ d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable
 d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramew.33487EC0.Up2Date
 d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.dll
 d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.pdb
+d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\TSFramework.Plugable.dll
+d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\TSFramework.Plugable.pdb
+d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\TiSun.dll
+d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\bin\Release\Interop.DAO.dll
+d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.csproj.AssemblyReference.cache
+d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.csproj.CoreCompileInputs.cache
+d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.csproj.CopyComplete
+d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.dll
+d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\TSFramework.Plugable\obj\Release\TSFramework.Plugable.pdb

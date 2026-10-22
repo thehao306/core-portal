@@ -99,3 +99,5 @@ d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.Providers.AppM
 d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\obj\Release\CenIT.Pr.87EC2AD8.Up2Date
 d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\obj\Release\CenIT.Providers.AppMembership.dll
 d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\obj\Release\CenIT.Providers.AppMembership.pdb
+d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\obj\Release\CenIT.Providers.AppMembership.dll
+d:\SVN\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\obj\Release\CenIT.Providers.AppMembership.pdb
