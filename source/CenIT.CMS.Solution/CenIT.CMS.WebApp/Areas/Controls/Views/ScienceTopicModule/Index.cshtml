@@ -1,0 +1,5 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.ScienceTopicViewModel
+@{
+    string template = !string.IsNullOrWhiteSpace(Model.Config?.ViewTemplate) ? Model.Config.ViewTemplate : "_SciTopicList";
+}
+@Html.Partial($"~/Areas/Controls/Views/ScienceTopicModule/{template}.cshtml", Model)

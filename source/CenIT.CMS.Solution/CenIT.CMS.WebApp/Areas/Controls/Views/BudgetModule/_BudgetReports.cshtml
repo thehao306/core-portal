@@ -1,0 +1,49 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.BudgetViewModel
+
+<div class="gov-specialized-module budget-reports-list @(Model.Config?.CustomCssClass ?? "")">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0 font-weight-bold"><i class="fa fa-folder-open-o mr-2"></i>Danh Sách Văn Bản & Báo Cáo Ngân Sách Nhà Nước</h5>
+        </div>
+        <div class="card-body p-3 p-md-4">
+            @if (Model.Reports != null && Model.Reports.Count > 0)
+            {
+                <div class="list-group list-group-flush">
+                    @foreach (var r in Model.Reports)
+                    {
+                        <div class="list-group-item list-group-item-action p-3 mb-2 border rounded">
+                            <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                                <h6 class="mb-1 font-weight-bold text-primary">
+                                    <i class="fa fa-file-pdf-o text-danger mr-1"></i>@r.Title
+                                </h6>
+                                <span class="badge badge-info">Năm @r.BudgetYear</span>
+                            </div>
+                            <p class="mb-2 text-muted small">@r.Summary</p>
+                            <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted">
+                                <div>
+                                    <span class="mr-3"><i class="fa fa-bookmark-o mr-1"></i>Số hiệu: <strong>@r.DocNumber</strong></span>
+                                    @if (r.IssueDate.HasValue)
+                                    {
+                                        <span><i class="fa fa-calendar mr-1"></i>Ngày: @r.IssueDate.Value.ToString("dd/MM/yyyy")</span>
+                                    }
+                                </div>
+                                <div class="mt-2 mt-md-0">
+                                    <a href="@Url.Action("Index", "BudgetModule", new { area = "Controls", reportId = r.ReportId, viewTemplate = "_BudgetSummary" })" class="btn btn-sm btn-outline-primary mr-1">
+                                        <i class="fa fa-eye mr-1"></i>Xem bảng số liệu
+                                    </a>
+                                    <a href="@Url.Action("ExportXml", "BudgetModule", new { area = "Controls", id = r.ReportId })" class="btn btn-sm btn-outline-success">
+                                        <i class="fa fa-download mr-1"></i>Tải XML
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-light text-center py-4">Không có văn bản công khai ngân sách nào.</div>
+            }
+        </div>
+    </div>
+</div>

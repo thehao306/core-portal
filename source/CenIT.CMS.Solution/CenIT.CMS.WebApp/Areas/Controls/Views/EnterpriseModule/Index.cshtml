@@ -1,0 +1,5 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.EnterpriseViewModel
+@{
+    string template = !string.IsNullOrWhiteSpace(Model.Config?.ViewTemplate) ? Model.Config.ViewTemplate : "_EnterpriseDirectory";
+}
+@Html.Partial($"~/Areas/Controls/Views/EnterpriseModule/{template}.cshtml", Model)

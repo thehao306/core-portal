@@ -1,4 +1,4 @@
-﻿@model CenIT.CMS.WebApp.Areas.Controls.Models.BannerModuleConfigModel
+﻿﻿﻿﻿@model CenIT.CMS.WebApp.Areas.Controls.Models.BannerModuleConfigModel
 @{
     var bannerId = "banner-slide-" + (Model.ControlId ?? Guid.NewGuid()).ToString("N").Substring(0, 8);
     var list = Model.ListBanners ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyBanner.TU_BannerModel>();

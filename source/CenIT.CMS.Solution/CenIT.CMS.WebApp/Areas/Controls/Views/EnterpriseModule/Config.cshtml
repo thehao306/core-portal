@@ -1,0 +1,44 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.EnterpriseConfigModel
+
+<div class="control-config-container p-3">
+    <h5 class="font-weight-bold text-info mb-3">Cấu hình Module CSDL Doanh nghiệp</h5>
+    @using (Html.BeginForm("SaveConfig", "EnterpriseModule", FormMethod.Post, new { id = "formConfigEnterprise" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ControlId)
+
+        <div class="form-group">
+            <label class="font-weight-bold">Tiêu đề module:</label>
+            @Html.TextBoxFor(m => m.ModuleTitle, new { @class = "form-control", placeholder = "CSDL Doanh Nghiệp Địa Phương" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Mẫu hiển thị (ViewTemplate):</label>
+            @Html.DropDownListFor(m => m.ViewTemplate, new List<SelectListItem>
+            {
+                new SelectListItem { Text = "Danh bạ doanh nghiệp phân loại (_EnterpriseDirectory)", Value = "_EnterpriseDirectory" },
+                new SelectListItem { Text = "Hộp tra cứu nhanh MST (_EnterpriseSearch)", Value = "_EnterpriseSearch" },
+                new SelectListItem { Text = "Hồ sơ chi tiết pháp lý (_EnterpriseDetail)", Value = "_EnterpriseDetail" }
+            }, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Ngành nghề mặc định:</label>
+            @Html.DropDownListFor(m => m.DefaultIndustryId, new List<SelectListItem>
+            {
+                new SelectListItem { Text = "-- Mọi ngành nghề --", Value = "0" },
+                new SelectListItem { Text = "CNTT, Viễn thông & AI", Value = "1" },
+                new SelectListItem { Text = "Du lịch, Khách sạn", Value = "2" }
+            }, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">CSS Class tùy chỉnh:</label>
+            @Html.TextBoxFor(m => m.CustomCssClass, new { @class = "form-control", placeholder = "custom-enterprise-style" })
+        </div>
+
+        <div class="text-right">
+            <button type="submit" class="btn btn-info"><i class="fa fa-save mr-1"></i> Lưu cấu hình</button>
+        </div>
+    }
+</div>

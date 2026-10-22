@@ -1,0 +1,114 @@
+@model CenIT.CMS.WebApp.Models.GovSpecialized.AdminProcedureViewModel
+
+<div class="gov-specialized-module procedure-detail-view @(Model.Config?.CustomCssClass ?? "")">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-dark text-white py-3">
+            <h5 class="mb-0 font-weight-bold"><i class="fa fa-info-circle mr-2"></i>Hướng Dẫn Thực Hiện Thủ Tục Hành Chính</h5>
+        </div>
+        <div class="card-body p-3 p-md-4">
+            @if (Model.CurrentProcedure != null)
+            {
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                    <h4 class="font-weight-bold text-primary mb-2 mb-md-0">@Model.CurrentProcedure.ProcedureName</h4>
+                    <div>
+                        <span class="badge @(Model.CurrentProcedure.LevelType == 2 ? "badge-success" : "badge-warning") px-3 py-2 font-weight-bold">
+                            <i class="fa @(Model.CurrentProcedure.LevelType == 2 ? "fa-check-circle" : "fa-adjust") mr-1"></i>
+                            @(Model.CurrentProcedure.LevelType == 2 ? "Dịch vụ công Toàn trình" : "Dịch vụ công Một phần")
+                        </span>
+                    </div>
+                </div>
+
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered mb-0">
+                        <tbody>
+                            <tr>
+                                <th style="width: 220px;" class="bg-light">Mã số thủ tục:</th>
+                                <td class="font-weight-bold text-monospace text-primary">@Model.CurrentProcedure.ProcedureCode</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Cơ quan thực hiện:</th>
+                                <td class="font-weight-bold text-dark">@Model.CurrentProcedure.AgencyName</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Lĩnh vực:</th>
+                                <td>@Model.CurrentProcedure.FieldName</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Thời hạn giải quyết:</th>
+                                <td>@Model.CurrentProcedure.ExecutionTime</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Phí / Lệ phí:</th>
+                                <td class="text-danger font-weight-bold">@Model.CurrentProcedure.FeeText</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            @if (Model.CurrentProcedure != null && !string.IsNullOrWhiteSpace(Model.CurrentProcedure.ProcessStepsHtml))
+            {
+                <!-- Process Steps -->
+                <div class="p-3 bg-light rounded border mb-4">
+                    <h6 class="font-weight-bold text-dark mb-2"><i class="fa fa-list-ol mr-1"></i>Trình tự các bước thực hiện</h6>
+                    <div class="procedure-steps-content">
+                        @Html.Raw(Model.CurrentProcedure.ProcessStepsHtml)
+                    </div>
+                </div>
+            }
+
+            @if (Model.CurrentProcedure != null && !string.IsNullOrWhiteSpace(Model.CurrentProcedure.LegalBasisHtml))
+            {
+                <!-- Legal Basis -->
+                <div class="p-3 bg-white rounded border mb-4">
+                    <h6 class="font-weight-bold text-secondary mb-2"><i class="fa fa-balance-scale mr-1"></i>Căn cứ pháp lý</h6>
+                    <div class="legal-basis-content small text-muted">
+                        @Html.Raw(Model.CurrentProcedure.LegalBasisHtml)
+                    </div>
+                </div>
+            }
+
+            @if (Model.CurrentProcedure != null && Model.CurrentProcedure.Attachments != null && Model.CurrentProcedure.Attachments.Count > 0)
+            {
+                <!-- Attachments / Application Forms -->
+                <div class="p-3 bg-light rounded border mb-4">
+                    <h6 class="font-weight-bold text-primary mb-2"><i class="fa fa-paperclip mr-1"></i>Biểu Mẫu Tờ Khai Đính Kèm Tải Về</h6>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var att in Model.CurrentProcedure.Attachments)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 py-2">
+                                <span><i class="fa fa-file-word-o text-primary mr-2"></i>@att.FormName</span>
+                                <a href="@att.DownloadUrl" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    <i class="fa fa-download mr-1"></i>Tải mẫu (.docx)
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            @if (Model.CurrentProcedure != null)
+            {
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="@Url.Action("Index", "AdminProcedureModule", new { area = "Controls", viewTemplate = "_ProcedureSearch" })" class="btn btn-outline-secondary">
+                        <i class="fa fa-arrow-left mr-1"></i> Quay lại tra cứu
+                    </a>
+                    @if (!string.IsNullOrWhiteSpace(Model.CurrentProcedure.OnlineServiceUrl))
+                    {
+                        <a href="@Model.CurrentProcedure.OnlineServiceUrl" target="_blank" class="btn btn-lg btn-success font-weight-bold">
+                            <i class="fa fa-send mr-1"></i> Nộp hồ sơ trực tuyến qua Cổng DVCQG
+                        </a>
+                    }
+                </div>
+            }
+
+            @if (Model.CurrentProcedure == null)
+            {
+                <div class="alert alert-info text-center py-4 my-3">
+                    <i class="fa fa-info-circle fa-2x mb-2 d-block"></i>
+                    Không tìm thấy thủ tục hành chính theo yêu cầu.
+                </div>
+            }
+        </div>
+    </div>
+</div>

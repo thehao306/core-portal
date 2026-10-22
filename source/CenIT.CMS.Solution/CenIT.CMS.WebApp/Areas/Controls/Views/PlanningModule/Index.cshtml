@@ -1,0 +1,5 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.PlanningViewModel
+@{
+    string template = !string.IsNullOrWhiteSpace(Model.Config?.ViewTemplate) ? Model.Config.ViewTemplate : "_PlanningMap";
+}
+@Html.Partial($"~/Areas/Controls/Views/PlanningModule/{template}.cshtml", Model)

@@ -1,0 +1,34 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.OfficialGazetteConfigModel
+
+<div class="control-config-container p-3">
+    <h5 class="font-weight-bold text-danger mb-3">Cấu hình Module Ấn phẩm Công báo</h5>
+    @using (Html.BeginForm("SaveConfig", "OfficialGazetteModule", FormMethod.Post, new { id = "formConfigOfficialGazette" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ControlId)
+
+        <div class="form-group">
+            <label class="font-weight-bold">Tiêu đề module:</label>
+            @Html.TextBoxFor(m => m.ModuleTitle, new { @class = "form-control", placeholder = "Ấn Phẩm Công Báo Điện Tử (Flipbook)" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Mẫu hiển thị (ViewTemplate):</label>
+            @Html.DropDownListFor(m => m.ViewTemplate, new List<SelectListItem>
+            {
+                new SelectListItem { Text = "Trình đọc lật trang Flipbook 3D (_GazetteFlipbook)", Value = "_GazetteFlipbook" },
+                new SelectListItem { Text = "Kho lưu trữ số công báo theo năm (_GazetteArchive)", Value = "_GazetteArchive" },
+                new SelectListItem { Text = "Mục lục văn bản trong công báo (_GazetteDocList)", Value = "_GazetteDocList" }
+            }, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">CSS Class tùy chỉnh:</label>
+            @Html.TextBoxFor(m => m.CustomCssClass, new { @class = "form-control", placeholder = "custom-gazette-style" })
+        </div>
+
+        <div class="text-right">
+            <button type="submit" class="btn btn-danger"><i class="fa fa-save mr-1"></i> Lưu cấu hình</button>
+        </div>
+    }
+</div>

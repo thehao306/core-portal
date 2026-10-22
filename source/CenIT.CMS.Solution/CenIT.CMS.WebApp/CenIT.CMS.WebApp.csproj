@@ -291,6 +291,15 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="WindowsBase" />
+      <Compile Include="Models\GovSpecialized\GovSpecializedModels.cs" />
+    <Compile Include="Services\GovSpecialized\GovSpecializedService.cs" />
+    <Compile Include="Areas\Controls\Controllers\BudgetModuleController.cs" />
+    <Compile Include="Areas\Controls\Controllers\PlanningModuleController.cs" />
+    <Compile Include="Areas\Controls\Controllers\EnterpriseModuleController.cs" />
+    <Compile Include="Areas\Controls\Controllers\PublicProjectModuleController.cs" />
+    <Compile Include="Areas\Controls\Controllers\ScienceTopicModuleController.cs" />
+    <Compile Include="Areas\Controls\Controllers\AdminProcedureModuleController.cs" />
+    <Compile Include="Areas\Controls\Controllers\OfficialGazetteModuleController.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Contents\Base\plugins\ace_v4\views\layouts\coming-soon\" />
@@ -4791,6 +4800,41 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Project_Readme.html" />
+      <Content Include="Areas\Controls\Views\BudgetModule\Index.cshtml" />
+    <Content Include="Areas\Controls\Views\BudgetModule\_BudgetSummary.cshtml" />
+    <Content Include="Areas\Controls\Views\BudgetModule\_BudgetTable.cshtml" />
+    <Content Include="Areas\Controls\Views\BudgetModule\_BudgetReports.cshtml" />
+    <Content Include="Areas\Controls\Views\BudgetModule\Config.cshtml" />
+    <Content Include="Areas\Controls\Views\PlanningModule\Index.cshtml" />
+    <Content Include="Areas\Controls\Views\PlanningModule\_PlanningMap.cshtml" />
+    <Content Include="Areas\Controls\Views\PlanningModule\_PlanningGrid.cshtml" />
+    <Content Include="Areas\Controls\Views\PlanningModule\_PlanningDetail.cshtml" />
+    <Content Include="Areas\Controls\Views\PlanningModule\Config.cshtml" />
+    <Content Include="Areas\Controls\Views\EnterpriseModule\Index.cshtml" />
+    <Content Include="Areas\Controls\Views\EnterpriseModule\_EnterpriseDirectory.cshtml" />
+    <Content Include="Areas\Controls\Views\EnterpriseModule\_EnterpriseSearch.cshtml" />
+    <Content Include="Areas\Controls\Views\EnterpriseModule\_EnterpriseDetail.cshtml" />
+    <Content Include="Areas\Controls\Views\EnterpriseModule\Config.cshtml" />
+    <Content Include="Areas\Controls\Views\PublicProjectModule\Index.cshtml" />
+    <Content Include="Areas\Controls\Views\PublicProjectModule\_ProjectList.cshtml" />
+    <Content Include="Areas\Controls\Views\PublicProjectModule\_ProjectProgress.cshtml" />
+    <Content Include="Areas\Controls\Views\PublicProjectModule\_ProjectDetail.cshtml" />
+    <Content Include="Areas\Controls\Views\PublicProjectModule\Config.cshtml" />
+    <Content Include="Areas\Controls\Views\ScienceTopicModule\Index.cshtml" />
+    <Content Include="Areas\Controls\Views\ScienceTopicModule\_SciTopicList.cshtml" />
+    <Content Include="Areas\Controls\Views\ScienceTopicModule\_SciTopicDetail.cshtml" />
+    <Content Include="Areas\Controls\Views\ScienceTopicModule\_SciTopicTransfer.cshtml" />
+    <Content Include="Areas\Controls\Views\ScienceTopicModule\Config.cshtml" />
+    <Content Include="Areas\Controls\Views\AdminProcedureModule\Index.cshtml" />
+    <Content Include="Areas\Controls\Views\AdminProcedureModule\_ProcedureSearch.cshtml" />
+    <Content Include="Areas\Controls\Views\AdminProcedureModule\_ProcedureList.cshtml" />
+    <Content Include="Areas\Controls\Views\AdminProcedureModule\_ProcedureDetail.cshtml" />
+    <Content Include="Areas\Controls\Views\AdminProcedureModule\Config.cshtml" />
+    <Content Include="Areas\Controls\Views\OfficialGazetteModule\Index.cshtml" />
+    <Content Include="Areas\Controls\Views\OfficialGazetteModule\_GazetteFlipbook.cshtml" />
+    <Content Include="Areas\Controls\Views\OfficialGazetteModule\_GazetteArchive.cshtml" />
+    <Content Include="Areas\Controls\Views\OfficialGazetteModule\_GazetteDocList.cshtml" />
+    <Content Include="Areas\Controls\Views\OfficialGazetteModule\Config.cshtml" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -1,0 +1,5 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.BudgetViewModel
+@{
+    string template = !string.IsNullOrWhiteSpace(Model.Config?.ViewTemplate) ? Model.Config.ViewTemplate : "_BudgetSummary";
+}
+@Html.Partial($"~/Areas/Controls/Views/BudgetModule/{template}.cshtml", Model)

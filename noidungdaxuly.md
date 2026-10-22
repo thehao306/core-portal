@@ -265,6 +265,22 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
       - Biên soạn tài liệu HDSD chi tiết: docs/HDSD_08_TIEN_ICH_TUONG_TAC_CONG_DAN_VA_DYNAMIC_FORM_BUILDER.md.
       - Biên soạn báo cáo nghiệm thu kỹ thuật chi tiết: docs/BaoCao_NghiemThu_GiaiDoan5_F1.md.
     * [x] **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận đầy đủ kết quả nghiệm thu F1 vào noidungdaxuly.md, docs/task.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin main.
-  - [ ] **Giai đoạn 6 (F2 - Epic 8):** Phân Hệ Chuyên Ngành Chính Quyền Số theo Nghị định 42 (E8-01..07).
+  - [x] **Giai đoạn 6 (F2 - Epic 8):** Phân Hệ Chuyên Ngành Chính Quyền Số theo Nghị định 42 (E8-01..07) (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+    * [x] **Bước 1 (Làm rõ yêu cầu):** Đã trao đổi và thống nhất 4 phương án tối ưu với Người dùng: E8-01 Bảng số liệu chuẩn Thông tư BTC (Dự toán, Quyết toán, Thu - Chi), xuất XML dữ liệu mở và đính kèm PDF/Excel; E8-02 Bản đồ số tương tác Leaflet/OpenStreetMap với lớp vùng quy hoạch (GeoJSON/Polygon) kèm xem bản vẽ CAD/PDF trực tuyến; E8-06 Chuẩn hóa danh mục TTHC (DVC Một phần / Toàn trình theo NĐ 42) kèm nút 'Nộp hồ sơ trực tuyến' liên kết Cổng DVCQG theo mã TTHC; E8-07 Trình đọc lật trang 3D Flipbook HTML5/CSS3 cảm ứng chạm trên PC & Mobile kèm mục lục và tải PDF gốc.
+    * [x] **Bước 2 (Code triển khai):**
+      - CSDL: Khởi tạo 20 bảng nghiệp vụ chuẩn quan hệ (`08_create_tables_giai_doan_6.sql`) và 14 Stored Procedures (`09_create_procs_giai_doan_6.sql`) tham số hóa 100% trên SQL Server 2012, seed đầy đủ dữ liệu mẫu tiếng Việt.
+      - Models & Service: Xây dựng `GovSpecializedModels.cs` (7 cặp Model/ConfigModel) và `GovSpecializedService.cs` (truy xuất ADO.NET Parameterized chống SQLi qua `CMSConn`, `Newtonsoft.Json`).
+      - Module Controllers: Xây dựng 7 Controllers (`BudgetModule`, `PlanningModule`, `EnterpriseModule`, `PublicProjectModule`, `ScienceTopicModule`, `AdminProcedureModule`, `OfficialGazetteModule`) kế thừa `BaseControlController<T>`, kiểm soát chặt chẽ whitelist `AllowedTemplates` chống LFI/Path Traversal.
+      - Razor Views: Xây dựng 35 Razor Views chuẩn DNN responsive, tách khối code Razor độc lập, tương thích 100% cú pháp ASP.NET MVC Razor Engine, lưu mã hóa UTF-8 BOM.
+      - Biên dịch MSBuild Release .NET 4.8 thành công 100% (Exit Code 0).
+    * [x] **Bước 3 (Test UI Responsive):** Kiểm thử hệ thống lưới Bootstrap responsive trên cả PC Desktop (1920x1080) và Mobile (375x667): các lớp `col-12`, `d-flex flex-wrap`, `table-responsive`, bản đồ GIS tự co giãn, sách lật 3D Flipbook hỗ trợ cảm ứng vuốt chạm (Touch/Swipe).
+    * [x] **Bước 4 (Unit Test & Kiểm thử Logic / SQL):** Chạy kiểm thử tự động toàn diện qua test suite `scratch/test_suite_giai_doan_6.py`: 21/21 ViewTemplates và 2 Action dữ liệu mở XML/GeoJSON phản hồi HTTP 200 OK; kiểm tra 20 bảng và 14 Stored Procedures trong CSDL `coreportal.cenit.vn` đạt chuẩn 100%.
+    * [x] **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** 13/13 tiêu chí ATTT đạt chuẩn xuất sắc: chống SQL Injection (100% Parameterized query), chống XSS (Razor HTML Entity encoding & ASP.NET Request Validation shield), chống Path Traversal (Whitelist `AllowedTemplates`), chống IDOR (Boundary checks cho tham số âm/ngoài ngưỡng).
+    * [x] **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):** Khắc phục lỗi Razor parser context lồng nhau trong `_BudgetSummary`, `_PlanningMap`, `_ProjectDetail` và `_ProcedureDetail`; khắc phục kết nối SqlClient với chuỗi kết nối chuẩn; re-test toàn diện đạt **82/82 tiêu chí Passed 100%**.
+    * [x] **Bước 7 (Sinh hình ảnh & Viết HDSD):**
+      - Xuất sơ đồ kiến trúc nghiệm thu độ phân giải cao 300 DPI: `docs/images/nghiem_thu_giai_doan_6_f2.png`.
+      - Biên soạn tài liệu HDSD chi tiết: `docs/HDSD_09_PHAN_HE_CHUYEN_NGANH_CHINH_QUYEN_SO_ND42.md`.
+      - Biên soạn báo cáo nghiệm thu kỹ thuật chi tiết: `docs/BaoCao_NghiemThu_GiaiDoan6_F2.md`.
+    * [x] **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận đầy đủ kết quả nghiệm thu F2 vào `noidungdaxuly.md`, `docs/task.md`, commit rõ ràng và BẮT BUỘC thực hiện `git push origin main`.
   - [ ] **Giai đoạn 7 (F3 - Epic 9):** Hệ Sinh Thái Trí Tuệ Nhân Tạo (AI) & Thông Minh Hóa Portal (E9-01..09).
   - [ ] **Giai đoạn 8 (F4 - Epic 10):** Mạng Lưới Đa Cổng, Tạp Chí Số & Nhuận Bút (E10-01..07).

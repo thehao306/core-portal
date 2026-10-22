@@ -1,0 +1,44 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.PublicProjectConfigModel
+
+<div class="control-config-container p-3">
+    <h5 class="font-weight-bold text-primary mb-3">Cấu hình Module Dự án Đầu tư công</h5>
+    @using (Html.BeginForm("SaveConfig", "PublicProjectModule", FormMethod.Post, new { id = "formConfigPublicProject" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ControlId)
+
+        <div class="form-group">
+            <label class="font-weight-bold">Tiêu đề module:</label>
+            @Html.TextBoxFor(m => m.ModuleTitle, new { @class = "form-control", placeholder = "Quản Lý Đề Án & Dự Án Đầu Tư Công" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Mẫu hiển thị (ViewTemplate):</label>
+            @Html.DropDownListFor(m => m.ViewTemplate, new List<SelectListItem>
+            {
+                new SelectListItem { Text = "Bảng danh sách dự án & tiến độ (_ProjectList)", Value = "_ProjectList" },
+                new SelectListItem { Text = "Biểu đồ theo dõi giải ngân (_ProjectProgress)", Value = "_ProjectProgress" },
+                new SelectListItem { Text = "Hồ sơ chi tiết dự án (_ProjectDetail)", Value = "_ProjectDetail" }
+            }, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Phân nhóm dự án mặc định:</label>
+            @Html.DropDownListFor(m => m.DefaultGroupId, new List<SelectListItem>
+            {
+                new SelectListItem { Text = "-- Tất cả phân nhóm --", Value = "0" },
+                new SelectListItem { Text = "Dự án trọng điểm Nhóm A", Value = "1" },
+                new SelectListItem { Text = "Dự án hạ tầng đô thị Nhóm B", Value = "2" }
+            }, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">CSS Class tùy chỉnh:</label>
+            @Html.TextBoxFor(m => m.CustomCssClass, new { @class = "form-control", placeholder = "custom-project-style" })
+        </div>
+
+        <div class="text-right">
+            <button type="submit" class="btn btn-primary"><i class="fa fa-save mr-1"></i> Lưu cấu hình</button>
+        </div>
+    }
+</div>

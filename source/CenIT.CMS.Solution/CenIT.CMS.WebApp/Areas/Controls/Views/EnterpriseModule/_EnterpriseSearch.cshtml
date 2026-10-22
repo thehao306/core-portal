@@ -1,0 +1,32 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.EnterpriseViewModel
+
+<div class="gov-specialized-module enterprise-search-box @(Model.Config?.CustomCssClass ?? "")">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4 bg-light border rounded">
+            <h5 class="font-weight-bold text-info mb-3 text-center"><i class="fa fa-search mr-2"></i>Tra Cứu Thông Tin Doanh Nghiệp & Hợp Tác Xã</h5>
+            <form method="get">
+                <div class="form-row justify-content-center">
+                    <div class="col-12 col-md-8">
+                        <div class="input-group input-group-lg">
+                            <input type="text" name="taxCode" class="form-control" placeholder="Nhập mã số thuế 10 hoặc 13 số..." value="@(Model.CurrentEnterprise?.TaxCode ?? "")" />
+                            <div class="input-group-append">
+                                <button type="submit" class="btn btn-info px-4 font-weight-bold"><i class="fa fa-search mr-1"></i> Tra cứu ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            @if (Model.CurrentEnterprise != null)
+            {
+                <div class="mt-4 p-3 bg-white rounded border">
+                    <h6 class="font-weight-bold text-primary mb-2">@Model.CurrentEnterprise.EnterpriseName</h6>
+                    <div class="small text-muted">
+                        <div><i class="fa fa-id-card-o mr-1"></i>Mã số thuế: <strong>@Model.CurrentEnterprise.TaxCode</strong></div>
+                        <div><i class="fa fa-user mr-1"></i>Đại diện pháp luật: <strong>@Model.CurrentEnterprise.LegalRepresentative</strong></div>
+                        <div><i class="fa fa-map-marker mr-1"></i>Địa chỉ: @Model.CurrentEnterprise.Address</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

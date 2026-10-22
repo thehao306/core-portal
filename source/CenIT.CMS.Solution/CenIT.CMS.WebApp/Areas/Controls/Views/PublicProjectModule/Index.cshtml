@@ -1,0 +1,5 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.PublicProjectViewModel
+@{
+    string template = !string.IsNullOrWhiteSpace(Model.Config?.ViewTemplate) ? Model.Config.ViewTemplate : "_ProjectList";
+}
+@Html.Partial($"~/Areas/Controls/Views/PublicProjectModule/{template}.cshtml", Model)

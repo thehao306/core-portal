@@ -1,0 +1,43 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.PlanningViewModel
+
+<div class="gov-specialized-module planning-grid-view @(Model.Config?.CustomCssClass ?? "")">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-success text-white py-3">
+            <h5 class="mb-0 font-weight-bold"><i class="fa fa-th mr-2"></i>Danh Sách Đồ Án Quy Hoạch Xây Dựng & Đô Thị</h5>
+        </div>
+        <div class="card-body p-3 p-md-4">
+            @if (Model.Plannings != null && Model.Plannings.Count > 0)
+            {
+                <div class="row">
+                    @foreach (var p in Model.Plannings)
+                    {
+                        <div class="col-12 col-md-6 col-lg-4 mb-4">
+                            <div class="card h-100 shadow-sm border">
+                                <div class="card-img-top bg-light text-center py-4 border-bottom">
+                                    <i class="fa fa-map-o fa-3x text-success"></i>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <span class="badge badge-success mb-2 align-self-start">Tỷ lệ: @p.Scale</span>
+                                    <h6 class="card-title font-weight-bold text-dark mb-2">@p.ProjectName</h6>
+                                    <p class="card-text text-muted small mb-3 flex-grow-1">
+                                        <i class="fa fa-map-marker text-danger mr-1"></i>@p.Location
+                                    </p>
+                                    <div class="border-top pt-2 small text-muted d-flex justify-content-between align-items-center">
+                                        <span>Diện tích: <strong>@p.AreaHectare ha</strong></span>
+                                        <a href="@Url.Action("Index", "PlanningModule", new { area = "Controls", planId = p.PlanningId, viewTemplate = "_PlanningMap" })" class="btn btn-sm btn-outline-success">
+                                            <i class="fa fa-map-marker mr-1"></i>Xem bản đồ
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-light text-center py-4">Chưa có đồ án quy hoạch nào được công bố.</div>
+            }
+        </div>
+    </div>
+</div>

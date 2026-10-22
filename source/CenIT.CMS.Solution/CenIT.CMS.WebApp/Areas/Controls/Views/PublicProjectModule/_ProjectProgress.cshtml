@@ -1,0 +1,46 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.PublicProjectViewModel
+@using System.Globalization
+
+<div class="gov-specialized-module project-progress-view @(Model.Config?.CustomCssClass ?? "")">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-dark text-white py-3">
+            <h5 class="mb-0 font-weight-bold"><i class="fa fa-line-chart mr-2"></i>Biểu Đồ Tiến Độ & Giải Ngân Kế Hoạch Vốn Đầu Tư Công</h5>
+        </div>
+        <div class="card-body p-3 p-md-4">
+            @if (Model.Projects != null && Model.Projects.Count > 0)
+            {
+                <div class="row">
+                    @foreach (var p in Model.Projects)
+                    {
+                        <div class="col-12 col-md-6 mb-4">
+                            <div class="border rounded p-3 h-100 bg-light">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="font-weight-bold text-dark mb-0">@p.ProjectName</h6>
+                                    <span class="badge badge-primary">@p.ProjectCode</span>
+                                </div>
+                                <div class="small text-muted mb-3">
+                                    <span>Thời gian thực hiện: <strong>@p.StartYear - @p.EndYear</strong></span> | 
+                                    <span>Tổng mức đầu tư: <strong class="text-danger">@p.TotalInvestment.ToString("N0", new CultureInfo("vi-VN")) tr.đ</strong></span>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between small font-weight-bold mb-1">
+                                        <span>Đã giải ngân: @p.DisbursedAmount.ToString("N0", new CultureInfo("vi-VN")) tr.đ</span>
+                                        <span class="text-success">@p.ProgressPercent%</span>
+                                    </div>
+                                    <div class="progress" style="height: 12px;">
+                                        <div class="progress-bar bg-success" style="width: @p.ProgressPercent%;"></div>
+                                    </div>
+                                </div>
+                                <div class="text-right mt-3">
+                                    <a href="@Url.Action("Index", "PublicProjectModule", new { area = "Controls", projId = p.ProjectId, viewTemplate = "_ProjectDetail" })" class="btn btn-sm btn-outline-dark">
+                                        <i class="fa fa-list mr-1"></i>Chi tiết các mốc vốn
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

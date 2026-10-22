@@ -1,0 +1,44 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.AdminProcedureConfigModel
+
+<div class="control-config-container p-3">
+    <h5 class="font-weight-bold text-primary mb-3">Cấu hình Module Thủ tục hành chính & DVC</h5>
+    @using (Html.BeginForm("SaveConfig", "AdminProcedureModule", FormMethod.Post, new { id = "formConfigAdminProcedure" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ControlId)
+
+        <div class="form-group">
+            <label class="font-weight-bold">Tiêu đề module:</label>
+            @Html.TextBoxFor(m => m.ModuleTitle, new { @class = "form-control", placeholder = "Hướng Dẫn Thủ Tục Hành Chính & Dịch Vụ Công" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Mẫu hiển thị (ViewTemplate):</label>
+            @Html.DropDownListFor(m => m.ViewTemplate, new List<SelectListItem>
+            {
+                new SelectListItem { Text = "Hộp tra cứu nâng cao & Bảng TTHC (_ProcedureSearch)", Value = "_ProcedureSearch" },
+                new SelectListItem { Text = "Danh mục danh sách thủ tục (_ProcedureList)", Value = "_ProcedureList" },
+                new SelectListItem { Text = "Chi tiết hướng dẫn & Nộp trực tuyến (_ProcedureDetail)", Value = "_ProcedureDetail" }
+            }, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">Mức độ DVC mặc định:</label>
+            @Html.DropDownListFor(m => m.DefaultLevelType, new List<SelectListItem>
+            {
+                new SelectListItem { Text = "-- Mọi mức độ --", Value = "0" },
+                new SelectListItem { Text = "DVC Một phần", Value = "1" },
+                new SelectListItem { Text = "DVC Toàn trình", Value = "2" }
+            }, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold">CSS Class tùy chỉnh:</label>
+            @Html.TextBoxFor(m => m.CustomCssClass, new { @class = "form-control", placeholder = "custom-procedure-style" })
+        </div>
+
+        <div class="text-right">
+            <button type="submit" class="btn btn-primary"><i class="fa fa-save mr-1"></i> Lưu cấu hình</button>
+        </div>
+    }
+</div>

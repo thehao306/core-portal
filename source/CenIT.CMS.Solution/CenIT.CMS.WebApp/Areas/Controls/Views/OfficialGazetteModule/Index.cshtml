@@ -1,0 +1,5 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.OfficialGazetteViewModel
+@{
+    string template = !string.IsNullOrWhiteSpace(Model.Config?.ViewTemplate) ? Model.Config.ViewTemplate : "_GazetteFlipbook";
+}
+@Html.Partial($"~/Areas/Controls/Views/OfficialGazetteModule/{template}.cshtml", Model)

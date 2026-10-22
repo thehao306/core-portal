@@ -1,0 +1,27 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.ScienceTopicViewModel
+
+<div class="gov-specialized-module sci-topic-transfer @(Model.Config?.CustomCssClass ?? "")">
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-success text-white py-3">
+            <h5 class="mb-0 font-weight-bold"><i class="fa fa-handshake-o mr-2"></i>Ứng Dụng Thực Tế & Chuyển Giao Công Nghệ</h5>
+        </div>
+        <div class="card-body p-3 p-md-4">
+            @if (Model.Topics != null && Model.Topics.Count > 0)
+            {
+                <div class="list-group">
+                    @foreach (var t in Model.Topics)
+                    {
+                        <div class="list-group-item list-group-item-action flex-column align-items-start mb-3 border rounded shadow-sm">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1 font-weight-bold text-success">@t.TopicName</h6>
+                                <small class="badge badge-light border">@t.FieldName</small>
+                            </div>
+                            <p class="mb-2 text-dark font-weight-500">@t.PracticalApplication</p>
+                            <small class="text-muted"><i class="fa fa-institution mr-1"></i>Đơn vị chuyển giao: @t.HostOrganization</small>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

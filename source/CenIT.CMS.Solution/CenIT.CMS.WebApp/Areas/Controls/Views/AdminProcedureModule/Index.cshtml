@@ -1,0 +1,5 @@
+﻿﻿﻿@model CenIT.CMS.WebApp.Models.GovSpecialized.AdminProcedureViewModel
+@{
+    string template = !string.IsNullOrWhiteSpace(Model.Config?.ViewTemplate) ? Model.Config.ViewTemplate : "_ProcedureSearch";
+}
+@Html.Partial($"~/Areas/Controls/Views/AdminProcedureModule/{template}.cshtml", Model)

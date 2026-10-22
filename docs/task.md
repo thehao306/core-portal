@@ -68,14 +68,14 @@
 - [x] **[E7-08]** Nâng cấp Dynamic Form Builder tạo biểu mẫu khảo sát tùy biến trường dữ liệu (`UC 7, UC 103`).
 - [x] **[E7-09]** Quản trị Khách hàng, Đối tác liên kết và mạng lưới đơn vị (`UC 40, UC 105`).
 
-## 🟤 Giai đoạn 6: Phân Hệ Chuyên Ngành Chính Quyền Số (Nghị Định 42) (`F2`)
-- [ ] **[E8-01]** Quản trị & Module Hiển thị Công khai Ngân sách nhà nước (chuẩn Bộ Tài chính, xuất XML) (`UC 50, UC 51, UC 92`).
-- [ ] **[E8-02]** Quản trị & Tra cứu Bản đồ quy hoạch số hóa (GIS/WebMap, tệp bản vẽ CAD/PDF) (`UC 52, UC 109`).
-- [ ] **[E8-03]** CSDL Doanh nghiệp địa phương & Import danh mục từ Excel (`UC 53, UC 110`).
-- [ ] **[E8-04]** Quản lý Đề án, Dự án Đầu tư công, tiến độ giải ngân & Import Excel (`UC 54, UC 111`).
-- [ ] **[E8-05]** Quản lý Đề tài Khoa học Công nghệ & Ứng dụng thực tế (`UC 55, UC 56, UC 57`).
-- [ ] **[E8-06]** CSDL Hướng dẫn Thủ tục hành chính & Dịch vụ công trực tuyến (`UC 58, UC 59, UC 60, UC 101`).
-- [ ] **[E8-07]** Quản trị Ấn phẩm Công báo & Trình đọc lật trang Flipbook PDF Viewer (`UC 67, UC 68, UC 96`).
+## 🟤 Giai đoạn 6: Phân Hệ Chuyên Ngành Chính Quyền Số (Nghị Định 42) (`F2`) (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+- [x] **[E8-01]** Quản trị & Module Hiển thị Công khai Ngân sách nhà nước (chuẩn Bộ Tài chính, xuất XML) (`UC 50, UC 51, UC 92`).
+- [x] **[E8-02]** Quản trị & Tra cứu Bản đồ quy hoạch số hóa (GIS/WebMap, tệp bản vẽ CAD/PDF) (`UC 52, UC 109`).
+- [x] **[E8-03]** CSDL Doanh nghiệp địa phương & Import danh mục từ Excel (`UC 53, UC 110`).
+- [x] **[E8-04]** Quản lý Đề án, Dự án Đầu tư công, tiến độ giải ngân & Import Excel (`UC 54, UC 111`).
+- [x] **[E8-05]** Quản lý Đề tài Khoa học Công nghệ & Ứng dụng thực tế (`UC 55, UC 56, UC 57`).
+- [x] **[E8-06]** CSDL Hướng dẫn Thủ tục hành chính & Dịch vụ công trực tuyến (`UC 58, UC 59, UC 60, UC 101`).
+- [x] **[E8-07]** Quản trị Ấn phẩm Công báo & Trình đọc lật trang Flipbook PDF Viewer (`UC 67, UC 68, UC 96`).
 
 ## ⚪ Giai đoạn 7: Hệ Sinh Thái Trí Tuệ Nhân Tạo (AI) & Thông Minh Hóa Portal (`F3`)
 - [ ] **[E9-01]** Trung tâm Cấu hình Tham số AI đa nền tảng (Gemini / OpenAI / FPT AI / Vbee) (`UC 8, UC 116`).
