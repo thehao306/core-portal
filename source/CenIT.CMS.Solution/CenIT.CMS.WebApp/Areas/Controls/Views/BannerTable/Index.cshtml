@@ -1,4 +1,4 @@
-﻿@using TSFramework.App.Processors
+@using TSFramework.App.Processors
 @model CenIT.CMS.Controls.BannerTableControl.Areas.Controls.Models.BannerTableConfigModel
 @{
     var controlId = $"BannerTableControl-{Model.ControlId ?? Guid.NewGuid()}";
@@ -25,6 +25,6 @@
             </div>
         </div>
         <div class="clearfix"></div>
-        <script src="~/Contents/Controls/BannerTable/minify-BannerTable.js"></script>
+        <script src="@Url.Content("~/Contents/Controls/BannerTable/minify-BannerTable.js")"></script>
     </div>
 }
