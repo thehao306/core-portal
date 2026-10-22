@@ -104,7 +104,7 @@
     5. **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** Quét và kiểm tra lỗ hổng ATTT (IDOR, CSRF, XSS, SQLi, Auth bypass, v.v.).
     6. **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):** Nếu phát hiện lỗi ở bất kỳ bước kiểm thử nào -> Fix lại và kiểm thử lại cho đến khi Pass 100%.
     7. **Bước 7 (Sinh hình ảnh & Viết HDSD):** Xuất sơ đồ/mockup trực quan độ phân giải cao và biên soạn tài liệu hướng dẫn sử dụng chi tiết vào `docs/`.
-    8. **Bước 8 (Cập nhật tiến độ):** Ghi nhận kết quả nghiệm thu vào `noidungdaxuly.md`.
+    8. **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận kết quả nghiệm thu vào `noidungdaxuly.md`, tạo commit rõ ràng và BẮT BUỘC thực hiện `git push` toàn bộ mã nguồn lên GitHub (`origin/main`).
     *(Sơ đồ quy trình: `docs/images/quy_trinh_trien_khai_chuan_8_buoc.png`)*
 
 - **Đang tiếp tục thực thi (Tự động cập nhật vào file này sau mỗi Giai đoạn hoàn thành):**

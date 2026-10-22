@@ -9,4 +9,4 @@ Khi triển khai bất kỳ tính năng, module, hoặc bản vá kỹ thuật n
 5. **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** Quét và kiểm tra lỗ hổng ATTT (IDOR, CSRF, XSS, SQLi, Auth bypass, v.v.).
 6. **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):** Nếu phát hiện lỗi ở bất kỳ bước kiểm thử nào -> Bắt buộc Fix và Re-test đến khi Pass 100%.
 7. **Bước 7 (Sinh hình ảnh & Viết HDSD):** Xuất sơ đồ/mockup trực quan độ phân giải cao (300 DPI) vào `docs/images/` và biên soạn tài liệu HDSD chi tiết vào `docs/`.
-8. **Bước 8 (Cập nhật tiến độ):** Ghi nhận kết quả nghiệm thu vào `noidungdaxuly.md`.
+8. **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận kết quả nghiệm thu vào `noidungdaxuly.md`, tạo commit rõ ràng và BẮT BUỘC thực hiện `git push` toàn bộ mã nguồn lên GitHub (`origin/main`).
