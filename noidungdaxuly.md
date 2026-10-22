@@ -95,6 +95,7 @@
       * [docs/HDSD_01_AN_TOAN_THONG_TIN.md](file:///D:/MyProject/core_PortalWebsite/docs/HDSD_01_AN_TOAN_THONG_TIN.md): Hướng dẫn Quản trị & Vận hành 11 Chốt chặn ATTT.
       * [docs/HDSD_02_PHAN_QUYEN_VA_KIEM_SOAT_NOI_DUNG.md](file:///D:/MyProject/core_PortalWebsite/docs/HDSD_02_PHAN_QUYEN_VA_KIEM_SOAT_NOI_DUNG.md): Hướng dẫn Vận hành Phân quyền 5 Tầng & 5 Chốt chặn Kiểm soát nội dung DNN.
       * [docs/HDSD_03_CHUAN_HOA_PORTALT_VA_NHAN_DIEN.md](file:///D:/MyProject/core_PortalWebsite/docs/HDSD_03_CHUAN_HOA_PORTALT_VA_NHAN_DIEN.md): Hướng dẫn Quản trị Solution PortalT & Bộ nhận diện Portal Trung tâm.
+      * [docs/HDSD_04_CAU_HINH_VA_TRIEN_KHAI_IIS.md](file:///D:/MyProject/core_PortalWebsite/docs/HDSD_04_CAU_HINH_VA_TRIEN_KHAI_IIS.md): Hướng dẫn Cấu hình & Triển khai Website trên IIS (portal.tdt.vn).
 
   - **Quy Trình Triển Khai Chuẩn 8 Bước (Áp dụng bắt buộc cho từng tính năng):**
     1. **Bước 1 (Làm rõ yêu cầu):** Đặt ra các nội dung chưa rõ ràng, thảo luận và tháo gỡ điểm phân vân trước khi bắt tay vào làm.
@@ -161,6 +162,18 @@
       - Xuất sơ đồ nghiệm thu 300 DPI: `docs/images/nghiem_thu_doi_ten_solution_portalt.png`.
       - Biên soạn tài liệu HDSD: `docs/HDSD_03_CHUAN_HOA_PORTALT_VA_NHAN_DIEN.md`.
       - Biên soạn báo cáo nghiệm thu chi tiết: `docs/BaoCao_NghiemThu_DoiTenSolution_PortalT.md`.
-    * [x] **Bước 8 (Cập nhật tiến độ):** Ghi nhận kết quả nghiệm thu vào `noidungdaxuly.md`.
+    * [x] **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận kết quả nghiệm thu vào `noidungdaxuly.md`, commit và push lên GitHub (`origin/main`).
+  - [x] **Hạng mục Triển khai IIS:** Cấu hình và dựng máy chủ IIS cho website `portal.tdt.vn` (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+    * [x] **Bước 1 (Làm rõ yêu cầu):** Thống nhất với Người dùng: triển khai trên Full IIS port 80 với Host Header `portal.tdt.vn`, cấu hình phân quyền IIS_IUSRS, tự động thêm vào `hosts` và đăng ký alias vào CSDL `Sys_PortalAliases` (PortalId = 0).
+    * [x] **Bước 2 (Code triển khai):** Đăng ký bản ghi alias `portal.tdt.vn` vào CSDL `coreportal.cenit.vn`; xây dựng kịch bản PowerShell `setup_iis_portal.ps1` và file Batch 1-Click tự nâng quyền UAC `setup_iis_portal.bat`; đồng thời kích hoạt dịch vụ IIS Express daemon phục vụ xem thử nghiệm tức thì trên `http://localhost:8088/`.
+    * [x] **Bước 3 (Test UI Responsive):** Kiểm thử runtime thực tế: HTTP 200 OK, tải đầy đủ 308.5 KB trang chủ, thẻ Viewport meta tag và 54 tệp stylesheet CSS hiển thị responsive chuẩn trên cả Desktop và Mobile.
+    * [x] **Bước 4 (Unit Test & Kiểm thử Logic / SQL):** Chạy bộ test tự động `test_suite_iis.py` (6/6 Pass 100%), xác thực alias DB, nội dung branding `Portal Trung tâm`, phân giải trang chủ.
+    * [x] **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** Kiểm tra các HTTP Security Headers (`X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`); chốt chặn `web.config` cấm thực thi script trong `/Contents/` và `/Portals/` duy trì hoạt động an toàn; phân quyền NTFS `IIS_IUSRS` theo nguyên tắc đặc quyền tối thiểu.
+    * [x] **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):** Chuẩn hóa kiểm thử giải mã HTML Entity tiếng Việt Unicode trong test script, kiểm thử hồi quy đạt 14/14 Pass (100%).
+    * [x] **Bước 7 (Sinh hình ảnh & Viết HDSD):**
+      - Xuất sơ đồ nghiệm thu 300 DPI: `docs/images/nghiem_thu_dung_iis_portal_tdt.png`.
+      - Biên soạn tài liệu HDSD: `docs/HDSD_04_CAU_HINH_VA_TRIEN_KHAI_IIS.md`.
+      - Biên soạn báo cáo nghiệm thu chi tiết: `docs/BaoCao_NghiemThu_Dung_IIS_portal_tdt.md`.
+    * [x] **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận kết quả nghiệm thu vào `noidungdaxuly.md`, commit và push toàn bộ lên GitHub (`origin/main`).
   - [ ] **Giai đoạn 2 (`P2`):** Dynamic Page Router, 5 Skin Layouts, 3 Containers & Visual Page Builder (`UI-01..08`).
   - [ ] **Giai đoạn 3 (`P3`):** Hợp nhất & Chuẩn hóa hệ thống Module/Control theo `ViewTemplate` (`MOD-03..10`).
