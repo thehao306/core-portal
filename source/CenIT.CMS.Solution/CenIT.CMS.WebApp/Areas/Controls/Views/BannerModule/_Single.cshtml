@@ -1,0 +1,13 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.BannerModuleConfigModel
+@{
+    var first = Model.ListBanners?.FirstOrDefault();
+}
+
+@if (first != null)
+{
+    <div class="banner-single rounded overflow-hidden shadow-sm">
+        <a href="@(!string.IsNullOrEmpty(first.Link_Banner) ? first.Link_Banner : "#")" target="_blank" title="@first.DescriptionBanner" class="d-block">
+            <img src="@first.URL_Image" alt="@first.DescriptionBanner" class="w-100" style="max-height: 400px; object-fit: contain;" />
+        </a>
+    </div>
+}

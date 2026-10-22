@@ -1,0 +1,67 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleViewModel
+@{
+    var article = Model.Article;
+}
+
+@if (article != null)
+{
+    <article class="article-detail bgc-white p-3 p-md-4 rounded shadow-sm">
+        <h2 class="font-weight-bold text-primary-d2 mb-3 text-130">@article.Headline</h2>
+        
+        <div class="article-meta text-muted text-85 mb-3 pb-2 border-b-1 brc-grey-l3 d-flex flex-wrap align-items-center">
+            @if (article.ScheduleDate.HasValue)
+            {
+                <span class="mr-3"><i class="far fa-calendar-alt mr-1"></i>@article.ScheduleDate.Value.ToString("dd/MM/yyyy HH:mm")</span>
+            }
+            @if (!string.IsNullOrEmpty(article.Source))
+            {
+                <span class="mr-3"><i class="far fa-newspaper mr-1"></i>Nguồn: @article.Source</span>
+            }
+            @if (!string.IsNullOrEmpty(article.Writer))
+            {
+                <span class="mr-3"><i class="far fa-user mr-1"></i>Tác giả: @article.Writer</span>
+            }
+        </div>
+
+        @if (!string.IsNullOrEmpty(article.Description))
+        {
+            <div class="article-summary font-weight-bold text-dark text-95 mb-4 p-3 bgc-grey-l5 border-l-3 brc-primary-m1 rounded-right">
+                @article.Description
+            </div>
+        }
+
+        <div class="article-content text-dark text-95 line-height-180 mb-4">
+            @Html.Raw(article.Content)
+        </div>
+
+        @if (Model.RelatedNews != null && Model.RelatedNews.Count > 0)
+        {
+            <div class="related-news mt-4 pt-3 border-t-2 brc-primary-m3">
+                <h5 class="text-primary-d2 font-weight-bold mb-3 text-100">
+                    <i class="fa fa-link mr-2"></i>TIN BÀI LIÊN QUAN
+                </h5>
+                <ul class="list-unstyled mb-0">
+                    @foreach (var item in Model.RelatedNews)
+                    {
+                        <li class="py-2 border-b-1 brc-grey-l4 d-flex align-items-baseline">
+                            <i class="fa fa-caret-right text-primary mr-2"></i>
+                            <a href="@item.DetailLink" class="text-dark text-90 text-decoration-none hover-primary">
+                                @item.Headline
+                            </a>
+                            @if (item.ScheduleDate.HasValue)
+                            {
+                                <span class="text-muted text-75 ml-2">(@item.ScheduleDate.Value.ToString("dd/MM/yyyy"))</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </article>
+}
+else
+{
+    <div class="alert alert-warning p-3">
+        <i class="fa fa-exclamation-triangle mr-2"></i>Không tìm thấy nội dung bài viết yêu cầu.
+    </div>
+}

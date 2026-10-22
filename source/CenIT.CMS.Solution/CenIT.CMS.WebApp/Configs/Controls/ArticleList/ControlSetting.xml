@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="ArticleListControl" controller="ArticleList" name="[TIN BÀI] Danh sách tin bài đa năng (7 ViewTemplate)" desc="Hợp nhất 16 control tin bài: lưới ảnh, tiêu điểm, tab chuyên mục, carousel, marquee" actionConfig="Config" width-modal-config="960"></control>
+</controls>

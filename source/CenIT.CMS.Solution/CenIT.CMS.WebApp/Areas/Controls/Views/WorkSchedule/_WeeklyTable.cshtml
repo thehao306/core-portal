@@ -1,0 +1,39 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.WorkScheduleConfigModel
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover text-90 mb-0">
+        <thead class="bgc-primary-l3 text-primary-d3">
+            <tr>
+                <th style="width: 15%;">Tuần / Năm</th>
+                <th>Tên file / Tài liệu lịch</th>
+                <th style="width: 20%;">Ngày cập nhật</th>
+                <th style="width: 15%; text-align: center;">Tải file</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.ListSchedules ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.LCT_Lich>())
+            {
+                <tr>
+                    <td class="font-weight-bold text-primary">
+                        Tuần @s.Tuan / @s.Nam
+                    </td>
+                    <td>
+                        <i class="fa fa-file-alt text-primary mr-1"></i>
+                        <strong>@(string.IsNullOrEmpty(s.TenFile) ? $"Lịch công tác tuần {s.Tuan} năm {s.Nam}" : s.TenFile)</strong>
+                    </td>
+                    <td class="text-muted">
+                        @s.NgayCapNhat.ToString("dd/MM/yyyy HH:mm")
+                    </td>
+                    <td class="text-center">
+                        @if (!string.IsNullOrEmpty(s.PathFile))
+                        {
+                            <a href="@s.PathFile" target="_blank" class="btn btn-xs btn-outline-danger">
+                                <i class="fa fa-download mr-1"></i>Tải về
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

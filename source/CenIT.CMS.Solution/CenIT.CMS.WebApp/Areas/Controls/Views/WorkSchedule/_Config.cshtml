@@ -1,0 +1,56 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.WorkScheduleConfigModel
+
+@using (Html.BeginForm("SaveConfig", "WorkSchedule", new { area = "Controls" }, FormMethod.Post, new { id = "formConfigWorkSchedule", @class = "p-3" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.ControlId)
+    @Html.HiddenFor(m => m.PanelId)
+    @Html.HiddenFor(m => m.PageId)
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Tiêu đề Module:</label>
+        <div class="col-sm-9">
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Ví dụ: Lịch Công Tác Lãnh Đạo..." })
+        </div>
+    </div>
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Mẫu hiển thị (ViewTemplate):</label>
+        <div class="col-sm-9">
+            <select name="ViewTemplate" class="form-control">
+                <option value="TodayWidget" @(Model.ViewTemplate == "TodayWidget" ? "selected" : "")>1. Widget lịch trong ngày trên trang chủ (Today Widget)</option>
+                <option value="WeeklyTable" @(Model.ViewTemplate == "WeeklyTable" ? "selected" : "")>2. Bảng tổng hợp lịch tuần đầy đủ (Weekly Table)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="text-right pt-3 border-t-1 brc-grey-l3">
+        <button type="button" class="btn btn-secondary px-4" data-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-primary px-4">
+            <i class="fa fa-save mr-1"></i>Lưu cấu hình
+        </button>
+    </div>
+}
+
+<script>
+    $('#formConfigWorkSchedule').on('submit', function (e) {
+        e.preventDefault();
+        var form = $(this);
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: form.serialize(),
+            success: function (res) {
+                if (res.status) {
+                    alert('Lưu cấu hình thành công!');
+                    location.reload();
+                } else {
+                    alert('Lỗi: ' + res.message);
+                }
+            },
+            error: function () {
+                alert('Có lỗi xảy ra khi lưu cấu hình.');
+            }
+        });
+    });
+</script>

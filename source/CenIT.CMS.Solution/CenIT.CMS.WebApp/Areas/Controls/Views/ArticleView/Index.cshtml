@@ -1,0 +1,16 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleViewModel
+
+<div class="article-view-module mode-@Model.Mode.ToLowerInvariant()">
+    @if (Model.Mode == "Detail")
+    {
+        @Html.Partial("~/Areas/Controls/Views/ArticleView/_Detail.cshtml", Model)
+    }
+    else if (Model.Mode == "Search")
+    {
+        @Html.Partial("~/Areas/Controls/Views/ArticleView/_Search.cshtml", Model)
+    }
+    else
+    {
+        @Html.Partial("~/Areas/Controls/Views/ArticleView/_Category.cshtml", Model)
+    }
+</div>

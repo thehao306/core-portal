@@ -1,0 +1,15 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleListConfigModel
+
+<div class="news-marquee-ticker bgc-primary-l4 p-2 rounded d-flex align-items-center">
+    <span class="badge badge-danger text-uppercase px-2 py-1 mr-2 flex-shrink-0">
+        <i class="fa fa-bolt mr-1"></i>Tin Mới
+    </span>
+    <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" scrollamount="5" class="m-0 text-90">
+        @foreach (var item in Model.ListNews ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel>())
+        {
+            <a href="@item.DetailLink" class="text-dark hover-primary text-decoration-none mr-4">
+                <i class="fa fa-circle text-primary text-50 mr-1"></i>@item.Headline
+            </a>
+        }
+    </marquee>
+</div>

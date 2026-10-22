@@ -1,0 +1,16 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.BannerModuleConfigModel
+@{
+    var template = !string.IsNullOrWhiteSpace(Model.ViewTemplate) ? Model.ViewTemplate : "AutoSlide";
+    var templatePath = $"~/Areas/Controls/Views/BannerModule/_{template}.cshtml";
+}
+
+<div class="banner-module template-@template.ToLowerInvariant()" id="module-banner-@(Model.ControlId ?? Guid.Empty)">
+    @if (System.IO.File.Exists(Server.MapPath(templatePath)))
+    {
+        @Html.Partial(templatePath, Model)
+    }
+    else
+    {
+        @Html.Partial("~/Areas/Controls/Views/BannerModule/_AutoSlide.cshtml", Model)
+    }
+</div>

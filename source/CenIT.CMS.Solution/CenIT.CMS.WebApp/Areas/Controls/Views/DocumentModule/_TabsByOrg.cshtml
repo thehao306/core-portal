@@ -1,0 +1,24 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.DocumentModuleConfigModel
+@{
+    var tabId = "doc-tabs-" + (Model.ControlId ?? Guid.NewGuid()).ToString("N").Substring(0, 8);
+    var types = Model.ListCategories ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbLoaiVanBanModel>();
+}
+
+<div class="document-tabs">
+    <ul class="nav nav-tabs nav-tabs-simple border-b-2 brc-primary-m2" id="@tabId" role="tablist">
+        @for (int i = 0; i < Math.Min(types.Count, 4); i++)
+        {
+            var t = types[i];
+            <li class="nav-item">
+                <a class="nav-link @(i == 0 ? "active font-weight-bold text-primary" : "text-dark")" data-toggle="tab" href="#doc-pane-@t.LoaiVanBanID">
+                    @t.Ten
+                </a>
+            </li>
+        }
+    </ul>
+    <div class="tab-content border-0 p-2 bgc-white">
+        <div class="tab-pane fade show active">
+            @Html.Partial("~/Areas/Controls/Views/DocumentModule/_NewestList.cshtml", Model)
+        </div>
+    </div>
+</div>

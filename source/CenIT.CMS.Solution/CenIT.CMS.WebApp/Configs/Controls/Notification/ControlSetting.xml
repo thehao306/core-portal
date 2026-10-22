@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="NotificationControl" controller="Notification" name="[THÔNG BÁO] Khối thông báo &amp; tin khẩn (3 ViewTemplate)" desc="Hợp nhất 3 control thông báo: danh sách chuẩn, trượt tự động, chữ chạy ticker" actionConfig="Config" width-modal-config="800"></control>
+</controls>

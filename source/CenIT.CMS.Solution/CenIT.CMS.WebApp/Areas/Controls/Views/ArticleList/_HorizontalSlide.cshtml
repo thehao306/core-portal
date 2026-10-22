@@ -1,0 +1,40 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleListConfigModel
+@{
+    var carouselId = "carousel-" + (Model.ControlId ?? Guid.NewGuid()).ToString("N").Substring(0, 8);
+    var list = Model.ListNews ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel>();
+}
+
+<div id="@carouselId" class="carousel slide" data-ride="carousel">
+    <ol class="carousel-indicators">
+        @for (int i = 0; i < list.Count; i++)
+        {
+            <li data-target="#@carouselId" data-slide-to="@i" class="@(i == 0 ? "active" : "")"></li>
+        }
+    </ol>
+    <div class="carousel-inner rounded overflow-hidden">
+        @for (int i = 0; i < list.Count; i++)
+        {
+            var item = list[i];
+            <div class="carousel-item @(i == 0 ? "active" : "")">
+                <a href="@item.DetailLink" class="d-block position-relative">
+                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/Contents/Base/imgs/codang.png" : item.ImageUrl)" class="d-block w-100" alt="@item.Headline" style="height: 280px; object-fit: cover;" />
+                    <div class="carousel-caption d-none d-md-block text-left p-3" style="background: rgba(0,0,0,0.6); left: 0; right: 0; bottom: 0;">
+                        <h5 class="text-white font-weight-bold mb-1">@item.Headline</h5>
+                        @if (Model.ShowSummary && !string.IsNullOrEmpty(item.Description))
+                        {
+                            <p class="text-white-50 text-85 mb-0 line-clamp-2">@item.Description</p>
+                        }
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+    <a class="carousel-control-prev" href="#@carouselId" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Trước</span>
+    </a>
+    <a class="carousel-control-next" href="#@carouselId" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Sau</span>
+    </a>
+</div>

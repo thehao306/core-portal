@@ -39,12 +39,16 @@
 - [x] **[UI-04..06]** Bỏ `_PageLayout.cshtml` cứng; tạo 5 Layout chuẩn (`HomeLayout`, `TwoColRight`, `TwoColLeft`, `ThreeCol`, `FullWidth`) và 3 Container (`DefaultBox`, `Blank`, `GovAccentBox`).
 - [x] **[UI-07..08]** Nâng cấp thanh công cụ kéo thả trực quan thành Top Admin Bar + Offcanvas Drawer với 3 chế độ: *View Mode*, *Edit Mode*, *Layout Mode*.
 
-## 🟢 Giai đoạn 3: Hợp nhất & Chuẩn hóa hệ thống Module / Control (`P3`)
-- [ ] **[MOD-03]** Hợp nhất 16 Control tin tức thành **`ArticleListControl`** (7 `ViewTemplate`).
-- [ ] **[MOD-04]** Hợp nhất 3 Control thông báo thành **`NotificationControl`**.
-- [ ] **[MOD-05]** Xây dựng **`ArticleViewControl`** (Chuyên mục / Chi tiết tin / Tìm kiếm).
-- [ ] **[MOD-06]** Hợp nhất 6 Control Banner/Slide thành **`BannerModuleControl`** (4 `ViewTemplate`).
-- [ ] **[MOD-07]** Xây dựng **`MediaGalleryControl`** (Thư viện Ảnh & Video).
-- [ ] **[MOD-08]** Hợp nhất 5 Control Văn bản thành **`DocumentModuleControl`**.
-- [ ] **[MOD-09]** Đóng gói **`WorkScheduleControl`** (Lịch công tác lãnh đạo).
+## 🟢 Giai đoạn 3: Hợp nhất & Chuẩn hóa hệ thống Module / Control (`P3`) - (✅ ĐÃ HOÀN THÀNH 100%)
+- [x] **[MOD-03]** Hợp nhất 13 Control tin tức thành **`ArticleListControl`** (7 `ViewTemplate`: `FeaturedLeftListRight`, `FeaturedTopListBottom`, `GridCards`, `HorizontalSlide`, `MultiCatTabs`, `MarqueeTicker`, `SimpleList`).
+- [x] **[MOD-04]** Hợp nhất 3 Control thông báo thành **`NotificationControl`** (3 `ViewTemplate`: `StandardList`, `AutoSlide`, `MarqueeTicker`).
+- [x] **[MOD-05]** Xây dựng **`ArticleViewControl`** (Tự động nhận diện 3 chế độ: `Detail`, `Category`, `Search`).
+- [x] **[MOD-06]** Hợp nhất 5 Control Banner/Slide thành **`BannerModuleControl`** (4 `ViewTemplate`: `Single`, `AutoSlide`, `Carousel`, `TableGrid`).
+- [x] **[MOD-07]** Xây dựng **`MediaGalleryControl`** (Thư viện Ảnh `PhotoGrid` & Video `VideoPlayer`).
+- [x] **[MOD-08]** Hợp nhất 5 Control Văn bản thành **`DocumentModuleControl`** (3 `ViewTemplate`: `NewestList`, `TabsByOrg`, `SearchFilter`).
+- [x] **[MOD-09]** Đóng gói **`WorkScheduleControl`** (Lịch công tác lãnh đạo: `TodayWidget` & `WeeklyTable`).
 - [ ] **[MOD-10]** Chuẩn hóa nhóm Control Tiện ích & Tương tác (`HTMLControl`, `NavigationControl`, `VisitorStatsControl`, `SurveyControl`, `Contact/FAQ`).
+
+## 🔵 Giai đoạn 4: Dynamic Menu & Breadcrumb Service (`P4`)
+- [ ] **[NAV-01..03]** Xây dựng `DynamicMenuService` (Đa cấp, đa vị trí, tự động đồng bộ theo cây `Sys_Pages` và phân quyền hiển thị).
+- [ ] **[NAV-04..05]** Xây dựng `BreadcrumbService` & Cấu trúc SEO Schema.org BreadcrumbList.

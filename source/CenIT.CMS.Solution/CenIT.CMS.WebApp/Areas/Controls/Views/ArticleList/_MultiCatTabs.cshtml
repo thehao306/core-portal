@@ -1,0 +1,39 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleListConfigModel
+@{
+    var tabId = "tab-" + (Model.ControlId ?? Guid.NewGuid()).ToString("N").Substring(0, 8);
+    var cats = Model.ListCategories ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBChuyenMucModel>();
+}
+
+<div class="multicat-tabs">
+    <ul class="nav nav-tabs nav-tabs-simple border-b-2 brc-primary-m2" id="@tabId" role="tablist">
+        @for (int i = 0; i < Math.Min(cats.Count, 5); i++)
+        {
+            var cat = cats[i];
+            <li class="nav-item">
+                <a class="nav-link @(i == 0 ? "active font-weight-bold text-primary" : "text-dark")" id="tab-btn-@cat.CatID" data-toggle="tab" href="#tab-pane-@cat.CatID" role="tab">
+                    @cat.CatName
+                </a>
+            </li>
+        }
+    </ul>
+    <div class="tab-content border-0 p-3 bgc-white">
+        <div class="tab-pane fade show active" role="tabpanel">
+            <div class="row">
+                @foreach (var item in Model.ListNews ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel>())
+                {
+                    <div class="col-12 col-md-6 mb-2">
+                        <div class="d-flex align-items-center">
+                            @if (Model.ShowThumb && !string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" style="width: 60px; height: 45px; object-fit: cover;" class="rounded mr-2" />
+                            }
+                            <a href="@item.DetailLink" class="text-dark text-90 text-decoration-none hover-primary line-clamp-2">
+                                @item.Headline
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

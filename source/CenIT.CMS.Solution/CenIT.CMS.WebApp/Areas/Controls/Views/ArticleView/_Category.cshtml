@@ -1,0 +1,47 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleViewModel
+
+<div class="article-category-list">
+    @if (Model.Category != null)
+    {
+        <div class="category-header mb-3 border-b-2 brc-primary-m2 pb-2">
+            <h4 class="text-primary-d2 font-weight-bold m-0 text-115">
+                <i class="fa fa-folder-open mr-2 text-primary"></i>@Model.Category.CatName
+            </h4>
+        </div>
+    }
+
+    <div class="row">
+        @foreach (var item in Model.ListArticles ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel>())
+        {
+            <div class="col-12 mb-3">
+                <div class="card border-0 border-b-1 brc-grey-l3 rounded-0 pb-3">
+                    <div class="row mx-0">
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <div class="col-12 col-sm-4 p-0 pr-sm-3 mb-2 mb-sm-0">
+                                <a href="@item.DetailLink" class="d-block overflow-hidden rounded">
+                                    <img src="@item.ImageUrl" alt="@item.Headline" class="w-100" style="height: 140px; object-fit: cover;" />
+                                </a>
+                            </div>
+                        }
+                        <div class="col-12 @(!string.IsNullOrEmpty(item.ImageUrl) ? "col-sm-8" : "col-sm-12") p-0">
+                            <h5 class="font-weight-bold mb-1">
+                                <a href="@item.DetailLink" class="text-dark hover-primary text-decoration-none text-95">@item.Headline</a>
+                            </h5>
+                            @if (item.ScheduleDate.HasValue)
+                            {
+                                <div class="text-muted text-75 mb-2">
+                                    <i class="far fa-clock mr-1"></i>@item.ScheduleDate.Value.ToString("dd/MM/yyyy HH:mm")
+                                </div>
+                            }
+                            @if (!string.IsNullOrEmpty(item.Description))
+                            {
+                                <p class="text-muted text-85 mb-0 line-clamp-3">@item.Description</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

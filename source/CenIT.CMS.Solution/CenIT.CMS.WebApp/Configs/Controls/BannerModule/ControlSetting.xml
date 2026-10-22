@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="BannerModuleControl" controller="BannerModule" name="[BANNER] Trình diễn Banner &amp; Slider (4 ViewTemplate)" desc="Hợp nhất 6 control banner: banner đơn, slider tự động, carousel logo, table grid" actionConfig="Config" width-modal-config="800"></control>
+</controls>

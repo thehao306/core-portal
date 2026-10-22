@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="DocumentModuleControl" controller="DocumentModule" name="[VĂN BẢN] Tra cứu &amp; Chỉ đạo điều hành (3 ViewTemplate)" desc="Hợp nhất 5 control văn bản: danh sách mới nhất, tab cơ quan/loại VB, tra cứu nhanh" actionConfig="Config" width-modal-config="800"></control>
+</controls>

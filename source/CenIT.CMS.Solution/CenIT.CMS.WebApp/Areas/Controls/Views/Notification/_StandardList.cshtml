@@ -1,0 +1,21 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.NotificationConfigModel
+
+<ul class="list-unstyled mb-0">
+    @foreach (var item in Model.ListNotifications ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel>())
+    {
+        <li class="py-2 border-b-1 brc-grey-l3 d-flex align-items-baseline">
+            <span class="badge badge-danger text-uppercase px-1 mr-2 flex-shrink-0" style="font-size: 70%;">TB</span>
+            <div class="flex-grow-1">
+                <a href="@item.DetailLink" class="text-dark font-weight-bold text-90 text-decoration-none hover-primary line-clamp-2">
+                    @item.Headline
+                </a>
+                @if (item.ScheduleDate.HasValue)
+                {
+                    <span class="text-muted text-75 d-block mt-1">
+                        <i class="far fa-calendar-alt mr-1"></i>@item.ScheduleDate.Value.ToString("dd/MM/yyyy")
+                    </span>
+                }
+            </div>
+        </li>
+    }
+</ul>

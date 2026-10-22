@@ -1,0 +1,36 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.DocumentModuleConfigModel
+
+<div class="table-responsive">
+    <table class="table table-hover table-striped table-bordered text-90 mb-0">
+        <thead class="bgc-primary-l3 text-primary-d3">
+            <tr>
+                <th style="width: 15%;">Số ký hiệu</th>
+                <th style="width: 15%;">Ngày BH</th>
+                <th>Trích yếu văn bản</th>
+                <th style="width: 10%; text-align: center;">Tải về</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var doc in Model.ListDocuments ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbVanBanModel>())
+            {
+                <tr>
+                    <td class="font-weight-bold text-primary">@doc.SoKyHieu</td>
+                    <td class="text-muted">@(doc.NgayPhatHanh.ToString("dd/MM/yyyy"))</td>
+                    <td>
+                        <a href="/van-ban/chi-tiet/@doc.VBID" class="text-dark font-weight-bold text-decoration-none hover-primary">
+                            @doc.TieuDe
+                        </a>
+                    </td>
+                    <td class="text-center">
+                        @if (doc.ListFileUploads != null && doc.ListFileUploads.Count > 0)
+                        {
+                            <a href="/van-ban/tai-file/@(doc.ListFileUploads[0].FileID)" target="_blank" class="btn btn-xs btn-outline-danger" title="Tải tệp đính kèm: @doc.ListFileUploads[0].Ten">
+                                <i class="fa fa-download"></i>
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

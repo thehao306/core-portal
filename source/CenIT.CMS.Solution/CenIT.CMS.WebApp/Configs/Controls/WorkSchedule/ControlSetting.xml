@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="WorkScheduleControl" controller="WorkSchedule" name="[LỊCH] Lịch công tác lãnh đạo (2 ViewTemplate)" desc="Hiển thị widget lịch hôm nay trên trang chủ hoặc bảng tổng hợp lịch tuần chi tiết" actionConfig="Config" width-modal-config="800"></control>
+</controls>

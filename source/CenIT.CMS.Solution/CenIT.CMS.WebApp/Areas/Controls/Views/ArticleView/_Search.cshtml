@@ -1,0 +1,40 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleViewModel
+
+<div class="article-search-results">
+    <div class="search-header mb-3 border-b-2 brc-primary-m2 pb-2">
+        <h4 class="text-primary-d2 font-weight-bold m-0 text-115">
+            <i class="fa fa-search mr-2 text-primary"></i>Kết quả tìm kiếm cho: "<span class="text-danger">@Model.Keyword</span>"
+        </h4>
+        <small class="text-muted">Tìm thấy @Model.TotalItems kết quả phù hợp</small>
+    </div>
+
+    @if (Model.ListArticles != null && Model.ListArticles.Count > 0)
+    {
+        <div class="row">
+            @foreach (var item in Model.ListArticles)
+            {
+                <div class="col-12 mb-3 pb-2 border-b-1 brc-grey-l3">
+                    <h5 class="font-weight-bold mb-1">
+                        <a href="@item.DetailLink" class="text-dark hover-primary text-decoration-none text-95">@item.Headline</a>
+                    </h5>
+                    @if (item.ScheduleDate.HasValue)
+                    {
+                        <div class="text-muted text-75 mb-1">
+                            <i class="far fa-calendar-alt mr-1"></i>@item.ScheduleDate.Value.ToString("dd/MM/yyyy")
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(item.Description))
+                    {
+                        <p class="text-muted text-85 mb-0">@item.Description</p>
+                    }
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info p-3">
+            <i class="fa fa-info-circle mr-2"></i>Không tìm thấy kết quả nào phù hợp với từ khóa "<strong>@Model.Keyword</strong>".
+        </div>
+    }
+</div>

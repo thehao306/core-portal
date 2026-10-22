@@ -1,0 +1,26 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.WorkScheduleConfigModel
+@{
+    var template = !string.IsNullOrWhiteSpace(Model.ViewTemplate) ? Model.ViewTemplate : "TodayWidget";
+    var templatePath = $"~/Areas/Controls/Views/WorkSchedule/_{template}.cshtml";
+}
+
+<div class="work-schedule-module template-@template.ToLowerInvariant()" id="module-schedule-@(Model.ControlId ?? Guid.Empty)">
+    @if (!string.IsNullOrEmpty(Model.Title))
+    {
+        <div class="module-heading d-flex align-items-center justify-content-between mb-3 border-b-2 brc-primary-m2 pb-2">
+            <h4 class="m-0 text-primary-d2 font-weight-bold text-110">
+                <i class="fa fa-calendar-check mr-2 text-primary"></i>@Model.Title
+            </h4>
+            <a href="/lich-cong-tac" class="text-primary text-85 hover-underline">Xem lịch tuần <i class="fa fa-angle-double-right"></i></a>
+        </div>
+    }
+
+    @if (System.IO.File.Exists(Server.MapPath(templatePath)))
+    {
+        @Html.Partial(templatePath, Model)
+    }
+    else
+    {
+        @Html.Partial("~/Areas/Controls/Views/WorkSchedule/_TodayWidget.cshtml", Model)
+    }
+</div>

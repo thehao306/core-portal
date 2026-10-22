@@ -1,0 +1,43 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.MediaGalleryConfigModel
+@{
+    var first = Model.ListVideos?.FirstOrDefault();
+    var others = Model.ListVideos?.Skip(1).ToList() ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyMedia.QLMVideoModel>();
+}
+
+<div class="row mx-0">
+    @if (first != null)
+    {
+        <div class="col-12 col-md-7 p-0 pr-md-2 mb-3 mb-md-0">
+            <div class="embed-responsive embed-responsive-16by9 rounded shadow-sm overflow-hidden">
+                @if (!string.IsNullOrEmpty(first.URL_Video) && first.URL_Video.Contains("youtube.com"))
+                {
+                    <iframe class="embed-responsive-item" src="@first.URL_Video" allowfullscreen></iframe>
+                }
+                else
+                {
+                    <video class="embed-responsive-item" controls poster="@first.URL_Thumb">
+                        <source src="@first.URL_Video" type="video/mp4">
+                        Trình duyệt không hỗ trợ thẻ video.
+                    </video>
+                }
+            </div>
+            <h6 class="font-weight-bold mt-2 text-primary-d2">@first.Video_Title</h6>
+        </div>
+    }
+
+    <div class="col-12 col-md-5 p-0">
+        <ul class="list-unstyled mb-0">
+            @foreach (var v in others)
+            {
+                <li class="d-flex mb-2 pb-2 border-b-1 brc-grey-l3 align-items-center">
+                    <img src="@v.URL_Thumb" style="width: 70px; height: 50px; object-fit: cover;" class="rounded mr-2 shadow-sm" />
+                    <div>
+                        <a href="/video/detail/@v.Video_ID" class="text-dark font-weight-bold text-85 text-decoration-none hover-primary line-clamp-2">
+                            @v.Video_Title
+                        </a>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

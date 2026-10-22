@@ -1,0 +1,18 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.MediaGalleryConfigModel
+
+<div class="row mx-0">
+    @foreach (var item in Model.ListAlbums ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.Gallery.Photo_AlbumModel>())
+    {
+        <div class="col-6 col-sm-4 col-md-3 p-1">
+            <div class="card h-100 border-0 shadow-sm overflow-hidden rounded position-relative">
+                <a href="/album/detail/@item.Album_ID" title="@item.Album_Name" class="d-block overflow-hidden">
+                    <img src="@item.URL_Thumb" alt="@item.Album_Name" class="w-100" style="height: 140px; object-fit: cover;" />
+                    <div class="position-absolute text-white p-2" style="bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8));">
+                        <div class="font-weight-bold text-85 line-clamp-1">@item.Album_Name</div>
+                        <small class="text-white-50"><i class="fa fa-eye mr-1"></i>@item.View_Album lượt xem</small>
+                    </div>
+                </a>
+            </div>
+        </div>
+    }
+</div>

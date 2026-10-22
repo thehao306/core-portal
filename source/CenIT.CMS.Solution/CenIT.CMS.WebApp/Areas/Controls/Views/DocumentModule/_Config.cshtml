@@ -1,0 +1,80 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.DocumentModuleConfigModel
+@{
+    var categories = ViewBag.Categories as List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbLoaiVanBanModel> ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbLoaiVanBanModel>();
+}
+
+@using (Html.BeginForm("SaveConfig", "DocumentModule", new { area = "Controls" }, FormMethod.Post, new { id = "formConfigDocumentModule", @class = "p-3" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.ControlId)
+    @Html.HiddenFor(m => m.PanelId)
+    @Html.HiddenFor(m => m.PageId)
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Tiêu đề Module:</label>
+        <div class="col-sm-9">
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Ví dụ: Văn Bản Mới, Chỉ Đạo Điều Hành..." })
+        </div>
+    </div>
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Mẫu hiển thị (ViewTemplate):</label>
+        <div class="col-sm-9">
+            <select name="ViewTemplate" class="form-control">
+                <option value="NewestList" @(Model.ViewTemplate == "NewestList" ? "selected" : "")>1. Bảng văn bản mới nhất (Newest List)</option>
+                <option value="TabsByOrg" @(Model.ViewTemplate == "TabsByOrg" ? "selected" : "")>2. Tab theo loại văn bản (Tabs By Type)</option>
+                <option value="SearchFilter" @(Model.ViewTemplate == "SearchFilter" ? "selected" : "")>3. Khung tra cứu văn bản nhanh (Search Filter)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Lọc theo loại văn bản:</label>
+        <div class="col-sm-9">
+            <select name="LoaiVanBanId" class="form-control">
+                <option value="">-- Tất cả loại văn bản --</option>
+                @foreach (var cat in categories)
+                {
+                    <option value="@cat.LoaiVanBanID" @(Model.LoaiVanBanId == cat.LoaiVanBanID ? "selected" : "")>@cat.Ten</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Số lượng hiển thị:</label>
+        <div class="col-sm-9">
+            @Html.TextBoxFor(m => m.PageSize, new { @class = "form-control", type = "number", min = "1", max = "50" })
+        </div>
+    </div>
+
+    <div class="text-right pt-3 border-t-1 brc-grey-l3">
+        <button type="button" class="btn btn-secondary px-4" data-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-primary px-4">
+            <i class="fa fa-save mr-1"></i>Lưu cấu hình
+        </button>
+    </div>
+}
+
+<script>
+    $('#formConfigDocumentModule').on('submit', function (e) {
+        e.preventDefault();
+        var form = $(this);
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: form.serialize(),
+            success: function (res) {
+                if (res.status) {
+                    alert('Lưu cấu hình thành công!');
+                    location.reload();
+                } else {
+                    alert('Lỗi: ' + res.message);
+                }
+            },
+            error: function () {
+                alert('Có lỗi xảy ra khi lưu cấu hình.');
+            }
+        });
+    });
+</script>

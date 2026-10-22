@@ -1,0 +1,49 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleListConfigModel
+@{
+    var first = Model.ListNews?.FirstOrDefault();
+    var others = Model.ListNews?.Skip(1).ToList() ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel>();
+}
+
+<div class="featured-top-list-bottom">
+    @if (first != null)
+    {
+        <div class="featured-top mb-3">
+            <div class="row align-items-center">
+                <div class="col-12 col-md-6 mb-2 mb-md-0">
+                    <a href="@first.DetailLink" class="d-block overflow-hidden rounded">
+                        <img src="@(string.IsNullOrEmpty(first.ImageUrl) ? "/Contents/Base/imgs/codang.png" : first.ImageUrl)" alt="@first.Headline" class="w-100" style="height: 200px; object-fit: cover;" />
+                    </a>
+                </div>
+                <div class="col-12 col-md-6">
+                    <h5 class="font-weight-bold mb-2">
+                        <a href="@first.DetailLink" class="text-dark hover-primary text-decoration-none">@first.Headline</a>
+                    </h5>
+                    @if (Model.ShowDate && first.ScheduleDate.HasValue)
+                    {
+                        <div class="text-muted text-80 mb-2">
+                            <i class="far fa-clock mr-1"></i>@first.ScheduleDate.Value.ToString("dd/MM/yyyy HH:mm")
+                        </div>
+                    }
+                    @if (Model.ShowSummary && !string.IsNullOrEmpty(first.Description))
+                    {
+                        <p class="text-muted text-85 line-clamp-3 mb-0">@first.Description</p>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="row mt-3 border-t-1 brc-grey-l3 pt-2">
+        @foreach (var item in others)
+        {
+            <div class="col-12 col-md-6 mb-2">
+                <div class="d-flex align-items-baseline">
+                    <i class="fa fa-caret-right text-primary mr-2"></i>
+                    <a href="@item.DetailLink" class="text-dark text-90 text-decoration-none hover-primary line-clamp-1">
+                        @item.Headline
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

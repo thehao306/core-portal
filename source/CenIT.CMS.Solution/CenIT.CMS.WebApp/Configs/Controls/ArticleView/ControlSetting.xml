@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="ArticleViewControl" controller="ArticleView" name="[TIN BÀI] Xem tin bài / Chuyên mục / Tìm kiếm" desc="Hiển thị chi tiết tin bài, danh sách theo chuyên mục và kết quả tìm kiếm tự động" actionConfig="" width-modal-config="800"></control>
+</controls>

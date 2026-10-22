@@ -12,10 +12,37 @@ namespace CenIT.CMS.WebApp
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
             routes.MapMvcAttributeRoutes();
 
+            // [P3 MOD-03..10] Định tuyến thống nhất ưu tiên cao nhất cho hệ thống Controls/Modules
+            // Chèn lên đầu RouteTable (trước mọi legacy AreaRegistration) với UseNamespaceFallback = true
+            var unifiedCultureRoute = new Route(
+                "{culture}/Controls/{controller}/{action}/{id}",
+                new RouteValueDictionary(new { action = "Index", id = UrlParameter.Optional }),
+                new RouteValueDictionary(new { culture = @"vi-vn|en-us" }),
+                new RouteValueDictionary(),
+                new MvcRouteHandler()
+            );
+            unifiedCultureRoute.DataTokens = new RouteValueDictionary();
+            unifiedCultureRoute.DataTokens["area"] = "Controls";
+            unifiedCultureRoute.DataTokens["Namespaces"] = new[] { "CenIT.CMS.WebApp.Areas.Controls.Controllers", "CenIT.CMS.Controls.Controllers" };
+            unifiedCultureRoute.DataTokens["UseNamespaceFallback"] = true;
+
+            var unifiedDefaultRoute = new Route(
+                "Controls/{controller}/{action}/{id}",
+                new RouteValueDictionary(new { action = "Index", id = UrlParameter.Optional }),
+                new RouteValueDictionary(),
+                new RouteValueDictionary(),
+                new MvcRouteHandler()
+            );
+            unifiedDefaultRoute.DataTokens = new RouteValueDictionary();
+            unifiedDefaultRoute.DataTokens["area"] = "Controls";
+            unifiedDefaultRoute.DataTokens["Namespaces"] = new[] { "CenIT.CMS.WebApp.Areas.Controls.Controllers", "CenIT.CMS.Controls.Controllers" };
+            unifiedDefaultRoute.DataTokens["UseNamespaceFallback"] = true;
+
+            routes.Insert(0, unifiedCultureRoute);
+            routes.Insert(1, unifiedDefaultRoute);
+
             // [P2 UI-01 & UI-02] Dynamic Page Route (Mô hình DNN)
-            // Khớp URL động theo Longest Prefix Match từ CSDL Sys_Pages.
-            // Nếu không khớp hoặc là route hệ thống, tự động fallback về các Route tĩnh và Route mặc định bên dưới.
-            routes.Add("PortalPageRoute", new CenIT.CMS.WebApp.Routing.PortalPageRoute());
+            routes.Insert(2, new CenIT.CMS.WebApp.Routing.PortalPageRoute());
 
             routes.MapRoute(
                 "HomeRoute",
@@ -30,27 +57,6 @@ namespace CenIT.CMS.WebApp
                 new { area = "BackEnd", controller = "Home", action = "Index", id = UrlParameter.Optional },
                 new[] { "CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers" }
             );
-            //routes.MapRoute(
-            //    name: "ControlsWithCulture",
-            //    url: "{culture}/Controls/{controller}/{action}/{id}",
-            //    defaults: new
-            //    {
-            //        action = "Index",
-            //        id = UrlParameter.Optional
-            //    },
-            //    constraints: new
-            //    {
-            //        culture = "vi-vn|en-us"
-            //    },
-            //    namespaces: new[] { "CenIT.CMS.Controls.Controllers" }
-            //);
-
-            //routes.MapRoute(
-            //    "ControlRoute",
-            //    "Control",
-            //    new { area = "Control", controller = "Home", action = "Index", id = UrlParameter.Optional },
-            //    new[] { "CenIT.CMS.Controls.Controllers" }
-            //);
 
             routes.MapRoute(
                 "LoginRoute",

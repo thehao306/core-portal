@@ -1,0 +1,113 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleListConfigModel
+@{
+    var categories = ViewBag.Categories as List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBChuyenMucModel> ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBChuyenMucModel>();
+}
+
+@using (Html.BeginForm("SaveConfig", "ArticleList", new { area = "Controls" }, FormMethod.Post, new { id = "formConfigArticleList", @class = "p-3" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.ControlId)
+    @Html.HiddenFor(m => m.PanelId)
+    @Html.HiddenFor(m => m.PageId)
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Tiêu đề Module:</label>
+        <div class="col-sm-9">
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Ví dụ: Tin tức hoạt động, Tin nổi bật..." })
+        </div>
+    </div>
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Mẫu hiển thị (ViewTemplate):</label>
+        <div class="col-sm-9">
+            <select name="ViewTemplate" class="form-control">
+                <option value="FeaturedLeftListRight" @(Model.ViewTemplate == "FeaturedLeftListRight" ? "selected" : "")>1. Tiêu điểm trái - Danh sách phải (Mặc định)</option>
+                <option value="FeaturedTopListBottom" @(Model.ViewTemplate == "FeaturedTopListBottom" ? "selected" : "")>2. Tiêu điểm trên - Danh sách dưới</option>
+                <option value="GridCards" @(Model.ViewTemplate == "GridCards" ? "selected" : "")>3. Dạng lưới thẻ ảnh (Grid Cards)</option>
+                <option value="HorizontalSlide" @(Model.ViewTemplate == "HorizontalSlide" ? "selected" : "")>4. Băng chuyền trình chiếu (Carousel Slide)</option>
+                <option value="MultiCatTabs" @(Model.ViewTemplate == "MultiCatTabs" ? "selected" : "")>5. Tab đa chuyên mục (Multi-Category Tabs)</option>
+                <option value="MarqueeTicker" @(Model.ViewTemplate == "MarqueeTicker" ? "selected" : "")>6. Chữ chạy tin vắn (Marquee Ticker)</option>
+                <option value="SimpleList" @(Model.ViewTemplate == "SimpleList" ? "selected" : "")>7. Danh sách văn bản/tiêu đề thu gọn (Simple List)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Lọc theo chuyên mục:</label>
+        <div class="col-sm-9">
+            <select name="CategoryIds" class="form-control">
+                <option value="">-- Tất cả chuyên mục --</option>
+                @foreach (var cat in categories)
+                {
+                    <option value="@cat.CatID" @(Model.CategoryIds == cat.CatID.ToString() ? "selected" : "")>@cat.CatName</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Tiêu chí lấy tin:</label>
+        <div class="col-sm-9">
+            <select name="OrderBy" class="form-control">
+                <option value="Newest" @(Model.OrderBy == "Newest" ? "selected" : "")>Mới nhất</option>
+                <option value="Featured" @(Model.OrderBy == "Featured" ? "selected" : "")>Nổi bật (Hot News)</option>
+                <option value="TopView" @(Model.OrderBy == "TopView" ? "selected" : "")>Xem nhiều nhất</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Số lượng tin hiển thị:</label>
+        <div class="col-sm-9">
+            @Html.TextBoxFor(m => m.PageSize, new { @class = "form-control", type = "number", min = "1", max = "50" })
+        </div>
+    </div>
+
+    <div class="form-group row mb-3">
+        <label class="col-sm-3 col-form-label font-weight-bold">Tùy chọn hiển thị:</label>
+        <div class="col-sm-9">
+            <div class="custom-control custom-checkbox custom-control-inline">
+                @Html.CheckBoxFor(m => m.ShowThumb, new { @class = "custom-control-input", id = "chkShowThumb" })
+                <label class="custom-control-label" for="chkShowThumb">Hiện ảnh đại diện</label>
+            </div>
+            <div class="custom-control custom-checkbox custom-control-inline">
+                @Html.CheckBoxFor(m => m.ShowDate, new { @class = "custom-control-input", id = "chkShowDate" })
+                <label class="custom-control-label" for="chkShowDate">Hiện ngày đăng</label>
+            </div>
+            <div class="custom-control custom-checkbox custom-control-inline">
+                @Html.CheckBoxFor(m => m.ShowSummary, new { @class = "custom-control-input", id = "chkShowSummary" })
+                <label class="custom-control-label" for="chkShowSummary">Hiện tóm tắt</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-right pt-3 border-t-1 brc-grey-l3">
+        <button type="button" class="btn btn-secondary px-4" data-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-primary px-4">
+            <i class="fa fa-save mr-1"></i>Lưu cấu hình
+        </button>
+    </div>
+}
+
+<script>
+    $('#formConfigArticleList').on('submit', function (e) {
+        e.preventDefault();
+        var form = $(this);
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: form.serialize(),
+            success: function (res) {
+                if (res.status) {
+                    alert('Lưu cấu hình thành công!');
+                    location.reload();
+                } else {
+                    alert('Lỗi: ' + res.message);
+                }
+            },
+            error: function () {
+                alert('Có lỗi xảy ra khi lưu cấu hình.');
+            }
+        });
+    });
+</script>

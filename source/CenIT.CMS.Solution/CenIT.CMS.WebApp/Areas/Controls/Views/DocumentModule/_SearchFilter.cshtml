@@ -1,0 +1,25 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.DocumentModuleConfigModel
+
+<div class="document-search-widget p-3 bgc-grey-l4 rounded mb-3">
+    <form action="/van-ban" method="get" class="row">
+        <div class="col-12 col-md-4 mb-2">
+            <input type="text" name="q" class="form-control form-control-sm" placeholder="Nhập số ký hiệu / trích yếu..." />
+        </div>
+        <div class="col-12 col-md-4 mb-2">
+            <select name="typeId" class="form-control form-control-sm">
+                <option value="">-- Tất cả loại văn bản --</option>
+                @foreach (var t in Model.ListCategories ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbLoaiVanBanModel>())
+                {
+                    <option value="@t.LoaiVanBanID">@t.Ten</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-md-4 mb-2">
+            <button type="submit" class="btn btn-primary btn-sm btn-block">
+                <i class="fa fa-search mr-1"></i>Tra cứu văn bản
+            </button>
+        </div>
+    </form>
+</div>
+
+@Html.Partial("~/Areas/Controls/Views/DocumentModule/_NewestList.cshtml", Model)

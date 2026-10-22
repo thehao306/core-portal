@@ -1,0 +1,14 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.BannerModuleConfigModel
+
+<div class="banner-table-grid">
+    <div class="row">
+        @foreach (var item in Model.ListBanners ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanLyBanner.TU_BannerModel>())
+        {
+            <div class="col-12 col-sm-6 mb-2">
+                <a href="@(!string.IsNullOrEmpty(item.Link_Banner) ? item.Link_Banner : "#")" target="_blank" title="@item.DescriptionBanner" class="d-block rounded overflow-hidden shadow-sm">
+                    <img src="@item.URL_Image" alt="@item.DescriptionBanner" class="w-100" style="height: 120px; object-fit: cover;" />
+                </a>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,25 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.NotificationConfigModel
+@{
+    var template = !string.IsNullOrWhiteSpace(Model.ViewTemplate) ? Model.ViewTemplate : "StandardList";
+    var templatePath = $"~/Areas/Controls/Views/Notification/_{template}.cshtml";
+}
+
+<div class="notification-module template-@template.ToLowerInvariant()" id="module-notification-@(Model.ControlId ?? Guid.Empty)">
+    @if (!string.IsNullOrEmpty(Model.Title))
+    {
+        <div class="module-heading d-flex align-items-center justify-content-between mb-3 border-b-2 brc-danger-m2 pb-2">
+            <h5 class="m-0 text-danger-d2 font-weight-bold text-105">
+                <i class="fa fa-bullhorn mr-2 text-danger"></i>@Model.Title
+            </h5>
+        </div>
+    }
+
+    @if (System.IO.File.Exists(Server.MapPath(templatePath)))
+    {
+        @Html.Partial(templatePath, Model)
+    }
+    else
+    {
+        @Html.Partial("~/Areas/Controls/Views/Notification/_StandardList.cshtml", Model)
+    }
+</div>

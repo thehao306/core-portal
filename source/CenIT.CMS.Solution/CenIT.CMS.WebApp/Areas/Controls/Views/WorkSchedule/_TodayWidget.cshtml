@@ -1,0 +1,36 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.WorkScheduleConfigModel
+@{
+    var latest = Model.ListSchedules?.OrderByDescending(s => s.Nam).ThenByDescending(s => s.Tuan).FirstOrDefault();
+}
+
+<div class="today-schedule-widget">
+    <div class="text-muted text-85 mb-2 font-italic">
+        <i class="far fa-calendar-alt mr-1"></i>Lịch công tác tuần @(latest != null ? latest.Tuan.ToString() : "hiện tại") - Năm @(latest != null ? latest.Nam : DateTime.Today.Year)
+    </div>
+    @if (latest != null && !string.IsNullOrEmpty(latest.PathFile))
+    {
+        <div class="card border-1 brc-primary-m3 p-3 bgc-white">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <h6 class="font-weight-bold text-primary mb-1">
+                        <i class="fa fa-file-pdf text-danger mr-2"></i>Lịch công tác Tuần @latest.Tuan / @latest.Nam
+                    </h6>
+                    <div class="text-muted text-75">
+                        Cập nhật: @latest.NgayCapNhat.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                </div>
+                <div>
+                    <a href="@latest.PathFile" target="_blank" class="btn btn-sm btn-outline-primary">
+                        <i class="fa fa-download mr-1"></i>Tải về
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-light border-1 brc-grey-l3 p-2 text-85 text-muted text-center mb-0">
+            Chưa có file lịch công tác cho tuần này.
+        </div>
+    }
+</div>

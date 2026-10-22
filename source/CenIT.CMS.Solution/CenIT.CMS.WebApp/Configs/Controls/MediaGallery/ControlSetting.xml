@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls>
+  <control key="MediaGalleryControl" controller="MediaGallery" name="[MEDIA] Thư viện Ảnh &amp; Video đa phương tiện" desc="Hợp nhất thư viện album ảnh, video player, carousel media chuẩn DNN" actionConfig="Config" width-modal-config="800"></control>
+</controls>
