@@ -96,3 +96,16 @@
 - [x] **[E10-05]** Tích hợp Ký số Điện tử USB Token / SmartCA xác thực trước xuất bản (`UC 19.7`).
 - [x] **[E10-06]** Tự động Crawl RSS Feed 2.0 theo lịch ngầm định kỳ hàng ngày (`UC 9`).
 - [x] **[E10-07]** Sơ đồ Cổng Trực quan tương tác đa cấp cho khách truy cập (`UC 112`).
+
+
+## 🟢 Giai đoạn 9: Đồng Bộ Menu BackEnd, Tạo Tài Khoản Admin & Phân Quyền Vai Trò RBAC (`F5`) (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+- [x] **[NAV-06]** Khởi tạo tài khoản Quản trị Hệ Thống `admin` (mật khẩu PBKDF2 `Cntt@1234`, gán `ModuleId = 1`, liên kết `Administrator` + `PortalAdmin`).
+- [x] **[NAV-07]** Cấp quyền quản trị toàn diện cho tài khoản `trildm.kha` (gán liên kết `Administrator` + `PortalAdmin`).
+- [x] **[NAV-08]** Chuẩn hóa 5 nhóm vai trò `Sys_Roles`: `Administrator` (RoleId 1), `PortalAdmin`, `BanBienTap`, `PhongVien`, `ChuyenVien`.
+- [x] **[NAV-09]** Đăng ký 23 Functions trong phân vùng `Controls` vào `Sys_Functions` và sinh 115 FunctionActions chuẩn (View, Index, Add, Edit, Delete).
+- [x] **[NAV-10]** Gán phân quyền 115 FunctionActions trong `Sys_Permissions` cho 2 nhóm quyền `Administrator` và `PortalAdmin`.
+- [x] **[NAV-11]** Thiết lập 4 Nhóm Menu Cấp 1 trên Sidebar BackEnd: *Chính quyền số (NĐ 42)*, *Tiện ích Công dân*, *Trí tuệ Nhân tạo (AI)*, *Mạng lưới Cổng & Xuất bản*.
+- [x] **[NAV-12]** Tạo lập và ánh xạ 27 Menu con Cấp 2 tương ứng 27 module nghiệp vụ đã hoàn thành, liên kết đúng `FunctionActionId` (Action 'View').
+- [x] **[NAV-13]** Tinh chỉnh 22 Control Controllers (`return ControllerContext.IsChildAction ? PartialView(...) : View(...)`) và kế thừa `BaseControlController<T>` bảo đảm nạp khung BackEnd layout mượt mà từ Sidebar.
+- [x] **[NAV-14]** Đo kiểm tự động Obscura CDP: 12/12 tiêu chí PASS (100%), 0 tràn layout ngang, 0 broken images, hỗ trợ chuẩn Desktop & Mobile.
+- [x] **[NAV-15]** Biên soạn tài liệu chi tiết `docs/HDSD_13_PHAN_QUYEN_VA_MENU_HE_THONG.md` và xuất 10 ảnh kiểm chứng 300 DPI vào `docs/images/menu_roles/`.

@@ -42,7 +42,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 viewName = requestedTemplate;
             }
 
-            return PartialView($"~/Areas/Controls/Views/AudioPlayerModule/{viewName}.cshtml", config);
+            return ControllerContext.IsChildAction ? (ActionResult)PartialView($"~/Areas/Controls/Views/AudioPlayerModule/{viewName}.cshtml", config) : View($"~/Areas/Controls/Views/AudioPlayerModule/{viewName}.cshtml", config);
         }
 
         [HttpGet]

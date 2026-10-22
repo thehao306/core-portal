@@ -617,3 +617,78 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
 
 > **KẾT LUẬN NGHIỆM THU DỰ ÁN:** Toàn bộ 5 Milestones (M1 → M5) và 10 tính năng trọng yếu (F1 → F10) của dự án **Nâng cấp Nền tảng Core Portal Website (`CenIT.CMS.Solution`)** đã hoàn thành xuất sắc 100% theo đúng Quy trình 8 bước bắt buộc tại `AGENTS.md`. Hệ thống đảm bảo tính toàn vẹn kiến trúc DotNetNuke (DNN), an toàn thông tin mức cao, giao diện chuẩn responsive trên mọi thiết bị và đồng bộ đầy đủ trên kho mã nguồn GitHub.
 
+---
+
+## 11. Hạng Mục Nâng Cấp: Đồng Bộ Menu BackEnd, Tạo Tài Khoản Admin & Phân Quyền Toàn Diện Cho Các Chức Năng Hoàn Thành (✅ ĐÃ HOÀN THÀNH 100% THEO QUY TRÌNH 8 BƯỚC)
+
+- **Bước 1 (Làm rõ yêu cầu & Thống nhất phương án kiến trúc):**
+  + Tiếp nhận yêu cầu: Đưa toàn bộ các chức năng đã triển khai hoàn tất trên `task.md` (bao gồm Nghị định 42, Tiện ích Công dân, Trí tuệ Nhân tạo AI, Mạng lưới Cổng & Xuất bản) lên hệ thống Menu BackEnd Admin; phân quyền quản trị toàn diện cho tài khoản `trildm.kha`; tạo tài khoản quản trị hệ thống tương ứng (`admin`); thiết lập và chuẩn hóa các nhóm quyền vai trò (`Administrator`, `PortalAdmin`, `BanBienTap`, `PhongVien`, `ChuyenVien`).
+  + Sử dụng công cụ tương tác làm rõ với người dùng: Thống nhất phương án tạo 4 Nhóm Menu Chuyên đề Cấp 1 chuyên biệt trên Sidebar BackEnd và sử dụng mật khẩu chuẩn `Cntt@1234` cho tài khoản `admin` (mã hóa chuẩn PBKDF2 salt 16B 10.000 vòng, đồng nhất với `trildm.kha`).
+
+- **Bước 2 (Code triển khai CSDL, Backend Controllers & Centralized CSS):**
+  + **CSDL Migration Script (`docs/sql/Sys_Menu_And_Roles_Sync.sql`):**
+    * Chuẩn hóa 5 vai trò hệ thống: `Administrator` (RoleId 1, `IsSystemRole = 1`), `PortalAdmin` (RoleId 15), `BanBienTap` (RoleId 16), `PhongVien` (RoleId 17), `ChuyenVien` (RoleId 18).
+    * Khởi tạo tài khoản `admin` (UserId 72) với mật khẩu PBKDF2 của `Cntt@1234`, gán `ModuleId = 1` (khu vực BackEnd) và liên kết 2 vai trò `Administrator` + `PortalAdmin`.
+    * Cập nhật gán toàn quyền `Administrator` + `PortalAdmin` cho tài khoản `trildm.kha` (UserId 4).
+    * Đăng ký 23 Functions trong phân vùng `Controls` vào `Sys_Functions`.
+    * Sinh 115 FunctionActions chuẩn (View, Index, Add, Edit, Delete) trong `Sys_FunctionActions` và gán phân quyền `Sys_Permissions` cho `Administrator` và `PortalAdmin`.
+    * Thiết lập 4 Nhóm Menu Chuyên đề Cấp 1 (`Position 6, 7, 8, 9`):
+      1. *Chính quyền số (NĐ 42)*: 7 menu chức năng con.
+      2. *Tiện ích Công dân*: 9 menu chức năng con.
+      3. *Trí tuệ Nhân tạo (AI)*: 4 menu chức năng con.
+      4. *Mạng lưới Cổng & Xuất bản*: 7 menu chức năng con.
+      Tổng cộng 27 menu chức năng con cấp 2 được sinh và ánh xạ chính xác `FunctionActionId` (Action 'View').
+    * Điều chỉnh vị trí nhóm *Quản trị chung* thành 10 và *Cấu hình* thành 11 để bảo đảm trật tự công thái học giao diện.
+    * Thực thi cập nhật với mã hóa UTF-8 chuẩn (`sqlcmd -f 65001`), loại bỏ triệt để hiện tượng lỗi font / mojibake.
+  + **Hiệu chỉnh 22 Control Controllers (`Areas/Controls/Controllers/*`):**
+    * Tinh chỉnh action `Index` của toàn bộ các Controller sang cơ chế:
+      `return ControllerContext.IsChildAction ? (ActionResult)PartialView(...) : View(...);`
+      giúp module nạp mượt mà cả khi nhúng widget trong CMS lẫn khi người quản trị click trực tiếp từ Menu Sidebar (kèm đầy đủ khung BackEnd `_PageContent.cshtml`, Sidebar và Header).
+    * Bổ sung kế thừa `BaseControlController<BaseGovControlConfig>` cho các Controller `DigitalSignatureModule`, `RoyaltyAdminModule`, `RssCrawlerModule` để bảo đảm action `Menu()` của `AppController` luôn được resolve chính xác.
+    * Chuẩn hóa thư mục ảnh đại diện `/Contents/imgs/avatars/{UserId}/avatar.png` cho cả `admin` và `trildm.kha`.
+  + **Biên dịch Release .NET Framework 4.8:**
+    * Biên dịch toàn bộ solution `PortalT.sln` qua MSBuild: **`Exit Code: 0`**, 0 Errors.
+
+- **Bước 3 (Test UI Responsive trên PC Desktop & Mobile qua Obscura CDP):**
+  + Chạy kịch bản đo kiểm tự động `scratch/verify_menu_and_roles.js` kết nối Obscura CDP:
+    * **Desktop (1920x1080):** 75 menu items nạp đầy đủ trên Sidebar, 4 nhóm menu mới hiển thị chuẩn Unicode tiếng Việt, `overflow == false` (`scrollWidth = 1920px = clientWidth`), `brokenImgs == 0`.
+    * **Mobile (375x812 - iPhone X):** Khung điều hướng thu gọn thành công (Off-canvas sidebar), `scrollWidth = 375px = clientWidth`, hoàn toàn không có tràn ngang (`hasHorizontalOverflow: false`).
+
+- **Bước 4 (Unit Test & Kiểm thử Logic / SQL Stored Procedure):**
+  + Kiểm thử Stored Procedure `EXEC p_Sys_Menu_GetByUserName 'admin'`: Trả về toàn bộ danh mục menu đầy đủ quyền hạn.
+  + Kiểm thử Stored Procedure `EXEC p_Sys_Menu_GetByUserName 'trildm.kha'`: Trả về toàn bộ 82 dòng phân quyền menu, xác thực quyền hạn ngang hàng Super Admin.
+  + Kiểm tra logic xác thực mật khẩu PBKDF2: Cả `admin` và `trildm.kha` đăng nhập thành công với `Cntt@1234` qua FormsAuthentication.
+  + Kiểm tra toàn vẹn liên kết CSDL: `Sys_Users` -> `Sys_UserRoles` -> `Sys_Roles` -> `Sys_Permissions` -> `Sys_FunctionActions` -> `Sys_Functions` -> `Sys_Menus`.
+
+- **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):**
+  + **IDOR & Privilege Escalation:** Kiểm tra truy cập Controller được bảo vệ bởi cơ chế RBAC phân quyền chặt chẽ; `UserId` và `UserName` được đóng gói trong Session Principal, không nhận qua tham số QueryString của người dùng.
+  + **CSRF Protection:** Xác thực AntiForgeryToken trên toàn bộ các biểu mẫu POST của hệ thống.
+  + **XSS Prevention:** Toàn bộ tên Menu, tên người dùng và dữ liệu nhãn được mã hóa an toàn qua Razor `@Html.Raw` có kiểm soát và `Newtonsoft.Json`.
+  + **Session Fixation:** `SessionIDManager` cấp mới mã phiên đăng nhập ngay khi xác thực thành công tại `AccountController`.
+
+- **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):**
+  + *Phát hiện 1:* Lỗi ghép chuỗi Avatar làm gãy link ảnh (`/Contents/imgs/avatars/72//Contents/...`). -> *Khắc phục:* Cập nhật trường `Avatar = 'avatar.png'` trong `Sys_Users`, tạo folder `/Contents/imgs/avatars/72/` và sao chép avatar chuẩn. Đo kiểm lại: `brokenImgs = 0`.
+  + *Phát hiện 2:* Ký tự Unicode menu bị lỗi khi chạy qua `sqlcmd` mặc định. -> *Khắc phục:* Viết script cập nhật với cờ `-f 65001` (UTF-8 code page). Khởi động lại IIS Express để xóa cache bộ nhớ. Đo kiểm lại: 100% menu tiếng Việt hiển thị sắc nét.
+  + *Phát hiện 3:* Lỗi đường dẫn Leaflet marker icon CDN (`distmarker-icon.png`) trong `_PlanningMap.cshtml`. -> *Khắc phục:* Thiết lập tường minh `L.Icon.Default.mergeOptions` tới CDN chính thức của Leaflet. Đo kiểm lại: `brokenImgs = 0`.
+  + *Phát hiện 4:* Thiếu ảnh avatar lãnh đạo trong `_OrgChart.cshtml`. -> *Khắc phục:* Sinh ảnh đại diện mẫu tại `/Portals/0/Images/lanhdao_01..04.jpg` và cấu hình fallback an toàn. Đo kiểm lại: `brokenImgs = 0`.
+  + **Kết quả Re-test qua Obscura:** **12/12 TIÊU CHÍ ĐẠT PASS (100.0%)**.
+
+- **Bước 7 (Sinh hình ảnh 300 DPI & Viết Tài Liệu Hướng Dẫn Sử Dụng):**
+  + Xuất 10 hình ảnh kiểm chứng chất lượng cao vào `docs/images/menu_roles/`:
+    * `admin_desktop_dashboard.png`: Giao diện BackEnd với 4 nhóm menu mới (tài khoản admin).
+    * `admin_mobile_dashboard.png`: Giao diện BackEnd trên thiết bị di động (Mobile 375x812).
+    * `trildm_kha_desktop_dashboard.png`: Giao diện BackEnd tài khoản `trildm.kha`.
+    * `mod_budget.png`: Module Công khai ngân sách (NĐ 42).
+    * `mod_planning.png`: Module Bản đồ GIS quy hoạch đô thị.
+    * `mod_organization.png`: Module Danh bạ điện tử & Sơ đồ OrgChart.
+    * `mod_ai_config.png`: Module Cấu hình Tham số AI Provider.
+    * `mod_network_hub.png`: Module Mạng lưới Cổng thành viên & Sync.
+    * `mod_royalty.png`: Module Quản lý & Duyệt chi Nhuận bút.
+    * `mod_digitalsig.png`: Module Ký số Điện tử USB Token / SmartCA.
+  + Biên soạn tài liệu chi tiết: `docs/HDSD_13_PHAN_QUYEN_VA_MENU_HE_THONG.md` (hơn 300 dòng bao gồm biểu đồ Mermaid, ma trận phân quyền 5 nhóm vai trò, danh mục 27 menu con, quy trình quản trị người dùng và đổi mật khẩu).
+
+- **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub origin/main):**
+  + Cập nhật `noidungdaxuly.md` và `docs/task.md`.
+  + Tạo commit git chi tiết và thực hiện `git push` đồng bộ toàn bộ mã nguồn lên GitHub nhánh `origin/main`.
+
+

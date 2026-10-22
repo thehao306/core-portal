@@ -1,3 +1,5 @@
+using CenIT.CMS.WebApp.Models.GovSpecialized;
+using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using System;
 using System.IO;
 using System.Net;
@@ -13,7 +15,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
     /// [E10-06 / UC 9] Phân hệ Tự động Crawl RSS Feed 2.0 theo lịch ngầm định kỳ hàng ngày.
     /// Thu thập tin bài từ các cơ quan chính thống (Cổng Chính phủ, Báo Nhân Dân, TTXVN...) vào hàng đợi duyệt.
     /// </summary>
-    public class RssCrawlerModuleController : Controller
+    public class RssCrawlerModuleController : BaseControlController<BaseGovControlConfig>
     {
         private readonly NetworkService _networkService = new NetworkService();
 
@@ -31,7 +33,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
             ViewBag.PageIndex = pageIndex;
             ViewBag.PageSize = pageSize;
 
-            return PartialView("~/Areas/Controls/Views/RssCrawlerModule/Index.cshtml", items);
+            return ControllerContext.IsChildAction ? (ActionResult)PartialView("~/Areas/Controls/Views/RssCrawlerModule/Index.cshtml", items) : View("~/Areas/Controls/Views/RssCrawlerModule/Index.cshtml", items);
         }
 
         [HttpPost]

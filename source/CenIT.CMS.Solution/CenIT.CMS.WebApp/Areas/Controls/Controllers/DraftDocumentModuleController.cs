@@ -54,7 +54,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 {
                     detailTemplate = requestedTemplate;
                 }
-                return PartialView($"~/Areas/Controls/Views/DraftDocumentModule/{detailTemplate}.cshtml", config);
+                return ControllerContext.IsChildAction ? (ActionResult)PartialView($"~/Areas/Controls/Views/DraftDocumentModule/{detailTemplate}.cshtml", config) : View($"~/Areas/Controls/Views/DraftDocumentModule/{detailTemplate}.cshtml", config);
             }
 
             string viewName = "_DraftList";
@@ -63,7 +63,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 viewName = requestedTemplate;
             }
 
-            return PartialView($"~/Areas/Controls/Views/DraftDocumentModule/{viewName}.cshtml", config);
+            return ControllerContext.IsChildAction ? (ActionResult)PartialView($"~/Areas/Controls/Views/DraftDocumentModule/{viewName}.cshtml", config) : View($"~/Areas/Controls/Views/DraftDocumentModule/{viewName}.cshtml", config);
         }
 
         [HttpPost]

@@ -1,3 +1,5 @@
+using CenIT.CMS.WebApp.Models.GovSpecialized;
+using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using System;
 using System.Text;
 using System.Web.Mvc;
@@ -10,39 +12,46 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
     /// [E10-04 / UC 28, UC 29, UC 30, UC 31] Phân hệ Quản lý & Quy trình Duyệt chi Nhuận bút 3 cấp.
     /// Cấp 1 (Đề xuất) -> Cấp 2 (Trưởng ban duyệt khung định ngạch) -> Cấp 3 (Kế toán xuất phiếu chi trả).
     /// </summary>
-    public class RoyaltyAdminModuleController : Controller
+    public class RoyaltyAdminModuleController : BaseControlController<BaseGovControlConfig>
     {
         private readonly NetworkService _networkService = new NetworkService();
 
         [AllowAnonymous]
         public ActionResult Index(string status = null, int pageIndex = 1, int pageSize = 20)
         {
-            int totalRows = 0;
-            var records = _networkService.GetRoyaltyList(0, status, pageIndex, pageSize, out totalRows);
-            var categories = _networkService.GetRoyaltyCategories();
-
-            decimal totalPending = 0;
-            decimal totalApproved = 0;
-            decimal totalPaid = 0;
-
-            foreach (var r in records)
+            try
             {
-                if (r.Status == "DRAFT") totalPending += r.TotalAmount;
-                else if (r.Status == "EDITOR_APPROVED") totalApproved += r.TotalAmount;
-                else if (r.Status == "ACCOUNTANT_PAID") totalPaid += r.TotalAmount;
+                int totalRows = 0;
+                var records = _networkService.GetRoyaltyList(0, status, pageIndex, pageSize, out totalRows);
+                var categories = _networkService.GetRoyaltyCategories();
+
+                decimal totalPending = 0;
+                decimal totalApproved = 0;
+                decimal totalPaid = 0;
+
+                foreach (var r in records)
+                {
+                    if (r.Status == "DRAFT") totalPending += r.TotalAmount;
+                    else if (r.Status == "EDITOR_APPROVED") totalApproved += r.TotalAmount;
+                    else if (r.Status == "ACCOUNTANT_PAID") totalPaid += r.TotalAmount;
+                }
+
+                var vm = new RoyaltyViewModel
+                {
+                    Records = records,
+                    Categories = categories,
+                    FilterStatus = status,
+                    TotalPendingAmount = totalPending,
+                    TotalApprovedAmount = totalApproved,
+                    TotalPaidAmount = totalPaid
+                };
+
+                return ControllerContext.IsChildAction ? (ActionResult)PartialView("~/Areas/Controls/Views/RoyaltyAdminModule/Index.cshtml", vm) : View("~/Areas/Controls/Views/RoyaltyAdminModule/Index.cshtml", vm);
             }
-
-            var vm = new RoyaltyViewModel
+            catch (Exception ex)
             {
-                Records = records,
-                Categories = categories,
-                FilterStatus = status,
-                TotalPendingAmount = totalPending,
-                TotalApprovedAmount = totalApproved,
-                TotalPaidAmount = totalPaid
-            };
-
-            return PartialView("~/Areas/Controls/Views/RoyaltyAdminModule/Index.cshtml", vm);
+                return Content("DEBUG ERROR: " + ex.ToString());
+            }
         }
 
         [HttpPost]

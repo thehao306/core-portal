@@ -1,3 +1,5 @@
+using CenIT.CMS.WebApp.Models.GovSpecialized;
+using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using System;
 using System.Web.Mvc;
 using CenIT.CMS.WebApp.Models.Network;
@@ -9,15 +11,22 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
     /// [E10-05 / UC 19.7] Phân hệ Tích hợp Ký số Điện tử USB Token / SmartCA trước khi Xuất bản.
     /// Hỗ trợ cả USB Token vật lý (Browser PKI) và Ký số từ xa SmartCA/Cloud PKI (kèm Mock Sandbox cho môi trường Dev).
     /// </summary>
-    public class DigitalSignatureModuleController : Controller
+    public class DigitalSignatureModuleController : BaseControlController<BaseGovControlConfig>
     {
         private readonly NetworkService _networkService = new NetworkService();
 
         [AllowAnonymous]
         public ActionResult Index(string targetType = "ARTICLE", int targetId = 1)
         {
-            var sig = _networkService.VerifyDigitalSignature(targetType, targetId);
-            return PartialView("~/Areas/Controls/Views/DigitalSignatureModule/Index.cshtml", sig);
+            try
+            {
+                var sig = _networkService.VerifyDigitalSignature(targetType, targetId);
+                return ControllerContext.IsChildAction ? (ActionResult)PartialView("~/Areas/Controls/Views/DigitalSignatureModule/Index.cshtml", sig) : View("~/Areas/Controls/Views/DigitalSignatureModule/Index.cshtml", sig);
+            }
+            catch (Exception ex)
+            {
+                return Content("DEBUG ERROR: " + ex.ToString());
+            }
         }
 
         [HttpPost]

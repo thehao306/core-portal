@@ -58,7 +58,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 viewName = requestedTemplate;
             }
 
-            return PartialView(string.Format("~/Areas/Controls/Views/EmagazineModule/{0}.cshtml", viewName), vm);
+            return ControllerContext.IsChildAction ? (ActionResult)PartialView(string.Format("~/Areas/Controls/Views/EmagazineModule/{0}.cshtml", viewName), vm) : View(string.Format("~/Areas/Controls/Views/EmagazineModule/{0}.cshtml", viewName), vm);
         }
 
         [AllowAnonymous]
@@ -76,7 +76,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 CurrentArticle = article
             };
 
-            return PartialView("~/Areas/Controls/Views/EmagazineModule/_EmagazineViewer.cshtml", vm);
+            return ControllerContext.IsChildAction ? (ActionResult)PartialView("~/Areas/Controls/Views/EmagazineModule/_EmagazineViewer.cshtml", vm) : View("~/Areas/Controls/Views/EmagazineModule/_EmagazineViewer.cshtml", vm);
         }
 
         [HttpGet]

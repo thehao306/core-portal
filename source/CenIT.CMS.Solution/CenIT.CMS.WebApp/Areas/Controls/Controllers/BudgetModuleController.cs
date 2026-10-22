@@ -65,7 +65,11 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                     viewName = requestedTemplate;
                 }
 
-                return PartialView($"~/Areas/Controls/Views/BudgetModule/{viewName}.cshtml", vm);
+                if (ControllerContext.IsChildAction)
+                {
+                    return PartialView($"~/Areas/Controls/Views/BudgetModule/{viewName}.cshtml", vm);
+                }
+                return View($"~/Areas/Controls/Views/BudgetModule/{viewName}.cshtml", vm);
             }
             catch (Exception ex)
             {

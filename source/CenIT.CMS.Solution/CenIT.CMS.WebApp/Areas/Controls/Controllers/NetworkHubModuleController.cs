@@ -41,7 +41,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 try
                 {
                     var sitemapRoot = _networkService.GetVisualSitemap();
-                    return PartialView("~/Areas/Controls/Views/NetworkHubModule/_VisualSitemap.cshtml", sitemapRoot);
+                    return ControllerContext.IsChildAction ? (ActionResult)PartialView("~/Areas/Controls/Views/NetworkHubModule/_VisualSitemap.cshtml", sitemapRoot) : View("~/Areas/Controls/Views/NetworkHubModule/_VisualSitemap.cshtml", sitemapRoot);
                 }
                 catch (Exception ex)
                 {
@@ -50,7 +50,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
             }
 
             var vm = _networkService.GetNetworkDashboardStats();
-            return PartialView(string.Format("~/Areas/Controls/Views/NetworkHubModule/{0}.cshtml", viewName), vm);
+            return ControllerContext.IsChildAction ? (ActionResult)PartialView(string.Format("~/Areas/Controls/Views/NetworkHubModule/{0}.cshtml", viewName), vm) : View(string.Format("~/Areas/Controls/Views/NetworkHubModule/{0}.cshtml", viewName), vm);
         }
 
         [HttpPost]

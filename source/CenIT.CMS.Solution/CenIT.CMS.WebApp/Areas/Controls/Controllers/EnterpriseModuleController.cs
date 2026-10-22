@@ -64,7 +64,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 viewName = requestedTemplate;
             }
 
-            return PartialView($"~/Areas/Controls/Views/EnterpriseModule/{viewName}.cshtml", vm);
+            return ControllerContext.IsChildAction ? (ActionResult)PartialView($"~/Areas/Controls/Views/EnterpriseModule/{viewName}.cshtml", vm) : View($"~/Areas/Controls/Views/EnterpriseModule/{viewName}.cshtml", vm);
         }
 
         [HttpGet]

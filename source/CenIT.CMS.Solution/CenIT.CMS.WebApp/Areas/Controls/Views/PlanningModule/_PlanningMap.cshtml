@@ -154,6 +154,13 @@
         var mapContainer = document.getElementById("leafletPlanningMap");
         if (!mapContainer || typeof L === "undefined") return;
 
+        delete L.Icon.Default.prototype._getIconUrl;
+        L.Icon.Default.mergeOptions({
+            iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+            iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+            shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png'
+        });
+
         var centerLat = @lat.ToString(System.Globalization.CultureInfo.InvariantCulture);
         var centerLng = @lng.ToString(System.Globalization.CultureInfo.InvariantCulture);
         var zoom = @zoom;
