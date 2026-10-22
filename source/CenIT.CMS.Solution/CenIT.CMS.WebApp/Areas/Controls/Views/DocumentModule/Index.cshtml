@@ -1,4 +1,4 @@
-@model CenIT.CMS.WebApp.Areas.Controls.Models.DocumentModuleConfigModel
+﻿@model CenIT.CMS.WebApp.Areas.Controls.Models.DocumentModuleConfigModel
 @{
     var template = !string.IsNullOrWhiteSpace(Model.ViewTemplate) ? Model.ViewTemplate : "NewestList";
     var templatePath = $"~/Areas/Controls/Views/DocumentModule/_{template}.cshtml";

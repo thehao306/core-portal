@@ -1,4 +1,4 @@
-@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleListConfigModel
+﻿@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleListConfigModel
 @{
     var first = Model.ListNews?.FirstOrDefault();
     var others = Model.ListNews?.Skip(1).ToList() ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel>();

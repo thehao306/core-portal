@@ -1,0 +1,15 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.SMSBrandnameConfigModel
+@{
+    var history = ViewBag.BroadcastHistory as List<CenIT.CMS.WebApp.Models.CitizenServices.SMSBroadcastItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.SMSBroadcastItem>();
+    var latest = history.FirstOrDefault();
+}
+
+@if (latest != null)
+{
+    <div class="sms-ticker bg-danger text-white py-2 px-3 d-flex align-items-center shadow-sm">
+        <span class="badge badge-warning text-dark font-weight-bold mr-2 text-uppercase"><i class="fa fa-bell mr-1"></i>Tin khẩn</span>
+        <marquee behavior="scroll" direction="left" scrollamount="6" class="m-0 font-weight-bold small">
+            [@latest.SentDate.ToString("HH:mm")] @latest.MessageContent
+        </marquee>
+    </div>
+}

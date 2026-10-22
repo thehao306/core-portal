@@ -1,0 +1,28 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.PartnerConfigModel
+@{
+    var partners = ViewBag.Partners as List<CenIT.CMS.WebApp.Models.CitizenServices.PartnerItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.PartnerItem>();
+}
+
+<div class="partner-carousel-container my-3 py-2 bg-white rounded shadow-sm">
+    <div class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary text-uppercase small" style="letter-spacing: 1px;">
+            <i class="fa fa-handshake-o mr-1"></i>Đối Tác Liên Kết & Mạng Lưới Đơn Vị Thành Viên
+        </h6>
+    </div>
+    <div class="partner-logos-track d-flex align-items-center justify-content-around p-3 flex-wrap">
+        @foreach (var p in partners)
+        {
+            <div class="partner-item p-2 text-center" style="min-width: 140px; max-width: 200px;">
+                <a href="@(string.IsNullOrEmpty(p.WebsiteUrl) ? "#" : p.WebsiteUrl)" target="_blank" rel="noopener" title="@p.PartnerName" class="d-block">
+                    <img src="@p.LogoUrl" alt="@p.PartnerName" class="img-fluid partner-logo-img grayscale-hover" style="max-height: 48px; object-fit: contain;" />
+                    <div class="small text-muted mt-1 text-truncate" style="font-size: 11px;">@p.PartnerName</div>
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+.partner-logo-img { filter: grayscale(80%); opacity: 0.85; transition: all .3s ease; }
+.partner-logo-img:hover { filter: grayscale(0%); opacity: 1; transform: scale(1.05); }
+</style>

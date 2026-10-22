@@ -1,0 +1,33 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.DynamicFormConfigModel
+@{
+    Layout = null;
+}
+
+<div class="control-config-modal p-3">
+    @using (Html.BeginForm("Config", "DynamicFormModule", FormMethod.Post, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ControlId)
+
+        <div class="form-group row mb-3">
+            <label class="col-sm-3 col-form-label font-weight-bold">Mẫu giao diện:</label>
+            <div class="col-sm-9">
+                <select name="ViewTemplate" class="form-control">
+                    <option value="_DynamicForm" @(Model.ViewTemplate == "_DynamicForm" ? "selected" : "")>Hiển thị biểu mẫu đầy đủ (_DynamicForm)</option>
+                    <option value="_SurveyCards" @(Model.ViewTemplate == "_SurveyCards" ? "selected" : "")>Thẻ giới thiệu khảo sát (_SurveyCards)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group row mb-3">
+            <label class="col-sm-3 col-form-label font-weight-bold">Mã biểu mẫu (FormCode):</label>
+            <div class="col-sm-9">
+                <input type="text" name="FormCode" class="form-control" value="@(Model.FormCode ?? "KHAO_SAT_HAI_LONG")" placeholder="Nhập mã form..." />
+            </div>
+        </div>
+
+        <div class="modal-footer px-0 pb-0 mt-3 border-top pt-3">
+            <button type="submit" class="btn btn-primary"><i class="fa fa-save mr-1"></i>Lưu cấu hình</button>
+        </div>
+    }
+</div>

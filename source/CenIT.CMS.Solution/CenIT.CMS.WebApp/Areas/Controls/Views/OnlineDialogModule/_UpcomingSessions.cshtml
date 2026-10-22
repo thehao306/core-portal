@@ -1,0 +1,45 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.OnlineDialogConfigModel
+@{
+    var session = ViewBag.Session as CenIT.CMS.WebApp.Models.CitizenServices.DialogSessionItem;
+}
+
+<div class="upcoming-sessions-container my-3">
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+        <h4 class="m-0 text-primary font-weight-bold">
+            <i class="fa fa-calendar-o mr-2"></i>Chương Trình Đối Thoại Trực Tuyến Sắp Diễn Ra
+        </h4>
+    </div>
+
+    @if (session == null)
+    {
+        <div class="alert alert-info text-center py-4">
+            <i class="fa fa-info-circle mr-1"></i>Hiện chưa có lịch đối thoại trực tuyến mới.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0 border-top-primary">
+            <div class="card-body p-4">
+                <div class="badge badge-warning px-3 py-2 font-weight-bold mb-2">
+                    <i class="fa fa-clock-o mr-1"></i>Sắp diễn ra lúc: @session.StartTime.ToString("HH:mm - dd/MM/yyyy")
+                </div>
+                <h4 class="font-weight-bold text-dark mb-2">@session.Title</h4>
+                <p class="text-secondary small mb-3">@session.Description</p>
+                <div class="text-muted small mb-4">
+                    <i class="fa fa-university mr-1 text-primary"></i>Cơ quan chủ trì: <strong>@session.Organizer</strong>
+                </div>
+
+                <div class="alert alert-light border p-3">
+                    <h6 class="font-weight-bold text-dark mb-2"><i class="fa fa-question-circle mr-1 text-info"></i>Quý công dân có thể gửi câu hỏi sớm trước buổi đối thoại:</h6>
+                    <a href="?sessionId=@session.SessionId" class="btn btn-primary btn-sm px-3">
+                        <i class="fa fa-pencil mr-1"></i>Đặt câu hỏi trước cho Khách mời
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+.border-top-primary { border-top: 4px solid #0056b3 !important; }
+</style>

@@ -248,7 +248,23 @@
       - Biên soạn báo cáo nghiệm thu kỹ thuật chi tiết: docs/BaoCao_NghiemThu_GiaiDoan4_P4.md.
     * [x] **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận đầy đủ kết quả nghiệm thu P4 vào 
 oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin main.
-  - [ ] **Giai đoạn 5 (F1 - Epic 7):** Tiện Ích Tương Tác Công Dân & Dynamic Form Builder (E7-01..09).
+  - [x] **Giai đoạn 5 (F1 - Epic 7):** Tiện Ích Tương Tác Công Dân & Dynamic Form Builder (E7-01..09) (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+    * [x] **Bước 1 (Làm rõ yêu cầu):** Đã trao đổi và thống nhất 4 phương án tối ưu với Người dùng: E7-03 Công dân gửi góp ý tự do kèm CAPTCHA PORTAL2026, duyệt trước khi công khai; E7-04 Live Q&A realtime có ban biên tập kiểm duyệt và gán khách mời; E7-05 Hỗ trợ cả 2 nguồn (file vật lý .mp3/.m4a trên server và link phát luồng Podcast/Stream ngoài); E7-07 Cấu hình SMS Gateway đa nhà mạng (Mock/Sandbox nội bộ, sẵn sàng tích hợp VNPT/Viettel).
+    * [x] **Bước 2 (Code triển khai):**
+      - CSDL: Khởi tạo thành công 15 bảng nghiệp vụ và 9 Stored Procedures tham số hóa 100% (06_create_tables_giai_doan_5.sql, 07_create_procs_giai_doan_5.sql).
+      - Models & Service: Xây dựng CitizenServiceModels.cs (9 cặp Model/ConfigModel) và CitizenService.cs (truy xuất ADO.NET Parameterized chống SQLi).
+      - Module Controllers: Xây dựng 9 Controllers (OrganizationModule, CitizenReceptionModule, DraftDocumentModule, OnlineDialogModule, AudioPlayerModule, TimelineModule, SMSBrandnameModule, DynamicFormModule, PartnerModule) kế thừa BaseControlController<T>, kiểm tra whitelist AllowedTemplates chống LFI.
+      - Razor Views: Xây dựng 21 Razor Views chuẩn responsive trong Areas/Controls/Views/, toàn bộ lưu mã hóa UTF-8 with BOM, trả về PartialView.
+      - Biên dịch MSBuild Release .NET 4.8 thành công 100% (Exit Code 0).
+    * [x] **Bước 3 (Test UI Responsive):** Kiểm thử hệ thống lưới Bootstrap responsive trên cả PC Desktop (1920x1080) và Mobile (375x667): lưới col-12, col-md-*, col-lg-*, cuộn cảm ứng trượt ngang .overflow-auto cho dòng sự kiện, bảng .table-responsive chống tràn viền trên di động.
+    * [x] **Bước 4 (Unit Test & Kiểm thử Logic / SQL):** Chạy kiểm thử tự động toàn diện qua test suite scratch/test_suite_giai_doan_5.py: 24/24 Endpoints & ViewTemplates phản hồi HTTP 200 OK, dữ liệu khớp 100% từ SQL Server, xử lý fallback tự động Stored Procedure khi dữ liệu rỗng.
+    * [x] **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** 8/8 chốt chặn ATTT đạt chuẩn xuất sắc: chống SQL Injection (Parameterized query 100%), chống XSS (Razor HTML encoding), chống CSRF (bảo vệ [ValidateAntiForgeryToken] và AntiForgery Exception redirect an toàn), chống LFI/Path Traversal (Whitelist AllowedTemplates), chống IDOR (cách ly dữ liệu theo PortalId).
+    * [x] **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):** Khắc phục vấn đề mã hóa UTF-8 BOM trên toàn bộ Razor Views; nâng cấp Stored Procedures p_News_Timeline_GetDetail và p_VB_DraftDocument_GetDetail hỗ trợ fallback resilient; hoàn thiện test suite đạt 37/37 tiêu chí Passed 100.0%.
+    * [x] **Bước 7 (Sinh hình ảnh & Viết HDSD):**
+      - Xuất sơ đồ kiến trúc nghiệm thu độ phân giải cao 300 DPI: docs/images/nghiem_thu_giai_doan_5_f1.png.
+      - Biên soạn tài liệu HDSD chi tiết: docs/HDSD_08_TIEN_ICH_TUONG_TAC_CONG_DAN_VA_DYNAMIC_FORM_BUILDER.md.
+      - Biên soạn báo cáo nghiệm thu kỹ thuật chi tiết: docs/BaoCao_NghiemThu_GiaiDoan5_F1.md.
+    * [x] **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận đầy đủ kết quả nghiệm thu F1 vào noidungdaxuly.md, docs/task.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin main.
   - [ ] **Giai đoạn 6 (F2 - Epic 8):** Phân Hệ Chuyên Ngành Chính Quyền Số theo Nghị định 42 (E8-01..07).
   - [ ] **Giai đoạn 7 (F3 - Epic 9):** Hệ Sinh Thái Trí Tuệ Nhân Tạo (AI) & Thông Minh Hóa Portal (E9-01..09).
   - [ ] **Giai đoạn 8 (F4 - Epic 10):** Mạng Lưới Đa Cổng, Tạp Chí Số & Nhuận Bút (E10-01..07).

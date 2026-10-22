@@ -1,0 +1,147 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.DynamicFormConfigModel
+@{
+    var form = ViewBag.Form as CenIT.CMS.WebApp.Models.CitizenServices.DynamicFormItem;
+}
+
+@if (form == null)
+{
+    <div class="alert alert-warning my-3">Biểu mẫu khảo sát không tồn tại hoặc đã bị khóa.</div>
+}
+else
+{
+    <div class="dynamic-form-container my-3">
+        <div class="card shadow-sm border-0 border-top-primary">
+            <div class="card-body p-4">
+                <h4 class="text-primary font-weight-bold mb-2">
+                    <i class="fa fa-wpforms mr-2"></i>@form.FormTitle
+                </h4>
+                @if (!string.IsNullOrEmpty(form.Description))
+                {
+                    <p class="text-secondary small mb-4">@form.Description</p>
+                }
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fa fa-check-circle mr-1"></i>@TempData["SuccessMessage"]
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fa fa-exclamation-triangle mr-1"></i>@TempData["ErrorMessage"]
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                }
+
+                @using (Html.BeginForm("Submit", "DynamicFormModule", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="formId" value="@form.FormId" />
+                    <input type="hidden" name="formCode" value="@form.FormCode" />
+                    if (Model.ControlId.HasValue)
+                    {
+                        <input type="hidden" name="controlId" value="@Model.ControlId.Value" />
+                    }
+
+                    <div class="form-row">
+                        @foreach (var field in form.Fields)
+                        {
+                            int col = field.ColumnWidth > 0 ? field.ColumnWidth : 12;
+                            <div class="form-group col-12 col-md-@col mb-3">
+                                <label class="font-weight-bold small text-dark">
+                                    @field.FieldLabel
+                                    @if (field.IsRequired)
+                                    {
+                                        <span class="text-danger">*</span>
+                                    }
+                                </label>
+
+                                @switch (field.FieldType.ToLowerInvariant())
+                                {
+                                    case "textarea":
+                                        <textarea name="@field.FieldKey" class="form-control" rows="3" placeholder="@field.Placeholder" @(field.IsRequired ? "required" : "")></textarea>
+                                        break;
+
+                                    case "select":
+                                        <select name="@field.FieldKey" class="form-control" @(field.IsRequired ? "required" : "")>
+                                            <option value="">-- Chọn @field.FieldLabel --</option>
+                                            @foreach (var opt in field.GetOptions())
+                                            {
+                                                <option value="@opt.Trim()">@opt.Trim()</option>
+                                            }
+                                        </select>
+                                        break;
+
+                                    case "radio":
+                                        <div class="radio-group pt-1">
+                                            @foreach (var opt in field.GetOptions())
+                                            {
+                                                <div class="custom-control custom-radio custom-control-inline mr-3">
+                                                    <input type="radio" id="@(field.FieldKey)_@opt.GetHashCode()" name="@field.FieldKey" value="@opt.Trim()" class="custom-control-input" @(field.IsRequired ? "required" : "") />
+                                                    <label class="custom-control-label small" for="@(field.FieldKey)_@opt.GetHashCode()">@opt.Trim()</label>
+                                                </div>
+                                            }
+                                        </div>
+                                        break;
+
+                                    case "checkbox":
+                                        <div class="checkbox-group pt-1">
+                                            @foreach (var opt in field.GetOptions())
+                                            {
+                                                <div class="custom-control custom-checkbox custom-control-inline mr-3">
+                                                    <input type="checkbox" id="@(field.FieldKey)_@opt.GetHashCode()" name="@field.FieldKey" value="@opt.Trim()" class="custom-control-input" />
+                                                    <label class="custom-control-label small" for="@(field.FieldKey)_@opt.GetHashCode()">@opt.Trim()</label>
+                                                </div>
+                                            }
+                                        </div>
+                                        break;
+
+                                    case "date":
+                                        <input type="date" name="@field.FieldKey" class="form-control" @(field.IsRequired ? "required" : "") />
+                                        break;
+
+                                    case "email":
+                                        <input type="email" name="@field.FieldKey" class="form-control" placeholder="@field.Placeholder" @(field.IsRequired ? "required" : "") />
+                                        break;
+
+                                    case "number":
+                                        <input type="number" name="@field.FieldKey" class="form-control" placeholder="@field.Placeholder" @(field.IsRequired ? "required" : "") />
+                                        break;
+
+                                    default:
+                                        <input type="text" name="@field.FieldKey" class="form-control" placeholder="@field.Placeholder" @(field.IsRequired ? "required" : "") />
+                                        break;
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    if (form.RequiresCaptcha)
+                    {
+                        <div class="form-row align-items-center mb-3">
+                            <div class="form-group col-md-4 mb-0">
+                                <label class="font-weight-bold small">Mã xác nhận bảo mật: <span class="text-danger">*</span></label>
+                                <input type="text" name="captchaCode" class="form-control" required placeholder="Nhập mã CAPTCHA..." />
+                            </div>
+                            <div class="col-md-4 pt-4">
+                                <span class="badge badge-secondary p-2 font-weight-bold" style="letter-spacing: 3px; font-size: 14px;">PORTAL2026</span>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="mt-4 pt-3 border-top text-right">
+                        <button type="submit" class="btn btn-primary px-4 py-2 font-weight-bold">
+                            <i class="fa fa-check mr-1"></i>@(string.IsNullOrEmpty(form.SubmitButtonText) ? "Gửi thông tin" : form.SubmitButtonText)
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+.border-top-primary { border-top: 4px solid #0056b3 !important; }
+</style>

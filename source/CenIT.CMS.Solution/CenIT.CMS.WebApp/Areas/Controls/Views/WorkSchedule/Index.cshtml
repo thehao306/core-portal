@@ -1,4 +1,4 @@
-@model CenIT.CMS.WebApp.Areas.Controls.Models.WorkScheduleConfigModel
+﻿@model CenIT.CMS.WebApp.Areas.Controls.Models.WorkScheduleConfigModel
 @{
     var template = !string.IsNullOrWhiteSpace(Model.ViewTemplate) ? Model.ViewTemplate : "TodayWidget";
     var templatePath = $"~/Areas/Controls/Views/WorkSchedule/_{template}.cshtml";

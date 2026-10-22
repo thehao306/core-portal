@@ -1,4 +1,4 @@
-@model CenIT.CMS.WebApp.Areas.Controls.Models.WorkScheduleConfigModel
+﻿@model CenIT.CMS.WebApp.Areas.Controls.Models.WorkScheduleConfigModel
 @{
     var latest = Model.ListSchedules?.OrderByDescending(s => s.Nam).ThenByDescending(s => s.Tuan).FirstOrDefault();
 }

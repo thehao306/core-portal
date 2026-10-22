@@ -1,0 +1,39 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.PartnerConfigModel
+@{
+    Layout = null;
+}
+
+<div class="control-config-modal p-3">
+    @using (Html.BeginForm("Config", "PartnerModule", FormMethod.Post, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ControlId)
+
+        <div class="form-group row mb-3">
+            <label class="col-sm-3 col-form-label font-weight-bold">Mẫu giao diện:</label>
+            <div class="col-sm-9">
+                <select name="ViewTemplate" class="form-control">
+                    <option value="_PartnerLogoCarousel" @(Model.ViewTemplate == "_PartnerLogoCarousel" ? "selected" : "")>Thanh trượt Logo chuyển động (_PartnerLogoCarousel)</option>
+                    <option value="_PartnerGrid" @(Model.ViewTemplate == "_PartnerGrid" ? "selected" : "")>Lưới đối tác kèm thông tin (_PartnerGrid)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group row mb-3">
+            <label class="col-sm-3 col-form-label font-weight-bold">Loại đối tác lọc:</label>
+            <div class="col-sm-9">
+                <select name="PartnerType" class="form-control">
+                    <option value="">-- Tất cả đối tác --</option>
+                    <option value="0" @(Model.PartnerType == 0 ? "selected" : "")>Cơ quan Nhà nước</option>
+                    <option value="1" @(Model.PartnerType == 1 ? "selected" : "")>Đối tác Chiến lược</option>
+                    <option value="2" @(Model.PartnerType == 2 ? "selected" : "")>Đơn vị Thành viên</option>
+                    <option value="3" @(Model.PartnerType == 3 ? "selected" : "")>Nhà Tài trợ</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-footer px-0 pb-0 mt-3 border-top pt-3">
+            <button type="submit" class="btn btn-primary"><i class="fa fa-save mr-1"></i>Lưu cấu hình</button>
+        </div>
+    }
+</div>

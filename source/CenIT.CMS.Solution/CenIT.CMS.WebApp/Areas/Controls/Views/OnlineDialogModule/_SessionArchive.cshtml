@@ -1,0 +1,47 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.OnlineDialogConfigModel
+@{
+    var session = ViewBag.Session as CenIT.CMS.WebApp.Models.CitizenServices.DialogSessionItem;
+}
+
+<div class="session-archive-container my-3">
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+        <h4 class="m-0 text-primary font-weight-bold">
+            <i class="fa fa-archive mr-2"></i>Biên Bản Lưu Trữ Nội Dung Đối Thoại Trực Tuyến
+        </h4>
+        <button class="btn btn-sm btn-outline-secondary" onclick="window.print()"><i class="fa fa-print mr-1"></i>In biên bản</button>
+    </div>
+
+    @if (session == null)
+    {
+        <div class="alert alert-info text-center py-4">Chưa có dữ liệu biên bản đối thoại.</div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h4 class="text-dark font-weight-bold mb-2">@session.Title</h4>
+                <div class="text-muted small mb-3">
+                    Thời gian diễn ra: <strong>@session.StartTime.ToString("dd/MM/yyyy HH:mm") - @session.EndTime.ToString("HH:mm")</strong> | Chủ trì: <strong>@session.Organizer</strong>
+                </div>
+                <hr />
+                <h5 class="text-primary font-weight-bold mb-3">Tổng hợp các câu hỏi và trả lời (@session.Questions.Count):</h5>
+                @foreach (var q in session.Questions)
+                {
+                    <div class="mb-4 pb-3 border-bottom">
+                        <div class="font-weight-bold text-primary mb-1">
+                            <i class="fa fa-question-circle mr-1"></i>Câu hỏi từ: @q.SenderName (@(q.SenderAddress ?? "Công dân"))
+                        </div>
+                        <p class="text-dark small mb-2 pl-3 border-left">@q.QuestionContent</p>
+                        @if (!string.IsNullOrEmpty(q.AnswerContent))
+                        {
+                            <div class="bg-light p-3 rounded small">
+                                <strong class="text-success"><i class="fa fa-check-circle mr-1"></i>Trả lời bởi: @(q.AnsweredBy ?? "Khách mời"):</strong>
+                                <p class="mb-0 text-secondary mt-1">@q.AnswerContent</p>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

@@ -1,4 +1,4 @@
-@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleListConfigModel
+﻿@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleListConfigModel
 @{
     var template = !string.IsNullOrWhiteSpace(Model.ViewTemplate) ? Model.ViewTemplate : "FeaturedLeftListRight";
     var templatePath = $"~/Areas/Controls/Views/ArticleList/_{template}.cshtml";

@@ -1,0 +1,24 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.AudioPlayerConfigModel
+@{
+    var audios = ViewBag.Audios as List<CenIT.CMS.WebApp.Models.CitizenServices.AudioItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.AudioItem>();
+    var topAudio = audios.FirstOrDefault();
+}
+
+<div class="audio-widget-container card shadow-sm border-0 border-left-danger my-2">
+    <div class="card-body p-3">
+        <div class="d-flex align-items-center mb-2">
+            <i class="fa fa-podcast text-danger mr-2 fa-lg"></i>
+            <h6 class="m-0 font-weight-bold text-dark">Bản tin Podcast mới nhất</h6>
+        </div>
+        @if (topAudio != null)
+        {
+            <div class="small font-weight-bold text-primary mb-1">@topAudio.Title</div>
+            <div class="small text-muted mb-2">Thời lượng: @(topAudio.Duration ?? "05:00") | @topAudio.BroadcastDate.ToString("dd/MM")</div>
+            <audio controls class="w-100" style="height: 32px;" src="@topAudio.AudioUrl" preload="none"></audio>
+        }
+    </div>
+</div>
+
+<style>
+.border-left-danger { border-left: 4px solid #dc3545 !important; }
+</style>

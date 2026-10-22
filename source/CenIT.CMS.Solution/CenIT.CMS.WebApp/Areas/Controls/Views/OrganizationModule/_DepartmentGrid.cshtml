@@ -1,0 +1,44 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.OrganizationConfigModel
+@{
+    var departments = ViewBag.Departments as List<CenIT.CMS.WebApp.Models.CitizenServices.DepartmentItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.DepartmentItem>();
+}
+
+<div class="dept-grid-container my-3">
+    <div class="row">
+        @foreach (var dept in departments)
+        {
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-sm border-0 border-top-primary">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title font-weight-bold text-dark m-0">@dept.DepartmentName</h5>
+                            @if (!string.IsNullOrEmpty(dept.ShortName))
+                            {
+                                <span class="badge badge-light border">@dept.ShortName</span>
+                            }
+                        </div>
+                        <p class="text-muted small flex-grow-1">
+                            <i class="fa fa-map-marker mr-1 text-danger"></i>@(string.IsNullOrEmpty(dept.Address) ? "Đang cập nhật địa chỉ" : dept.Address)
+                        </p>
+                        <div class="border-top pt-3 small text-secondary">
+                            <div><i class="fa fa-phone mr-2 text-primary"></i>@(dept.Phone ?? "Chưa có")</div>
+                            <div><i class="fa fa-envelope-o mr-2 text-info"></i>@(dept.Email ?? "Chưa có")</div>
+                            @if (!string.IsNullOrEmpty(dept.Website))
+                            {
+                                <div><i class="fa fa-globe mr-2 text-success"></i><a href="@dept.Website" target="_blank" rel="noopener">@dept.Website</a></div>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light px-4 py-2 d-flex justify-content-between align-items-center">
+                        <span class="small text-muted"><i class="fa fa-users mr-1"></i>@dept.OfficerCount nhân sự</span>
+                        <a href="?deptId=@dept.DepartmentId" class="btn btn-sm btn-outline-primary">Xem nhân sự <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+.border-top-primary { border-top: 4px solid #0056b3 !important; }
+</style>

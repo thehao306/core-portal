@@ -1,0 +1,38 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.OrganizationConfigModel
+@{
+    Layout = null;
+    var departments = ViewBag.Departments as List<CenIT.CMS.WebApp.Models.CitizenServices.DepartmentItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.DepartmentItem>();
+}
+
+<div class="control-config-modal p-3">
+    @using (Html.BeginForm("Config", "OrganizationModule", FormMethod.Post, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ControlId)
+
+        <div class="form-group row mb-3">
+            <label class="col-sm-3 col-form-label font-weight-bold">Mẫu giao diện:</label>
+            <div class="col-sm-9">
+                <select name="ViewTemplate" class="form-control">
+                    <option value="_OrgChart" @(Model.ViewTemplate == "_OrgChart" ? "selected" : "")>Sơ đồ tổ chức phân cấp (_OrgChart)</option>
+                    <option value="_DirectoryList" @(Model.ViewTemplate == "_DirectoryList" ? "selected" : "")>Danh bạ điện tử dạng danh sách (_DirectoryList)</option>
+                    <option value="_DepartmentGrid" @(Model.ViewTemplate == "_DepartmentGrid" ? "selected" : "")>Lưới phòng ban (_DepartmentGrid)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group row mb-3">
+            <label class="col-sm-3 col-form-label font-weight-bold">Hiển thị cán bộ:</label>
+            <div class="col-sm-9">
+                <div class="custom-control custom-switch mt-2">
+                    <input type="checkbox" class="custom-control-input" id="ShowOfficers" name="ShowOfficers" value="true" @(Model.ShowOfficers ? "checked" : "") />
+                    <label class="custom-control-label" for="ShowOfficers">Bật hiển thị cán bộ trực thuộc</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer px-0 pb-0 mt-3 border-top pt-3">
+            <button type="submit" class="btn btn-primary"><i class="fa fa-save mr-1"></i>Lưu cấu hình</button>
+        </div>
+    }
+</div>

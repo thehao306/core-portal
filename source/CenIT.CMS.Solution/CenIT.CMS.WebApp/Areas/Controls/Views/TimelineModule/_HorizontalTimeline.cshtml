@@ -1,0 +1,25 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.TimelineConfigModel
+@{
+    var evt = ViewBag.TimelineEvent as CenIT.CMS.WebApp.Models.CitizenServices.TimelineEventItem;
+}
+
+@if (evt != null)
+{
+    <div class="horizontal-timeline-container my-3">
+        <h4 class="text-primary font-weight-bold mb-3"><i class="fa fa-sliders mr-2"></i>@evt.EventName</h4>
+        <div class="d-flex overflow-auto pb-3 timeline-scroll">
+            @foreach (var m in evt.Milestones)
+            {
+                <div class="card shadow-sm border-0 mr-3 flex-shrink-0" style="width: 280px;">
+                    <div class="card-header bg-primary text-white font-weight-bold py-2 small">
+                        <i class="fa fa-calendar-check-o mr-1"></i>@m.MilestoneDate.ToString("dd/MM/yyyy")
+                    </div>
+                    <div class="card-body p-3">
+                        <h6 class="font-weight-bold text-dark mb-2">@m.MilestoneTitle</h6>
+                        <p class="text-muted small mb-0">@m.Description</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}

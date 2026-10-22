@@ -1,0 +1,27 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.OnlineDialogConfigModel
+@{
+    Layout = null;
+}
+
+<div class="control-config-modal p-3">
+    @using (Html.BeginForm("Config", "OnlineDialogModule", FormMethod.Post, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ControlId)
+
+        <div class="form-group row mb-3">
+            <label class="col-sm-3 col-form-label font-weight-bold">Mẫu giao diện:</label>
+            <div class="col-sm-9">
+                <select name="ViewTemplate" class="form-control">
+                    <option value="_LiveSession" @(Model.ViewTemplate == "_LiveSession" ? "selected" : "")>Phiên trực tiếp Live Q&A (_LiveSession)</option>
+                    <option value="_UpcomingSessions" @(Model.ViewTemplate == "_UpcomingSessions" ? "selected" : "")>Phiên đối thoại sắp tới (_UpcomingSessions)</option>
+                    <option value="_SessionArchive" @(Model.ViewTemplate == "_SessionArchive" ? "selected" : "")>Biên bản lưu trữ hỏi đáp (_SessionArchive)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-footer px-0 pb-0 mt-3 border-top pt-3">
+            <button type="submit" class="btn btn-primary"><i class="fa fa-save mr-1"></i>Lưu cấu hình</button>
+        </div>
+    }
+</div>

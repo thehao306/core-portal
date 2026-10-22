@@ -1,4 +1,4 @@
-@model CenIT.CMS.WebApp.Areas.Controls.Models.MediaGalleryConfigModel
+﻿@model CenIT.CMS.WebApp.Areas.Controls.Models.MediaGalleryConfigModel
 @{
     var template = !string.IsNullOrWhiteSpace(Model.ViewTemplate) ? Model.ViewTemplate : (Model.MediaType == "Video" ? "VideoPlayer" : "PhotoGrid");
     var templatePath = $"~/Areas/Controls/Views/MediaGallery/_{template}.cshtml";

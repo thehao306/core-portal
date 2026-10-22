@@ -1,0 +1,33 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.SMSBrandnameConfigModel
+@{
+    var history = ViewBag.BroadcastHistory as List<CenIT.CMS.WebApp.Models.CitizenServices.SMSBroadcastItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.SMSBroadcastItem>();
+    var latest = history.FirstOrDefault();
+}
+
+@if (latest != null)
+{
+    <div class="sms-broadcast-banner alert alert-danger alert-dismissible fade show shadow-sm my-3 border-danger" role="alert">
+        <div class="d-flex align-items-center">
+            <div class="banner-icon mr-3 text-danger">
+                <i class="fa fa-bullhorn fa-2x animate-bounce"></i>
+            </div>
+            <div class="banner-content flex-grow-1">
+                <div class="font-weight-bold text-uppercase small" style="letter-spacing: 1px;">
+                    <i class="fa fa-exclamation-triangle mr-1"></i>Chỉ Đạo Điều Hành Khẩn Cấp (SMS Brandname: @(latest.Brandname ?? "PORTAL-TDT"))
+                    <span class="badge badge-light text-danger ml-2">@latest.SentDate.ToString("HH:mm - dd/MM/yyyy")</span>
+                </div>
+                <div class="lead-text font-weight-bold mt-1 text-dark">
+                    @latest.MessageContent
+                </div>
+            </div>
+        </div>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+<style>
+@@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.animate-bounce { animation: bounce 1.2s infinite; }
+</style>

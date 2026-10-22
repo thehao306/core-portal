@@ -57,16 +57,16 @@
 
 # 🚀 PHẦN 2: CÁC CHỨC NĂNG NGHIỆP VỤ BỔ SUNG (THỰC HIỆN SAU KHI XONG CORE)
 
-## 🟣 Giai đoạn 5: Tiện Ích Tương Tác Công Dân & Dynamic Form Builder (`F1`)
-- [ ] **[E7-01]** Quản trị & Module Hiển thị Danh bạ điện tử / Sơ đồ tổ chức phân cấp (`UC 15, UC 39, UC 104`).
-- [ ] **[E7-02]** Quản trị & Module Hiển thị Lịch tiếp công dân định kỳ của Lãnh đạo (`UC 49, UC 108`).
-- [ ] **[E7-03]** Phân hệ Lấy ý kiến Dự thảo Văn bản quy phạm & tiếp nhận góp ý từng điều khoản (`UC 66, UC 95`).
-- [ ] **[E7-04]** Phân hệ Đối thoại trực tuyến với Lãnh đạo & Khách mời giao lưu (`UC 42, UC 43, UC 44, UC 113, UC 114`).
-- [ ] **[E7-05]** Quản trị & Trình phát Thư viện Audio / Podcast bản tin số địa phương (`UC 34, UC 99`).
-- [ ] **[E7-06]** Quản trị Dòng sự kiện nổi bật (Timeline Events gom nhóm bài viết) (`UC 45, UC 106`).
-- [ ] **[E7-07]** Tích hợp Nhắn tin SMS Brandname chỉ đạo điều hành khẩn cấp (`UC 41`).
-- [ ] **[E7-08]** Nâng cấp Dynamic Form Builder tạo biểu mẫu khảo sát tùy biến trường dữ liệu (`UC 7, UC 103`).
-- [ ] **[E7-09]** Quản trị Khách hàng, Đối tác liên kết và mạng lưới đơn vị (`UC 40, UC 105`).
+## 🟣 Giai đoạn 5: Tiện Ích Tương Tác Công Dân & Dynamic Form Builder (`F1`) (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+- [x] **[E7-01]** Quản trị & Module Hiển thị Danh bạ điện tử / Sơ đồ tổ chức phân cấp (`UC 15, UC 39, UC 104`).
+- [x] **[E7-02]** Quản trị & Module Hiển thị Lịch tiếp công dân định kỳ của Lãnh đạo (`UC 49, UC 108`).
+- [x] **[E7-03]** Phân hệ Lấy ý kiến Dự thảo Văn bản quy phạm & tiếp nhận góp ý từng điều khoản (`UC 66, UC 95`).
+- [x] **[E7-04]** Phân hệ Đối thoại trực tuyến với Lãnh đạo & Khách mời giao lưu (`UC 42, UC 43, UC 44, UC 113, UC 114`).
+- [x] **[E7-05]** Quản trị & Trình phát Thư viện Audio / Podcast bản tin số địa phương (`UC 34, UC 99`).
+- [x] **[E7-06]** Quản trị Dòng sự kiện nổi bật (Timeline Events gom nhóm bài viết) (`UC 45, UC 106`).
+- [x] **[E7-07]** Tích hợp Nhắn tin SMS Brandname chỉ đạo điều hành khẩn cấp (`UC 41`).
+- [x] **[E7-08]** Nâng cấp Dynamic Form Builder tạo biểu mẫu khảo sát tùy biến trường dữ liệu (`UC 7, UC 103`).
+- [x] **[E7-09]** Quản trị Khách hàng, Đối tác liên kết và mạng lưới đơn vị (`UC 40, UC 105`).
 
 ## 🟤 Giai đoạn 6: Phân Hệ Chuyên Ngành Chính Quyền Số (Nghị Định 42) (`F2`)
 - [ ] **[E8-01]** Quản trị & Module Hiển thị Công khai Ngân sách nhà nước (chuẩn Bộ Tài chính, xuất XML) (`UC 50, UC 51, UC 92`).

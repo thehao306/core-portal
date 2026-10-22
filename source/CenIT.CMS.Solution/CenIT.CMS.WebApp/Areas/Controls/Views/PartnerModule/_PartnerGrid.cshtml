@@ -1,0 +1,37 @@
+﻿@model CenIT.CMS.WebApp.Models.CitizenServices.PartnerConfigModel
+@{
+    var partners = ViewBag.Partners as List<CenIT.CMS.WebApp.Models.CitizenServices.PartnerItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.PartnerItem>();
+}
+
+<div class="partner-grid-container my-3">
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+        <h4 class="m-0 text-primary font-weight-bold">
+            <i class="fa fa-sitemap mr-2"></i>Mạng Lưới Đối Tác & Đơn Vị Liên Kết
+        </h4>
+        <span class="badge badge-primary px-3 py-2">@partners.Count đơn vị</span>
+    </div>
+
+    <div class="row">
+        @foreach (var p in partners)
+        {
+            <div class="col-12 col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 shadow-sm border-0 text-center p-3">
+                    <div class="partner-logo-box mb-3 d-flex align-items-center justify-content-center" style="height: 80px;">
+                        <img src="@p.LogoUrl" alt="@p.PartnerName" class="img-fluid" style="max-height: 60px; object-fit: contain;" />
+                    </div>
+                    <div class="card-body p-0 d-flex flex-column">
+                        <span class="badge badge-light border mb-2 text-secondary">@p.PartnerTypeName</span>
+                        <h6 class="font-weight-bold text-dark mb-1">@p.PartnerName</h6>
+                        <p class="text-muted small flex-grow-1">@(p.Description ?? "Đối tác chính thức của Cổng.")</p>
+                        @if (!string.IsNullOrEmpty(p.WebsiteUrl))
+                        {
+                            <a href="@p.WebsiteUrl" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary mt-2">
+                                <i class="fa fa-external-link mr-1"></i>Truy cập Cổng
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

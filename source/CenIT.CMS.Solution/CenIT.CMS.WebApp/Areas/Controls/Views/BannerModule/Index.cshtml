@@ -1,4 +1,4 @@
-@model CenIT.CMS.WebApp.Areas.Controls.Models.BannerModuleConfigModel
+﻿@model CenIT.CMS.WebApp.Areas.Controls.Models.BannerModuleConfigModel
 @{
     var template = !string.IsNullOrWhiteSpace(Model.ViewTemplate) ? Model.ViewTemplate : "AutoSlide";
     var templatePath = $"~/Areas/Controls/Views/BannerModule/_{template}.cshtml";
