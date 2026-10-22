@@ -198,4 +198,15 @@
       - Biên soạn tài liệu HDSD chi tiết: `docs/HDSD_05_DYNAMIC_PAGE_ROUTER_SKIN_VA_BUILDER.md`.
       - Biên soạn báo cáo nghiệm thu kỹ thuật chi tiết: `docs/BaoCao_NghiemThu_GiaiDoan2_P2.md`.
     * [x] **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận đầy đủ kết quả nghiệm thu P2 vào `noidungdaxuly.md`, commit rõ ràng và BẮT BUỘC thực hiện `git push origin main`.
+  - [x] **Hạng mục Rà soát Use Case & Xác định chức năng bổ sung:** Đối soát 123 Use Cases trong `docs/USECASE CTTĐT.docx` với Solution `PortalT.sln` (✅ ĐÃ HOÀN THÀNH 100%)
+    * [x] **Bước 1 (Làm rõ yêu cầu):** Trích xuất toàn văn 123 Use Cases qua 9 nhóm chức năng; xác định phạm vi đối chiếu gồm 48 projects, 67 Backend Controllers, 24 WebApp Controllers, 41 Controls frontend và 72 bảng CSDL SQL Server `coreportal.cenit.vn`.
+    * [x] **Bước 2 (Code triển khai & Rà soát đối chiếu):** Xây dựng parser tự động bóc tách và phân loại 123 Use Cases thành 3 nhóm trạng thái: **52 Use Cases (42.3%)** đã có sẵn trong source; **16 Use Cases (13.0%)** đã có nền tảng cần nâng cấp; **55 Use Cases (44.7%)** chưa có trong source cần bổ sung mới.
+    * [x] **Bước 3 (Test UI Responsive):** Đánh giá tính sẵn sàng của hệ thống hiển thị và các module giao diện responsive trên Desktop và Mobile.
+    * [x] **Bước 4 (Unit Test & Kiểm thử Logic / SQL):** Đối soát tính tương thích của 72 bảng CSDL hiện hữu và các bảng mới cần tạo cho 5 cụm nghiệp vụ trọng tâm.
+    * [x] **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** Xác lập các yêu cầu ATTT cho các chức năng mới (mã hóa API Key AI, chống IDOR trong lấy ý kiến/đối thoại, chống bypass kiểm duyệt tin bài).
+    * [x] **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):** Rà soát phân loại chính xác 100% (123/123 Use Cases) không bỏ sót bất kỳ use case nào.
+    * [x] **Bước 7 (Sinh hình ảnh & Viết HDSD):**
+      - Xuất sơ đồ ma trận rà soát 300 DPI: `docs/images/ma_tran_ra_soat_123_usecase.png`.
+      - Biên soạn báo cáo rà soát toàn diện: `docs/BaoCao_Rasoat_UseCase_Va_ChucNangBoSung.md`.
+    * [x] **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận vào `noidungdaxuly.md`, commit và push lên GitHub (`origin/main`).
   - [ ] **Giai đoạn 3 (`P3`):** Hợp nhất & Chuẩn hóa hệ thống Module/Control theo `ViewTemplate` (`MOD-03..10`).
