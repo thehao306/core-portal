@@ -1,7 +1,7 @@
 $urls = @(
-    "http://taynhatrangdemo.cenit.vn/",
-    "http://taynhatrangdemo.cenit.vn/Controls/VanBanNew/Index",
-    "http://taynhatrangdemo.cenit.vn/vi-vn/Controls/VanBanNew/Index"
+    "http://portaldemo.cenit.vn/",
+    "http://portaldemo.cenit.vn/Controls/VanBanNew/Index",
+    "http://portaldemo.cenit.vn/vi-vn/Controls/VanBanNew/Index"
 )
 
 foreach ($u in $urls) {

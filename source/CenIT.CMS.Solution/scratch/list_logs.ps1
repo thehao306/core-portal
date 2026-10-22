@@ -1,5 +1,5 @@
 $ftpHost = "10.57.30.16"
-$ftpUser = "taynhatrang"
+$ftpUser = "portalt"
 $ftpPass = "ghF@1sD2Da"
 $req = [System.Net.FtpWebRequest]::Create("ftp://$ftpHost/Logs/")
 $req.Method = [System.Net.WebRequestMethods+Ftp]::ListDirectoryDetails

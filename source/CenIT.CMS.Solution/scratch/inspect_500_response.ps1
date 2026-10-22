@@ -1,5 +1,5 @@
 try {
-    $r = Invoke-WebRequest -Uri "http://taynhatrang.cenit.vn/Controls/VanBanNew/Index" -UseBasicParsing
+    $r = Invoke-WebRequest -Uri "http://portal.cenit.vn/Controls/VanBanNew/Index" -UseBasicParsing
     Write-Host "Success: $($r.StatusCode)"
 } catch {
     Write-Host "Caught error: $($_.Exception.Message)"

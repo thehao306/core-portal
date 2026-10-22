@@ -1,13 +1,13 @@
 $files = @(
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.NewByOneCatListControl\Areas\Controls\Views\NewByOneCatList\_Config.cshtml",
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.NewByOneCatListControl\Areas\Controls\Views\NewByOneCatList\_ConfigBody.cshtml",
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.NewByOneCatListControl\Areas\Controls\Views\NewByOneCatList\Index.cshtml",
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\NewByOneCatList\_Config.cshtml",
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\NewByOneCatList\_ConfigBody.cshtml",
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\NewByOneCatList\Index.cshtml",
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Views\Shared\_Main.cshtml",
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\publish_20260904\Areas\Controls\Views\NewByOneCatList\_Config.cshtml",
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\publish_20260904\Views\Shared\_Main.cshtml"
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.NewByOneCatListControl\Areas\Controls\Views\NewByOneCatList\_Config.cshtml",
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.NewByOneCatListControl\Areas\Controls\Views\NewByOneCatList\_ConfigBody.cshtml",
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.NewByOneCatListControl\Areas\Controls\Views\NewByOneCatList\Index.cshtml",
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\NewByOneCatList\_Config.cshtml",
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\NewByOneCatList\_ConfigBody.cshtml",
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\NewByOneCatList\Index.cshtml",
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Views\Shared\_Main.cshtml",
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\publish_20260904\Areas\Controls\Views\NewByOneCatList\_Config.cshtml",
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\publish_20260904\Views\Shared\_Main.cshtml"
 )
 
 $utf8Bom = New-Object System.Text.UTF8Encoding $true

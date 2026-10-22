@@ -1,7 +1,7 @@
 $ftpHost = "10.57.30.16"
-$ftpUser = "taynhatrang"
+$ftpUser = "portalt"
 $ftpPass = "ghF@1sD2Da"
-$localBase = "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp"
+$localBase = "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp"
 
 $filesToDeploy = @(
     "bin\CenIT.CMS.Controls.VanBanNewControl.dll",

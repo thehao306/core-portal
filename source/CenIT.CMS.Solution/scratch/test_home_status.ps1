@@ -1,5 +1,5 @@
 try {
-    $r = Invoke-WebRequest -Uri 'http://taynhatrang.cenit.vn/' -UseBasicParsing -TimeoutSec 20
+    $r = Invoke-WebRequest -Uri 'http://portal.cenit.vn/' -UseBasicParsing -TimeoutSec 20
     Write-Host "Homepage status: $($r.StatusCode) Length: $($r.Content.Length)"
 } catch {
     Write-Host "Homepage error: $($_.Exception.Message)"

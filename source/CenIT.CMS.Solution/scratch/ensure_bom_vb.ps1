@@ -1,7 +1,7 @@
 $files = @(
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.VanBanNewControl\Areas\Controls\Views\VanBanNew\Index.cshtml",
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\VanBanNew\Index.cshtml",
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.VanBanNewControl\Areas\Controls\ControlsAreaRegistration.cs"
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.VanBanNewControl\Areas\Controls\Views\VanBanNew\Index.cshtml",
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\VanBanNew\Index.cshtml",
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.VanBanNewControl\Areas\Controls\ControlsAreaRegistration.cs"
 )
 $bom = New-Object System.Text.UTF8Encoding($true)
 foreach ($f in $files) {

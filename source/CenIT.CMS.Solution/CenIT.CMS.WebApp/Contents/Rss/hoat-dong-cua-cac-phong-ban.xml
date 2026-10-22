@@ -2,21 +2,21 @@
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Hoạt động của các phòng, ban</title>
-    <link>http://taynhatrangdemo.cenit.vn/Contents/Rss/hoat-dong-cua-cac-phong-ban.xml</link>
+    <link>http://portaldemo.cenit.vn/Contents/Rss/hoat-dong-cua-cac-phong-ban.xml</link>
     <description>RSS</description>
     <item>
       <title>Trồng hơn 1.200 cây Đước, tăng diện tích rừng ngập mặn trên vịnh Nha Trang</title>
       <description>Trồng hơn 1.200 cây Đước, tăng diện tích rừng ngập mặn trên vịnh Nha Trang
 </description>
       <pubDate>Wed, 28 May 2025 10:06:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/hoat-dong-cua-cac-phong-ban/trong-hon-1200-cay-duoc-tang-dien-tich-rung-ngap-man-tren-vinh-nha-trang-2311" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/hoat-dong-cua-cac-phong-ban/trong-hon-1200-cay-duoc-tang-dien-tich-rung-ngap-man-tren-vinh-nha-trang-2311" />
     </item>
     <item>
       <title>Thả cá giống tái tạo nguồn lợi thủy sản vịnh Nha Trang</title>
       <description>Thả cá giống tái tạo nguồn lợi thủy sản vịnh Nha Trang
 </description>
       <pubDate>Sun, 11 May 2025 16:44:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/hoat-dong-cua-cac-phong-ban/tha-ca-giong-tai-tao-nguon-loi-thuy-san-vinh-nha-trang-2312" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/hoat-dong-cua-cac-phong-ban/tha-ca-giong-tai-tao-nguon-loi-thuy-san-vinh-nha-trang-2312" />
     </item>
   </channel>
 </rss>

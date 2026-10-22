@@ -2,14 +2,14 @@
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Sổ tay giá trị xanh</title>
-    <link>http://taynhatrangdemo.cenit.vn/Contents/Rss/so-tay-gia-tri-xanh.xml</link>
+    <link>http://portaldemo.cenit.vn/Contents/Rss/so-tay-gia-tri-xanh.xml</link>
     <description>RSS</description>
     <item>
       <title>Tài liệu</title>
       <description>Tài liệu
 </description>
       <pubDate>Fri, 30 May 2025 04:58:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/so-tay-gia-tri-xanh/tai-lieu-2468" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/so-tay-gia-tri-xanh/tai-lieu-2468" />
     </item>
   </channel>
 </rss>

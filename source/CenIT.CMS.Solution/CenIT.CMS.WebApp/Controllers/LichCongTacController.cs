@@ -56,7 +56,7 @@ namespace CenIT.CMS.WebApp.Controllers
             var anhDaiDien = _sysConfigCache.GetViaKey("meta_image_default").ConfigValue;
             TempData["PageType"] = _sysConfigCache.GetViaKey("meta_LCT_PageType").ConfigValue;
             TempData["PageTitle"] = isEnglish ? "Work schedule" : _sysConfigCache.GetViaKey("meta_LCT_PageTitle").ConfigValue;
-            TempData["Description"] = isEnglish ? "Work schedule - Tay Nha Trang Ward Web Portal" : _sysConfigCache.GetViaKey("meta_LCT_Description").ConfigValue;
+            TempData["Description"] = isEnglish ? "Work schedule - Portal Trung Tam Ward Web Portal" : _sysConfigCache.GetViaKey("meta_LCT_Description").ConfigValue;
             TempData["Keywords"] = isEnglish ? "work schedule, tay nha trang" : _sysConfigCache.GetViaKey("meta_LCT_Keywords").ConfigValue;
             TempData["Url"] = Request.Url.AbsoluteUri;
             TempData["SiteName"] = Request.Url.Host;

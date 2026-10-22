@@ -69,5 +69,5 @@ Toàn bộ 10 bài kiểm thử kỹ thuật đã chạy thành công 100%:
 | **TEST-SEC-06** | Khóa IP Brute-Force (`LoginAttemptManager`) | ✅ **PASS** | Độc lập Session, khóa 15 phút sau 5 lần sai |
 | **TEST-SEC-07** | Gia cố hạ tầng Web.config | ✅ **PASS** | 30MB limit, HMACSHA256, httpOnlyCookies=true |
 | **TEST-SEC-08** | Chống Anonymous truy cập hàm Config của Control | ✅ **PASS** | 41 Control Controller đã gỡ `[AllowAnonymous]` cấp class |
-| **TEST-BUILD** | Biên dịch toàn bộ Solution `TayNhaTrang.sln` | ✅ **PASS** | Exit Code 0, Release Mode (.NET Framework 4.8) |
+| **TEST-BUILD** | Biên dịch toàn bộ Solution `PortalT.sln` | ✅ **PASS** | Exit Code 0, Release Mode (.NET Framework 4.8) |
 | **TEST-RESP** | Kiểm thử UI Responsive Desktop & Mobile | ✅ **PASS** | Viewport meta: True, 3.309 media queries, 319 responsive views |

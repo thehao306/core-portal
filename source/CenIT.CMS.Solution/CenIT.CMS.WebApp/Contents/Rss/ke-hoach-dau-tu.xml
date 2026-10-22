@@ -2,14 +2,14 @@
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Kế hoạch đầu tư</title>
-    <link>http://taynhatrangdemo.cenit.vn/Contents/Rss/ke-hoach-dau-tu.xml</link>
+    <link>http://portaldemo.cenit.vn/Contents/Rss/ke-hoach-dau-tu.xml</link>
     <description>RSS</description>
     <item>
       <title>Dự kiến tháng 12-2026 sẽ bàn giao đất xây cầu Phú Kiểng</title>
       <description>Dự kiến tháng 12-2026 sẽ bàn giao đất xây cầu Phú Kiểng
 </description>
       <pubDate>Sat, 30 May 2026 10:33:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/ke-hoach-dau-tu/du-kien-thang-12-2026-se-ban-giao-dat-xay-cau-phu-kieng-2985" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/ke-hoach-dau-tu/du-kien-thang-12-2026-se-ban-giao-dat-xay-cau-phu-kieng-2985" />
     </item>
   </channel>
 </rss>

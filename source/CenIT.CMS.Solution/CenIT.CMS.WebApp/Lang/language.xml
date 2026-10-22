@@ -1,16 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <languages>
 	<text key="Header_Title_2">
-		<vi>UBND PHƯỜNG TÂY NHA TRANG</vi>
-		<en>TAY NHA TRANG WARD PEOPLE'S COMMITTEE</en>
+		<vi>UBND PORTAL TRUNG TÂM</vi>
+		<en>PORTAL TRUNG TAM PEOPLE'S COMMITTEE</en>
 	</text>
 	<text key="Header_Title_1">
 		<vi>TRANG THÔNG TIN ĐIỆN TỬ</vi>
 		<en>WEB PORTAL OF</en>
 	</text>
 	<text key="App_Title">
-		<vi>Cổng Thông Tin Điện Tử Phường Tây Nha Trang</vi>
-		<en>Tay Nha Trang Ward Web Portal</en>
+		<vi>Cổng Thông Tin Điện Tử Portal Trung tâm</vi>
+		<en>Portal Trung Tam Web Portal</en>
 	</text>
 	<text key="Login">
 		<vi>Đăng nhập</vi>
@@ -45,8 +45,8 @@
 		<en>Documentary Heritage</en>
 	</text>
 	<text key="Logo">
-		<vi>Phường Tây Nha Trang</vi>
-		<en>Tay Nha Trang Ward</en>
+		<vi>Portal Trung tâm</vi>
+		<en>Portal Trung Tam</en>
 	</text>
 	<text key="Global_SearchPlaceholder">
 		<vi>Tìm kiếm...</vi>
@@ -73,16 +73,16 @@
 		<en>Contact</en>
 	</text>
 	<text key="Footer_OrgName">
-		<vi>Ủy ban nhân dân phường Tây Nha Trang</vi>
-		<en>People's Committee of Tay Nha Trang Ward</en>
+		<vi>Ủy ban nhân dân Portal Trung tâm</vi>
+		<en>People's Committee of Portal Trung Tam</en>
 	</text>
 	<text key="Footer_Address">
 		<vi>Địa chỉ</vi>
 		<en>Address</en>
 	</text>
 	<text key="Footer_Address_Detail">
-		<vi>Số 480 Lương Định Của, phường Tây Nha Trang, tỉnh Khánh Hòa</vi>
-		<en>480 Luong Dinh Cua, Tay Nha Trang Ward, Khanh Hoa Province</en>
+		<vi>Số 480 Lương Định Của, Portal Trung tâm, tỉnh Khánh Hòa</vi>
+		<en>480 Luong Dinh Cua, Portal Trung Tam, Khanh Hoa Province</en>
 	</text>
 	<text key="Footer_Phone">
 		<vi>Điện thoại</vi>
@@ -101,16 +101,16 @@
 		<en>Managed by</en>
 	</text>
 	<text key="Footer_GoverningBody_Name">
-		<vi>Ủy ban nhân dân phường Tây Nha Trang</vi>
-		<en>People's Committee of Tay Nha Trang Ward</en>
+		<vi>Ủy ban nhân dân Portal Trung tâm</vi>
+		<en>People's Committee of Portal Trung Tam</en>
 	</text>
 	<text key="Footer_ContentManager">
 		<vi>Chịu trách nhiệm chính</vi>
 		<en>Main responsible</en>
 	</text>
 	<text key="Footer_Director">
-		<vi>Ông Nguyễn Chí Dũng - Phó Chủ tịch UBND phường Tây Nha Trang</vi>
-		<en>Mr. Nguyen Chi Dung - Vice Chairman of Tay Nha Trang Ward People's Committee</en>
+		<vi>Ông Nguyễn Chí Dũng - Phó Chủ tịch UBND Portal Trung tâm</vi>
+		<en>Mr. Nguyen Chi Dung - Vice Chairman of Portal Trung Tam People's Committee</en>
 	</text>
 	<text key="Footer_License">
 		<vi>Số giấy phép</vi>
@@ -141,8 +141,8 @@
 		<en>Tags</en>
 	</text>
 	<text key="Footer_Copyright">
-		<vi>Bản quyền thuộc về Ủy ban nhân dân phường Tây Nha Trang</vi>
-		<en>Copyright by People's Committee of Tay Nha Trang Ward</en>
+		<vi>Bản quyền thuộc về Ủy ban nhân dân Portal Trung tâm</vi>
+		<en>Copyright by People's Committee of Portal Trung Tam Ward</en>
 	</text>
 	<text key="TuyenTruyenQuangBa">
 		<vi>Tuyên truyền quảng bá</vi>
@@ -517,8 +517,8 @@
 		<en>[Basic orientation] is required</en>
 	</text>
 	<text key="Footer_Address_Value">
-		<vi>Số 480 Lương Định Của, Phường Tây Nha Trang, Tỉnh Khánh Hòa</vi>
-		<en>No. 480 Luong Dinh Cua Street, Tay Nha Trang Ward, Khanh Hoa Province</en>
+		<vi>Số 480 Lương Định Của, Portal Trung tâm, Tỉnh Khánh Hòa</vi>
+		<en>No. 480 Luong Dinh Cua Street, Portal Trung Tam, Khanh Hoa Province</en>
 	</text>
 
 	<text key="Footer_Phone_Value">
@@ -527,23 +527,23 @@
 	</text>
 
 	<text key="Footer_Email_Value">
-		<vi>ubndtaynhatrang@khanhhoa.gov.vn</vi>
-		<en>ubndtaynhatrang@khanhhoa.gov.vn</en>
+		<vi>ubndportalt@khanhhoa.gov.vn</vi>
+		<en>ubndportalt@khanhhoa.gov.vn</en>
 	</text>
 
 	<text key="Footer_Website_Value">
-		<vi>taynhatrang.khanhhoa.gov.vn</vi>
-		<en>taynhatrang.khanhhoa.gov.vn</en>
+		<vi>portalt.khanhhoa.gov.vn</vi>
+		<en>portalt.khanhhoa.gov.vn</en>
 	</text>
 
 	<text key="Footer_GoverningBody_Value">
-		<vi>UBND Phường Tây Nha Trang</vi>
-		<en>Tay Nha Trang Ward People's Committee</en>
+		<vi>UBND Portal Trung tâm</vi>
+		<en>Portal Trung Tam Ward People's Committee</en>
 	</text>
 
 	<text key="Footer_ContentManager_Value">
-		<vi>Ông Nguyễn Chí Dũng - Phó Chủ tịch UBND Phường Tây Nha Trang</vi>
-		<en>Mr. Nguyen Chi Dung – Deputy Chairman of Tay Nha Trang Ward People's Committee</en>
+		<vi>Ông Nguyễn Chí Dũng - Phó Chủ tịch UBND Portal Trung tâm</vi>
+		<en>Mr. Nguyen Chi Dung – Deputy Chairman of Portal Trung Tam People's Committee</en>
 	</text>
 
 	<text key="Footer_License_Value">

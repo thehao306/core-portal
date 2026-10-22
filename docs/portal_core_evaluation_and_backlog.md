@@ -86,7 +86,7 @@ Backlog được chia làm **6 Epic** sắp xếp theo thứ tự ưu tiên từ
 | ID | Hạng mục (User Story / Task) | Chi tiết kỹ thuật | Độ ưu tiên | Ước lượng |
 | :--- | :--- | :--- | :---: | :---: |
 | **E1-01** | **Tách bỏ hoặc đóng gói riêng các module đặc thù dự án cũ** | Gỡ các controller/view/bảng đặc thù (`DSVH_*` Di sản văn hóa, `DangKyThamQuan`, `TinTaiChinh`, `DangKyDuAn`) ra khỏi luồng mặc định của `CenIT.CMS.WebApp` và `CenIT.CMS.Module.BackEnd` (hoặc chuyển thành Plugin bật/tắt theo cấu hình). | P0 | 2 ngày |
-| **E1-02** | **Sửa cấu hình Solution & dọn dẹp 4 project Control thừa** | Sửa `TayNhaTrang.sln` (đổi tên thành `CenIT.PortalCore.sln`), đồng bộ cấu hình `Debug` và `Release` cho toàn bộ project; loại bỏ 4 thư mục Control chết không nằm trong solution (`HienThiTinTucDangLuoiControl`, `LichCongTacViewFileControl`, `TinChungControl`, `TinTuc`). | P0 | 0.5 ngày |
+| **E1-02** | **Sửa cấu hình Solution & dọn dẹp 4 project Control thừa** | Sửa `PortalT.sln` (đổi tên thành `CenIT.PortalCore.sln`), đồng bộ cấu hình `Debug` và `Release` cho toàn bộ project; loại bỏ 4 thư mục Control chết không nằm trong solution (`HienThiTinTucDangLuoiControl`, `LichCongTacViewFileControl`, `TinChungControl`, `TinTuc`). | P0 | 0.5 ngày |
 | **E1-03** | **Làm sạch Database Core chuẩn (Seed Database)** | Xóa 111 Stored Procedure / Function / View rác tham chiếu bảng cũ không tồn tại; xóa các bảng `_BACKUP`; tạo bộ script khởi tạo DB chuẩn cho Portal mới. | P1 | 1 ngày |
 
 ---

@@ -1,4 +1,4 @@
-param($url = 'http://taynhatrangdemo.cenit.vn/Controls/NewByOneCatList/Config?controlId=e868cbe6-17b5-2cfc-084e-28bfa17cb12c&panelId=undefined')
+param($url = 'http://portaldemo.cenit.vn/Controls/NewByOneCatList/Config?controlId=e868cbe6-17b5-2cfc-084e-28bfa17cb12c&panelId=undefined')
 
 try {
     $r = Invoke-WebRequest -Uri $url -Headers @{'X-Requested-With'='XMLHttpRequest'} -UseBasicParsing

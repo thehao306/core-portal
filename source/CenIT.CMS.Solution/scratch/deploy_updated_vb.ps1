@@ -1,6 +1,6 @@
 $files = @(
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.VanBanNewControl\Areas\Controls\Views\VanBanNew\Index.cshtml",
-    "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\VanBanNew\Index.cshtml"
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.VanBanNewControl\Areas\Controls\Views\VanBanNew\Index.cshtml",
+    "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\VanBanNew\Index.cshtml"
 )
 
 $utf8Bom = New-Object System.Text.UTF8Encoding($true)
@@ -12,10 +12,10 @@ foreach ($f in $files) {
 
 # Upload to FTP
 $ftpHost = "10.57.30.16"
-$ftpUser = "taynhatrang"
+$ftpUser = "portalt"
 $ftpPass = "ghF@1sD2Da"
 
-$localFile = "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\VanBanNew\Index.cshtml"
+$localFile = "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Areas\Controls\Views\VanBanNew\Index.cshtml"
 $remoteUrl = "ftp://$ftpHost/Areas/Controls/Views/VanBanNew/Index.cshtml"
 
 Write-Host "Uploading $localFile -> $remoteUrl"

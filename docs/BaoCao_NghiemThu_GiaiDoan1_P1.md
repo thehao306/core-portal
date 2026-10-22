@@ -3,7 +3,7 @@
 **Mô hình Kiến trúc:** DotNetNuke (DNN) + Chuẩn An Toàn Thông Tin (ATTT)  
 **Thời gian nghiệm thu:** 22/10/2026 09:50 (GMT+7)  
 **Máy chủ Cơ sở dữ liệu:** `10.57.30.16` | Database: `coreportal.cenit.vn`  
-**Giải pháp mã nguồn:** `D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\TayNhaTrang.sln`  
+**Giải pháp mã nguồn:** `D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\PortalT.sln`  
 **Chế độ biên dịch:** Release Mode | Target Framework: `.NET Framework 4.8`
 
 ---

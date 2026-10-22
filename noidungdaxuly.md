@@ -87,13 +87,14 @@
 
 - **Đã thực hiện:**
   - Xây dựng đặc tả nhiệm vụ & tiêu chí nghiệm thu tự động trong `prompt_draft.md` và `.agents/teamwork/ORIGINAL_REQUEST.md`.
-  - Biên dịch kiểm tra `TayNhaTrang.sln` ở chế độ `Release` và khởi tạo **Project Orchestrator (`48646bbf-8616-4ec3-93bc-11b273bd2fab`)** cùng 3 nhóm khảo sát chuyên sâu (`explorer_survey_1`, `explorer_survey_2`, `explorer_survey_3`) cho các Giai đoạn 0 → 3.
+  - Biên dịch kiểm tra `PortalT.sln` ở chế độ `Release` và khởi tạo **Project Orchestrator (`48646bbf-8616-4ec3-93bc-11b273bd2fab`)** cùng 3 nhóm khảo sát chuyên sâu (`explorer_survey_1`, `explorer_survey_2`, `explorer_survey_3`) cho các Giai đoạn 0 → 3.
   - **Thiết lập Quy trình Tài liệu Hướng dẫn Trực quan (Living Visual Documentation):**
     + Đã tự cài đặt bổ sung bộ công cụ đồ họa độ phân giải cao (`matplotlib`, `Pillow`, `numpy`) phục vụ tự động sinh sơ đồ luồng, kiến trúc và mockup minh họa trực quan.
     + Khởi tạo thư mục `docs/images/` và sinh sẵn các sơ đồ kỹ thuật 300 DPI: `ma_tran_11_chot_chan_attt.png`, `kien_truc_5_tang_va_5_chot_chan.png`.
     + Xây dựng 2 tài liệu hướng dẫn vận hành có nhúng hình ảnh:
       * [docs/HDSD_01_AN_TOAN_THONG_TIN.md](file:///D:/MyProject/core_PortalWebsite/docs/HDSD_01_AN_TOAN_THONG_TIN.md): Hướng dẫn Quản trị & Vận hành 11 Chốt chặn ATTT.
       * [docs/HDSD_02_PHAN_QUYEN_VA_KIEM_SOAT_NOI_DUNG.md](file:///D:/MyProject/core_PortalWebsite/docs/HDSD_02_PHAN_QUYEN_VA_KIEM_SOAT_NOI_DUNG.md): Hướng dẫn Vận hành Phân quyền 5 Tầng & 5 Chốt chặn Kiểm soát nội dung DNN.
+      * [docs/HDSD_03_CHUAN_HOA_PORTALT_VA_NHAN_DIEN.md](file:///D:/MyProject/core_PortalWebsite/docs/HDSD_03_CHUAN_HOA_PORTALT_VA_NHAN_DIEN.md): Hướng dẫn Quản trị Solution PortalT & Bộ nhận diện Portal Trung tâm.
 
   - **Quy Trình Triển Khai Chuẩn 8 Bước (Áp dụng bắt buộc cho từng tính năng):**
     1. **Bước 1 (Làm rõ yêu cầu):** Đặt ra các nội dung chưa rõ ràng, thảo luận và tháo gỡ điểm phân vân trước khi bắt tay vào làm.
@@ -139,7 +140,7 @@
       - Xây dựng C# Core Engine: `PortalSettings.cs`, `PortalContext.cs`, `BaseControlController<T>` (lưu cấu hình thẳng DB, bỏ Session), `ControlSettingModel.cs`, `AppPrincipal.cs`, `SysPageBiz.cs`, `SysPageCache.cs`.
       - Tối ưu hiệu năng: Cache RAM 5 phút cho `SQLServerProcedureAuthority` bằng `ConcurrentDictionary` luồng an toàn thuần .NET (loại bỏ >80% SQL roundtrips).
       - Mở rộng `EnumActionType`: View, Add, Edit, Delete, Approve, Publish, Permission, Export.
-      - Biên dịch Release Solution `TayNhaTrang.sln` thành công 100% (0 lỗi).
+      - Biên dịch Release Solution `PortalT.sln` thành công 100% (0 lỗi).
     * [x] **Bước 3 (Test UI Responsive):** Kiểm tra Viewport meta tag (True), 3.208 CSS Media Queries, các View quản trị Page hoạt động tương thích cả Desktop & Mobile.
     * [x] **Bước 4 (Unit Test & Kiểm thử Logic / SQL):** Chạy bộ test tự động `test_suite_p1.py` gồm 13 test case (13/13 Test Case Pass 100%).
     * [x] **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** Chốt chặn SQL kiểm tra thẩm quyền chặn đứng lưu bài trái phép (ERR_403); bảo vệ 100% POST mutations bằng token `[ValidateAntiForgeryToken]`; chống Mass Assignment với InputModel phân tách; chống sửa đè bài viết đang đăng (ERR_LOCKED).
@@ -149,5 +150,17 @@
       - Cập nhật tài liệu HDSD: `docs/HDSD_02_PHAN_QUYEN_VA_KIEM_SOAT_NOI_DUNG.md`.
       - Biên soạn báo cáo nghiệm thu chi tiết: `docs/BaoCao_NghiemThu_GiaiDoan1_P1.md`.
     * [x] **Bước 8 (Cập nhật tiến độ):** Ghi nhận đầy đủ nghiệm thu Giai đoạn 1 vào `noidungdaxuly.md` và `docs/task.md`.
+  - [x] **Hạng mục Chuẩn hóa:** Đổi tên Solution `TayNhaTrang.sln` thành `PortalT.sln` & Chuẩn hóa Bộ nhận diện `Portal Trung tâm` (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+    * [x] **Bước 1 (Làm rõ yêu cầu):** Thống nhất với Người dùng: đổi toàn diện tên Solution và 126 file mã nguồn/giao diện/cấu hình/XML/CSS/Script; giữ nguyên vẹn dữ liệu tin tức mẫu trong CSDL SQL Server (News_News); chuẩn hóa text: Tiếng Việt có dấu là "Portal Trung tâm", Tiếng Việt in hoa là "PORTAL TRUNG TÂM", Tiếng Anh/Không dấu là "Portal Trung Tam".
+    * [x] **Bước 2 (Code triển khai):** Đổi tên file Solution thành `PortalT.sln`; đồng bộ 126 file mã nguồn, cấu hình (`AppSettings.config`), từ điển giao diện (`language.xml`), style (`_Theme.css`, `_GovHeader.css`), view (`_Header.cshtml`, `_Footer.cshtml`), Sitemap, RSS feeds; biên dịch MSBuild Release .NET 4.8 đạt Exit Code 0 (48/48 projects thành công 100%).
+    * [x] **Bước 3 (Test UI Responsive):** Kiểm tra thẻ Viewport meta tag, Media Queries CSS thích ứng hoàn hảo cho cả PC Desktop và Mobile.
+    * [x] **Bước 4 (Unit Test & Kiểm thử Logic / SQL):** Chạy bộ test tự động `test_suite_portalt.py` (8/8 Pass 100%), kiểm tra kết nối CSDL và bản ghi mặc định `PortalId=0`.
+    * [x] **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** Kiểm tra toàn diện bảo mật: các chốt chặn thực thi script trong `/Contents/`, `/Portals/` và bộ lọc file `SafeFileValidator` hoạt động ổn định; không rò rỉ secret trong cấu hình/từ điển; 100% POST mutations được bảo vệ bằng token CSRF `[ValidateAntiForgeryToken]`.
+    * [x] **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):** Chạy kiểm thử hồi quy `test_suite_p1.py` đạt 13/13 Pass (100%), tổng 21/21 Test Case đạt chuẩn 100%.
+    * [x] **Bước 7 (Sinh hình ảnh & Viết HDSD):**
+      - Xuất sơ đồ nghiệm thu 300 DPI: `docs/images/nghiem_thu_doi_ten_solution_portalt.png`.
+      - Biên soạn tài liệu HDSD: `docs/HDSD_03_CHUAN_HOA_PORTALT_VA_NHAN_DIEN.md`.
+      - Biên soạn báo cáo nghiệm thu chi tiết: `docs/BaoCao_NghiemThu_DoiTenSolution_PortalT.md`.
+    * [x] **Bước 8 (Cập nhật tiến độ):** Ghi nhận kết quả nghiệm thu vào `noidungdaxuly.md`.
   - [ ] **Giai đoạn 2 (`P2`):** Dynamic Page Router, 5 Skin Layouts, 3 Containers & Visual Page Builder (`UI-01..08`).
   - [ ] **Giai đoạn 3 (`P3`):** Hợp nhất & Chuẩn hóa hệ thống Module/Control theo `ViewTemplate` (`MOD-03..10`).

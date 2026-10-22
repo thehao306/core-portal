@@ -1,4 +1,4 @@
-$c = New-Object System.Data.SqlClient.SqlConnection('Data Source=10.57.30.16;Initial Catalog=taynhatrang.cenit.vn;User Id=taynhatrang.cenit.vn;Password=G@gh3g@Fd1;')
+$c = New-Object System.Data.SqlClient.SqlConnection('Data Source=10.57.30.16;Initial Catalog=portal.cenit.vn;User Id=portal.cenit.vn;Password=G@gh3g@Fd1;')
 $c.Open()
 $cmd = $c.CreateCommand()
 $cmd.CommandText = 'SELECT TOP 5 UserName, FullName, IsEditor, IsSuperAdmin FROM Sys_User'

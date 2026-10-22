@@ -1,5 +1,5 @@
 $ftpHost = "10.57.30.16"
-$ftpUser = "taynhatrang"
+$ftpUser = "portalt"
 $ftpPass = "ghF@1sD2Da"
 $client = New-Object System.Net.WebClient
 $client.Credentials = New-Object System.Net.NetworkCredential($ftpUser, $ftpPass)

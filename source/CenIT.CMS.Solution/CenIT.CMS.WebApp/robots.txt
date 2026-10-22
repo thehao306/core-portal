@@ -28,7 +28,7 @@ Allow: /Contents/imgs/
 Allow: /Contents/Lich/
 Allow: /Contents/Rss/
 
-Sitemap: http://taynhatrang.cenit.vn/sitemap.xml
-Sitemap: http://taynhatrang.khanhhoa.gov.vn/sitemap.xml
+Sitemap: http://portal.cenit.vn/sitemap.xml
+Sitemap: http://portalt.khanhhoa.gov.vn/sitemap.xml
 
 # End of robots.txt file

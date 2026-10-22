@@ -2,21 +2,21 @@
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Thông tin báo chí</title>
-    <link>http://taynhatrangdemo.cenit.vn/Contents/Rss/thong-tin-bao-chi.xml</link>
+    <link>http://portaldemo.cenit.vn/Contents/Rss/thong-tin-bao-chi.xml</link>
     <description>RSS</description>
     <item>
       <title>Chương trình Lễ hội Văn hóa – Du lịch biển năm 2025</title>
       <description>Chương trình Lễ hội Văn hóa – Du lịch biển năm 2025
 </description>
       <pubDate>Fri, 23 May 2025 09:47:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/thong-tin-bao-chi/chuong-trinh-le-hoi-van-hoa-%E2%80%93-du-lich-bien-nam-2025-2359" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/thong-tin-bao-chi/chuong-trinh-le-hoi-van-hoa-%E2%80%93-du-lich-bien-nam-2025-2359" />
     </item>
     <item>
       <title>Thông tin báo chí về việc xử lý phản ánh liên quan giá cả dịch vụ ăn uống tại lồng bè trên đảo Trí Nguyên, thành phố Nha Trang</title>
       <description>Thông tin báo chí về việc xử lý phản ánh liên quan giá cả dịch vụ ăn uống tại lồng bè trên đảo Trí Nguyên, thành phố Nha Trang
 </description>
       <pubDate>Fri, 09 May 2025 19:24:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/thong-tin-bao-chi/thong-tin-bao-chi-ve-viec-xu-ly-phan-anh-lien-quan-gia-ca-dich-vu-an-uong-tai-long-be-tren-dao-tri-nguyen-thanh-pho-nha-trang-2360" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/thong-tin-bao-chi/thong-tin-bao-chi-ve-viec-xu-ly-phan-anh-lien-quan-gia-ca-dich-vu-an-uong-tai-long-be-tren-dao-tri-nguyen-thanh-pho-nha-trang-2360" />
     </item>
   </channel>
 </rss>

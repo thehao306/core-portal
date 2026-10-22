@@ -1,8 +1,8 @@
 $ftpHost = "10.57.30.16"
-$ftpUser = "taynhatrang"
+$ftpUser = "portalt"
 $ftpPass = "ghF@1sD2Da"
 
-$backupBase = "d:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\deploy_backups\Backup_20260906"
+$backupBase = "d:\DuAnVNPT\CMS_PortalT\trunk\source\CenIT.CMS.Solution\deploy_backups\Backup_20260906"
 
 $restoreFiles = @(
     "bin\CenIT.CMS.Controls.VanBanNewControl.dll",
@@ -60,7 +60,7 @@ Start-Sleep -Seconds 3
 
 # Test endpoints
 Write-Host "`nTesting endpoints..."
-foreach ($url in @("http://taynhatrang.cenit.vn/", "http://taynhatrang.cenit.vn/Controls/VanBanNew/Index", "http://taynhatrang.cenit.vn/vi-vn/Controls/VanBanNew/Index")) {
+foreach ($url in @("http://portal.cenit.vn/", "http://portal.cenit.vn/Controls/VanBanNew/Index", "http://portal.cenit.vn/vi-vn/Controls/VanBanNew/Index")) {
     try {
         $res = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 15
         Write-Host "$url -> $($res.StatusCode) OK (Length: $($res.Content.Length))"

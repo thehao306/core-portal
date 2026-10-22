@@ -2,56 +2,56 @@
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Tổ chức hành chính</title>
-    <link>http://taynhatrangdemo.cenit.vn/Contents/Rss/to-chuc-hanh-chinh.xml</link>
+    <link>http://portaldemo.cenit.vn/Contents/Rss/to-chuc-hanh-chinh.xml</link>
     <description>RSS</description>
     <item>
       <title>Phòng Kinh tế, Hạ tầng và Đô thị</title>
       <description>Phòng Kinh tế, Hạ tầng và Đô thị
 </description>
       <pubDate>Thu, 07 Aug 2025 16:44:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/phong-kinh-te-ha-tang-va-do-thi-2249" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/phong-kinh-te-ha-tang-va-do-thi-2249" />
     </item>
     <item>
       <title>Phòng Văn hóa - Xã hội</title>
       <description>Phòng Văn hóa - Xã hội
 </description>
       <pubDate>Thu, 07 Aug 2025 16:44:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/phong-van-hoa-xa-hoi-2248" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/phong-van-hoa-xa-hoi-2248" />
     </item>
     <item>
       <title>Văn phòng HĐND và UBND</title>
       <description>Văn phòng HĐND và UBND
 </description>
       <pubDate>Thu, 07 Aug 2025 16:43:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/van-phong-hdnd-va-ubnd-2250" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/van-phong-hdnd-va-ubnd-2250" />
     </item>
     <item>
       <title>Thường trực Đảng ủy</title>
       <description>Thường trực Đảng ủy
 </description>
       <pubDate>Thu, 07 Aug 2025 16:26:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/thuong-truc-dang-uy-2251" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/thuong-truc-dang-uy-2251" />
     </item>
     <item>
       <title>Trung tâm Phục vụ hành chính công</title>
       <description>Trung tâm Phục vụ hành chính công
 </description>
       <pubDate>Thu, 07 Aug 2025 16:25:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/trung-tam-phuc-vu-hanh-chinh-cong-2252" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/trung-tam-phuc-vu-hanh-chinh-cong-2252" />
     </item>
     <item>
       <title>Thường trực HĐND phường</title>
       <description>Thường trực HĐND phường
 </description>
       <pubDate>Thu, 07 Aug 2025 16:10:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/thuong-truc-hdnd-phuong-2254" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/thuong-truc-hdnd-phuong-2254" />
     </item>
     <item>
       <title>Thường trực UBND phường</title>
       <description>Thường trực UBND phường
 </description>
       <pubDate>Thu, 07 Aug 2025 16:10:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/thuong-truc-ubnd-phuong-2253" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/to-chuc-hanh-chinh/thuong-truc-ubnd-phuong-2253" />
     </item>
   </channel>
 </rss>

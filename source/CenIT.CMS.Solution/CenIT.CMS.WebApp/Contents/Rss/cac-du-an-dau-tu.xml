@@ -2,14 +2,14 @@
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Các dự án đầu tư</title>
-    <link>http://taynhatrangdemo.cenit.vn/Contents/Rss/cac-du-an-dau-tu.xml</link>
+    <link>http://portaldemo.cenit.vn/Contents/Rss/cac-du-an-dau-tu.xml</link>
     <description>RSS</description>
     <item>
       <title>Dự thảo Kế hoạch tái định cư (bổ sung, cập nhật) Tiểu dự án Nha Trang thuộc Dự án Môi trường Bền vững các Thành phố Duyên hải</title>
       <description>Dự thảo Kế hoạch tái định cư (bổ sung, cập nhật) Tiểu dự án Nha Trang thuộc Dự án Môi trường Bền vững các Thành phố Duyên hải
 </description>
       <pubDate>Mon, 03 Aug 2026 13:42:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/cac-du-an-dau-tu/du-thao-ke-hoach-tai-dinh-cu-bo-sung-cap-nhat-tieu-du-an-nha-trang-thuoc-du-an-moi-truong-ben-vung-cac-thanh-pho-duyen-hai-2986" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/cac-du-an-dau-tu/du-thao-ke-hoach-tai-dinh-cu-bo-sung-cap-nhat-tieu-du-an-nha-trang-thuoc-du-an-moi-truong-ben-vung-cac-thanh-pho-duyen-hai-2986" />
     </item>
   </channel>
 </rss>

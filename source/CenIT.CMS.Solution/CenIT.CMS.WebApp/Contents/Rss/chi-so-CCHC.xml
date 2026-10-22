@@ -2,14 +2,14 @@
 <rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Chỉ số CCHC</title>
-    <link>http://taynhatrangdemo.cenit.vn/Contents/Rss/chi-so-CCHC.xml</link>
+    <link>http://portaldemo.cenit.vn/Contents/Rss/chi-so-CCHC.xml</link>
     <description>RSS</description>
     <item>
       <title>Quyết định về việc phê duyệt, công bố Chỉ số và xếp hạng kết quả cải cách hành chính tỉnh Khánh Hòa năm 2025</title>
       <description>Quyết định về việc phê duyệt, công bố Chỉ số và xếp hạng kết quả cải cách hành chính tỉnh Khánh Hòa năm 2025
 </description>
       <pubDate>Wed, 28 Jan 2026 15:02:00 +0700</pubDate>
-      <a10:link href="http://taynhatrangdemo.cenit.vn/tin-bai/chi-so-CCHC/quyet-dinh-ve-viec-phe-duyet-cong-bo-chi-so-va-xep-hang-ket-qua-cai-cach-hanh-chinh-tinh-khanh-hoa-nam-2025-2962" />
+      <a10:link href="http://portaldemo.cenit.vn/tin-bai/chi-so-CCHC/quyet-dinh-ve-viec-phe-duyet-cong-bo-chi-so-va-xep-hang-ket-qua-cai-cach-hanh-chinh-tinh-khanh-hoa-nam-2025-2962" />
     </item>
   </channel>
 </rss>
