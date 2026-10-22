@@ -421,6 +421,8 @@
 		<Procedure Name="Sys_Page_Delete" Value="p_Sys_Page_Delete" />
 		<Procedure Name="Sys_Page_GetHomePage" Value="p_Sys_Page_GetHomePage" />
 		<Procedure Name="Sys_Page_SavePanels" Value="p_Sys_Page_SavePanels" />
+		<Procedure Name="Sys_Page_GetByUrlPath" Value="p_Sys_Page_GetByUrlPath" />
+		<Procedure Name="Sys_Page_GetTree" Value="p_Sys_Page_GetTree" />
 
 		<Procedure Name="Sys_PagePanel_Get" Value="p_Sys_PagePanel_Get" />
 

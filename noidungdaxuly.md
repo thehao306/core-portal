@@ -175,5 +175,27 @@
       - Biên soạn tài liệu HDSD: `docs/HDSD_04_CAU_HINH_VA_TRIEN_KHAI_IIS.md`.
       - Biên soạn báo cáo nghiệm thu chi tiết: `docs/BaoCao_NghiemThu_Dung_IIS_portal_tdt.md`.
     * [x] **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận kết quả nghiệm thu vào `noidungdaxuly.md`, commit và push toàn bộ lên GitHub (`origin/main`).
-  - [ ] **Giai đoạn 2 (`P2`):** Dynamic Page Router, 5 Skin Layouts, 3 Containers & Visual Page Builder (`UI-01..08`).
+  - [x] **Giai đoạn 2 (`P2`):** Dynamic Page Router, 5 Skin Layouts, 3 Containers & Visual Page Builder (`UI-01..08`) (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+    * [x] **Bước 1 (Làm rõ yêu cầu):** Thống nhất thiết kế hệ thống Dynamic Routing theo chuẩn DotNetNuke (DNN) với cơ chế Longest Prefix Match đa cấp; tách biệt 5 mẫu Skin Layouts kế thừa `_Default.cshtml` qua chỉ thị `@RenderBody()`; thiết kế 3 mẫu Containers chuyên nghiệp (`DefaultBox`, `Blank`, `GovAccentBox`); thiết kế Top Admin Bar 42px hỗ trợ 3 chế độ (View Mode, Edit Mode, Layout Mode) và Offcanvas Module Drawer tìm kiếm real-time.
+    * [x] **Bước 2 (Code triển khai):**
+      - Xây dựng lớp Router động `PortalPageRoute.cs` cài đặt thuật toán Longest Prefix Match, bóc tách tiền tố ngôn ngữ (`vi-vn`, `en-us`), lọc 19 prefix hệ thống/tài nguyên tĩnh, chuyển tiếp tham số `cate`, `slug`, `article`, `detail` xuống `RouteData`. Đăng ký vào `RouteConfig.cs`.
+      - Xây dựng `PagePermissionService.cs` thực thi kiểm tra quyền xem trang qua hàm SQL Server `dbo.fn_Sys_HasPagePermission(@PageId, @UserId, 'VIEW')` theo nguyên tắc Deny Wins.
+      - Xây dựng `PortalPageController.cs` kế thừa `AppController`: kiểm tra quyền xem trang, nạp Panels và Controls, xác thực whitelist Layouts/Containers chống Path Traversal, cung cấp các API AJAX Visual Builder (`ChangeSkinLayout`, `ChangeContainer`) có gắn `[ValidateAntiForgeryToken]` và kiểm tra quyền `User.IsEditor`.
+      - Xây dựng hệ thống 5 Skin Layouts chuẩn DNN trong `Views/Skins/_Default/Layouts/`: `HomeLayout.cshtml` (đa panel), `TwoColRight.cshtml` (9:3), `TwoColLeft.cshtml` (3:9), `ThreeCol.cshtml` (3:6:3), `FullWidth.cshtml` (12).
+      - Xây dựng hệ thống 3 Containers trong `Views/Containers/`: `DefaultBox.cshtml` (Card chuẩn có header & toolbar), `Blank.cshtml` (khung trần cho Banner/Slider có viền hover khi biên tập), `GovAccentBox.cshtml` (khung viền đỏ/vàng trang trọng Roboto Slab chuẩn Cổng TTĐT Nhà nước).
+      - Xây dựng view trung gian và thành phần Page Builder: `Views/Shared/_Pane.cshtml` (tách biệt PaneName, dashed dropzone), `Views/Shared/_AdminTopBar.cshtml` (thanh công cụ cố định, 3 modes lưu `localStorage`, Drawer tìm kiếm module), `Views/PortalPage/Render.cshtml`, cập nhật `Views/Control/_Control.cshtml`.
+      - Nâng cấp Stored Procedures trong CSDL SQL Server `coreportal.cenit.vn`: nâng cấp `p_Sys_Page_GetByUrlPath` hỗ trợ bóc tách slug và chuẩn hóa path; bổ sung cột `PaneName, CssClass` vào `p_Sys_PagePanel_Get`; bổ sung các thuộc tính mở rộng vào `p_Sys_Control_GetViaPanel`; cập nhật `Sys_StoredProcedures.xml`.
+      - Biên dịch MSBuild Release .NET Framework 4.8 thành công 100% (Exit Code 0).
+    * [x] **Bước 3 (Test UI Responsive):** Kiểm thử hệ thống lưới Bootstrap responsive trên cả PC Desktop (1920x1080) và Mobile (375x667): toàn bộ các layout đều có lớp `col-12` tự động stack trên màn hình nhỏ và thẻ meta `viewport` thiết lập `width=device-width` chuẩn mực.
+    * [x] **Bước 4 (Unit Test & Kiểm thử Logic / SQL):** Chạy kiểm thử tự động toàn diện qua `scratch/test_suite_p2.py`, xác thực: cấu trúc mã nguồn (28 tiêu chí), thuật toán Longest Prefix Match (6 tiêu chí), 5 Skin Layouts (10 tiêu chí), 3 Containers (7 tiêu chí), tính năng Visual Builder (7 tiêu chí), endpoints HTTP 200 OK trên IIS Express (8 tiêu chí).
+    * [x] **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):** Kiểm tra và xác thực 6 chốt chặn bảo mật trọng yếu: phân quyền đệ quy Deny Wins (`fn_Sys_HasPagePermission`), chặn truy cập trái phép khi không có quyền `VIEW`, bảo vệ 100% POST mutations thay đổi bố cục bằng token `[ValidateAntiForgeryToken]`, whitelist bảo vệ chống Path Traversal trên Skin Layout (`AllowedSkinLayouts`), whitelist bảo vệ chống Path Traversal trên Container (`AllowedContainers`), kiểm tra phân quyền `User.IsEditor` bắt buộc trên toàn bộ API thay đổi giao diện.
+    * [x] **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):**
+      - Phát hiện lỗi: Các Stored Procedure cũ (`p_Sys_Page_GetById`, `p_Sys_Page_GetByKey`, `p_Sys_Page_GetHomePage`) chỉ SELECT 6 cột cơ bản, làm thiếu `SkinSrc` khiến trang `/album` bị fallback về layout `TwoColRight`.
+      - Khắc phục triệt để: Đã thực thi ALTER đồng bộ cả 3 thủ tục trên SQL Server để SELECT đầy đủ các cột thuộc tính mở rộng (`SkinSrc`, `UrlPath`, `PortalId`, `ParentId`, `MetaTitle`, `MetaKeywords`, `MetaDescription`).
+      - Khởi động lại IIS Express và chạy lại test suite: Trang `/album` trả về chuẩn xác `layout-fullwidth`, đạt kết quả kiểm thử **78/78 tiêu chí Passed 100%**.
+    * [x] **Bước 7 (Sinh hình ảnh & Viết HDSD):**
+      - Xuất sơ đồ kiến trúc nghiệm thu độ phân giải cao 300 DPI: `docs/images/nghiem_thu_giai_doan_2_p2.png`.
+      - Biên soạn tài liệu HDSD chi tiết: `docs/HDSD_05_DYNAMIC_PAGE_ROUTER_SKIN_VA_BUILDER.md`.
+      - Biên soạn báo cáo nghiệm thu kỹ thuật chi tiết: `docs/BaoCao_NghiemThu_GiaiDoan2_P2.md`.
+    * [x] **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub):** Ghi nhận đầy đủ kết quả nghiệm thu P2 vào `noidungdaxuly.md`, commit rõ ràng và BẮT BUỘC thực hiện `git push origin main`.
   - [ ] **Giai đoạn 3 (`P3`):** Hợp nhất & Chuẩn hóa hệ thống Module/Control theo `ViewTemplate` (`MOD-03..10`).

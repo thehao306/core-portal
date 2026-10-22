@@ -1,4 +1,4 @@
-﻿using System.Web.Mvc;
+using System.Web.Mvc;
 using System.Web.Routing;
 
 namespace CenIT.CMS.WebApp
@@ -11,6 +11,11 @@ namespace CenIT.CMS.WebApp
             routes.IgnoreRoute(".well-known/{*pathInfo}");
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
             routes.MapMvcAttributeRoutes();
+
+            // [P2 UI-01 & UI-02] Dynamic Page Route (Mô hình DNN)
+            // Khớp URL động theo Longest Prefix Match từ CSDL Sys_Pages.
+            // Nếu không khớp hoặc là route hệ thống, tự động fallback về các Route tĩnh và Route mặc định bên dưới.
+            routes.Add("PortalPageRoute", new CenIT.CMS.WebApp.Routing.PortalPageRoute());
 
             routes.MapRoute(
                 "HomeRoute",

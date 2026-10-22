@@ -35,9 +35,9 @@
   - **`[GOV-05]` Thùng rác 2 cấp (Soft-Delete & Trash Bin):** Biên tập viên chỉ được xóa mềm vào Thùng rác (kèm lý do); chỉ Admin mới được khôi phục hoặc xóa vĩnh viễn.
 
 ## 🟡 Giai đoạn 2: Dynamic Page Router, Skin/Container & Visual Page Builder (`P2`)
-- [ ] **[UI-01..03]** Xây dựng `PortalPageRoute` & `PortalPageController` thay thế ~500 dòng route cứng trong [`RouteConfig.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/App_Start/RouteConfig.cs) và bỏ `DefaultPanels` fix cứng.
-- [ ] **[UI-04..06]** Bỏ `_PageLayout.cshtml` cứng; tạo 5 Layout chuẩn (`HomeLayout`, `TwoColRight`, `TwoColLeft`, `ThreeCol`, `FullWidth`) và 3 Container (`DefaultBox`, `Blank`, `GovAccentBox`).
-- [ ] **[UI-07..08]** Nâng cấp thanh công cụ kéo thả trực quan thành Top Admin Bar + Offcanvas Drawer với 3 chế độ: *View Mode*, *Edit Mode*, *Layout Mode*.
+- [x] **[UI-01..03]** Xây dựng `PortalPageRoute` & `PortalPageController` thay thế ~500 dòng route cứng trong [`RouteConfig.cs`](file:///d:/SVN/core_PortalWebsite/source/CenIT.CMS.Solution/CenIT.CMS.WebApp/App_Start/RouteConfig.cs) và bỏ `DefaultPanels` fix cứng.
+- [x] **[UI-04..06]** Bỏ `_PageLayout.cshtml` cứng; tạo 5 Layout chuẩn (`HomeLayout`, `TwoColRight`, `TwoColLeft`, `ThreeCol`, `FullWidth`) và 3 Container (`DefaultBox`, `Blank`, `GovAccentBox`).
+- [x] **[UI-07..08]** Nâng cấp thanh công cụ kéo thả trực quan thành Top Admin Bar + Offcanvas Drawer với 3 chế độ: *View Mode*, *Edit Mode*, *Layout Mode*.
 
 ## 🟢 Giai đoạn 3: Hợp nhất & Chuẩn hóa hệ thống Module / Control (`P3`)
 - [ ] **[MOD-03]** Hợp nhất 16 Control tin tức thành **`ArticleListControl`** (7 `ViewTemplate`).

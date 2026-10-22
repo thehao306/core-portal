@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
@@ -345,6 +345,9 @@
     <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\FAQController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\PortalPageController.cs" />
+    <Compile Include="Routing\PortalPageRoute.cs" />
+    <Compile Include="Services\PagePermissionService.cs" />
     <Compile Include="Controllers\InfographicController.cs" />
     <Compile Include="Controllers\NotificationController.cs" />
     <Compile Include="Controllers\RedirectController.cs" />
@@ -4272,6 +4275,17 @@
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Shared\_Login.cshtml" />
     <Content Include="Views\Shared\_Main.cshtml" />
+    <Content Include="Views\Shared\_Pane.cshtml" />
+    <Content Include="Views\Shared\_AdminTopBar.cshtml" />
+    <Content Include="Views\PortalPage\Render.cshtml" />
+    <Content Include="Views\Containers\DefaultBox.cshtml" />
+    <Content Include="Views\Containers\Blank.cshtml" />
+    <Content Include="Views\Containers\GovAccentBox.cshtml" />
+    <Content Include="Views\Skins\_Default\Layouts\HomeLayout.cshtml" />
+    <Content Include="Views\Skins\_Default\Layouts\TwoColRight.cshtml" />
+    <Content Include="Views\Skins\_Default\Layouts\TwoColLeft.cshtml" />
+    <Content Include="Views\Skins\_Default\Layouts\ThreeCol.cshtml" />
+    <Content Include="Views\Skins\_Default\Layouts\FullWidth.cshtml" />
     <Content Include="Views\Shared\_Main.js" />
     <Content Include="Views\Shared\_Menu.cshtml" />
     <Content Include="Views\Shared\_MenuStyle.css" />

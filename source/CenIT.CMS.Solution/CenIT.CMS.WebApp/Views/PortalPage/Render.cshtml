@@ -1,0 +1,10 @@
+@model CenIT.CMS.Module.BackEnd.Cores.Models.Sys.SysPageModel
+@{
+    Layout = ViewBag.LayoutPath as string ?? "~/Views/Skins/_Default/Layouts/HomeLayout.cshtml";
+    bool isAuthenticated = User?.IsEditor ?? false;
+}
+
+@if (isAuthenticated)
+{
+    @Html.Partial("~/Views/Shared/_AdminTopBar.cshtml", Model)
+}

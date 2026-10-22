@@ -149,7 +149,10 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.Sys
         [DataObjectMethod(DataObjectMethodType.Select, false)]
         public SysPageModel GetByUrlPath(int portalId, string urlPath)
         {
-            if (string.IsNullOrEmpty(urlPath)) return null;
+            if (string.IsNullOrEmpty(urlPath) || urlPath.Equals("trang-chu", StringComparison.OrdinalIgnoreCase) || urlPath.Equals("home", StringComparison.OrdinalIgnoreCase))
+            {
+                return GetHomePage();
+            }
             var rawKey = string.Concat("PageByUrl-", portalId, "-", urlPath.ToLowerInvariant());
             var page = GetCacheItem(rawKey) as SysPageModel;
             if (page != null) return page;

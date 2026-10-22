@@ -1,0 +1,57 @@
+@model CenIT.CMS.Core.Models.ControlSetting
+@{
+    bool isAuthenticated = User?.IsEditor ?? false;
+    string builderMode = ViewBag.BuilderMode as string ?? "view";
+    bool isLayoutMode = isAuthenticated && builderMode == "layout";
+    bool isEditMode = isAuthenticated && (builderMode == "edit" || builderMode == "layout");
+    
+    var collapse = Model.ControlId == null || Model.ControlId == Guid.Empty ? "collapse" : "";
+    var hidden = Model.ControlId == null || Model.ControlId == Guid.Empty ? "hidden" : "";
+    var controlWidth = Model.Width > 0 && Model.Width <= 12 ? Model.Width : 12;
+    var isPalette = Model.ControlId == null || Model.ControlId == Guid.Empty || Model.PanelId == null || Model.PanelId == Guid.Empty;
+}
+
+<div class="container-blank position-relative mb-2 @(isEditMode ? "admin-blank-editable border-1 border-dashed brc-secondary-l1 p-1" : "") @(Model.CustomCssClass)">
+    @if (isEditMode)
+    {
+        <div class="admin-blank-toolbar position-absolute r-1 t-1 z-10 bgc-white-tp1 radius-1 px-1 shadow-sm d-flex align-items-center @hidden">
+            <span class="text-75 text-grey-m1 font-italic mr-2">Blank: @Model.ControlName</span>
+            <a data-modal="true" data-modal-id="EditControl"
+               href="@Url.Action("Edit", "Control", new { area = "", controlKey = Model.ControlKey, controlId = Model.ControlId, panelId = Model.PanelId, controlSize = controlWidth })"
+               class="card-toolbar-btn text-green EditControl px-1" data-toggle="tooltip" data-placement="auto" title="Kích thước">
+                <i class="fas fa-expand-alt text-85"></i>
+            </a>
+
+            @if (!string.IsNullOrEmpty(Model.ActionConfig))
+            {
+                <a data-modal="true" data-modal-id="Config@(Model.ControlKey)"
+                   href="@Url.Action(Model.ActionConfig, Model.MainController, new { area = "Controls", controlId = Model.ControlId, panelId = Model.PanelId })"
+                   class="card-toolbar-btn text-blue ConfigControl px-1" data-toggle="tooltip" data-placement="auto" title="Cấu hình"
+                   control="@Model.ControlKey" data-width="@Model.WithModalConfig">
+                    <i class="fa fa-cog text-85"></i>
+                </a>
+            }
+
+            @if (isLayoutMode)
+            {
+                <a href="#" data-action="close" class="card-toolbar-btn text-danger px-1" data-toggle="tooltip" data-placement="auto" title="Xoá Control" onclick="_onRemoveEle('@Model.ControlId')">
+                    <i class="fa fa-times text-85"></i>
+                </a>
+            }
+        </div>
+    }
+
+    <div class="blank-body @collapse bgc-transparent p-0" data-src="@Url.LAction("Index", Model.MainController, new { area = "Controls", controlId = Model.ControlId })">
+        @if (!isPalette && !isAuthenticated && !string.IsNullOrEmpty(Model.MainController))
+        {
+            try
+            {
+                Html.RenderAction("Index", Model.MainController, new { area = "Controls", controlId = Model.ControlId });
+            }
+            catch
+            {
+                // Fallback
+            }
+        }
+    </div>
+</div>

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using TSFramework.App.Attributes;
 using TSFramework.App.Models;
 
@@ -27,5 +27,9 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Models.Sys
         public bool IsActive { get; set; }
 
         public bool IsDeleted { get; set; }
+
+        public string PaneName { get; set; }
+
+        public string CssClass { get; set; }
     }
 }

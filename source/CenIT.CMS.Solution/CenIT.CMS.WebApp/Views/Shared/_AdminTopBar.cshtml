@@ -1,0 +1,304 @@
+@using CenIT.CMS.Core.Models
+@using CenIT.CMS.Module.BackEnd.Cores.Models.Sys
+@model SysPageModel
+
+@{
+    bool isAuthenticated = User?.IsEditor ?? false;
+    if (!isAuthenticated) { return; }
+
+    List<ControlSetting> registeredControls = ViewBag.Controls as List<ControlSetting> ?? new List<ControlSetting>();
+    string currentLayout = Model?.SkinSrc ?? ViewBag.CurrentLayout as string ?? "HomeLayout";
+}
+
+<!-- [P2 UI-07 & UI-08] DNN Standard Visual Page Builder: Admin Top Bar & Offcanvas Module Drawer -->
+<div id="admin-top-bar" class="admin-top-bar z-1080 fixed-top bgc-dark-d2 text-white shadow-md">
+    <div class="container-fluid d-flex align-items-center justify-content-between px-3 py-1">
+        <!-- Trái: Nhận diện Cổng và Trang -->
+        <div class="d-flex align-items-center">
+            <span class="text-warning-m1 font-bolder text-95 mr-2">
+                <i class="fa fa-cubes mr-1"></i>Portal Builder
+            </span>
+            <span class="badge badge-info mr-1 text-80">Portal Trung tâm</span>
+            <span class="badge badge-secondary mr-2 text-80">Trang: @(Model?.PageName ?? "Trang chủ")</span>
+            <span class="text-75 text-grey-l2 font-italic d-none d-md-inline">(@(string.IsNullOrEmpty(Model?.UrlPath) ? "/" : "/" + Model.UrlPath))</span>
+        </div>
+
+        <!-- Giữa: Nút chuyển 3 chế độ trực quan (UI-08) -->
+        <div class="btn-group btn-group-toggle d-flex align-items-center mx-2" data-toggle="buttons">
+            <button type="button" class="btn btn-xs btn-outline-light px-2" id="btnModeView" title="Xem như khách vãng lai, ẩn toàn bộ viền và công cụ quản trị">
+                <i class="fa fa-eye mr-1"></i>View Mode
+            </button>
+            <button type="button" class="btn btn-xs btn-outline-light px-2" id="btnModeEdit" title="Sửa nội dung và cấu hình nhanh các Module mà không làm đổi bố cục">
+                <i class="fa fa-pencil-alt mr-1"></i>Edit Mode
+            </button>
+            <button type="button" class="btn btn-xs btn-primary active px-2" id="btnModeLayout" title="Bật kéo thả, thay đổi kích thước và thêm/xóa Panel/Module">
+                <i class="fa fa-th-large mr-1"></i>Layout Mode
+            </button>
+        </div>
+
+        <!-- Phải: Thao tác Bố cục, Thêm Module & Lưu -->
+        <div class="d-flex align-items-center">
+            <!-- Chọn Skin Layout -->
+            <div class="d-none d-lg-flex align-items-center mr-2">
+                <span class="text-80 text-grey-l2 mr-1">Bố cục:</span>
+                <select id="selectSkinLayout" class="form-control form-control-sm py-0 h-auto bgc-dark-d3 text-white border-0 text-85" style="width: 135px;" onchange="_onChangeSkinLayout(this.value)">
+                    <option value="HomeLayout" @(currentLayout == "HomeLayout" ? "selected" : "")>HomeLayout</option>
+                    <option value="TwoColRight" @(currentLayout == "TwoColRight" ? "selected" : "")>TwoColRight (9:3)</option>
+                    <option value="TwoColLeft" @(currentLayout == "TwoColLeft" ? "selected" : "")>TwoColLeft (3:9)</option>
+                    <option value="ThreeCol" @(currentLayout == "ThreeCol" ? "selected" : "")>ThreeCol (3:6:3)</option>
+                    <option value="FullWidth" @(currentLayout == "FullWidth" ? "selected" : "")>FullWidth (12)</option>
+                </select>
+            </div>
+
+            <!-- Nút mở Drawer Thêm Module -->
+            <button type="button" id="btnToggleModuleDrawer" class="btn btn-xs btn-success mr-2 font-bolder">
+                <i class="fa fa-plus-circle mr-1"></i>Thêm Module
+            </button>
+
+            <!-- Nút Lưu -->
+            <button type="button" id="btnSavePanelsTopBar" class="btn btn-xs btn-primary mr-2 font-bolder" onclick="$('#btnSavePanels').click();">
+                <i class="fa fa-save mr-1"></i>Lưu
+            </button>
+
+            <!-- Link Quản trị CMS -->
+            <a href="/BackEnd" target="_blank" class="btn btn-xs btn-outline-light text-80 mr-1" title="Mở trang Quản trị Hệ thống">
+                <i class="fa fa-cog mr-1"></i>CMS Admin
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Offcanvas Drawer Thêm Module (UI-07) -->
+<div id="moduleDrawerOverlay" class="module-drawer-overlay"></div>
+<div id="moduleDrawer" class="module-drawer bgc-white shadow-lg">
+    <div class="drawer-header bgc-primary-d2 text-white p-3 d-flex align-items-center justify-content-between">
+        <h5 class="m-0 text-100 font-bolder">
+            <i class="fa fa-puzzle-piece mr-2"></i>Kho Module & Control
+        </h5>
+        <button type="button" id="btnCloseModuleDrawer" class="btn btn-link text-white p-0 text-120">
+            <i class="fa fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Tìm kiếm Module -->
+    <div class="p-2 bgc-grey-l4 border-b-1 brc-grey-l2">
+        <div class="input-group input-group-sm">
+            <input type="text" id="drawerSearchInput" class="form-control" placeholder="Tìm theo tên module (tin, banner, văn bản...)" onkeyup="_filterModules(this.value)">
+            <div class="input-group-append">
+                <span class="input-group-text"><i class="fa fa-search text-grey-m1"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh mục Module chia nhóm -->
+    <div class="drawer-body p-2" style="max-height: calc(100vh - 140px); overflow-y: auto;">
+        <div class="list-group" id="drawerModuleList">
+            @foreach (var ctrl in registeredControls)
+            {
+                <div class="list-group-item list-group-item-action p-2 mb-2 border-1 radius-1 module-drawer-item" data-module-key="@ctrl.ControlKey" data-module-name="@ctrl.ControlName">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <span class="badge badge-light text-primary border-1 mr-2 p-2">
+                                <i class="fa @(ctrl.ControlKey.Contains("Banner") ? "fa-image" : ctrl.ControlKey.Contains("Video") ? "fa-play-circle" : ctrl.ControlKey.Contains("VanBan") ? "fa-file-alt" : "fa-newspaper")"></i>
+                            </span>
+                            <div>
+                                <h6 class="text-primary-d2 text-90 mb-0 font-bolder">@ctrl.ControlName</h6>
+                                <small class="text-muted text-75">@ctrl.ControlDesc</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-xs btn-outline-primary btn-add-to-first-pane" onclick="_quickInsertControl('@ctrl.ControlKey', '@ctrl.ControlName')">
+                            <i class="fa fa-plus"></i> Thêm
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style type="text/css">
+    /* Styling cho Admin Top Bar */
+    body.is-editor {
+        padding-top: 44px !important;
+    }
+    .admin-top-bar {
+        height: 42px;
+        background-color: #1a2226 !important;
+        border-bottom: 2px solid #20a8d8;
+    }
+    
+    /* Offcanvas Drawer */
+    .module-drawer-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 1089;
+        display: none;
+    }
+    .module-drawer-overlay.open { display: block; }
+    
+    .module-drawer {
+        position: fixed;
+        top: 42px;
+        right: -420px;
+        width: 390px;
+        height: calc(100vh - 42px);
+        z-index: 1090;
+        transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+    }
+    .module-drawer.open {
+        right: 0;
+    }
+
+    /* 3 Chế độ trực quan (UI-08) */
+    /* View Mode: Ẩn toàn bộ công cụ chỉnh sửa */
+    body.portal-mode-view .ui-sortable-handle,
+    body.portal-mode-view .card-toolbar,
+    body.portal-mode-view .ResizePanel,
+    body.portal-mode-view .border-dashed,
+    body.portal-mode-view .empty-pane-placeholder,
+    body.portal-mode-view .admin-blank-toolbar {
+        display: none !important;
+    }
+    body.portal-mode-view .panel {
+        border: none !important;
+    }
+
+    /* Edit Mode: Hiện nút cấu hình, ẩn kéo thả và khung dashed */
+    body.portal-mode-edit .ui-sortable-handle .card-title,
+    body.portal-mode-edit .ui-sortable-handle i.fa-arrows-alt,
+    body.portal-mode-edit .ResizePanel,
+    body.portal-mode-edit .empty-pane-placeholder {
+        display: none !important;
+    }
+    body.portal-mode-edit .card-toolbar {
+        display: flex !important;
+    }
+
+    /* Layout Mode: Đầy đủ các viền nét đứt, kéo thả, resize */
+    body.portal-mode-layout .panel {
+        outline: 1px dashed #20a8d8;
+    }
+    body.portal-mode-layout .controls {
+        min-height: 120px;
+    }
+</style>
+
+<script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function () {
+        document.body.classList.add("is-editor");
+
+        var btnView = document.getElementById("btnModeView");
+        var btnEdit = document.getElementById("btnModeEdit");
+        var btnLayout = document.getElementById("btnModeLayout");
+
+        function setBuilderMode(mode) {
+            document.body.classList.remove("portal-mode-view", "portal-mode-edit", "portal-mode-layout");
+            document.body.classList.add("portal-mode-" + mode);
+
+            btnView.classList.remove("btn-primary", "active");
+            btnView.classList.add("btn-outline-light");
+
+            btnEdit.classList.remove("btn-primary", "active");
+            btnEdit.classList.add("btn-outline-light");
+
+            btnLayout.classList.remove("btn-primary", "active");
+            btnLayout.classList.add("btn-outline-light");
+
+            if (mode === "view") {
+                btnView.classList.add("btn-primary", "active");
+                btnView.classList.remove("btn-outline-light");
+            } else if (mode === "edit") {
+                btnEdit.classList.add("btn-primary", "active");
+                btnEdit.classList.remove("btn-outline-light");
+            } else {
+                btnLayout.classList.add("btn-primary", "active");
+                btnLayout.classList.remove("btn-outline-light");
+            }
+
+            try { localStorage.setItem("portal_builder_mode", mode); } catch (e) { }
+        }
+
+        btnView.addEventListener("click", function () { setBuilderMode("view"); });
+        btnEdit.addEventListener("click", function () { setBuilderMode("edit"); });
+        btnLayout.addEventListener("click", function () { setBuilderMode("layout"); });
+
+        // Khôi phục mode đã lưu
+        var savedMode = "layout";
+        try { savedMode = localStorage.getItem("portal_builder_mode") || "layout"; } catch (e) { }
+        setBuilderMode(savedMode);
+
+        // Drawer toggle
+        var drawer = document.getElementById("moduleDrawer");
+        var overlay = document.getElementById("moduleDrawerOverlay");
+        var btnToggle = document.getElementById("btnToggleModuleDrawer");
+        var btnClose = document.getElementById("btnCloseModuleDrawer");
+
+        function toggleDrawer(open) {
+            if (open) {
+                drawer.classList.add("open");
+                overlay.classList.add("open");
+            } else {
+                drawer.classList.remove("open");
+                overlay.classList.remove("open");
+            }
+        }
+
+        if (btnToggle) btnToggle.addEventListener("click", function () { toggleDrawer(true); });
+        if (btnClose) btnClose.addEventListener("click", function () { toggleDrawer(false); });
+        if (overlay) overlay.addEventListener("click", function () { toggleDrawer(false); });
+    });
+
+    function _filterModules(keyword) {
+        keyword = (keyword || '').toLowerCase().trim();
+        var items = document.querySelectorAll(".module-drawer-item");
+        items.forEach(function (item) {
+            var name = (item.getAttribute("data-module-name") || '').toLowerCase();
+            var key = (item.getAttribute("data-module-key") || '').toLowerCase();
+            if (!keyword || name.indexOf(keyword) >= 0 || key.indexOf(keyword) >= 0) {
+                item.style.display = "";
+            } else {
+                item.style.display = "none";
+            }
+        });
+    }
+
+    function _quickInsertControl(controlKey, controlName) {
+        var firstPanel = document.querySelector(".portal-pane .panel");
+        if (!firstPanel) {
+            alert("Vui lòng thêm ít nhất một Panel trên trang để chèn Module.");
+            return;
+        }
+        var panelId = firstPanel.getAttribute("panel");
+        if (typeof _addControl === "function") {
+            _addControl(controlKey, panelId);
+        } else {
+            alert("Đang chuẩn bị chèn Module " + controlName + " vào Panel.");
+        }
+    }
+
+    function _onChangeSkinLayout(newLayout) {
+        if (!confirm("Bạn có chắc chắn muốn đổi bố cục sang '" + newLayout + "'? Trang sẽ được lưu và tải lại.")) {
+            return;
+        }
+        var pageId = "@(Model?.PageId)";
+        $.ajax({
+            url: "/PortalPage/ChangeSkinLayout",
+            type: "POST",
+            data: { pageId: pageId, skinLayout: newLayout },
+            success: function (res) {
+                if (res.status) {
+                    location.reload();
+                } else {
+                    alert(res.message || "Lỗi khi đổi bố cục");
+                }
+            },
+            error: function () {
+                // Thử cập nhật trực tiếp qua reload tham số
+                location.href = location.pathname + "?skinLayout=" + newLayout;
+            }
+        });
+    }
+</script>

@@ -1,0 +1,39 @@
+@using CenIT.CMS.Module.BackEnd.Cores.Models.Sys
+@model SysPageModel
+@{
+    Layout = "~/Views/Skins/_Default/_Default.cshtml";
+}
+
+@RenderBody()
+
+@Html.HiddenFor(model => model.PageId)
+@Html.HiddenFor(model => model.PageKey)
+
+<div class="skin-layout layout-threecol container-fluid px-0">
+    @* TopPane *@
+    <div class="row m-0 mb-2">
+        <div class="col-12 p-0">
+            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "TopPane" }, { "DefaultWidth", 12 } })
+        </div>
+    </div>
+
+    @* Main Row: Left (3) + Content (6) + Right (3) *@
+    <div class="row m-0">
+        <div class="col-12 col-lg-3 px-1 mb-2">
+            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "LeftPane" }, { "DefaultWidth", 3 } })
+        </div>
+        <div class="col-12 col-lg-6 px-1 mb-2">
+            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "ContentPane" }, { "DefaultWidth", 6 } })
+        </div>
+        <div class="col-12 col-lg-3 px-1 mb-2">
+            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "RightPane" }, { "DefaultWidth", 3 } })
+        </div>
+    </div>
+
+    @* BottomPane *@
+    <div class="row m-0 mt-2">
+        <div class="col-12 p-0">
+            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "BottomPane" }, { "DefaultWidth", 12 } })
+        </div>
+    </div>
+</div>
