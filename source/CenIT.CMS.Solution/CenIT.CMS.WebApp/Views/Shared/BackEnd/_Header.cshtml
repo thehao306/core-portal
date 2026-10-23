@@ -1,4 +1,4 @@
-@using TSFramework.App.Processors
+﻿@using TSFramework.App.Processors
 <nav class="navbar navbar-sm navbar-expand-lg navbar-fixed navbar-white">
     <div class="navbar-inner shadow-md">
         <button type="button" class="btn btn-burger align-self-center ml-25 mr-2 d-none d-xl-flex btn-h-lighter-blue" data-toggle="sidebar" data-target="#sidebar" aria-controls="sidebar" aria-expanded="true" aria-label="Toggle sidebar">
@@ -39,7 +39,7 @@
 
         <!-- #navbarMenu toggler -->
         <button class="navbar-toggler ml-1 mr-2 px-1 d-flex d-lg-none align-items-center" type="button" data-toggle="collapse" data-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navbar menu 1">
-            <img class="radius-round border-2 brc-primary-tp3 p-1px" src="@User.Avatar" width="36" alt="@User.FullName">
+            <img class="radius-round border-2 brc-primary-tp3 p-1px" src="@(string.IsNullOrWhiteSpace(User.Avatar) ? "/Contents/Base/imgs/avatar-default.png" : User.Avatar)" width="36" height="36" style="object-fit: cover;" alt="@User.FullName" onerror="this.onerror=null;this.src='/Contents/Base/imgs/avatar-default.png';">
         </button>
 
         <div class="ml-auto mr-xl-3 navbar-menu collapse navbar-collapse navbar-backdrop" id="navbarMenu">
@@ -53,7 +53,7 @@
 
                     <li class="nav-item dropdown order-first order-lg-last">
                         <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
-                            <img id="id-navbar-user-image" class="d-none d-lg-inline-block radius-round border-2 brc-white-tp1 mr-2 w-6" src="@User.Avatar" alt="@User.FullName">
+                            <img id="id-navbar-user-image" class="d-none d-lg-inline-block radius-round border-2 brc-white-tp1 mr-2 w-6 h-6" style="width: 36px; height: 36px; object-fit: cover;" src="@(string.IsNullOrWhiteSpace(User.Avatar) ? "/Contents/Base/imgs/avatar-default.png" : User.Avatar)" alt="@User.FullName" onerror="this.onerror=null;this.src='/Contents/Base/imgs/avatar-default.png';">
                             <span class="d-inline-block d-lg-none d-xl-inline-block">
                                 <span class="text-90" id="id-user-welcome">Chào mừng,</span>
                                 <span class="nav-user-name">@User.FullName</span>

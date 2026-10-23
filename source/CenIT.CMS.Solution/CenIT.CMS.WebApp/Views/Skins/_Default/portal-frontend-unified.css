@@ -43,7 +43,8 @@
     --tnt-surface-alt: #f5f7fb;
 
     /* Typography chuẩn mực */
-    --tnt-font: "Roboto Slab", serif;
+    --tnt-font: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    --tnt-heading-font: 'Roboto', 'Segoe UI', Arial, sans-serif;
     --tnt-h1: 28px;
     --tnt-body: 15px;
     --tnt-lh: 1.45;
@@ -81,7 +82,7 @@ html, body {
 }
 
 body {
-    font-family: var(--tnt-font);
+    font-family: var(--tnt-font) !important;
     font-size: var(--tnt-body);
     line-height: var(--tnt-lh);
     color: var(--tnt-text);

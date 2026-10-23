@@ -21,6 +21,38 @@
    - Triệt tiêu hoàn toàn lỗi 100vw tính cả 17px thanh cuộn dọc Windows.
    - Ngăn ngừa hiện tượng phình flex container (min-width: 0 !important).
    ========================================================================== */
+/* Chuẩn hóa Font chữ tiếng Việt sắc nét cho toàn bộ BackEnd */
+html,
+body,
+.navbar,
+.sidebar,
+.page-content,
+.main-content,
+.btn,
+.form-control,
+table,
+th,
+td,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+select,
+input,
+textarea,
+.nav-item,
+.dropdown-menu,
+.dropdown-item,
+.modal,
+.card,
+.breadcrumbs {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
 
 html,
 body {

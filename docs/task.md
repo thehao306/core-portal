@@ -121,3 +121,14 @@
 - [x] **[COMPL-07]** CSS tập trung hóa tại SECTION 9 của `portal-frontend-unified.css`.
 - [x] **[COMPL-08]** Kiểm thử tự động Obscura CDP: 100% PASS trên cả Desktop (1920x1080) và Mobile (375x812, 0 tràn ngang).
 - [x] **[COMPL-09]** Biên soạn `docs/HDSD_15_CHUAN_HOA_BO_CUC_YEU_CAU_KY_THUAT_TT22.md`, Báo cáo nghiệm thu `docs/BaoCao_NghiemThu_ChuanHoa_BoCuc_TT22_BKHCN.md` và xuất 5 ảnh kiểm chứng + Sơ đồ kiến trúc 300 DPI tại `docs/images/compliance_tt22/`.
+
+
+## 🟣 Giai Đoạn 11: Chuẩn Hóa Font Chữ Toàn Site & Xử Lý Avatar Header BackEnd (`F7`) (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+- [x] **[FONT-01]** Chuẩn hóa toàn bộ phông chữ FrontEnd về Roboto Sans-serif tiếng Việt sắc nét, triệt tiêu font có chân serif / Times New Roman (`portal-frontend-unified.css`).
+- [x] **[FONT-02]** Nạp Google Fonts Roboto (`subset=vietnamese`) và font cục bộ dự phòng offline `minify-font.css` trong cả `_Layout.cshtml` (BackEnd) và `_Default.cshtml` (FrontEnd).
+- [x] **[FONT-03]** Chuẩn hóa Typography toàn cục cho toàn bộ phân hệ quản trị BackEnd (`portal-backend-unified.css`).
+- [x] **[FONT-04]** Khắc phục lỗi bảng mã (mojibake) tên hiển thị `FullName` tài khoản `admin` (UserId 72) trong CSDL `Sys_Users`.
+- [x] **[AVATAR-01]** Bổ sung xử lý đường dẫn avatar linh hoạt và an toàn trong `AppMemberShipProvider.cs` (`IssueAuthCookie`), triệt tiêu lỗi HTTP 404 gãy ảnh avatar.
+- [x] **[AVATAR-02]** Cập nhật thẻ `<img>` avatar Header BackEnd Desktop & Mobile với fallback an toàn và sự kiện `onerror` nội bộ (`_Header.cshtml`).
+- [x] **[AVATAR-03]** Đo kiểm tự động Obscura CDP: 100% PASS trên tất cả kịch bản (FrontEnd Desktop, FrontEnd Mobile, Login, BackEnd Header Admin, BackEnd Header trildm.kha, BackEnd Mobile Header).
+- [x] **[DOC-01]** Biên soạn `docs/HDSD_16_CHUAN_HOA_FONT_CHU_VA_XU_LY_AVATAR_HEADER.md`, Báo cáo nghiệm thu `docs/BaoCao_NghiemThu_ChuanHoa_Font_Va_Avatar_Header.md`, xuất 7 ảnh minh chứng và sơ đồ kiến trúc 300 DPI tại `docs/images/font_avatar_fix/`.

@@ -835,3 +835,77 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
   + Ghi nhận đầy đủ kết quả nghiệm thu vào `noidungdaxuly.md`.
   + Đồng bộ toàn bộ mã nguồn, cấu hình, hình ảnh và tài liệu sang workspace `D:\MyProject\core_PortalWebsite`.
   + Tạo commit git và thực hiện lệnh bắt buộc `git push origin main`.
+
+
+---
+
+## 15. Hạng Mục 15: Chuẩn Hóa Font Chữ Toàn Site & Xử Lý Avatar Header BackEnd (✅ ĐÃ HOÀN THÀNH)
+
+> **Căn cứ yêu cầu:** Yêu cầu người dùng "fix lỗi sai font chữ trên toàn site. Fix lun avatar của người dùng trên header backend."  
+> **Thời gian thực hiện:** Ngày 23/10/2026  
+> **Mục tiêu:** Chuẩn hóa toàn bộ phông chữ hệ thống về Roboto Sans-serif tiếng Việt sắc nét, triệt tiêu lỗi rơi về Times New Roman hoặc vỡ ký tự có dấu, và xử lý dứt điểm ảnh đại diện avatar người dùng tại Header BackEnd (không còn HTTP 404 hay vỡ icon ảnh).
+
+### 15.1. Kết quả thực hiện theo Quy trình 8 bước bắt buộc
+
+- **Bước 1 (Làm rõ yêu cầu & Phân tích nguyên nhân gốc rễ):**
+  + Phát hiện FrontEnd dùng cấu hình `--tnt-font: "Roboto Slab", serif;` làm chữ bị chân thô và dễ rơi về Times New Roman.
+  + Phát hiện BackEnd dùng `Open Sans` Latin-only trong `ace-font.css`, thiếu tập ký tự tiếng Việt dẫn đến nhảy font chắp vá.
+  + Phát hiện tài khoản `admin` (UserId 72) trong `Sys_Users` có `FullName` bị lỗi bảng mã (mojibake) `Quáº£n trá»‹ viÃªn Há»‡ thá»‘ng`.
+  + Phát hiện hàm `IssueAuthCookie` trong `AppMemberShipProvider.cs` sinh đường dẫn avatar `/{UserId}/avatar.png` do thiếu biến `AppAvatarFolder_Path`, gây lỗi HTTP 404 khi tải avatar.
+  + Thảo luận chi tiết và được Quý Cơ quan phê duyệt phương án: **"xác nhận"**.
+
+- **Bước 2 (Code triển khai & Cập nhật CSDL):**
+  + **Cơ sở dữ liệu SQL Server (`coreportal.cenit.vn`):**
+    * Thực thi script `docs/sql/Fix_Font_And_Avatar_Header.sql`: Sửa `FullName` cho tài khoản `admin` thành `N'Quản trị viên Hệ thống (System Admin)'` và đồng bộ `Avatar = 'avatar.png'` cho UserId 4 và 72.
+  + **Mã nguồn C# (`AppMemberShipProvider.cs`):**
+    * Cập nhật hàm `IssueAuthCookie` tự động bổ sung tiền tố `/Contents/imgs/avatars` nếu chưa có cấu hình; tự động gán fallback `/Contents/Base/imgs/avatar-default.png` nếu `user.Avatar` rỗng; kiểm tra tránh trùng lặp gạch chéo.
+  + **Giao diện Razor View BackEnd (`Views/Shared/BackEnd/_Header.cshtml`):**
+    * Thẻ `<img>` Desktop và Mobile được bổ sung fallback và `onerror="this.onerror=null;this.src='/Contents/Base/imgs/avatar-default.png';"`, thiết lập `object-fit: cover; width: 36px; height: 36px;`.
+  + **Master Layout & Nạp Font:**
+    * `Views/Shared/_Layout.cshtml`: Nạp Google Fonts `Roboto` (`subset=vietnamese`) và font cục bộ `minify-font.css`.
+    * `Views/Skins/_Default/_Default.cshtml`: Nạp Google Fonts `Roboto` + `Roboto Slab` (`subset=vietnamese`) và `minify-font.css`.
+  + **CSS Tập trung (Unified Stylesheets):**
+    * `portal-frontend-unified.css`: Đổi `--tnt-font` thành `'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;` và `body { font-family: var(--tnt-font) !important; }`.
+    * `portal-backend-unified.css`: Bổ sung quy tắc Typography toàn cục ép chuẩn hóa font `Roboto` sans-serif cho toàn bộ thành phần BackEnd.
+  + **Biên dịch Hệ thống:**
+    * Biên dịch toàn bộ solution `PortalT.sln` bằng MSBuild Release: **Exit Code 0 (0 Lỗi, 0 Cảnh báo)**.
+
+- **Bước 3 (Test UI Responsive trên PC Desktop & Mobile qua Obscura CDP):**
+  + Thực thi kịch bản tự động `scratch/verify_font_and_avatar.js` qua giao thức Chrome DevTools Protocol (`ws://127.0.0.1:9222`):
+    * **FrontEnd Desktop (1920x1080):** `bodyFontFamily` và `headingFontFamily` đạt chuẩn Roboto sans-serif, `isRoboto: true`, `isNotTimes: true`.
+    * **FrontEnd Mobile (375x812):** `scrollWidth = 375 = clientWidth`, không tràn ngang.
+    * **Login Desktop (1920x1080):** Font Roboto phẳng sắc nét, `bodyFontFamily` là Roboto.
+    * **BackEnd Admin Header (UserId 72):** Tên chào mừng hiển thị chuẩn `Quản trị viên Hệ thống (System Admin)`, avatar tải thành công `naturalWidth = 1242, naturalHeight = 2208, complete = true, isBroken = false`.
+    * **BackEnd trildm.kha Header (UserId 4):** Tên chào mừng `Lê Đình Minh Trí`, avatar tải thành công `naturalWidth = 1242, naturalHeight = 2208, complete = true, isBroken = false`.
+    * **BackEnd Mobile Header (375x812):** Nút toggler mobile hiển thị avatar tròn mượt mà, không vỡ layout.
+
+- **Bước 4 (Unit Test & Kiểm thử Logic / SQL):**
+  + Kiểm tra CSDL xác nhận trường `FullName` và `Avatar` không còn lỗi bảng mã.
+  + Kiểm tra logic sinh URL avatar trong cookie xác thực đảm bảo đúng cấu trúc thư mục `/Contents/imgs/avatars/{UserId}/avatar.png`.
+
+- **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):**
+  + **Path Traversal:** Ghép chặt UserId số nguyên, ngăn ngừa chèn ký tự `../` vào tên tệp avatar.
+  + **XSS & Image Poisoning:** Bảo vệ thẻ `<img>` với thuộc tính cố định và fallback nội bộ an toàn.
+  + **CSRF & FormsAuth:** Bảo toàn nguyên vẹn mã hóa AES của ticket xác thực.
+
+- **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):**
+  + Tái khởi động IIS Express sạch trên cổng 8088.
+  + Kiểm thử tự động Obscura CDP: **100% PASS trên toàn bộ 6 bài kiểm tra**.
+
+- **Bước 7 (Sinh hình ảnh 300 DPI & Viết Tài Liệu Hướng Dẫn Sử Dụng):**
+  + Xuất 6 hình ảnh kiểm chứng thực tế và 1 sơ đồ kiến trúc 300 DPI vào `docs/images/font_avatar_fix/`:
+    * `01_frontend_font_desktop.png`: Giao diện FrontEnd font Roboto sắc nét.
+    * `02_frontend_font_mobile.png`: Giao diện Mobile responsive chuẩn font.
+    * `03_login_font_desktop.png`: Giao diện Login nhận diện font Roboto.
+    * `04_backend_header_admin_desktop.png`: Header BackEnd tài khoản Admin có Avatar và Tên chuẩn.
+    * `05_backend_header_trildm_desktop.png`: Header BackEnd tài khoản trildm.kha có Avatar và Tên chuẩn.
+    * `06_backend_header_mobile.png`: Header Mobile hiển thị avatar toggler tròn mượt mà.
+    * `07_font_avatar_architecture_300dpi.png`: Sơ đồ kiến trúc kỹ thuật độ phân giải cao 300 DPI.
+  + Biên soạn tài liệu HDSD: `docs/HDSD_16_CHUAN_HOA_FONT_CHU_VA_XU_LY_AVATAR_HEADER.md`.
+  + Biên soạn Báo cáo nghiệm thu: `docs/BaoCao_NghiemThu_ChuanHoa_Font_Va_Avatar_Header.md`.
+
+- **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub origin/main):**
+  + Ghi nhận đầy đủ kết quả vào `noidungdaxuly.md`.
+  + Cập nhật Giai đoạn 11 vào `docs/task.md`.
+  + Đồng bộ toàn bộ tài liệu sang workspace `Tài liệu đồng bộ giấy tờ`.
+  + Tạo commit git và thực hiện lệnh bắt buộc `git push origin main`.

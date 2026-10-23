@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Web;
 using System.Web.Script.Serialization;
@@ -107,9 +107,25 @@ namespace CenIT.Providers.AppMembership
         private static void IssueAuthCookie(AppMembershipUser user)
         {
             var avatarFolderPath = ConfigurationManager.AppSettings["AppAvatarFolder_Path"];
-            var userAvatar = string.IsNullOrEmpty(user.Avatar)
-                ? _defaultAvatarStatic
-                : $"{avatarFolderPath}/{user.UserId.ToString()}/{user.Avatar}";
+            if (string.IsNullOrWhiteSpace(avatarFolderPath))
+            {
+                avatarFolderPath = "/Contents/imgs/avatars";
+            }
+            avatarFolderPath = avatarFolderPath.TrimEnd('/');
+
+            string userAvatar;
+            if (string.IsNullOrWhiteSpace(user.Avatar))
+            {
+                userAvatar = _defaultAvatarStatic;
+            }
+            else if (user.Avatar.StartsWith("/") || user.Avatar.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+            {
+                userAvatar = user.Avatar;
+            }
+            else
+            {
+                userAvatar = $"{avatarFolderPath}/{user.UserId.ToString()}/{user.Avatar.TrimStart('/')}";
+            }
 
             var loginUser = new AppPrincipalSerializeModel
             {
