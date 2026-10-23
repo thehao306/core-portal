@@ -1963,3 +1963,281 @@ a.news-title-badge:focus {
         background-size: 32px;
     }
 }
+
+
+/* ==========================================================================
+   SECTION 9: ACCESSIBILITY (WCAG 2.1 AA), EMC MONITORING BADGE & MEMBER NETWORK
+   Quy chuẩn Thông tư 22/2023/TT-BTTTT & Thông tư mới 2026 (Bộ KH&CN)
+   ========================================================================== */
+
+/* 9.1. Thanh Tiện Ích Hỗ Trợ Tiếp Cận (Top Accessibility Bar) */
+.gov-topbar-accessibility {
+    background: linear-gradient(90deg, #00164a 0%, #002d72 100%);
+    color: #ffffff;
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    position: relative;
+    z-index: 100;
+}
+
+.gov-topbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gov-access-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.gov-access-label {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-right: 2px;
+}
+
+.btn-access-tool {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff !important;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease-in-out;
+    line-height: 1.4;
+}
+
+.btn-access-tool:hover, .btn-access-tool:focus {
+    background: #ffdd51;
+    color: #00164a !important;
+    border-color: #ffdd51;
+}
+
+.btn-access-tool.active {
+    background: #ffdd51;
+    color: #00164a !important;
+    font-weight: bold;
+}
+
+/* 9.2. Hộp Tìm Kiếm Nhanh Header (Quick Search Box) */
+.gov-quicksearch-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gov-quicksearch-form {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 2px 4px 2px 12px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.gov-quicksearch-input {
+    border: none;
+    outline: none;
+    font-size: 12.5px;
+    color: #1e293b;
+    background: transparent;
+    width: 220px;
+}
+
+.gov-quicksearch-input::placeholder {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.gov-quicksearch-btn {
+    background: #014cbd;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 11px;
+    transition: background 0.2s;
+}
+
+.gov-quicksearch-btn:hover {
+    background: #ff0000;
+}
+
+/* 9.3. Lớp Kế Thừa Cỡ Chữ (Font Size Accessibility Modifiers) */
+body.portal-font-sm {
+    font-size: 13.5px !important;
+}
+body.portal-font-sm p, body.portal-font-sm span, body.portal-font-sm a, body.portal-font-sm li {
+    font-size: 13px !important;
+}
+
+body.portal-font-md {
+    font-size: 15px !important;
+}
+
+body.portal-font-lg {
+    font-size: 17.5px !important;
+}
+body.portal-font-lg p, body.portal-font-lg span, body.portal-font-lg a, body.portal-font-lg li {
+    font-size: 17px !important;
+    line-height: 1.7 !important;
+}
+body.portal-font-lg h1 { font-size: 26px !important; }
+body.portal-font-lg h2 { font-size: 22px !important; }
+body.portal-font-lg h3 { font-size: 19px !important; }
+
+/* 9.4. Chế Độ Tương Phản Cao (WCAG High Contrast Theme) */
+body.portal-high-contrast {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+}
+
+body.portal-high-contrast .gov-header,
+body.portal-high-contrast .site-footer,
+body.portal-high-contrast .gov-banner,
+body.portal-high-contrast .page-content,
+body.portal-high-contrast .container,
+body.portal-high-contrast .box-article,
+body.portal-high-contrast .card {
+    background-color: #121212 !important;
+    color: #ffff00 !important;
+    border-color: #ffff00 !important;
+}
+
+body.portal-high-contrast a,
+body.portal-high-contrast a:visited {
+    color: #00ffff !important;
+    text-decoration: underline !important;
+}
+
+body.portal-high-contrast a:hover {
+    color: #ffffff !important;
+    background-color: #333333 !important;
+}
+
+body.portal-high-contrast p,
+body.portal-high-contrast span,
+body.portal-high-contrast div,
+body.portal-high-contrast li,
+body.portal-high-contrast td,
+body.portal-high-contrast th,
+body.portal-high-contrast h1,
+body.portal-high-contrast h2,
+body.portal-high-contrast h3,
+body.portal-high-contrast h4 {
+    color: #ffff00 !important;
+}
+
+/* 9.5. Huy Hiệu Giám Sát EMC & Thông Tin Pháp Lý Chân Trang */
+.emc-badge-wrap {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.emc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #0f172a;
+    border: 1px solid #10b981;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: #f1f5f9;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.emc-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 6px #10b981;
+    animation: emc-pulse 2s infinite;
+}
+
+@keyframes emc-pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.footer-license-text {
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.footer-social-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff !important;
+    font-size: 15px;
+    transition: all 0.2s;
+    text-decoration: none !important;
+}
+
+.social-btn.facebook:hover { background: #1877f2; }
+.social-btn.zalo:hover { background: #0068ff; }
+.social-btn.youtube:hover { background: #ff0000; }
+
+.gov-network-dropdown {
+    width: 100%;
+    max-width: 280px;
+    background: #001f66;
+    color: #ffffff;
+    border: 1px solid #38bdf8;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    outline: none;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.gov-network-dropdown option {
+    background: #00164a;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .gov-topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .gov-quicksearch-input {
+        width: 160px;
+    }
+}

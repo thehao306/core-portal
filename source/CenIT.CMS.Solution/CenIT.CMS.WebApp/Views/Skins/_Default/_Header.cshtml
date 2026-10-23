@@ -1,12 +1,5 @@
-﻿@using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls
+@using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls
 @using TSFramework.App.Processors
-
-@*
-    Header dựng theo đúng bố cục site đang vận hành portalt.khanhhoa.gov.vn:
-    nền vàng phủ từ trái, huy hiệu + hai dòng tiêu đề nổi phía trên, ảnh slide
-    chạy ở nửa phải và bị lớp gradient che dần về bên trái.
-    Menu nằm riêng ở _Menu.cshtml, render ngay sau header.
-*@
 
 @{
     var culture = ((string)ViewContext.RouteData.Values["culture"] ?? "vi-vn").ToLower();
@@ -32,6 +25,35 @@
         <link href="@bannerCss" rel="stylesheet" />
     }
 }
+
+@* 1. THANH TIỆN ÍCH TIẾP CẬN THÔNG TIN (ACCESSIBILITY BAR) & TÌM KIẾM THEO THÔNG TƯ 22/2023/TT-BTTTT *@
+<div class="gov-topbar-accessibility">
+    <div class="container">
+        <div class="gov-topbar-inner">
+            <div class="gov-access-tools">
+                <span class="gov-access-label"><i class="fas fa-universal-access"></i> @Lang.T("Accessibility_Font_Normal"):</span>
+                <button type="button" class="btn-access-tool" onclick="setPortalFontSize('sm')" title="@Lang.T("Accessibility_Font_Decrease")">A-</button>
+                <button type="button" class="btn-access-tool active" onclick="setPortalFontSize('md')" title="@Lang.T("Accessibility_Font_Normal")">A</button>
+                <button type="button" class="btn-access-tool" onclick="setPortalFontSize('lg')" title="@Lang.T("Accessibility_Font_Increase")">A+</button>
+                <button type="button" class="btn-access-tool" onclick="togglePortalHighContrast()" title="@Lang.T("Accessibility_Contrast_Toggle")" id="btn-contrast">
+                    <i class="fas fa-adjust"></i> @Lang.T("Accessibility_Contrast_Toggle")
+                </button>
+                <button type="button" class="btn-access-tool" onclick="togglePortalTextToSpeech()" title="@Lang.T("Accessibility_Speech_Toggle")" id="btn-tts">
+                    <i class="fas fa-volume-up"></i> @Lang.T("Accessibility_Speech_Toggle")
+                </button>
+            </div>
+
+            <div class="gov-quicksearch-wrap">
+                <form action="/@culture/tim-kiem" method="get" class="gov-quicksearch-form" role="search">
+                    <input type="text" name="q" class="gov-quicksearch-input" placeholder="@Lang.T("Header_QuickSearch_Placeholder")" required />
+                    <button type="submit" class="gov-quicksearch-btn" title="@Lang.T("Header_QuickSearch_Button")">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div class="gov-header">
     <div class="container">
@@ -90,6 +112,68 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Accessibility Helper (WCAG 2.1 AA) - Lưu trữ trạng thái qua LocalStorage
+    (function () {
+        var savedSize = localStorage.getItem('portal_font_size');
+        if (savedSize) {
+            document.body.classList.remove('portal-font-sm', 'portal-font-md', 'portal-font-lg');
+            document.body.classList.add('portal-font-' + savedSize);
+        }
+        var savedContrast = localStorage.getItem('portal_high_contrast');
+        if (savedContrast === 'true') {
+            document.body.classList.add('portal-high-contrast');
+        }
+    })();
+
+    function setPortalFontSize(size) {
+        document.body.classList.remove('portal-font-sm', 'portal-font-md', 'portal-font-lg');
+        document.body.classList.add('portal-font-' + size);
+        localStorage.setItem('portal_font_size', size);
+        document.querySelectorAll('.gov-access-tools .btn-access-tool').forEach(function(btn) {
+            var txt = btn.innerText.trim();
+            if ((size === 'sm' && txt === 'A-') || (size === 'md' && txt === 'A') || (size === 'lg' && txt === 'A+')) {
+                btn.classList.add('active');
+            } else if (txt === 'A-' || txt === 'A' || txt === 'A+') {
+                btn.classList.remove('active');
+            }
+        });
+    }
+
+    function togglePortalHighContrast() {
+        var isContrast = document.body.classList.toggle('portal-high-contrast');
+        localStorage.setItem('portal_high_contrast', isContrast ? 'true' : 'false');
+    }
+
+    var isSpeaking = false;
+    function togglePortalTextToSpeech() {
+        if (!('speechSynthesis' in window)) {
+            alert('Trình duyệt của bạn không hỗ trợ tính năng chuyển đổi giọng đọc Text-to-Speech.');
+            return;
+        }
+        if (isSpeaking) {
+            window.speechSynthesis.cancel();
+            isSpeaking = false;
+            var btn = document.getElementById('btn-tts');
+            if (btn) btn.innerHTML = '<i class="fas fa-volume-up"></i> Đọc toàn trang';
+            return;
+        }
+        var mainText = document.querySelector('.page-content, .gov-hero, main, article, body').innerText;
+        if (!mainText) return;
+        var utterance = new SpeechSynthesisUtterance(mainText.substring(0, 1500));
+        utterance.lang = '@(culture == "vi-vn" ? "vi-VN" : "en-US")';
+        utterance.onend = function() {
+            isSpeaking = false;
+            var btn = document.getElementById('btn-tts');
+            if (btn) btn.innerHTML = '<i class="fas fa-volume-up"></i> Đọc toàn trang';
+        };
+        window.speechSynthesis.speak(utterance);
+        isSpeaking = true;
+        var btn = document.getElementById('btn-tts');
+        if (btn) btn.innerHTML = '<i class="fas fa-stop-circle text-danger"></i> Dừng đọc';
+    }
+</script>
 
 @if (lstSlides != null && lstSlides.Count > 1)
 {

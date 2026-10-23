@@ -1,4 +1,4 @@
-﻿@using TSFramework.App.Processors
+@using TSFramework.App.Processors
 @{
     var luotTruyCap = ViewBag.LuotTruyCapFooter as CenIT.CMS.Module.BackEnd.Cores.Models.XemLuotTruyCap.LuotTruyCapModel;
 
@@ -11,17 +11,28 @@
 <footer class="site-footer">
     <div class="container">
         <div class="footer-top">
+            @* CỘT 1: THÔNG TIN PHÁP LÝ & CƠ QUAN CHỦ QUẢN (ĐIỀU 4 KHOẢN 7 THÔNG TƯ 22) *@
             <div class="footer-col contact-info">
                 <h3 class="footer-heading">@Lang.T("Footer_Contact")</h3>
                 <h4 class="org-name">@Lang.T("Footer_OrgName")</h4>
-                <p>@Lang.T("Footer_Address"): @Lang.T("Footer_Address_Detail")</p>
-                <p>@Lang.T("Footer_Phone"): <a href="tel:02583892377">0258 3892377</a></p>
-                <p>@Lang.T("Footer_Email"): <a href="mailto:ubndportalt@khanhhoa.gov.vn">ubndportalt@khanhhoa.gov.vn</a></p>
-                <p>@Lang.T("Footer_Website"): <a href="https://portalt.khanhhoa.gov.vn" target="_blank" rel="noopener">portalt.khanhhoa.gov.vn</a></p>
-                <p>@Lang.T("Footer_GoverningBody"): @Lang.T("Footer_GoverningBody_Name")</p>
-                <p>@Lang.T("Footer_ContentManager"): @Lang.T("Footer_Director")</p>
+                <p><strong>@Lang.T("Footer_GoverningBody"):</strong> @Lang.T("Footer_GoverningBody_Value")</p>
+                <p><strong>@Lang.T("Footer_ContentManager"):</strong> @Lang.T("Footer_ContentManager_Value")</p>
+                <p class="footer-license-text"><strong>@Lang.T("Footer_License")</strong> @Lang.T("Footer_License_Value")</p>
+                <p><strong>@Lang.T("Footer_Address"):</strong> @Lang.T("Footer_Address_Detail")</p>
+                <p><strong>@Lang.T("Footer_Phone"):</strong> <a href="tel:02583892377">0258 3892377</a></p>
+                <p><strong>@Lang.T("Footer_Email"):</strong> <a href="mailto:ubndportalt&#64;khanhhoa.gov.vn">ubndportalt&#64;khanhhoa.gov.vn</a></p>
+                <p><strong>@Lang.T("Footer_Website"):</strong> <a href="https://portalt.khanhhoa.gov.vn" target="_blank" rel="noopener">portalt.khanhhoa.gov.vn</a></p>
+                
+                @* HUY HIỆU GIÁM SÁT EMC (KHOẢN 4 ĐIỀU 4 THÔNG TƯ 22) *@
+                <div class="emc-badge-wrap">
+                    <div class="emc-badge" title="Đã kết nối Hệ thống Giám sát, đo lường Chính phủ số (Hệ thống EMC)">
+                        <span class="emc-dot"></span>
+                        <span><strong>EMC:</strong> @Lang.T("Footer_EMC_Label")</span>
+                    </div>
+                </div>
             </div>
 
+            @* CỘT 2: THỐNG KÊ TRUY CẬP & CẬP NHẬT GẦN NHẤT *@
             <div class="footer-col statistics">
                 <h3 class="footer-heading">@Lang.T("Footer_Statistics")</h3>
                 <ul style="padding: 0;">
@@ -38,15 +49,33 @@
                         <span class="stat-number">@tongCong</span>
                     </li>
                 </ul>
-                <h3 class="footer-heading">@Lang.T("Footer_RegisterNews")</h3>
+
+                <p style="margin-top: 10px; font-size: 12px; color: #cbd5e1;">
+                    <i class="far fa-clock"></i> <strong>@Lang.T("Footer_LastUpdated")</strong> @DateTime.Now.ToString("dd/MM/yyyy HH:mm")
+                </p>
+
+                <h3 class="footer-heading" style="margin-top: 15px;">@Lang.T("Footer_RegisterNews")</h3>
                 <p class="">
                     <i class="fa fa-registered"></i>
                     <a data-modal-id="RegisterNews" data-modal="true" href="@Url.Action("AddRegister","Home")" class="text-white no-underline radius-3px px-2 py-2px">@Lang.T("Footer_Subscribe")</a>
                 </p>
             </div>
 
+            @* CỘT 3: MẠNG LƯỚI CỔNG THÀNH VIÊN LIÊN THÔNG (HUB-AND-SPOKE) & THẺ TỪ KHÓA *@
             <div class="footer-col tags-col">
-                <h3 class="footer-heading">@Lang.T("Footer_Tags")</h3>
+                <h3 class="footer-heading">@Lang.T("Footer_Member_Portals")</h3>
+                <select class="gov-network-dropdown" onchange="if(this.value) window.open(this.value, '_blank')" aria-label="@Lang.T("Footer_Member_Portals")">
+                    <option value="">-- @Lang.T("Footer_Member_Portals") --</option>
+                    <option value="https://skhcn.khanhhoa.gov.vn">Sở Khoa học và Công nghệ</option>
+                    <option value="https://stttt.khanhhoa.gov.vn">Sở Thông tin và Truyền thông</option>
+                    <option value="https://stc.khanhhoa.gov.vn">Sở Tài chính</option>
+                    <option value="https://snv.khanhhoa.gov.vn">Sở Nội vụ</option>
+                    <option value="https://ubndnhatrang.khanhhoa.gov.vn">UBND Thành phố Nha Trang</option>
+                    <option value="https://ubndcamranh.khanhhoa.gov.vn">UBND Thành phố Cam Ranh</option>
+                    <option value="https://ubnddienkhanh.khanhhoa.gov.vn">UBND Huyện Diên Khánh</option>
+                </select>
+
+                <h3 class="footer-heading" style="margin-top: 20px;">@Lang.T("Footer_Tags")</h3>
                 <div class="tag-cloud">
                     @if (ViewBag.TagsFooter != null)
                     {
@@ -64,9 +93,21 @@
 
     <div class="copyright-bar">
         <div class="container copyright-content">
-            <div class="social-icons"><!-- Chua co kenh mang xa hoi chinh thuc cua phuong --></div>
+            <div class="social-icons">
+                <div class="footer-social-bar">
+                    <a href="https://facebook.com/portalt.official" target="_blank" rel="noopener noreferrer" class="social-btn facebook" title="Trang Fanpage chính thức">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://zalo.me/portalt_official" target="_blank" rel="noopener noreferrer" class="social-btn zalo" title="Kênh Zalo OA chính thức">
+                        <i class="fas fa-comment-dots"></i>
+                    </a>
+                    <a href="https://youtube.com/&#64;portalt_official" target="_blank" rel="noopener noreferrer" class="social-btn youtube" title="Kênh Youtube chính thức">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
             <div class="copyright-text">
-                <p>&copy; @Lang.T("Footer_Copyright")</p>
+                <p>&copy; @DateTime.Today.Year @Lang.T("Footer_Copyright")</p>
             </div>
         </div>
     </div>

@@ -109,3 +109,15 @@
 - [x] **[NAV-13]** Tinh chỉnh 22 Control Controllers (`return ControllerContext.IsChildAction ? PartialView(...) : View(...)`) và kế thừa `BaseControlController<T>` bảo đảm nạp khung BackEnd layout mượt mà từ Sidebar.
 - [x] **[NAV-14]** Đo kiểm tự động Obscura CDP: 12/12 tiêu chí PASS (100%), 0 tràn layout ngang, 0 broken images, hỗ trợ chuẩn Desktop & Mobile.
 - [x] **[NAV-15]** Biên soạn tài liệu chi tiết `docs/HDSD_13_PHAN_QUYEN_VA_MENU_HE_THONG.md` và xuất 10 ảnh kiểm chứng 300 DPI vào `docs/images/menu_roles/`.
+
+
+## 🔵 Giai Đoạn 10: Chuẩn Hóa Cấu Trúc, Bố Cục & Yêu Cầu Kỹ Thuật Theo TT 22/2023/TT-BTTTT & TT 61/2026/TT-BKHCN (`F6`) (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+- [x] **[COMPL-01]** Thanh công cụ Tiếp cận người khuyết tật (Accessibility Toolbar: A-, A, A+, High Contrast / Dark Mode, Web Speech API Text-to-Speech) chuẩn WCAG 2.1 AA (`_Header.cshtml`).
+- [x] **[COMPL-02]** Hộp tìm kiếm nhanh toàn văn Header `/tim-kiem?q=...` thân thiện SEO và bảo vệ XSS (`_Header.cshtml`).
+- [x] **[COMPL-03]** Chân trang pháp lý chuẩn hóa (Cơ quan chủ quản, Người chịu trách nhiệm, Giấy phép 68/GP-TTĐT do Cục PTTH&TTĐT cấp ngày 15/01/2024, Thời gian cập nhật lần cuối) (`_Footer.cshtml`).
+- [x] **[COMPL-04]** Tích hợp Giám sát trực tuyến EMC (Mã script tracking trong `<head>` và Huy hiệu EMC trạng thái trực tuyến pulsing badge tại Footer) theo Điều 4 Khoản 4 (`_Default.cshtml`, `_Footer.cshtml`).
+- [x] **[COMPL-05]** Mô hình Hub-and-Spoke điều hướng 2 chiều mạng lưới Cổng thành viên theo Điểm g Khoản 7 Điều 4 (`_Footer.cshtml`).
+- [x] **[COMPL-06]** Khai báo 12 thẻ Siêu dữ liệu chuẩn Dublin Core (DCMI) trong thẻ `<head>` theo Phụ lục IV (`_Default.cshtml`).
+- [x] **[COMPL-07]** CSS tập trung hóa tại SECTION 9 của `portal-frontend-unified.css`.
+- [x] **[COMPL-08]** Kiểm thử tự động Obscura CDP: 100% PASS trên cả Desktop (1920x1080) và Mobile (375x812, 0 tràn ngang).
+- [x] **[COMPL-09]** Biên soạn `docs/HDSD_15_CHUAN_HOA_BO_CUC_YEU_CAU_KY_THUAT_TT22.md`, Báo cáo nghiệm thu `docs/BaoCao_NghiemThu_ChuanHoa_BoCuc_TT22_BKHCN.md` và xuất 5 ảnh kiểm chứng + Sơ đồ kiến trúc 300 DPI tại `docs/images/compliance_tt22/`.

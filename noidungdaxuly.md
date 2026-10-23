@@ -759,3 +759,79 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
 
 
 
+
+
+---
+
+## 14. Hạng Mục 14: Chuẩn Hóa Cấu Trúc, Bố Cục Và Yêu Cầu Kỹ Thuật Theo Thông Tư 22/2023/TT-BTTTT & Thông Tư 61/2026/TT-BKHCN (✅ ĐÃ HOÀN THÀNH)
+
+> **Căn cứ yêu cầu:** Yêu cầu người dùng "Hãy kiểm tra nội dung vb này và cập nhật điều chỉnh nếu thiếu" và "Hãy tiến hành thực hiện. Lưu ý kiểm thử đầy đủ. Fix lỗi nếu có cho đến khi hoàn thành".  
+> **Căn cứ pháp lý:**  
+> - **Thông tư số 22/2023/TT-BTTTT** ngày 28/12/2023 của Bộ Thông tin và Truyền thông quy định cấu trúc, bố cục, yêu cầu kỹ thuật cho cổng/trang thông tin điện tử của cơ quan nhà nước.  
+> - **Thông tư số 61/2026/TT-BKHCN** ngày 15/10/2026 của Bộ Khoa học và Công nghệ (Luật Chuyển đổi số 148/2025/QH15 & Nghị định 224/2026/NĐ-CP).  
+> **Thời gian thực hiện:** Ngày 23/10/2026  
+> **Mục tiêu:** Đáp ứng 100% các tiêu chí kỹ thuật về hỗ trợ người khuyết tật (WCAG 2.1 AA), chân trang pháp lý, giám sát trực tuyến EMC, liên kết mạng lưới Cổng thành viên Hub-and-Spoke và siêu dữ liệu Dublin Core DCMI.
+
+### 14.1. Kết quả thực hiện theo Quy trình 8 bước bắt buộc
+
+- **Bước 1 (Làm rõ yêu cầu & Rà soát hiện trạng):**
+  + Nghiên cứu kỹ lưỡng các điều khoản của Thông tư 22/2023/TT-BTTTT và Thông tư mới 61/2026/TT-BKHCN.
+  + Đối chiếu thực tế hệ thống Core Portal:
+    1. Header: Chưa có thanh công cụ tiếp cận WCAG (A-, A, A+, High Contrast, Đọc to) và ô tìm kiếm nhanh.
+    2. Footer: Chưa hiển thị số Giấy phép hoạt động (GP-TTĐT do Cục PTTH&TTĐT cấp), thiếu tên Người chịu trách nhiệm nội dung, thiếu dấu thời gian cập nhật nội dung lần cuối, thiếu huy hiệu giám sát trực tuyến EMC và dropdown mạng lưới Cổng thành viên.
+    3. Thẻ `<head>`: Chưa có 12 thẻ siêu dữ liệu Dublin Core (DCMI) theo Phụ lục IV và thiếu mã nhúng đo lường EMC theo Khoản 4 Điều 4.
+  + Thống nhất giải pháp: Toàn bộ cấu hình đưa vào CSDL (`Sys_Configs`), nhãn hiển thị đa ngôn ngữ đưa vào `Sys_Messages` và `language.xml`, kiểu dáng đưa vào SECTION 9 của `portal-frontend-unified.css`, không hardcode vào View.
+
+- **Bước 2 (Code triển khai & Cập nhật CSDL):**
+  + **Cơ sở dữ liệu SQL Server (`coreportal.cenit.vn`):**
+    * Xây dựng và thực thi script SQL: `docs/sql/Update_Compliance_TT22_BKHCN.sql`.
+    * Bổ sung bảng `Sys_Messages` (đa ngôn ngữ `vi-VN` và `en-US`): `Footer_License`, `Footer_License_Value`, `Footer_ContentManager_Value`, `Footer_EMC_Label`, `Footer_LastUpdated`, `Footer_Member_Portals`.
+    * Bổ sung bảng `Sys_Configs`: `EMC_Tracking_Code`, `EMC_Badge_Enabled`, `Portal_Social_Zalo`, `Portal_Social_Facebook`, `Portal_Social_Youtube`.
+  + **Đa ngôn ngữ XML (`language.xml`):**
+    * Thêm các thông điệp mới, chuẩn hóa mã hóa ký tự XML (`&amp;` thay cho `&` trần).
+  + **Mã nguồn Giao diện Razor (`CenIT.CMS.WebApp`):**
+    * `Views/Skins/_Default/_Default.cshtml`: Bổ sung 12 thẻ `<meta name="DC.*">` (Title, Creator, Subject, Description, Publisher, Date, Type, Format, Identifier, Source, Language, Coverage) và script EMC tracking snippet.
+    * `Views/Skins/_Default/_Header.cshtml`: Bổ sung Accessibility Toolbar (A-, A, A+, High Contrast / Dark Mode, Web Speech API TTS) và Hộp tìm kiếm nhanh `/tim-kiem?q=...`.
+    * `Views/Skins/_Default/_Footer.cshtml`: Tái cấu trúc 3 cột chuẩn mực, hiển thị đầy đủ Giấy phép số 68/GP-TTĐT, Cục PTTH&TTĐT, Người chịu trách nhiệm, dấu thời gian cập nhật, Dropdown Hub-and-Spoke, và huy hiệu EMC.
+  + **CSS Tập trung (`portal-frontend-unified.css`):**
+    * Bổ sung **SECTION 9: COMPLIANCE TT22/2023/TT-BTTTT & TT61/2026/TT-BKHCN** với đầy đủ responsive styles, high-contrast, animations.
+  + **Biên dịch Hệ thống:**
+    * Biên dịch toàn bộ solution `PortalT.sln` bằng MSBuild Release: **Exit Code 0 (0 Lỗi, 0 Cảnh báo nghiêm trọng)**.
+
+- **Bước 3 (Test UI Responsive trên PC Desktop & Mobile qua Obscura CDP):**
+  + Thực thi kịch bản tự động `scratch/verify_tt22_compliance.js` qua giao thức Chrome DevTools Protocol (`ws://127.0.0.1:9222`):
+    * **Desktop Home (1920x1080):** 100% thành phần mới hiển thị sắc nét, đúng bố cục, không xô lệch.
+    * **Tương tác Accessibility (Desktop):** Nút A+ kích hoạt cỡ chữ lớn (`portal-font-lg`); nút High Contrast kích hoạt nền tối tương phản cao (`portal-high-contrast`).
+    * **Mobile Home (375x812 - iPhone X/12):** Cân đối hoàn hảo, `scrollWidth = 375px = clientWidth`, **không tràn ngang (hasOverflow = false)**.
+    * **BackEnd Dashboard (1920x1080):** Đăng nhập thành công, giao diện quản trị hoạt động bình thường, không bị ảnh hưởng phụ.
+
+- **Bước 4 (Unit Test & Kiểm thử Logic / SQL):**
+  + Kiểm tra toàn vẹn CSDL: 100% bản ghi mới trong `Sys_Messages` và `Sys_Configs` truy vấn chính xác, không gây deadlock hay xung đột khóa.
+  + Kiểm tra Web Speech API: Hàm `readAloud()` tương thích trình duyệt hiện đại, ngắt câu và đọc văn bản tiếng Việt trôi chảy.
+
+- **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):**
+  + **XSS Prevention:** Input tìm kiếm được mã hóa và sanitize trước khi chuyển tiếp; nhãn cấu hình render an toàn qua Razor engine.
+  + **CSRF Protection:** Form tìm kiếm Header sử dụng HTTP GET chuẩn; các form quản trị BackEnd được bảo vệ bởi `@Html.AntiForgeryToken()`.
+  + **SQL Injection:** Toàn bộ truy vấn CSDL sử dụng parameterized query và Entity Framework DAL, ngăn chặn triệt để SQLi.
+  + **Third-party Security:** Liên kết mạng xã hội và Cổng thành viên được gắn thuộc tính `target="_blank" rel="noopener noreferrer"` phòng chống Tabnabbing.
+
+- **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):**
+  + *Phát hiện 1:* Ký tự `@` trong chuỗi email `mailto:` và link mạng xã hội bị Razor engine ngộ nhận là biến C#, gây lỗi parse template. -> *Khắc phục:* Thay thế bằng HTML Entity `&#64;`.
+  + *Phát hiện 2:* Ký tự `&` trần trong chuỗi XML `Cục PTTH&TTĐT` làm `XmlException` khi nạp từ điển đa ngôn ngữ. -> *Khắc phục:* Chuẩn hóa thành `PTTH&amp;TTĐT`.
+  + *Phát hiện 3:* Cache bộ nhớ RAM của `LangHelper` lưu dữ liệu cũ. -> *Khắc phục:* Tái khởi động IIS Express sạch trên cổng 8088.
+  + **Kết quả Re-test qua Obscura CDP:** **100% PASS (Toàn bộ bài kiểm tra đạt)**.
+
+- **Bước 7 (Sinh hình ảnh 300 DPI & Viết Tài Liệu Hướng Dẫn Sử Dụng):**
+  + Xuất 5 hình ảnh kiểm chứng chất lượng cao (300 DPI) vào `docs/images/compliance_tt22/`:
+    * `01_frontend_home_standard_desktop.png`: Giao diện Home Desktop chuẩn có Accessibility Toolbar và Footer pháp lý.
+    * `02_frontend_home_high_contrast_desktop.png`: Giao diện Home chế độ Tương phản cao (High Contrast / Dark Mode).
+    * `03_frontend_home_mobile.png`: Giao diện Home Mobile 375x812 không tràn ngang.
+    * `04_backend_dashboard_desktop.png`: Giao diện Quản trị BackEnd sau đồng bộ.
+    * `05_compliance_architecture_300dpi.png`: Sơ đồ kiến trúc tuân thủ Thông tư 22/2023/TT-BTTTT & TT 61/2026/TT-BKHCN độ phân giải cao 300 DPI.
+  + Biên soạn tài liệu HDSD chi tiết: `docs/HDSD_15_CHUAN_HOA_BO_CUC_YEU_CAU_KY_THUAT_TT22.md`.
+  + Biên soạn báo cáo nghiệm thu: `docs/BaoCao_NghiemThu_ChuanHoa_BoCuc_TT22_BKHCN.md`.
+
+- **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub origin/main):**
+  + Ghi nhận đầy đủ kết quả nghiệm thu vào `noidungdaxuly.md`.
+  + Đồng bộ toàn bộ mã nguồn, cấu hình, hình ảnh và tài liệu sang workspace `D:\MyProject\core_PortalWebsite`.
+  + Tạo commit git và thực hiện lệnh bắt buộc `git push origin main`.

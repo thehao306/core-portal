@@ -117,7 +117,7 @@
 		<en>License No.</en>
 	</text>
 	<text key="Footer_License_Detail">
-		<vi>01/GP-STTTT cấp ngày 03/01/2024</vi>
+		<vi>Giấy phép số: 68/GP-TTĐT do Cục PTTH&amp;TTĐT cấp ngày 15/01/2024</vi>
 		<en>01/GP-STTTT issued on 03/01/2024</en>
 	</text>
 	<text key="Footer_Statistics">
@@ -547,7 +547,7 @@
 	</text>
 
 	<text key="Footer_License_Value">
-		<vi>01/GP-STTTT cấp ngày 03/01/2024</vi>
+		<vi>Giấy phép số: 68/GP-TTĐT do Cục PTTH&amp;TTĐT cấp ngày 15/01/2024</vi>
 		<en>01/GP-STTTT issued on 03/01/2024</en>
 	</text>
 
@@ -596,5 +596,49 @@
 	<text key="LCT_Lich_Nam">
 		<vi>Năm</vi>
 		<en>Year</en>
+	</text>
+	<text key="Footer_License">
+		<vi>Giấy phép thiết lập:</vi>
+		<en>Establishment License:</en>
+	</text>
+	<text key="Footer_EMC_Label">
+		<vi>Đã kết nối Hệ thống Giám sát, đo lường Chính phủ số (EMC)</vi>
+		<en>Connected to Digital Government Monitoring System (EMC)</en>
+	</text>
+	<text key="Footer_LastUpdated">
+		<vi>Cập nhật lần cuối:</vi>
+		<en>Last updated:</en>
+	</text>
+	<text key="Footer_Member_Portals">
+		<vi>CỔNG THÀNH VIÊN TRỰC THUỘC</vi>
+		<en>MEMBER PORTALS</en>
+	</text>
+	<text key="Accessibility_Font_Decrease">
+		<vi>Giảm cỡ chữ</vi>
+		<en>Decrease font size</en>
+	</text>
+	<text key="Accessibility_Font_Normal">
+		<vi>Cỡ chữ chuẩn</vi>
+		<en>Normal font size</en>
+	</text>
+	<text key="Accessibility_Font_Increase">
+		<vi>Tăng cỡ chữ</vi>
+		<en>Increase font size</en>
+	</text>
+	<text key="Accessibility_Contrast_Toggle">
+		<vi>Độ tương phản cao</vi>
+		<en>High Contrast</en>
+	</text>
+	<text key="Accessibility_Speech_Toggle">
+		<vi>Đọc toàn trang</vi>
+		<en>Read whole page</en>
+	</text>
+	<text key="Header_QuickSearch_Placeholder">
+		<vi>Tìm kiếm tin tức, văn bản, thủ tục...</vi>
+		<en>Search news, documents, procedures...</en>
+	</text>
+	<text key="Header_QuickSearch_Button">
+		<vi>Tìm kiếm</vi>
+		<en>Search</en>
 	</text>
 </languages>

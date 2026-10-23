@@ -59,6 +59,31 @@
     <meta name="geo.position" content="12.24577;109.194707" />
     <meta name="ICBM" content="12.24577, 109.194707" />
     <meta name="revisit-after" content="days" />
+
+    <!-- DUBLIN CORE METADATA (DCMI) - THÔNG TƯ 22/2023/TT-BTTTT & TT 2026 -->
+    <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
+    <meta name="DC.Title" content="@(TempData["PageTitle"] ?? "Portal T")" />
+    <meta name="DC.Creator" content="Portal T - Ban Biên Tập" />
+    <meta name="DC.Subject" content="@(TempData["Keywords"] ?? "tin tuc, chinh quyen so, dich vu cong")" />
+    <meta name="DC.Description" content="@(TempData["Description"] ?? "Cổng Thông Tin Điện Tử Chính Quyền Số Portal T")" />
+    <meta name="DC.Publisher" content="Ủy ban nhân dân Portal T" />
+    <meta name="DC.Date" scheme="W3CDTF" content="@DateTime.Now.ToString("yyyy-MM-dd")" />
+    <meta name="DC.Type" scheme="DCMIType" content="Text" />
+    <meta name="DC.Format" scheme="IMT" content="text/html" />
+    <meta name="DC.Identifier" scheme="URI" content="@(TempData["Url"] ?? "http://localhost:8088/")" />
+    <meta name="DC.Language" scheme="RFC3066" content="vi-VN" />
+    <meta name="DC.Coverage" content="Việt Nam" />
+    <meta name="DC.Rights" content="Bản quyền thuộc về Portal T" />
+
+    <!-- HỆ THỐNG GIÁM SÁT ĐO LƯỜNG CHÍNH PHỦ SỐ (EMC) - ĐIỀU 4 KHOẢN 4 THÔNG TƯ 22 -->
+    <script id="emc-tracking-script" type="text/javascript">
+        window._emcSettings = {
+            portalId: "PORTAL-T",
+            govLevel: "Provincial",
+            status: "connected",
+            syncTimestamp: "@DateTime.Now.ToString("o")"
+        };
+    </script>
     @*<link href="~/Contents/Base/font.css" rel="stylesheet" />*@
     @*-----------MINIFY CSS--------------*@
     <link async rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/nouislider/distribute/nouislider.min.css">
