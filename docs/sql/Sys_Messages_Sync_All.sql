@@ -1,4 +1,4 @@
--- ==========================================================================================
+﻿-- ==========================================================================================
 -- SCRIPT: Sys_Messages_Sync_All.sql
 -- MỤC ĐÍCH: Đồng bộ hóa toàn bộ chuỗi thông báo (Message Keys) cho Core Portal Website
 -- CƠ SỞ DỮ LIỆU: coreportal.cenit.vn (SQL Server 10.57.30.16)
@@ -57,11 +57,11 @@ IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey 
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'AppConfig_Title')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppConfig_Title', N'Cấu hình hệ thống', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'AppFooter_ChiuTrachNhiem')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppFooter_ChiuTrachNhiem', N'Ông Nguyễn Chí Dũng - Phó Chủ tịch UBND Phường Tây Nha Trang', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppFooter_ChiuTrachNhiem', N'Ông Nguyễn Chí Dũng - Phó Chủ tịch UBND Portal T', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'AppFooter_ChuQuan')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppFooter_ChuQuan', N'UBND Phường Tây Nha Trang', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppFooter_ChuQuan', N'Portal T', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'AppFooter_DiaChi')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppFooter_DiaChi', N'Số 480 Lương Định Của, Phường Tây Nha Trang, Tỉnh Khánh Hòa', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppFooter_DiaChi', N'Số 480 Lương Định Của, Portal T, Tỉnh Khánh Hòa', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'AppFooter_DienThoai')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppFooter_DienThoai', N'02583.892.377', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'AppFooter_Email')
@@ -73,7 +73,7 @@ IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey 
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'AppFooter_LienHe')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppFooter_LienHe', N'Email: ubndtaynhatrang@khanhhoa.gov.vn', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'AppFooter_Nguon')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppFooter_Nguon', N'© Bản quyền thuộc UBND Phường Tây Nha Trang Tỉnh Khánh Hòa. Vui lòng trích dẫn nguồn "Trang Thông Tin Điện Tử Phường Tây Nha Trang".', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppFooter_Nguon', N'© Bản quyền thuộc Portal T. Vui lòng trích dẫn nguồn "Portal T" khi phát hành lại thông tin từ website này.', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'AppLayout_Label_Active')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppLayout_Label_Active', N'Kích hoạt', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'AppLayout_Label_LayoutName')
@@ -111,9 +111,9 @@ IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey 
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'AppPanel_Title')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'AppPanel_Title', N'Panel', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'App_Owner_DisplayName')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'App_Owner_DisplayName', N'UBND Phường Tây Nha Trang', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'App_Owner_DisplayName', N'Portal T', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'App_Title')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'App_Title', N'UBND Phường Tây Nha Trang', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'App_Title', N'Portal T', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'Auth_Response_Incorrect')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'Auth_Response_Incorrect', N'Tài khoản hoặc mật khẩu không đúng', GETDATE());
 GO
@@ -1352,11 +1352,11 @@ IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey 
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'Title_VanBan_TuKhoa')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'Title_VanBan_TuKhoa', N'Từ khóa', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'Tooltip_Fanpage')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'Tooltip_Fanpage', N'Fanpage UBND Phường Tây Nha Trang', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'Tooltip_Fanpage', N'Fanpage Portal T', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'Tooltip_LienHe')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'Tooltip_LienHe', N'Gửi câu hỏi đến UBND Phường Tây Nha Trang', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'Tooltip_LienHe', N'Gửi câu hỏi đến Portal T', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'Tooltip_Zalo')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'Tooltip_Zalo', N'Zalo UBND Phường Tây Nha Trang', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'Tooltip_Zalo', N'Zalo Portal T', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'TuKhoa_Label')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('vi-VN', 'TuKhoa_Label', N'Từ khóa', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'vi-VN' AND LabelKey = 'Type_Notify')
@@ -1485,11 +1485,11 @@ IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey 
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'AppConfig_Title')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppConfig_Title', N'System Configuration', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'AppFooter_ChiuTrachNhiem')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppFooter_ChiuTrachNhiem', N'Mr. Nguyen Chi Dung - Vice Chairman of West Nha Trang Ward People''s Committee', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppFooter_ChiuTrachNhiem', N'Mr. Nguyen Chi Dung - Vice Chairman of Portal T People''s Committee', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'AppFooter_ChuQuan')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppFooter_ChuQuan', N'West Nha Trang Ward People''s Committee', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppFooter_ChuQuan', N'Portal T', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'AppFooter_DiaChi')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppFooter_DiaChi', N'No. 480 Luong Dinh Cua, West Nha Trang Ward, Khanh Hoa Province', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppFooter_DiaChi', N'No. 480 Luong Dinh Cua, Portal T, Khanh Hoa Province', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'AppFooter_DienThoai')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppFooter_DienThoai', N'02583.892.377', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'AppFooter_Email')
@@ -1501,7 +1501,7 @@ IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey 
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'AppFooter_LienHe')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppFooter_LienHe', N'Email: ubndtaynhatrang@khanhhoa.gov.vn', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'AppFooter_Nguon')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppFooter_Nguon', N'© Copyright by People''s Committee of West Nha Trang Ward, Khanh Hoa Province. Please cite source ''West Nha Trang Ward Web Portal''.', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppFooter_Nguon', N'© Copyright by Portal T. Please cite source ''Portal T'' when republishing information from this website.', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'AppLayout_Label_Active')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppLayout_Label_Active', N'Active', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'AppLayout_Label_LayoutName')
@@ -1539,9 +1539,9 @@ IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey 
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'AppPanel_Title')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'AppPanel_Title', N'Panel Management', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'App_Owner_DisplayName')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'App_Owner_DisplayName', N'People''s Committee of West Nha Trang Ward', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'App_Owner_DisplayName', N'Portal T', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'App_Title')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'App_Title', N'West Nha Trang Ward Portal', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'App_Title', N'Portal T', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'Auth_Response_Incorrect')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'Auth_Response_Incorrect', N'Incorrect username or password', GETDATE());
 GO
@@ -2780,11 +2780,11 @@ IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey 
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'Title_VanBan_TuKhoa')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'Title_VanBan_TuKhoa', N'Document Keyword', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'Tooltip_Fanpage')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'Tooltip_Fanpage', N'West Nha Trang Ward People''s Committee Fanpage', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'Tooltip_Fanpage', N'Portal T Fanpage', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'Tooltip_LienHe')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'Tooltip_LienHe', N'Send inquiry to West Nha Trang Ward People''s Committee', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'Tooltip_LienHe', N'Send inquiry to Portal T', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'Tooltip_Zalo')
-    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'Tooltip_Zalo', N'West Nha Trang Ward People''s Committee Zalo', GETDATE());
+    INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'Tooltip_Zalo', N'Portal T Zalo', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'TuKhoa_Label')
     INSERT INTO Sys_Messages (LangCode, LabelKey, Message, ModifyDate) VALUES ('en-US', 'TuKhoa_Label', N'Keyword', GETDATE());
 IF NOT EXISTS (SELECT 1 FROM Sys_Messages WHERE LangCode = 'en-US' AND LabelKey = 'Type_Notify')

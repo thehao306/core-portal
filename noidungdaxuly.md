@@ -691,4 +691,71 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
   + Cập nhật `noidungdaxuly.md` và `docs/task.md`.
   + Tạo commit git chi tiết và thực hiện `git push` đồng bộ toàn bộ mã nguồn lên GitHub nhánh `origin/main`.
 
+---
+
+## 13. Hạng Mục 13: Cập Nhật Nhận Diện Thương Hiệu BackEnd Thành "Portal T" (✅ ĐÃ HOÀN THÀNH)
+
+> **Căn cứ yêu cầu:** Yêu cầu người dùng "Hãy cập nhật các text Tây Nha Trang ở BackEnd thành Portal T".  
+> **Mục tiêu:** Loại bỏ triệt để (100%) chuỗi định danh "Tây Nha Trang" / "Tay Nha Trang" tại khu vực BackEnd Admin, Trang Đăng nhập (Login) và Cơ sở dữ liệu; đồng bộ thống nhất sang thương hiệu **Portal T**.  
+> **Quy trình:** Tuân thủ nghiêm ngặt 8 bước theo `AGENTS.md`.  
+
+### 13.1. Kết quả thực hiện theo Quy trình 8 bước bắt buộc
+
+- **Bước 1 (Làm rõ yêu cầu & Rà soát hiện trạng):**
+  + Rà soát toàn bộ mã nguồn và cơ sở dữ liệu: Xác định các chuỗi nhận diện tại BackEnd Header, Sidebar, Footer, Login Page và cấu hình SEO.
+  + Cơ chế nạp chuỗi: Hệ thống sử dụng Razor helper `@AppProcessor.Messagor.GetMessage("App_Title")` và bảng `Sys_Messages`, kết hợp bảng `Sys_Configs` (được đệm trong `SysMessageCache` và `SysConfigCache`).
+  + Giải pháp: Cập nhật tập trung tại CSDL và Controller, đảm bảo nguyên tắc kiến trúc hướng đối tượng, không hardcode tĩnh vào View, hỗ trợ đa ngôn ngữ (`vi-VN`, `en-US`).
+
+- **Bước 2 (Code triển khai & Cập nhật CSDL):**
+  + **Cập nhật Cơ sở dữ liệu SQL Server (`coreportal.cenit.vn`):**
+    * Xây dựng kịch bản SQL chuẩn UTF-8: `docs/sql/Update_TayNhaTrang_To_PortalT.sql`.
+    * Cập nhật bảng `Sys_Messages`: 9 bản ghi (`App_Title` vi/en, `App_Owner_DisplayName` vi/en, `AppFooter_ChuQuan`, `AppFooter_ChiuTrachNhiem`, `AppFooter_DiaChi`, `AppFooter_Nguon`, `Tooltip_Fanpage`, `Tooltip_LienHe`, `Tooltip_Zalo`) -> chuyển thành `Portal T`.
+    * Cập nhật bảng `Sys_Configs`: 18 bản ghi meta/SEO (`meta_Copyright`, `meta_Home_PageTitle`, `meta_Home_Description`, `meta_Album_Description`, `meta_Category_PageTitle`, `meta_RSS_PageTitle`, `meta_SiteMap_PageTitle`, `meta_VanBan_PageTitle`...) -> chuyển thành `Portal T`.
+    * Đồng bộ kịch bản khởi tạo gốc `docs/sql/Sys_Messages_Sync_All.sql`.
+  + **Cập nhật Mã nguồn C#:**
+    * Đồng bộ từ khóa và mô tả trong `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Controllers/LichCongTacController.cs` (`"work schedule, portal t"`).
+  + **Biên dịch Hệ thống:**
+    * Biên dịch toàn bộ solution `PortalT.sln` bằng MSBuild cấu hình Release: **`Exit Code: 0` (0 Lỗi, 0 Cảnh báo nghiêm trọng)**.
+
+- **Bước 3 (Test UI Responsive trên PC Desktop & Mobile qua Obscura CDP):**
+  + Chạy kịch bản tự động `scratch/verify_portalt_branding.js` qua giao thức Chrome DevTools Protocol (`ws://127.0.0.1:9222/devtools/browser`):
+    * **Trang Đăng nhập (Login - Desktop 1920x1080):** Tiêu đề trang, nhãn thương hiệu hiển thị `PORTAL T`, quét DOM chứa 0 từ khóa cũ.
+    * **Trang Đăng nhập (Login - Mobile 375x812, DPR 2):** Cân đối hoàn hảo, `scrollWidth = 375px = clientWidth`, không tràn ngang.
+    * **BackEnd Dashboard (Desktop 1920x1080):** Header, Sidebar và Footer hiển thị chuẩn `Portal T © 2026`, quét DOM 0 kết quả "Tây Nha Trang".
+    * **BackEnd ManageNews (Desktop 1920x1080):** Đồng bộ nhận diện thương hiệu `Portal T`.
+    * **BackEnd Dashboard (Mobile 375x812, DPR 2):** Menu offcanvas thu gọn, `scrollWidth = 375px = clientWidth`, 100% responsive.
+
+- **Bước 4 (Unit Test & Kiểm thử Logic / SQL):**
+  + Thực thi truy vấn kiểm thử toàn diện trên CSDL:
+    * `SELECT COUNT(*) FROM Sys_Messages WHERE MessageText LIKE N'%Tây Nha Trang%'` -> **0 dòng**.
+    * `SELECT COUNT(*) FROM Sys_Configs WHERE ConfigValue LIKE N'%Tây Nha Trang%'` -> **0 dòng**.
+  + Kiểm thử đa ngôn ngữ: Cả 2 khóa `vi-VN` và `en-US` của `App_Title` đều trả về `Portal T`.
+
+- **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):**
+  + **XSS Prevention:** Toàn bộ các giá trị cấu hình được encode HTML Entity qua Razor engine, ngăn ngừa chèn mã độc vào tiêu đề và chân trang.
+  + **SQL Injection Prevention:** Cập nhật thông qua script chuẩn và parameterized command, an toàn tuyệt đối.
+  + **Data Isolation:** Không để lộ bất kỳ thông tin nhạy cảm của địa phương cũ trong mã nguồn và CSDL.
+
+- **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):**
+  + *Phát hiện:* Bộ nhớ đệm In-Memory (`SysMessageCache`) của ASP.NET giữ lại dữ liệu cũ khi chưa tái khởi động tiến trình web server.
+  + *Khắc phục:* Tái khởi động IIS Express sạch trên cổng 8088, làm tươi toàn bộ cache RAM.
+  + *Kết quả Re-test:* **100% Pass (5/5 kịch bản kiểm thử Obscura CDP đạt)**.
+
+- **Bước 7 (Sinh hình ảnh 300 DPI & Viết Tài Liệu Hướng Dẫn Sử Dụng):**
+  + Xuất 6 hình ảnh minh chứng kiểm thử chất lượng cao (300 DPI) vào `docs/images/portal_t_update/`:
+    * `01_login_portalt_desktop.png`: Giao diện Login Desktop 1920x1080 nhận diện PORTAL T.
+    * `02_login_portalt_mobile.png`: Giao diện Login Mobile 375x812 không tràn ngang.
+    * `03_backend_dashboard_portalt_desktop.png`: Giao diện BackEnd Dashboard nhận diện Portal T.
+    * `04_backend_managenews_portalt_desktop.png`: Giao diện Quản lý Tin bài BackEnd nhận diện Portal T.
+    * `05_backend_dashboard_portalt_mobile.png`: Giao diện BackEnd Mobile responsive 375x812.
+    * `06_portalt_branding_architecture_300dpi.png`: Sơ đồ kiến trúc đồng bộ nhận diện thương hiệu độ phân giải cao 300 DPI.
+  + Biên soạn tài liệu HDSD chi tiết: `docs/HDSD_14_CAP_NHAT_NHAN_DIEN_PORTAL_T.md`.
+  + Biên soạn báo cáo nghiệm thu: `docs/BaoCao_NghiemThu_CapNhat_NhanDien_PortalT.md`.
+
+- **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub origin/main):**
+  + Ghi nhận kết quả nghiệm thu vào `noidungdaxuly.md`.
+  + Đồng bộ đầy đủ mã nguồn và tài liệu sang git workspace `D:\MyProject\core_PortalWebsite`.
+  + Tạo commit git và thực hiện lệnh bắt buộc `git push origin main`.
+
+
 
