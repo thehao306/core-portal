@@ -1,4 +1,4 @@
-$('.big-slider').slick({
+﻿$('.big-slider').slick({
     slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: true,

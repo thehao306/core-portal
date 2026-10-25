@@ -298,12 +298,12 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Apps
             var dataHtml = new StringBuilder();
             if (data == null) return dataHtml.ToString();
             foreach (var menu in data)
+            {
+                var safeTitle = System.Web.HttpUtility.HtmlAttributeEncode(menu.Name ?? string.Empty);
                 dataHtml.Append(menu.Childs.Count > 0
-                    ? $"<li class=\"nav-item\" id=\"{menu.Id}\"><a href=\"#\" class=\"nav-link dropdown-toggle collapsed\"><i class=\"nav-icon {menu.Icon}\"></i><span class=\"nav-text fadeable\"><span>{menu.Name}</span></span><b class=\"caret fa fa-angle-left rt-n90\"></b></a><div class=\"hideable submenu collapse\"><ul class=\"submenu-inner\">{CreateViewMenu(menu.Childs)}</ul></div><b class=\"sub-arrow\"></b></li>"
-                    : $"<li class=\"nav-item\" id=\"{menu.Id}\"><a href=\"{menu.Link}\" class=\"nav-link\" name=\"{menu.Depth}\"><i class=\"nav-icon {menu.Icon}\"></i><span class=\"nav-text\"><span>{menu.Name}</span></span></a></li>");
-
-            //dataHtml.Append(
-            //    $"<li class=\"nav-item \" id=\"{menu.Id}\"><a href=\"{menu.Link}\" name=\"{menu.Depth}\" class=\"nav-link\"><i class=\"nav-icon {menu.Icon}\"></i><span class=\"nav-text fadeable\"><span>{menu.Name}</span></span></a><b class=\"sub-arrow\"></b></li>");
+                    ? $"<li class=\"nav-item\" id=\"{menu.Id}\"><a href=\"#\" class=\"nav-link dropdown-toggle collapsed\" title=\"{safeTitle}\"><i class=\"nav-icon {menu.Icon}\"></i><span class=\"nav-text fadeable\"><span>{menu.Name}</span></span><b class=\"caret fa fa-angle-left rt-n90\"></b></a><div class=\"hideable submenu collapse\"><ul class=\"submenu-inner\">{CreateViewMenu(menu.Childs)}</ul></div><b class=\"sub-arrow\"></b></li>"
+                    : $"<li class=\"nav-item\" id=\"{menu.Id}\"><a href=\"{menu.Link}\" class=\"nav-link\" name=\"{menu.Depth}\" title=\"{safeTitle}\"><i class=\"nav-icon {menu.Icon}\"></i><span class=\"nav-text\"><span>{menu.Name}</span></span></a></li>");
+            }
 
             return dataHtml.ToString();
         }

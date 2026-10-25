@@ -2,7 +2,7 @@
 @model CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.FileInfoModel
 
 @{
-    ViewBag.Title = "Xoá file log";
+    ViewBag.Title = "Xoá file log";
     Layout = "";
 }
 @using (Ajax.BeginForm("DeleteOldFile", "SysLog", new AjaxOptions
@@ -19,11 +19,11 @@
         <div class="form-body" id="bodyForm">
             @Html.AntiForgeryToken()
             <div class="form-group">
-                <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Xoá tất cả file log</label>
+                <label class="col-sm-3 col-form-label text-sm-right pr-0 font-bold">Xoá tất cả file log</label>
                 <div class="col-md-2">
-                    @Html.TextBox("MonthAgo", 0, new { @class = "col-lg-10", placeholder = "Tháng", type = "number", min = "0" })
+                    @Html.TextBox("MonthAgo", 0, new { @class = "col-lg-10", placeholder = "Tháng", type = "number", min = "0" })
                 </div>
-                <label class="text-left col-form-label col-md-3">tháng về trước</label>
+                <label class="text-left col-form-label col-md-3">tháng về trước</label>
             </div>
         </div>
     </div>

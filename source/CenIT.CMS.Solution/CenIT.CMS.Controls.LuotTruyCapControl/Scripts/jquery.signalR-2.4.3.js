@@ -1,4 +1,4 @@
-/* jquery.signalR.core.js */
+﻿/* jquery.signalR.core.js */
 /*global window:false */
 /*!
  * ASP.NET SignalR JavaScript Library 2.4.3

@@ -164,7 +164,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
                 if (fi.LastAccessTime < DateTime.Now.AddMonths(-1 * monthAgo)) fi.Delete();
             }
 
-            var response = CreateMessage($"Đã Xoá file log của <b>{monthAgo}</b> tháng trước",
+            var response = CreateMessage($"Đã Xoá file log của <b>{monthAgo}</b> tháng trước",
                 EnumProcessType.Delete, EnumMsgIcon.Success);
             return Json(new { status = true, message = response });
         }

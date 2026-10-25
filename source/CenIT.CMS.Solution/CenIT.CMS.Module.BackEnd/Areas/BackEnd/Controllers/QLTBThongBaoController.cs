@@ -29,7 +29,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
             _thongBaoFileCache = new QLTBThongBaoFileCache();
         }
 
-        #region Quản lý thông báo
+        #region Quản lý thông báo
         // GET: BackEnd/QLTBThongBao
         [HttpGet]
         [ActionType(Type = EnumActionType.View)]
@@ -70,7 +70,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
 
 
         /// <summary>
-        /// Thêm thông báo mới
+        /// Thêm thông báo mới
         /// </summary>
         /// <returns></returns>
         [AjaxOnly]
@@ -83,7 +83,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         }
 
         /// <summary>
-        /// Lưu thông báo sau khi thêm mới
+        /// Lưu thông báo sau khi thêm mới
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -104,7 +104,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         }
 
         /// <summary>
-        /// Chỉnh sửa thông tin thông báo
+        /// Chỉnh sửa thông tin thông báo
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
@@ -126,7 +126,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         }
 
         /// <summary>
-        /// Xử lý lưu thông tin thông báo sau khi chỉnh sửa
+        /// Xử lý lưu thông tin thông báo sau khi chỉnh sửa
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -147,7 +147,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         }
 
         /// <summary>
-        /// Xóa thông báo
+        /// Xóa thông báo
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
@@ -170,7 +170,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         }
 
         /// <summary>
-        /// Xử lý xóa thông báo khi nhấn nút xóa
+        /// Xử lý xóa thông báo khi nhấn nút xóa
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -186,7 +186,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         }
         #endregion
 
-        #region Quản lý file upload trong thông báo
+        #region Quản lý file upload trong thông báo
         [AjaxOnly]
         [HttpGet]
         [ActionType(Type = EnumActionType.View)]
@@ -232,7 +232,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         }
 
         /// <summary>
-        /// Upload file đính kèm
+        /// Upload file đính kèm
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
@@ -250,7 +250,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         }
 
         /// <summary>
-        /// Upload file đính kèm
+        /// Upload file đính kèm
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -312,7 +312,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         }
 
         /// <summary>
-        /// Xóa file upload
+        /// Xóa file upload
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
@@ -332,7 +332,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         }
 
         /// <summary>
-        /// Xóa file upload
+        /// Xóa file upload
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>

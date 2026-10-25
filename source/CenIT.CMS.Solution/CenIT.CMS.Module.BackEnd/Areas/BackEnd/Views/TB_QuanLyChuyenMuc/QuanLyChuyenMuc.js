@@ -1,4 +1,4 @@
-var _tableChuyenMuc;
+﻿var _tableChuyenMuc;
 
 $(document).ready(function () {
     InitTableChuyenMuc();

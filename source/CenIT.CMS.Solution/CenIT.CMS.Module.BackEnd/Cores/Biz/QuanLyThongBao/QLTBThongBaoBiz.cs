@@ -21,7 +21,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanLyThongBao
         private const string TB_ThongBao_GetByIDView = "TB_ThongBao_GetByIDView";
         
         /// <summary>
-        /// Lấy toàn bộ danh sách thông báo theo giá trị lọc
+        /// Lấy toàn bộ danh sách thông báo theo giá trị lọc
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -51,7 +51,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanLyThongBao
         }
 
         /// <summary>
-        /// Lấy thông tin chi tiết thông báo theo id
+        /// Lấy thông tin chi tiết thông báo theo id
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -63,14 +63,14 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanLyThongBao
             return data;
         }
 
-        // Lấy toàn bộ danh sách thông báo
+        // Lấy toàn bộ danh sách thông báo
         public List<QLTBThongBaoModel> GetList(out int total, BaseSearchModel search = null)
         {
             var listTacGia = LoadList(out total, search);
             return listTacGia;
         }
 
-        // Lấy thông tin chi tiết thông báo theo id
+        // Lấy thông tin chi tiết thông báo theo id
         public QLTBThongBaoModel GetById(int id)
         {
             var tacGia = LoadDetail(id);
@@ -89,7 +89,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanLyThongBao
             return data;
         }
         /// <summary>
-        /// Lưu thông tin thông báo
+        /// Lưu thông tin thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -108,7 +108,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanLyThongBao
         }
 
         /// <summary>
-        /// Xóa thông báo
+        /// Xóa thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>

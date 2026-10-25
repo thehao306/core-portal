@@ -63,7 +63,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches
         }
 
         /// <summary>
-        /// Lấy tất cả chi tiết thông báo
+        /// Lấy tất cả chi tiết thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -82,7 +82,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches
         }
 
         /// <summary>
-        /// Lưu thông tin thông báo
+        /// Lưu thông tin thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -96,7 +96,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches
         }
 
         /// <summary>
-        /// Xóa thông báo
+        /// Xóa thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>

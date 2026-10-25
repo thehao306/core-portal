@@ -1,4 +1,4 @@
-var _tableNews;
+﻿var _tableNews;
 var _UserId = $("#UserId").val();
 var _checkQuyenChinhSua = $('#checkQuyenChinhSua').val();
 

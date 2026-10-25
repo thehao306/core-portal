@@ -16,7 +16,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.Question
         private const string QA_Questions_Delete =  "QA_Question_Delete";
         
         /// <summary>
-        /// Lấy toàn bộ danh sách thông báo theo giá trị lọc
+        /// Lấy toàn bộ danh sách thông báo theo giá trị lọc
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -60,7 +60,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.Question
 
 
         /// <summary>
-        /// Lấy thông tin chi tiết thông báo theo id
+        /// Lấy thông tin chi tiết thông báo theo id
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -72,7 +72,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.Question
             return data;
         }
 
-        // Lấy thông tin chi tiết thông báo theo id
+        // Lấy thông tin chi tiết thông báo theo id
         public QA_QuestionsModel GetById(Guid id)
         {
             var tacGia = LoadDetail(id);
@@ -80,7 +80,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.Question
         }
         
         /// <summary>
-        /// Lưu thông tin thông báo
+        /// Lưu thông tin thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -101,7 +101,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.Question
         }
 
         /// <summary>
-        /// Xóa thông báo
+        /// Xóa thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>

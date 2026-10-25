@@ -26,7 +26,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.QuanLyThongBao
         private QLTBThongBaoBiz Api => _thongBaoApi ?? (_thongBaoApi = new QLTBThongBaoBiz());
 
         /// <summary>
-        /// Lấy toàn bộ danh sách thông báo theo giá trị lọc
+        /// Lấy toàn bộ danh sách thông báo theo giá trị lọc
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -52,7 +52,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.QuanLyThongBao
         }
 
         /// <summary>
-        /// Lấy thông tin chi tiết thông báo theo id
+        /// Lấy thông tin chi tiết thông báo theo id
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -71,7 +71,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.QuanLyThongBao
         }
 
         /// <summary>
-        /// Lấy tất cả chi tiết thông báo
+        /// Lấy tất cả chi tiết thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -89,7 +89,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.QuanLyThongBao
         }
 
         /// <summary>
-        /// Lấy tất cả chi tiết thông báo và tin liên quan
+        /// Lấy tất cả chi tiết thông báo và tin liên quan
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -107,7 +107,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.QuanLyThongBao
         }
 
         /// <summary>
-        /// Lưu thông tin thông báo
+        /// Lưu thông tin thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -121,7 +121,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.QuanLyThongBao
         }
 
         /// <summary>
-        /// Xóa thông báo
+        /// Xóa thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>

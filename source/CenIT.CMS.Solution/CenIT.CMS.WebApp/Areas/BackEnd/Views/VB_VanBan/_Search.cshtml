@@ -14,50 +14,39 @@
     </div>
     <div class="card-body p-0 collapse show" style="">
         <div class="p-3">
-            <div class="row form-horizontal" id="SearchData">
-                <div class="col-md-12 mt-3">
-                    <div class="row">
-                        <label class="col-md-2 text-sm-right col-form-label">@AppProcessor.Messagor.GetMessage("LoaiVanBan_Title")</label>
-                        <div class="col-md-3">
-                            @Html.DropDownListFor(model => model.LoaiVanBanID, new SelectList(Model.ListLoaiVanBans, "LoaiVanBanID", "Ten"), "", new { @class = "form-control chosen-select mytheme-short-text" })
-                        </div>
+            <div class="form-horizontal" id="SearchData">
+                <div class="form-group row">
+                    <label class="col-md-2 text-sm-right col-form-label">@AppProcessor.Messagor.GetMessage("LoaiVanBan_Title")</label>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(model => model.LoaiVanBanID, new SelectList(Model.ListLoaiVanBans, "LoaiVanBanID", "Ten"), "", new { @class = "form-control chosen-select mytheme-short-text" })
+                    </div>
 
-                        <label class="col-md-2 text-sm-right col-form-label">@AppProcessor.Messagor.GetMessage("NoiBanHanh_Title")</label>
-                        <div class="col-md-3">
-                            @Html.DropDownListFor(model => model.NoiBanHanhID, new SelectList(Model.ListNoiBanHanhs, "ID", "Ten"), "", new { @class = "form-control chosen-select mytheme-short-text" })
-                        </div>
+                    <label class="col-md-2 text-sm-right col-form-label">@AppProcessor.Messagor.GetMessage("NoiBanHanh_Title")</label>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(model => model.NoiBanHanhID, new SelectList(Model.ListNoiBanHanhs, "ID", "Ten"), "", new { @class = "form-control chosen-select mytheme-short-text" })
                     </div>
                 </div>
-                <div class="col-md-12 mt-3">
-                    <div class="row">
-                        <label class="col-md-2 text-sm-right col-form-label">Năm</label>
-                        <div class="col-md-3">
-                            @Html.DropDownListFor(model => model.Nam, new SelectList(Model.ListNamPhatHanhs, "Nam", "Nam"), "", new { @class = "form-control chosen-select mytheme-short-text" })
-                        </div>
-                        <label class="col-md-2 text-sm-right col-form-label">@AppProcessor.Messagor.GetMessage("LinhVuc_Title")</label>
-                        <div class="col-md-3">
-                            @Html.DropDownListFor(model => model.LinhVucID, new SelectList(Model.ListLinhVucs, "TheLoaiID", "Ten"), "", new { @class = "form-control chosen-select mytheme-short-text" })
-                        </div>                  
+                <div class="form-group row">
+                    <label class="col-md-2 text-sm-right col-form-label">Năm</label>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(model => model.Nam, new SelectList(Model.ListNamPhatHanhs, "Nam", "Nam"), "", new { @class = "form-control chosen-select mytheme-short-text" })
+                    </div>
+                    <label class="col-md-2 text-sm-right col-form-label">@AppProcessor.Messagor.GetMessage("LinhVuc_Title")</label>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(model => model.LinhVucID, new SelectList(Model.ListLinhVucs, "TheLoaiID", "Ten"), "", new { @class = "form-control chosen-select mytheme-short-text" })
                     </div>
                 </div>
-                <div class="col-md-12 mt-3">
-                    <div class="row">                      
-                        <label class="col-md-2 text-sm-right col-form-label">Ngôn ngữ</label>
-                        <div class="col-md-3">
-                            @Html.DropDownListFor(model => model.LanguageKey, new SelectList(Model.lstNgonNgu, "Value", "Text"), "", new { @class = "form-control chosen-select mytheme-short-text" })
-                        </div>
-                        <label class="col-md-2 text-sm-right col-form-label">Chuyên mục</label>
-                        <div class="col-md-3">
-                            @Html.DropDownListFor(model => model.ChuyenMucID, new SelectList(Model.ListChuyenMucs, "ChuyenMucID", "Ten"), "", new { @class = "form-control chosen-select mytheme-short-text" })
-                        </div>
+                <div class="form-group row">
+                    <label class="col-md-2 text-sm-right col-form-label">Ngôn ngữ</label>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(model => model.LanguageKey, new SelectList(Model.lstNgonNgu, "Value", "Text"), "", new { @class = "form-control chosen-select mytheme-short-text" })
                     </div>
-                </div>
-                <div class="col-md-12 mt-3">
-                    <div class="row">
-                        <div class="col-md-6"></div>
-                        <div class="col-md-6">
-                            <button type="button" class="btn btn-primary " onclick="search()">Tìm</button>
-                        </div>
+                    <label class="col-md-2 text-sm-right col-form-label">Chuyên mục</label>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(model => model.ChuyenMucID, new SelectList(Model.ListChuyenMucs, "ChuyenMucID", "Ten"), "", new { @class = "form-control chosen-select mytheme-short-text" })
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-primary w-100" onclick="search()"><i class="fa fa-search"></i> Tìm kiếm</button>
                     </div>
                 </div>
             </div>

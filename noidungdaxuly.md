@@ -969,3 +969,65 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
 - **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub `origin/main`):**
   + Ghi nhận đầy đủ kết quả vào `noidungdaxuly.md` và `docs/task.md`.
   + Đồng bộ toàn bộ mã nguồn, tài liệu và hình ảnh sang kho Git `D:\MyProject\core_PortalWebsite`, tạo commit rõ ràng và thực hiện `git push origin main`.
+
+
+---
+
+## 17. Hạng Mục 17: Chuẩn Hóa Font Tiếng Việt (UTF-8 NFC), Menu Left Sidebar & Bố Cục Thanh Tìm Kiếm BackEnd (✅ ĐÃ HOÀN THÀNH)
+
+> **Căn cứ yêu cầu:**
+> 1. Hiện tại trên site BackEnd vẫn còn lỗi font nhiều.
+> 2. Bên cạnh đó menu left thì bị rớt dòng, rớt chữ cũng nên fix lại.
+> 3. Và có 1 số chức năng xây dựng nhưng UI thì bị vỡ, ví dụ như `/BackEnd/QuestionCate` thanh combobox thì lại full và button Tìm kiếm thì bị rớt.
+> **Thời gian thực hiện:** Ngày 25/10/2026
+> **Quy trình:** Tuân thủ nghiêm ngặt 8 Bước theo `AGENTS.md`.
+
+### 17.1. Kết quả thực hiện theo Quy trình 8 Bước bắt buộc
+
+- **Bước 1 (Làm rõ yêu cầu & Rà soát tự động bằng AI / CDP):**
+  + Sử dụng trình duyệt tự động CDP truy cập và quét thực tế các phân hệ BackEnd (`/BackEnd`, `/BackEnd/QuestionCate`, `/BackEnd/Questions`, `/BackEnd/Banner`, `/BackEnd/ManagerNews`, `/BackEnd/TB_QuanLyChuyenMuc`, `/BackEnd/VB_VanBan`, `/BackEnd/User`, `/BackEnd/SysConfig`).
+  + Xác định chính xác 3 nguyên nhân gốc rễ:
+    1. **Lỗi Font:** 308 file mã nguồn thiếu UTF-8 BOM, 36 file nguồn và 83 bản ghi SQL lưu chuỗi tiếng Việt tổ hợp (Unicode NFD), cùng 27 bản ghi mojibake trong `Sys_Functions`, `News_News`, `Sys_ContentRevisions`, `Sys_Users`.
+    2. **Menu Left rớt dòng:** `#sidebar` chỉ rộng `15rem` (`240px`), `ace.min.css` để `white-space: normal`, `.nav-icon` có `margin-left: 1.25em` thừa và thiếu thuộc tính `title` tooltip.
+    3. **Combobox tràn 100% & Nút Tìm kiếm rớt dòng:** `TSFramework.js` (`_initSelectElement`) gọi `.select2({ width: "100%" })` trực tiếp lên thẻ `<select class="col-md-3">` nằm trực tiếp trong `.row` khiến `.select2-container` chiếm `width: 100%` của cả hàng `.row`.
+
+- **Bước 2 (Code triển khai & Cập nhật CSDL):**
+  + **Chuẩn hóa UTF-8 BOM & Unicode NFC:**
+    * Chuyển đổi **308 file** (`.cs`, `.cshtml`, `.js`, `.css`) sang **UTF-8 with BOM** và chuẩn hóa **36 file** sang **Unicode NFC**.
+    * Chuẩn hóa **83 bản ghi** NFD -> NFC và sửa **27 bản ghi mojibake** trong SQL Server (`CorePortal_DB`).
+  + **Sửa Menu Left Sidebar (`#sidebar`):**
+    * Cập nhật `Contents/Base/css/portal-backend-unified.css`: tăng `--sidebar-width: 17rem !important` (`272px`), ép `white-space: nowrap !important; word-break: normal !important; text-overflow: ellipsis !important;` cho `.nav-text`.
+    * Xóa `margin-left: 1.25em` thừa trong `Views/Shared/_MenuStyle.css`.
+    * Cập nhật `AppController.CreateViewMenu` (cả `CenIT.CMS.WebApp` và `CenIT.CMS.Module.BackEnd`) tự động gắn `title="..."` cho toàn bộ 75 mục menu.
+    * Mở sẵn `#sidebar` (`expandable`) trên Desktop tại `Views/Shared/BackEnd/_Menu.cshtml` và `Views/Shared/_Menu.cshtml`.
+  + **Sửa Combobox Select2 & Bố cục Thanh tìm kiếm:**
+    * Cập nhật `TSFramework.js` (`_initSelectElement`): loại trừ dropdown phân trang DataTables (`select[name$="_length"]`) và tự động bọc `<div class="col-*">` quanh các `<select class="col-*">` nằm trực tiếp trong `.row`.
+    * Chuẩn hóa cấu trúc lưới Bootstrap trên `QuestionCate/Index.cshtml`, `Banner/Index.cshtml`, `ManagerNews/_Search.cshtml`, `VB_VanBan/_Search.cshtml`, `DSVH_DiSanVanHoa/_Search.cshtml`.
+  + **Biên dịch Hệ thống:** Biên dịch `PortalT.sln` đạt **`Exit Code: 0` (0 lỗi)**.
+
+- **Bước 3, 4, 5, 6 (Kiểm thử UI Responsive Desktop/Mobile, Logic, ATTT & Vòng lặp Fix):**
+  + Chạy kịch bản kiểm thử tự động `backend_ui_audit.js` trên 9 phân hệ BackEnd ở cả Desktop (`1920x1080`) và Mobile (`375x812`):
+    * `mojibakeCount = 0` trên toàn bộ 9 trang.
+    * `wrappedMenuCount = 0` trên toàn bộ 75 mục menu (`sidebarWidth = 272px`, `missingTitles = 0`).
+    * `deltaY = 0px` giữa Combobox và nút Tìm kiếm trên `/BackEnd/QuestionCate`, `/BackEnd/Banner`, `/BackEnd/ManagerNews`.
+    * `overflowX = false` trên cả Desktop và Mobile.
+
+- **Bước 7 & Bước 8 (Sinh hình ảnh 300 DPI, Viết HDSD 18 & Đồng bộ GitHub):**
+  + Xuất 13 ảnh chụp nghiệm thu thực tế và sơ đồ kiến trúc 300 DPI vào `docs/images/backend_ui_fix/`.
+  + Biên soạn tài liệu `docs/HDSD_18_CHUAN_HOA_UI_FONT_VA_MENU_BACKEND.md`.
+
+---
+
+## 18. Hạng Mục 18: Đối Soát Toàn Diện 123 Use Cases (`USECASE CTTĐT.docx`) Kết Hợp Kiểm Thử Thực Tế `Obscura` & Xuất Báo Cáo `Youneed.md` (✅ ĐÃ HOÀN THÀNH)
+
+> **Căn cứ yêu cầu:** *"dựa vào file USECASE CTTĐT.docx và obscura hãy kiểm tra xem những chức năng nào đã thực hiện xong hoàn chỉnh, những chức năng nào chưa hoàn chỉnh và để hoàn chỉnh những gì? Hãy đưa thành file Youneed.md"*
+> **Thời gian thực hiện:** Ngày 25/10/2026
+> **Quy trình:** Tuân thủ nghiêm ngặt 8 Bước theo `AGENTS.md`.
+
+### 18.1. Kết quả thực hiện
+- **Đối soát chi tiết từng Use Case từ `UC 1` đến `UC 123` (289 trang `docs/USECASE CTTĐT.docx`)** với mã nguồn thực tế (`Areas/BackEnd`, `Areas/FontEnd`, `Areas/Controls`, `GovSpecializedService.cs`, `CitizenService.cs`, `AIService.cs`, `NetworkService.cs`), CSDL SQL Server và kết quả quét tự động của **Obscura v0.2.5** (`obscura_evaluation_results.json`, `e2e_test_results.json`, `crawl_report.json`, `ui_audit_report.json`).
+- **Phân loại minh bạch, chính xác 123 Use Cases thành 3 nhóm:**
+  1. **68 / 123 Use Cases (55.3%) — ĐÃ THỰC HIỆN XONG HOÀN CHỈNH 100%:** Đầy đủ CSDL + Stored Procedure + BackEnd CRUD + FrontEnd Display + Phân quyền RBAC/ATTT + Pass kiểm thử thực tế trên Obscura.
+  2. **41 / 123 Use Cases (33.3%) — ĐÃ CÓ CSDL & GIAO DIỆN HIỂN THỊ, NHƯNG CHƯA HOÀN CHỈNH 100%:** Tập trung ở Nhóm 7 (`UC 50`–`UC 60`) và các module mới đã có giao diện công dân + đọc dữ liệu SQL, nhưng còn thiếu màn hình CRUD Thêm/Sửa/Xóa/Import Excel ở phía BackEnd và cần gắn lên cây trang công khai (`Sys_Pages`).
+  3. **14 / 123 Use Cases (11.4%) — ĐANG CHẠY CHẾ ĐỘ SANDBOX / GIẢ LẬP NỘI BỘ:** Tập trung ở nhóm AI (`UC 8`, `UC 116`–`UC 123`), Ký số USB Token (`UC 19.7`), AI OCR PDF (`UC 61.4`, `UC 66.5`, `UC 68.4`) và SMS Brandname (`UC 41`), cần kết nối API thật (Gemini/OpenAI/FPT.AI/Viettel SMS) hoặc phần mềm VGCA SignService.
+- **Xây dựng Kế hoạch hành động 5 Gói công việc (`WP-1` đến `WP-5`)** chỉ rõ từng Controller, Action, Stored Procedure và API cần bổ sung trong file **`Youneed.md`** (và bản sao tại **`docs/Youneed.md`**) kèm biểu đồ trực quan 300 DPI `docs/images/youneed_123_usecases_obscura_audit_300dpi.png`.

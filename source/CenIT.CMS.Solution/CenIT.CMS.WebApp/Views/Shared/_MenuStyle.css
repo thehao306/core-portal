@@ -1,4 +1,4 @@
-.sidebar .sidebar-inner {
+﻿.sidebar .sidebar-inner {
     -ms-flex-direction: column;
     display: -ms-flexbox;
     display: flex;
@@ -12,23 +12,33 @@
     position: relative;
 }
 
-.nav-link {
+.sidebar .nav-link {
     min-height: 2.5em !important;
-    padding: .5em .5em .5em .75em !important;
+    padding: .5em .65em .5em .75em !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
 }
 
-.submenu .nav-link {
-    padding: .25rem 0 .25rem 1.5rem !important;
+.sidebar .submenu .nav-link {
+    padding: .35rem .65rem .35rem 1.35rem !important;
 }
 
 .sidebar .nav > .nav-item > .nav-link > .nav-icon {
     font-size: 1em;
-    margin-left: 1.25em;
+    margin-left: 0 !important;
+    margin-right: 0.5rem !important;
+    width: 1.35rem;
+    flex: 0 0 1.35rem;
+    text-align: center;
 }
 
 .sidebar .submenu .nav-icon {
-    font-size: 1em;
-    width: 1em;
+    font-size: 0.95em;
+    width: 1.25em;
+    margin-right: 0.4rem;
+    flex: 0 0 1.25em;
+    text-align: center;
 }
 
 .mprofile {

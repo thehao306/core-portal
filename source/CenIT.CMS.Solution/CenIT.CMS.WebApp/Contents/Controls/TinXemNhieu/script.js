@@ -1,4 +1,4 @@
-function loadTinXemNhieu(pageSize, pageIndex) {
+﻿function loadTinXemNhieu(pageSize, pageIndex) {
     $.ajax({
         url: '/Controls/TinXemNhieuControl/LoadTinXemNhieu',
         type: 'GET',

@@ -1,4 +1,4 @@
-function _onRemoveEle(t) {
+﻿function _onRemoveEle(t) {
     $("[id='" + t + "']").remove();
     $(".tooltip").tooltip("hide");
 }

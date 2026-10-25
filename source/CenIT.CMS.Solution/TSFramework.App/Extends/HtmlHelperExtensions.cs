@@ -99,7 +99,7 @@ namespace TSFramework.App.Extends
                                               inputFileFile +
                                               "');element.attr('name',$(this).attr('name'));element.change(function(){$('#SelectedFiles_" +
                                               name +
-                                              " ul').empty();if(element[0].files.length>1){element.next(element).find('input').val(element[0].files.length.toString()+' tệp tin');$.each(element[0].files,function(idx,f){$('#SelectedFiles_" +
+                                              " ul').empty();if(element[0].files.length>1){element.next(element).find('input').val(element[0].files.length.toString()+' tệp tin');$.each(element[0].files,function(idx,f){$('#SelectedFiles_" +
                                               name +
                                               " ul').append('<li><p class=\"text-light-blue\">'+f.name+'</p></li>');});}else{element.next(element).find('input').val((element.val()).split(\'\\\\').pop());}});$(this).find('button.btn-choose').click(function(){element.click();});$(this).find('button.btn-reset').click(function(){element.val(null);$(this).parents('#" +
                                               nameInputFile +

@@ -20,7 +20,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.Question
         private QA_QuestionsBiz Api => _thongBaoApi ?? (_thongBaoApi = new QA_QuestionsBiz());
 
         /// <summary>
-        /// Lấy toàn bộ danh sách thông báo theo giá trị lọc
+        /// Lấy toàn bộ danh sách thông báo theo giá trị lọc
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -59,7 +59,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.Question
         }
 
         /// <summary>
-        /// Lấy thông tin chi tiết thông báo theo id
+        /// Lấy thông tin chi tiết thông báo theo id
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -78,7 +78,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.Question
         }
 
         /// <summary>
-        /// Lưu thông tin thông báo
+        /// Lưu thông tin thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -92,7 +92,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.Question
         }
 
         /// <summary>
-        /// Xóa thông báo
+        /// Xóa thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>

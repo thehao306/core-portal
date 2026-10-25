@@ -74,7 +74,7 @@ function initTableAppLayout() {
                             '<i class="far fa-edit text-primary text-120"></i>',
                             "Cập nhật");
 
-                        var titleActive = row["Activated"] ? "Ngưng kích hoạt" : "Kích hoạt";
+                        var titleActive = row["Activated"] ? "Ngưng kích hoạt" : "Kích hoạt";
 
                         html += _renderButton(true,
                             "ChangeActiveAppLayout",

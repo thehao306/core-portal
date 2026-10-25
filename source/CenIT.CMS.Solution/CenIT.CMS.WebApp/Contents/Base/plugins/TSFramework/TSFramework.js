@@ -103,7 +103,7 @@ $.validator.addMethod("date",
         }
         return this.optional(element) || !/Invalid|NaN/.test(new Date(str));
     },
-    "Nhập ngày theo định dạng [dd/mm/yyyy]");
+    "Nhập ngày theo định dạng [dd/mm/yyyy]");
 
 $.fn.select2.defaults.set("amdBase", "select2/");
 $.fn.select2.defaults.set("amdLanguageBase", "select2/i18n/");
@@ -448,24 +448,36 @@ function _initSelectElement() {
 
     $.each($("select"),
         function (idx, ele) {
-            var isComboboxLength = !ele.name.includes("_length");
-            if (!$(ele).hasClass("none-select2")) {
-                if ($(ele).data("select2")) {
-                    $(ele).select2("destroy");
+            var $ele = $(ele);
+            var isComboboxLength = !(ele.name && ele.name.includes("_length")) && $ele.closest(".dataTables_length").length === 0;
+            if (!isComboboxLength) {
+                $ele.addClass("none-select2 form-control-sm d-inline-block w-auto");
+                return;
+            }
+            if (!$ele.hasClass("none-select2")) {
+                if ($ele.parent().hasClass("row")) {
+                    var colMatch = ($ele.attr("class") || "").match(/\bcol-(?:xs-|sm-|md-|lg-|xl-)?\d+\b/g);
+                    if (colMatch && colMatch.length > 0) {
+                        var colClasses = colMatch.join(" ");
+                        $ele.removeClass(colClasses);
+                        $ele.wrap('<div class="' + colClasses + '"></div>');
+                    }
                 }
-                $(ele).select2({
+                if ($ele.data("select2")) {
+                    $ele.select2("destroy");
+                }
+                $ele.select2({
                     allowClear: isComboboxLength,
-                    placeholder: "Chọn 1 giá trị",
-                    width: "element",
-                    dropdownParent: $(this).parent(),
-                    dropdownAutoWidth: true,
+                    placeholder: "Chọn 1 giá trị",
+                    width: "100%",
+                    dropdownParent: $ele.parent(),
+                    dropdownAutoWidth: false,
                     language: "vi"
                 });
             }
         });
 
 }
-
 function _initMenuView() {
     var url = window.location.href;
 

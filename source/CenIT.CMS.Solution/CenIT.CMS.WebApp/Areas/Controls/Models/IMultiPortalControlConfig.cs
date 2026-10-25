@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace CenIT.CMS.WebApp.Areas.Controls.Models
 {

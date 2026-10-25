@@ -1,4 +1,4 @@
-using CenIT.CMS.WebApp.Services;
+﻿using CenIT.CMS.WebApp.Services;
 ﻿using CaptchaMvc.HtmlHelpers;
 using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using CenIT.CMS.Module.BackEnd.Cores.Biz.Sys;
@@ -304,7 +304,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     From = null,
                     DisplayNameFrom = null,
                     Subject =
-                        $"[{AppProcessor.Messagor.GetMessage("App_Title")}] OTP tài khoản {userModel.FullName}",
+                        $"[{AppProcessor.Messagor.GetMessage("App_Title")}] OTP tài khoản {userModel.FullName}",
                     To = new List<string> { userModel.Email },
                     IsBodyHtml = true,
                     Body = dataHtml,
@@ -423,7 +423,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     From = null,
                     DisplayNameFrom = null,
                     Subject =
-                        $"[{AppProcessor.Messagor.GetMessage("App_Title")}] OTP tài khoản {userModel.FullName}",
+                        $"[{AppProcessor.Messagor.GetMessage("App_Title")}] OTP tài khoản {userModel.FullName}",
                     To = new List<string> { userModel.Email },
                     IsBodyHtml = true,
                     Body = dataHtml,
@@ -469,7 +469,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 return Json(new
                 {
                     status = true,
-                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 }, JsonRequestBehavior.AllowGet);
 
             currentUser.RoleIDs = string.Join(",", _userCache.GetRoles(currentUser.UserId).Select(g => g.RoleId));
@@ -641,7 +641,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 return Json(new
                 {
                     status = true,
-                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 }, JsonRequestBehavior.AllowGet);
 
             currentUser.RoleIDs = string.Join(",", _userCache.GetRoles(currentUser.UserId).Select(g => g.RoleId));
@@ -734,7 +734,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 return Json(new
                 {
                     status = true,
-                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 }, JsonRequestBehavior.AllowGet);
             return PartialView("_ChangePassword", new ChangePasswordModel
             {
@@ -776,7 +776,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = false,
-                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
                     }, JsonRequestBehavior.AllowGet);
                 case -2:
                     return Json(new
@@ -795,7 +795,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = true,
-                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
+                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
                     }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -809,7 +809,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 return Json(new
                 {
                     status = true,
-                    message = CreateMessage($"Tài khoản {userName}", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                    message = CreateMessage($"Tài khoản {userName}", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 }, JsonRequestBehavior.AllowGet);
 
             if (!currentUser.IsActive)
@@ -817,7 +817,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 {
                     status = true,
                     message = CreateMessage(
-                        $"Tài khoản <b>[{currentUser.FullName} - {currentUser.UserName}]</b> đã ngưng hoạt động.",
+                        $"Tài khoản <b>[{currentUser.FullName} - {currentUser.UserName}]</b> đã ngưng hoạt động.",
                         EnumProcessType.NonFormat, EnumMsgIcon.Error)
                 });
 
@@ -892,7 +892,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = false,
-                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
                     }, JsonRequestBehavior.AllowGet);
                 case 0:
                     return Json(new
@@ -905,7 +905,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = true,
-                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
+                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
                     }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -1142,7 +1142,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = false,
-                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
                     }, JsonRequestBehavior.AllowGet);
                 case 0:
                     return Json(new
@@ -1155,7 +1155,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = true,
-                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
+                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
                     }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -1206,7 +1206,7 @@ namespace CenIT.CMS.WebApp.Controllers
                         From = null,
                         DisplayNameFrom = AppProcessor.Messagor.GetMessage("App_Owner_DisplayName"),
                         Subject =
-                            $"[{AppProcessor.Messagor.GetMessage("App_Title")}] Thông tin tài khoản {currentUser.FullName}",
+                            $"[{AppProcessor.Messagor.GetMessage("App_Title")}] Thông tin tài khoản {currentUser.FullName}",
                         To = new List<string> { currentUser.Email },
                         IsBodyHtml = true,
                         Body = dataHtml,
@@ -1519,7 +1519,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     From = null,
                     DisplayNameFrom = null,
                     Subject =
-                        $"[{AppProcessor.Messagor.GetMessage("App_Title")}] OTP tài khoản {userModel.FullName}",
+                        $"[{AppProcessor.Messagor.GetMessage("App_Title")}] OTP tài khoản {userModel.FullName}",
                     To = new List<string> { userModel.Email },
                     IsBodyHtml = true,
                     Body = dataHtml,
@@ -1635,7 +1635,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     From = null,
                     DisplayNameFrom = null,
                     Subject =
-                        $"[{AppProcessor.Messagor.GetMessage("App_Title")}] OTP tài khoản {userModel.FullName}",
+                        $"[{AppProcessor.Messagor.GetMessage("App_Title")}] OTP tài khoản {userModel.FullName}",
                     To = new List<string> { userModel.Email },
                     IsBodyHtml = true,
                     Body = dataHtml,
@@ -1679,7 +1679,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 return Json(new
                 {
                     status = true,
-                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 }, JsonRequestBehavior.AllowGet);
 
             currentUser.RoleIDs = string.Join(",", _userCache.GetRoles(currentUser.UserId).Select(g => g.RoleId));
@@ -1717,7 +1717,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 return Json(new
                 {
                     status = true,
-                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 }, JsonRequestBehavior.AllowGet);
 
             currentUser.RoleIDs = string.Join(",", _userCache.GetRoles(currentUser.UserId).Select(g => g.RoleId));
@@ -1881,7 +1881,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 return Json(new
                 {
                     status = true,
-                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                    message = CreateMessage("Tài khoản", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 }, JsonRequestBehavior.AllowGet);
             return PartialView("_ChangePassword", new ChangePasswordModel
             {
@@ -1918,7 +1918,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = false,
-                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
                     }, JsonRequestBehavior.AllowGet);
                 case 0:
                     return Json(new
@@ -1931,7 +1931,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = true,
-                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
+                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
                     }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -1945,7 +1945,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 return Json(new
                 {
                     status = true,
-                    message = CreateMessage($"Tài khoản {userName}", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                    message = CreateMessage($"Tài khoản {userName}", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 }, JsonRequestBehavior.AllowGet);
 
             if (!currentUser.IsActive)
@@ -1953,7 +1953,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 {
                     status = true,
                     message = CreateMessage(
-                        $"Tài khoản <b>[{currentUser.FullName} - {currentUser.UserName}]</b> đã ngưng hoạt động.",
+                        $"Tài khoản <b>[{currentUser.FullName} - {currentUser.UserName}]</b> đã ngưng hoạt động.",
                         EnumProcessType.NonFormat, EnumMsgIcon.Error)
                 });
 
@@ -2007,7 +2007,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = false,
-                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
                     }, JsonRequestBehavior.AllowGet);
                 case 0:
                     return Json(new
@@ -2020,7 +2020,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = true,
-                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
+                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
                     }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -2164,7 +2164,7 @@ namespace CenIT.CMS.WebApp.Controllers
                 return Json(new
                 {
                     status = true,
-                    message = CreateMessage($"Tài khoản {currentUser.UserName}", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                    message = CreateMessage($"Tài khoản {currentUser.UserName}", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 }, JsonRequestBehavior.AllowGet);
             var setPasswordModel = new ResetPasswordModel { UserName = currentUser.UserName };
 
@@ -2214,7 +2214,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = false,
-                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
                     }, JsonRequestBehavior.AllowGet);
                 case 0:
                     return Json(new
@@ -2227,7 +2227,7 @@ namespace CenIT.CMS.WebApp.Controllers
                     return Json(new
                     {
                         status = true,
-                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
+                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
                     }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -2277,7 +2277,7 @@ namespace CenIT.CMS.WebApp.Controllers
                         From = null,
                         DisplayNameFrom = AppProcessor.Messagor.GetMessage("App_Owner_DisplayName"),
                         Subject =
-                            $"[{AppProcessor.Messagor.GetMessage("App_Title")}] Thông tin tài khoản {currentUser.FullName}",
+                            $"[{AppProcessor.Messagor.GetMessage("App_Title")}] Thông tin tài khoản {currentUser.FullName}",
                         To = new List<string> { currentUser.Email },
                         IsBodyHtml = true,
                         Body = dataHtml,

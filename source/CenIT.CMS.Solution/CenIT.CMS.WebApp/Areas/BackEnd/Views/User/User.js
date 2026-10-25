@@ -83,7 +83,7 @@ function initTableUser() {
                             "p-1",
                             "/BackEnd/User/ChangePassword/" + data,
                             '<i class="fa fa-key text-primary text-120"></i>',
-                            "Đổi mật khẩu");
+                            "Đổi mật khẩu");
 
                         html += _renderButton(true,
                             "ResetPassword",
@@ -98,7 +98,7 @@ function initTableUser() {
                                 "p-1",
                                 "/BackEnd/User/DeActive/" + data,
                                 '<i class="fas fa-user-lock text-danger text-120"></i>',
-                                "Ngưng hoạt động");
+                                "Ngưng hoạt động");
                         }
                         else {
                             html += _renderButton(true,
@@ -106,7 +106,7 @@ function initTableUser() {
                                 "p-1",
                                 "/BackEnd/User/Active/" + data,
                                 '<i class="fa fa-check-square text-primary text-120"></i>',
-                                "Kích hoạt");
+                                "Kích hoạt");
                         }
 
                         html += _renderButton(true,

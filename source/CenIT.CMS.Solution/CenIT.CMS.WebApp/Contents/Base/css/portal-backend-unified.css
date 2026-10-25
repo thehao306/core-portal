@@ -1,12 +1,12 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    PORTAL BACKEND UNIFIED STYLESHEET
    Dự án: Core Portal Website (CenIT.CMS.Solution)
    File: Contents/Base/css/portal-backend-unified.css
    Mục lục 10 phân đoạn cấu trúc chuẩn:
    --------------------------------------------------------------------------
-   Phân đoạn 1: Shell Normalization & Anti-Overflow (100vw Scrollbar Fix & Flex Bounds)
+   Phân đoạn 1: Shell Normalization, Vietnamese Font & Anti-Overflow
    Phân đoạn 2: Header & Top Navbar (Admin Topbar, Toggler & Mobile Brand)
-   Phân đoạn 3: Sidebar Menu & Off-Canvas Mobile Drawer (Desktop Collapse & Drawer)
+   Phân đoạn 3: Sidebar Menu & Off-Canvas Mobile Drawer (Anti-Wrap & Drawer)
    Phân đoạn 4: Breadcrumbs Navigation (Flexbox Wrap & Separators)
    Phân đoạn 5: DataTables Responsive & Pagination (Table Scrollbox & Mobile Paging)
    Phân đoạn 6: Action Buttons & Toolbars (.table-actions & Responsive Page Headers)
@@ -17,11 +17,12 @@
    ========================================================================== */
 
 /* ==========================================================================
-   PHÂN ĐOẠN 1: SHELL NORMALIZATION & ANTI-OVERFLOW
-   - Triệt tiêu hoàn toàn lỗi 100vw tính cả 17px thanh cuộn dọc Windows.
-   - Ngăn ngừa hiện tượng phình flex container (min-width: 0 !important).
+   PHÂN ĐOẠN 1: SHELL NORMALIZATION, VIETNAMESE FONT & ANTI-OVERFLOW
+   - Chuẩn hóa Font chữ tiếng Việt (Roboto) sắc nét cho toàn bộ BackEnd.
+   - Bảo vệ tuyệt đối các lớp Icon Font (FontAwesome, Ace Icon, Glyphicon).
+   - Triệt tiêu lỗi 100vw tính cả 17px thanh cuộn dọc Windows.
    ========================================================================== */
-/* Chuẩn hóa Font chữ tiếng Việt sắc nét cho toàn bộ BackEnd */
+
 html,
 body,
 .navbar,
@@ -39,20 +40,68 @@ h3,
 h4,
 h5,
 h6,
+p,
+label,
+.col-form-label,
 select,
 input,
 textarea,
+button,
 .nav-item,
+.nav-link,
+.nav-text,
+.nav-text > span,
+.menu-text,
 .dropdown-menu,
 .dropdown-item,
 .modal,
+.modal-title,
 .card,
-.breadcrumbs {
+.card-title,
+.page-title,
+.breadcrumbs,
+.select2-container,
+.select2-selection__rendered,
+.select2-results__option,
+.chosen-container,
+.chosen-single,
+.chosen-results,
+.dataTables_wrapper,
+.dataTables_info,
+.dataTables_length,
+.dataTables_filter,
+.toast,
+.ace-toaster-item {
     font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Bảo vệ Icon Font không bị ghi đè bởi font-family Roboto */
+.fa,
+.fas,
+.far,
+.fal,
+.fab,
+i[class^="fa-"],
+i[class*=" fa-"],
+span[class^="fa-"],
+span[class*=" fa-"] {
+    font-family: "Font Awesome 5 Free" !important;
+}
+
+.fab {
+    font-family: "Font Awesome 5 Brands" !important;
+}
+
+.far {
+    font-weight: 400 !important;
+}
+
+.fa,
+.fas {
+    font-weight: 900 !important;
+}
 
 html,
 body {
@@ -110,22 +159,22 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-/* Khắc phục nút mở thông tin tài khoản bị ẩn trên mobile */
-button[data-target="#navbarMenu"].navbar-toggler,
-.navbar-toggler.d-flex {
-    display: inline-flex !important;
-    align-items: center;
-    border: none;
-    background: transparent;
-    padding: 0.25rem 0.5rem;
-}
-
-button[data-target="#navbarMenu"].navbar-toggler:focus,
-.navbar-toggler.d-flex:focus {
-    outline: none;
-}
-
+/* Khắc phục nút mở thông tin tài khoản bị ẩn trên mobile (chỉ hiển thị dưới 992px, tôn trọng .d-lg-none trên Desktop) */
 @media (max-width: 991.98px) {
+    button[data-target="#navbarMenu"].navbar-toggler,
+    .navbar-toggler.d-flex {
+        display: inline-flex !important;
+        align-items: center;
+        border: none;
+        background: transparent;
+        padding: 0.25rem 0.5rem;
+    }
+
+    button[data-target="#navbarMenu"].navbar-toggler:focus,
+    .navbar-toggler.d-flex:focus {
+        outline: none;
+    }
+
     #navbarMenu.navbar-collapse {
         background-color: #ffffff;
         border-bottom: 1px solid #e0e5ea;
@@ -155,9 +204,26 @@ button[data-target="#navbarMenu"].navbar-toggler:focus,
 
 /* ==========================================================================
    PHÂN ĐOẠN 3: SIDEBAR MENU & OFF-CANVAS MOBILE DRAWER
-   - Loại bỏ position: fixed gây lỗi trượt ngăn kéo Ace Admin.
-   - Định hình hiệu ứng trượt mượt mà trên Desktop Collapse và Mobile Drawer.
+   - Khắc phục triệt để lỗi rớt dòng, rớt chữ (word-break: break-all của Ace v4).
+   - Mở rộng độ rộng Sidebar chuẩn (17rem = 272px) và popout submenu vừa khít nội dung.
+   - Bỏ margin-left thừa của icon, căn chỉnh flex + ellipsis + caret gọn trên 1 dòng.
    ========================================================================== */
+
+.sidebar {
+    --sidebar-width: 17rem !important;
+}
+
+@media (min-width: 1200px) {
+    .sidebar:not(.collapsed) {
+        width: 17rem !important;
+        flex: 0 0 17rem !important;
+    }
+
+    .sidebar:not(.collapsed) .ace-scroll,
+    .sidebar:not(.collapsed) .sidebar-section {
+        width: 17rem !important;
+    }
+}
 
 .sidebar .sidebar-inner {
     display: flex;
@@ -166,25 +232,88 @@ button[data-target="#navbarMenu"].navbar-toggler:focus,
     overflow-x: hidden;
     overflow-y: auto;
     width: inherit;
-    position: relative; /* Chuẩn Ace Admin */
+    position: relative;
     visibility: visible;
 }
 
-/* Tinh chỉnh lề biểu tượng menu */
-.sidebar .nav > .nav-item > .nav-link {
-    min-height: 2.5em;
-    padding: 0.5em 0.5em 0.5em 0.75em;
-}
-
-.sidebar .nav > .nav-item > .nav-link > .nav-icon {
-    font-size: 1.05rem;
-    width: 1.5rem;
-    text-align: center;
-    margin-right: 0.6rem;
+/* Chuẩn hóa từng mục menu trên 1 dòng duy nhất, không rớt chữ */
+.sidebar .nav > .nav-item > .nav-link,
+.sidebar .submenu .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    min-height: 2.5rem !important;
+    padding: 0.45rem 0.65rem 0.45rem 0.75rem !important;
+    white-space: nowrap !important;
 }
 
 .sidebar .submenu .nav-link {
-    padding: 0.35rem 0.75rem 0.35rem 2.25rem !important;
+    min-height: 2.25rem !important;
+    padding: 0.35rem 0.65rem 0.35rem 1.35rem !important;
+}
+
+/* Khi sidebar ở chế độ thu gọn hover popout, mở rộng khung nổi để hiển thị trọn vẹn tên menu */
+.sidebar.hoverable.collapsed .nav > .nav-item > .nav-link > .nav-text,
+.sidebar.hoverable.collapsed .submenu,
+.sidebar-hover:not(.collapsed) .submenu {
+    min-width: 16.5rem !important;
+    width: max-content !important;
+    max-width: 22rem !important;
+}
+
+.sidebar.hoverable.collapsed .submenu .nav-link,
+.sidebar-hover .submenu .nav-link {
+    padding: 0.4rem 0.85rem !important;
+}
+
+/* Tinh chỉnh biểu tượng menu - loại bỏ margin-left 1.25em gây hẹp diện tích chữ */
+.sidebar .nav > .nav-item > .nav-link > .nav-icon {
+    font-size: 1.05rem;
+    width: 1.35rem !important;
+    flex: 0 0 1.35rem !important;
+    text-align: center;
+    margin-left: 0 !important;
+    margin-right: 0.55rem !important;
+}
+
+.sidebar .submenu .nav-icon {
+    font-size: 0.9rem;
+    width: 1.15rem !important;
+    flex: 0 0 1.15rem !important;
+    text-align: center;
+    margin-left: 0 !important;
+    margin-right: 0.45rem !important;
+}
+
+/* Triệt tiêu hoàn toàn word-break: break-all của ace.min.css gây rớt chữ tiếng Việt */
+.sidebar .nav-text {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    margin-right: 0.25rem !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.sidebar .nav-text > span {
+    display: block !important;
+    width: 100% !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.4 !important;
+}
+
+.sidebar .nav-link > .caret {
+    margin-left: auto !important;
+    padding-left: 0.35rem !important;
+    flex: 0 0 auto !important;
 }
 
 .mprofile {
@@ -259,8 +388,8 @@ ul.breadcrumbs > li {
 
 ul.breadcrumbs > li + li::before {
     content: "\f105";
-    font-family: "Font Awesome 5 Free";
-    font-weight: 900;
+    font-family: "Font Awesome 5 Free" !important;
+    font-weight: 900 !important;
     padding: 0 0.5rem 0 0.25rem;
     color: #a0aec0;
 }
@@ -278,6 +407,7 @@ ul.breadcrumbs > li a:hover {
 /* ==========================================================================
    PHÂN ĐOẠN 5: DATATABLES RESPONSIVE & PAGINATION
    - Đảm bảo bảng biểu luôn có vùng cuộn ngang độc lập (table-responsive).
+   - Giữ bộ chọn "Hiển thị [10] dòng" nằm gọn trên 1 dòng ngang.
    - Thanh phân trang thu gọn trên Mobile 375px, không đẩy phình khung.
    ========================================================================== */
 
@@ -307,6 +437,24 @@ ul.breadcrumbs > li a:hover {
 table.dataTable {
     width: 100% !important;
     margin: 0 !important;
+}
+
+/* Giữ combobox "Hiển thị [10] dòng" của DataTables gọn trên 1 dòng */
+.dataTables_length label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    white-space: nowrap !important;
+    margin-bottom: 0.5rem;
+}
+
+.dataTables_length select,
+.dataTables_length .select2-container,
+.dataTables_length .chosen-container {
+    width: auto !important;
+    min-width: 68px !important;
+    max-width: 90px !important;
+    display: inline-block !important;
 }
 
 /* Xử lý phân trang trên mobile không bị tràn màn hình */
@@ -421,30 +569,130 @@ table.dataTable td .d-none.d-lg-inline button {
 
 /* ==========================================================================
    PHÂN ĐOẠN 7: FORM CONTROLS & SEARCH FILTERS
-   - Căn chỉnh hộp tìm kiếm, loại bỏ ép cứng width trên Select2 / Chosen.
+   - Căn chỉnh hộp tìm kiếm, xử lý Select2 & Chosen tôn trọng Bootstrap Grid.
+   - Ngăn chặn combobox chiếm 100% đẩy nút "Tìm kiếm" rớt dòng.
    ========================================================================== */
 
-.select2-container,
-.chosen-container {
+/* Khi Select2/Chosen nằm trong một cột Bootstrap ([class*="col-"]), chiếm 100% cột đó */
+[class*="col-"] > .select2-container,
+[class*="col-"] > .chosen-container,
+.form-group:not(.row) > .select2-container,
+.form-group:not(.row) > .chosen-container {
     width: 100% !important;
     max-width: 100% !important;
 }
 
+/* Khi <select class="col-md-*"> đặt trực tiếp trong .row mà chưa bọc div.col-*,
+   ép .select2-container / .chosen-container tuân thủ đúng độ rộng cột trên Desktop */
+@media (min-width: 768px) {
+    .row > select.col-md-2 + .select2-container,
+    .row > select.col-md-2 + .chosen-container {
+        flex: 0 0 16.666667% !important;
+        max-width: 16.666667% !important;
+        width: 16.666667% !important;
+    }
+    .row > select.col-md-3 + .select2-container,
+    .row > select.col-md-3 + .chosen-container {
+        flex: 0 0 25% !important;
+        max-width: 25% !important;
+        width: 25% !important;
+    }
+    .row > select.col-md-4 + .select2-container,
+    .row > select.col-md-4 + .chosen-container {
+        flex: 0 0 33.333333% !important;
+        max-width: 33.333333% !important;
+        width: 33.333333% !important;
+    }
+    .row > select.col-md-5 + .select2-container,
+    .row > select.col-md-5 + .chosen-container {
+        flex: 0 0 41.666667% !important;
+        max-width: 41.666667% !important;
+        width: 41.666667% !important;
+    }
+    .row > select.col-md-6 + .select2-container,
+    .row > select.col-md-6 + .chosen-container {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+        width: 50% !important;
+    }
+    .row > select.col-md-7 + .select2-container,
+    .row > select.col-md-7 + .chosen-container {
+        flex: 0 0 58.333333% !important;
+        max-width: 58.333333% !important;
+        width: 58.333333% !important;
+    }
+    .row > select.col-md-8 + .select2-container,
+    .row > select.col-md-8 + .chosen-container,
+    .row > select.col-sm-8 + .select2-container,
+    .row > select.col-sm-8 + .chosen-container {
+        flex: 0 0 66.666667% !important;
+        max-width: 66.666667% !important;
+        width: 66.666667% !important;
+    }
+    .row > select.col-md-9 + .select2-container,
+    .row > select.col-md-9 + .chosen-container {
+        flex: 0 0 75% !important;
+        max-width: 75% !important;
+        width: 75% !important;
+    }
+    .row > select.col-md-10 + .select2-container,
+    .row > select.col-md-10 + .chosen-container {
+        flex: 0 0 83.333333% !important;
+        max-width: 83.333333% !important;
+        width: 83.333333% !important;
+    }
+    .row > select.col-md-12 + .select2-container,
+    .row > select.col-md-12 + .chosen-container {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+}
+
+/* Chuẩn hóa chiều cao và đường viền Select2 & Chosen đồng bộ với .form-control (38px) */
+.select2-container .select2-selection--single,
 .chosen-container-single .chosen-single {
     height: 38px !important;
     line-height: 36px !important;
     border-radius: 4px !important;
     border: 1px solid #ced4da !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
 }
 
-.chosen-container .chosen-drop {
-    max-width: 100% !important;
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 36px !important;
+    padding-left: 0.75rem !important;
+    padding-right: 2rem !important;
+    color: #495057 !important;
+    width: 100% !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 36px !important;
+    right: 6px !important;
+}
+
+.chosen-container .chosen-drop,
+.select2-dropdown {
+    max-width: 100vw !important;
     box-sizing: border-box;
+    border-color: #ced4da !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Căn chỉnh hàng form tìm kiếm để combobox và nút Tìm kiếm luôn thẳng hàng ngang */
+#Search .form-group.row,
+#SearchData .form-group.row,
+.search-container .form-group.row {
+    align-items: center;
 }
 
 .input-group {
     max-width: 100%;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .datepicker {
@@ -452,6 +700,13 @@ table.dataTable td .d-none.d-lg-inline button {
 }
 
 @media (max-width: 767.98px) {
+    .select2-container,
+    .chosen-container {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #Search,
     #SearchData,
     .search-container,
     .form-search {
@@ -459,6 +714,7 @@ table.dataTable td .d-none.d-lg-inline button {
         overflow-x: hidden;
     }
 
+    #Search .col-form-label,
     #SearchData .col-form-label,
     .search-container .col-form-label {
         text-align: left !important;
@@ -466,11 +722,13 @@ table.dataTable td .d-none.d-lg-inline button {
         font-weight: 600;
     }
 
+    #Search .form-group,
     #SearchData .form-group,
     .search-container .form-group {
         margin-bottom: 0.75rem;
     }
 
+    #Search .btn-primary,
     #SearchData .btn-primary,
     .search-container .btn-primary {
         margin-top: 0.5rem;
@@ -492,7 +750,7 @@ table.dataTable td .d-none.d-lg-inline button {
     border: 1px solid #e2e8f0;
     border-radius: 0.35rem;
     margin-bottom: 1rem;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .overflow-hidden,

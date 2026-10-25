@@ -52,7 +52,7 @@ function loadCaptcha() {
     });
 }
 
-// valid form liên hệ
+// valid form liên hệ
 function validateForm() {
     $("#Contact #errTen").text('');
     $("#Contact #errEmail").text('');
@@ -69,38 +69,38 @@ function validateForm() {
 
     if (tbTen == '') {
         formIsValid = false;
-        $("#Contact #errTen").text('[Tên người gửi] bắt buộc nhập');
+        $("#Contact #errTen").text('[Tên người gửi] bắt buộc nhập');
     }
     /*
     if (tbEmail == '') {
         formIsValid = false;
-        $("#Contact #errEmail").text('[Email] bắt buộc nhập');
+        $("#Contact #errEmail").text('[Email] bắt buộc nhập');
     } else {
         if (!validateEmail(tbEmail)) {
             formIsValid = false;
-            $("#Contact #errEmail").text('[Email] không đúng định dạng');
+            $("#Contact #errEmail").text('[Email] không đúng định dạng');
         }
     }
     */
 
     if (tbEmail != '' && !validateEmail(tbEmail)) {
         formIsValid = false;
-        $("#Contact #errEmail").text('[Email] không đúng định dạng');
+        $("#Contact #errEmail").text('[Email] không đúng định dạng');
     }
 
     if (tbPhone == '') {
         formIsValid = false;
-        $("#Contact #errPhone").text('[Số điện thoại] bắt buộc nhập');
+        $("#Contact #errPhone").text('[Số điện thoại] bắt buộc nhập');
     }
 
     //if (tbTitle == '') {
     //    formIsValid = false;
-    //    $("#Contact #errTitle").text('[Tiêu đề] bắt buộc nhập');
+    //    $("#Contact #errTitle").text('[Tiêu đề] bắt buộc nhập');
     //}
 
     if (tbContent == '') {
         formIsValid = false;
-        $("#Contact #errContent").text('[Nội dung] bắt buộc nhập');
+        $("#Contact #errContent").text('[Nội dung] bắt buộc nhập');
     }
     return formIsValid;
 }

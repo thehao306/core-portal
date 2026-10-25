@@ -249,7 +249,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
                     {
                         From = null,
                         DisplayNameFrom = AppProcessor.Messagor.GetMessage("App_Owner_DisplayName"),
-                        Subject = $"[{AppProcessor.Messagor.GetMessage("App_Title")}] Thông tin tài khoản {model.FullName}",
+                        Subject = $"[{AppProcessor.Messagor.GetMessage("App_Title")}] Thông tin tài khoản {model.FullName}",
                         To = new List<string> { model.Email },
                         IsBodyHtml = true,
                         Body = dataHtml,
@@ -471,7 +471,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
                 return Json(new
                 {
                     status = true,
-                    message = CreateMessage("Tài khoản",
+                    message = CreateMessage("Tài khoản",
                         EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 }, JsonRequestBehavior.AllowGet);
             return PartialView("_ChangePassword", new ChangePasswordModel
@@ -518,7 +518,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
                     return Json(new
                     {
                         status = false,
-                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                        message = CreateMessage("Tài khoản không tồn tại hoặc đã khoá", EnumProcessType.NonFormat, EnumMsgIcon.Error)
                     }, JsonRequestBehavior.AllowGet);
                 case 0:
                     return Json(new
@@ -531,7 +531,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
                     return Json(new
                     {
                         status = true,
-                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
+                        message = CreateMessage("Mật khẩu", EnumProcessType.Edit, EnumMsgIcon.Success)
                     }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -638,7 +638,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
                     status = true,
                     message = CreateMessage($"{_userTitle}", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 });
-            ViewBag.ConfirmMessage = $"Bạn muốn ngưng hoạt động <b>{_userTitle} [{model.FullName}]</b> ?";
+            ViewBag.ConfirmMessage = $"Bạn muốn ngưng hoạt động <b>{_userTitle} [{model.FullName}]</b> ?";
             return PartialView("_DeActive", model);
         }
 
@@ -650,12 +650,12 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
             {
                 var isSuccess = _userCache.DeActive(model, User.UserName);
 
-                var response = CreateMessage($"Ngưng hoạt động <b>{_userTitle} [{model.FullName}]</b> thành công",
+                var response = CreateMessage($"Ngưng hoạt động <b>{_userTitle} [{model.FullName}]</b> thành công",
                     EnumProcessType.NonFormat, isSuccess ? EnumMsgIcon.Success : EnumMsgIcon.Error);
                 return Json(new { status = true, message = response });
             }
 
-            ViewBag.ConfirmMessage = $"Bạn muốn ngưng hoạt động <b>{_userTitle} [{model.FullName}]</b>";
+            ViewBag.ConfirmMessage = $"Bạn muốn ngưng hoạt động <b>{_userTitle} [{model.FullName}]</b>";
             return PartialView("_DeActive", model);
         }
 
@@ -671,7 +671,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
                     status = true,
                     message = CreateMessage($"{_userTitle}", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 });
-            ViewBag.ConfirmMessage = $"Bạn muốn kích hoạt lại <b>{_userTitle} [{model.FullName}]</b>";
+            ViewBag.ConfirmMessage = $"Bạn muốn kích hoạt lại <b>{_userTitle} [{model.FullName}]</b>";
             return PartialView("_Active", model);
         }
 
@@ -683,12 +683,12 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
             {
                 var isSuccess = _userCache.Active(model, User.UserName);
 
-                var response = CreateMessage($"Kích hoạt <b>{_userTitle} [{model.FullName}]</b> thành công",
+                var response = CreateMessage($"Kích hoạt <b>{_userTitle} [{model.FullName}]</b> thành công",
                     EnumProcessType.NonFormat, isSuccess ? EnumMsgIcon.Success : EnumMsgIcon.Error);
                 return Json(new { status = true, message = response });
             }
 
-            ViewBag.ConfirmMessage = $"Bạn muốn kích hoạt lại <b>{_userTitle} [{model.FullName}]</b>";
+            ViewBag.ConfirmMessage = $"Bạn muốn kích hoạt lại <b>{_userTitle} [{model.FullName}]</b>";
             return PartialView("_Active", model);
         }
 

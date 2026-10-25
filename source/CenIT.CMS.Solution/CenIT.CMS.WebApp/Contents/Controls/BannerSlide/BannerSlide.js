@@ -1,4 +1,4 @@
-$(document).ready(function(){
+﻿$(document).ready(function(){
   $('.banner-slide-owl').owlCarousel({
     loop:true,
     margin:5,

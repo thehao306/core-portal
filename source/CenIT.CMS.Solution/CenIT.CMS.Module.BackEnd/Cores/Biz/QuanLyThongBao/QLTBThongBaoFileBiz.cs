@@ -20,7 +20,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanLyThongBao
         private const string TB_ThongBao_File_Delete = "TB_ThongBao_File_Delete";
         private const string TB_ThongBao_File_GetByThongBaoIDView = "TB_ThongBao_File_GetByThongBaoIDView";
         /// <summary>
-        /// Lấy toàn bộ danh sách file thông báo theo giá trị lọc
+        /// Lấy toàn bộ danh sách file thông báo theo giá trị lọc
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -51,7 +51,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanLyThongBao
         }
 
         /// <summary>
-        /// Lấy thông tin chi tiết file thông báo theo id
+        /// Lấy thông tin chi tiết file thông báo theo id
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>
@@ -63,14 +63,14 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanLyThongBao
             return data;
         }
 
-        // Lấy toàn bộ danh sách file thông báo
+        // Lấy toàn bộ danh sách file thông báo
         public List<QLTBThongBaoFileModel> GetList(int tbId, out int total, BaseSearchModel search = null)
         {
             var listTacGia = LoadList(tbId, out total, search);
             return listTacGia;
         }
 
-        // Lấy thông tin chi tiết file thông báo theo id
+        // Lấy thông tin chi tiết file thông báo theo id
         public QLTBThongBaoFileModel GetById(int id)
         {
             var tacGia = LoadDetail(id);
@@ -85,7 +85,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanLyThongBao
             return data;
         }
         ///// <summary>
-        ///// Lưu thông tin file thông báo
+        ///// Lưu thông tin file thông báo
         ///// </summary>
         ///// <param name=""></param>
         ///// <returns></returns>
@@ -112,7 +112,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanLyThongBao
         }
 
         /// <summary>
-        /// Xóa file thông báo
+        /// Xóa file thông báo
         /// </summary>
         /// <param name=""></param>
         /// <returns></returns>

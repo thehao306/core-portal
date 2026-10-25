@@ -11,8 +11,8 @@ namespace CenIT.CMS.WebApp.Models
 
         [CustomDisplayName("Authorize_Email")]
         [CustomRequired]
-        //[EmailAddress(ErrorMessage = "Email không đúng định dạng")]
-        //[RegularExpression(@"^[a-zA-Z0-9._%+-]+(@vnpt\.vn)$", ErrorMessage = "Email không đúng định dạng")]
+        //[EmailAddress(ErrorMessage = "Email không đúng định dạng")]
+        //[RegularExpression(@"^[a-zA-Z0-9._%+-]+(@vnpt\.vn)$", ErrorMessage = "Email không đúng định dạng")]
         [StringLength(100, ErrorMessage = "{0} phải dài ít nhất {2} ký tự", MinimumLength = 6)]
         public string Email { get; set; }
 

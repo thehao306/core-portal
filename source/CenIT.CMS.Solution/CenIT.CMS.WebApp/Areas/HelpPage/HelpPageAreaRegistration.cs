@@ -1,4 +1,4 @@
-using System.Web.Http;
+﻿using System.Web.Http;
 using System.Web.Mvc;
 
 namespace CenIT.TinhUy.WebApp.Areas.HelpPage

@@ -1,4 +1,4 @@
-var _VanBanActionURLs = {
+﻿var _VanBanActionURLs = {
     VanBan_GetData: "/BackEnd/VB_VanBan/Get"
 };
 var _tableVanBan;
