@@ -1013,16 +1013,20 @@ namespace CenIT.CMS.WebApp.Controllers
             string nums = "0123456789";
             int len = nums.Length;
             string otp = string.Empty;
-
-            for (int i = 0; i < otpDigit; i++)
+            using (var rng = new System.Security.Cryptography.RNGCryptoServiceProvider())
             {
-                string finalDigit;
-                do
+                byte[] buf = new byte[4];
+                for (int i = 0; i < otpDigit; i++)
                 {
-                    var getIndex = new Random().Next(0, len);
-                    finalDigit = nums.ToCharArray()[getIndex].ToString();
-                } while (otp.IndexOf(finalDigit, StringComparison.Ordinal) != -1);
-                otp += finalDigit;
+                    string finalDigit;
+                    do
+                    {
+                        rng.GetBytes(buf);
+                        int getIndex = (int)(BitConverter.ToUInt32(buf, 0) % (uint)len);
+                        finalDigit = nums[getIndex].ToString();
+                    } while (otp.IndexOf(finalDigit, StringComparison.Ordinal) != -1);
+                    otp += finalDigit;
+                }
             }
             return otp;
         }
@@ -1167,6 +1171,7 @@ namespace CenIT.CMS.WebApp.Controllers
 
         [HttpPost]
         [AllowAnonymous]
+        [ValidateAntiForgeryToken]
         public ActionResult ActiveMail(ResetPasswordModel model, string returnUrl = "")
         {
             ModelState.Remove("NewPassword");

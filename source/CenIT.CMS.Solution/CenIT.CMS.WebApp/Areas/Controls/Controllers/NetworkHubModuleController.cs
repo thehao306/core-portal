@@ -43,20 +43,29 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                     var sitemapRoot = _networkService.GetVisualSitemap();
                     return ControllerContext.IsChildAction ? (ActionResult)PartialView("~/Areas/Controls/Views/NetworkHubModule/_VisualSitemap.cshtml", sitemapRoot) : View("~/Areas/Controls/Views/NetworkHubModule/_VisualSitemap.cshtml", sitemapRoot);
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    return Content("LỖI SITEMAP: " + ex.ToString());
+                    return Content("Không thể tải sơ đồ cổng vào lúc này.");
                 }
             }
 
             var vm = _networkService.GetNetworkDashboardStats();
+            // [ATTT SEC-DATA] Ẩn ApiToken khỏi ViewModel công khai nếu người xem không phải biên tập viên/quản trị
+            if (vm?.AllPortals != null && !(User?.IsEditor ?? false))
+            {
+                foreach (var p in vm.AllPortals)
+                {
+                    p.ApiToken = null;
+                }
+            }
             return ControllerContext.IsChildAction ? (ActionResult)PartialView(string.Format("~/Areas/Controls/Views/NetworkHubModule/{0}.cshtml", viewName), vm) : View(string.Format("~/Areas/Controls/Views/NetworkHubModule/{0}.cshtml", viewName), vm);
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult SyncNews(int portalNodeId)
         {
-            if (!User.Identity.IsAuthenticated)
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
                 return Json(new { success = false, message = "Bạn không có quyền thực hiện đồng bộ." });
 
             try
@@ -75,7 +84,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
             catch (Exception ex)
             {
                 _networkService.LogSync(portalNodeId, "PULL_FROM_NODE", 0, "FAILED", ex.Message);
-                return Json(new { success = false, message = "Lỗi đồng bộ: " + ex.Message });
+                return Json(new { success = false, message = "Đã xảy ra lỗi trong quá trình đồng bộ tin bài." });
             }
         }
 
@@ -83,17 +92,19 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         [AllowAnonymous]
         public ActionResult PushNewsApi(string apiToken, string portalCode, string title, string content, string category)
         {
-            if (string.IsNullOrWhiteSpace(apiToken) || string.IsNullOrWhiteSpace(title))
+            if (string.IsNullOrWhiteSpace(apiToken) || string.IsNullOrWhiteSpace(portalCode) || string.IsNullOrWhiteSpace(title))
             {
-                return Json(new { success = false, message = "Thiếu mã xác thực API Token hoặc tiêu đề tin bài." });
+                return Json(new { success = false, message = "Thiếu mã xác thực API Token, mã cổng hoặc tiêu đề tin bài." });
             }
 
-            // Kiểm tra token xác thực
+            // [ATTT SEC-AUTH] Kiểm tra đồng thời API Token VÀ PortalCode khớp với cổng thành viên đang hoạt động
             var portals = _networkService.GetNetworkPortals(null);
             NetworkPortalModel matchedPortal = null;
             foreach (var p in portals)
             {
-                if (p.ApiToken == apiToken || p.PortalCode.Equals(portalCode, StringComparison.OrdinalIgnoreCase))
+                if (!string.IsNullOrWhiteSpace(p.ApiToken) &&
+                    string.Equals(p.ApiToken, apiToken, StringComparison.Ordinal) &&
+                    p.PortalCode.Equals(portalCode, StringComparison.OrdinalIgnoreCase))
                 {
                     matchedPortal = p;
                     break;
@@ -118,7 +129,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         [HttpGet]
         public ActionResult Config(Guid? controlId = null)
         {
-            if (!User.Identity.IsAuthenticated)
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
                 return RedirectToAction("Login", "Account", new { area = "" });
 
             var config = LoadConfig(controlId);
@@ -130,7 +141,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult SaveConfig(NetworkHubConfigModel model)
         {
-            if (!User.Identity.IsAuthenticated)
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
                 return Json(new { success = false, message = "Bạn không có quyền thực hiện thao tác này." });
 
             if (model.ControlId.HasValue && !string.IsNullOrWhiteSpace(model.ViewTemplate))

@@ -1,4 +1,4 @@
-﻿﻿﻿﻿@model CenIT.CMS.WebApp.Areas.Controls.Models.DocumentModuleConfigModel
+@model CenIT.CMS.WebApp.Areas.Controls.Models.DocumentModuleConfigModel
 @{
     var categories = ViewBag.Categories as List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbLoaiVanBanModel> ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriVanBan.VbLoaiVanBanModel>();
 }
@@ -9,6 +9,8 @@
     @Html.HiddenFor(m => m.ControlId)
     @Html.HiddenFor(m => m.PanelId)
     @Html.HiddenFor(m => m.PageId)
+
+    @Html.Partial("~/Areas/Controls/Views/Shared/_PortalScopeConfig.cshtml", Model)
 
     <div class="form-group row mb-3">
         <label class="col-sm-3 col-form-label font-weight-bold">Tiêu đề Module:</label>

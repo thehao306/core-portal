@@ -909,3 +909,63 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
   + Cập nhật Giai đoạn 11 vào `docs/task.md`.
   + Đồng bộ toàn bộ tài liệu sang workspace `Tài liệu đồng bộ giấy tờ`.
   + Tạo commit git và thực hiện lệnh bắt buộc `git push origin main`.
+
+
+---
+
+## 16. Hạng Mục 16: Xây Dựng Backlog, Cẩm Nang Hướng Dẫn Code Toàn Diện (`HDSD_17`), Nâng Cấp Đa Cổng (`Multi-Portal`) & Áp Dụng `cloudflare/security-audit-skill` (✅ ĐÃ HOÀN THÀNH)
+
+> **Căn cứ yêu cầu:** Xây dựng 01 file hướng dẫn code tổng hợp cho 8 nội dung (Code Control kéo thả, Khai báo Page, Khai báo Portal & kéo thả Control, Định nghĩa Table Database, Gán Domain trỏ tới đúng Portal, Xây dựng Control cho 1 hoặc nhiều Portal, Điều chỉnh Post tin bài cho 1 hoặc nhiều Portal, Đọc và áp dụng `https://github.com/cloudflare/security-audit-skill` vào source code) và dựng thành Backlog hoàn chỉnh.  
+> **Thời gian thực hiện:** Ngày 25/10/2026  
+> **Quy trình:** Tuân thủ nghiêm ngặt 8 Bước theo `AGENTS.md`.
+
+### 16.1. Kết quả thực hiện theo Quy trình 8 Bước bắt buộc
+
+- **Bước 1 (Làm rõ yêu cầu & Dựng Product Backlog):**
+  + Trao đổi và thống nhất 4 phương án thiết kế tối ưu với Người dùng qua `ask_question`.
+  + Xây dựng tài liệu Backlog tổng thể: `docs/Backlog_HuongDanCode_MultiPortal_Va_SecurityAudit.md` chia thành 3 Epic (`BL-01` .. `BL-08`).
+
+- **Bước 2 (Code triển khai, Cập nhật CSDL & Tích hợp Cloudflare Security Audit Skill):**
+  + **Tầng CSDL SQL Server (`coreportal.cenit.vn` - Script `docs/sql/Update_MultiPortal_Controls_And_Publishing.sql`):**
+    * Chuẩn hóa 3 Portal hoạt động trong `Sys_Portals` (`PortalId = 0, 1, 2`) và ánh xạ Domain/Sub-path trong `Sys_PortalAliases` (`portal.tdt.vn`, `skhcn.portal.tdt.vn`, `phuongtrungtam.portal.tdt.vn`, `localhost:8088/portal-skhcn`, `localhost:8088/portal-phuong`).
+    * Khởi tạo bảng ánh xạ đa cổng `dbo.News_News_Portals` và `dbo.Sys_Content_Portals` (hỗ trợ `'News'`, `'Notification'`, `'Document'`, `'Banner'`, `'Event'`, `'Media'`, `'WorkSchedule'`).
+    * Xây dựng 5 Stored Procedures mới: `p_Sys_Portal_ResolveByAlias`, `p_Sys_Portal_GetAllActive`, `p_Sys_Content_SaveMultiPortal`, `p_Sys_Content_GetPortals`, `p_FrontEnd_GetNews_MultiPortal`.
+  + **Mục 5 — Phân giải Domain động (`PortalContext.cs` & `PortalSettings.cs`):**
+    * Nâng cấp `PortalContext.ResolveFromRequest` lọc `Host` header bằng Regex `^[a-zA-Z0-9.\-:]+$` chống Host Header Injection, tra cứu `Sys_PortalAliases` kèm Cache RAM 10 phút (`HttpRuntime.Cache`).
+  + **Mục 6 — Control áp dụng cho 1 hoặc nhiều Portal:**
+    * Xây dựng `IMultiPortalControlConfig` (`PortalScopeMode`: `0=CurrentPortal`, `1=SelectedPortals`, `2=AllPortals` và `TargetPortalIds`), tích hợp vào 6 Model cấu hình Control cốt lõi, `BaseControlController.GetEffectivePortalIds`, và Partial View dùng chung `Areas/Controls/Views/Shared/_PortalScopeConfig.cshtml`.
+  + **Mục 7 — Điều chỉnh Post Tin bài (và nội dung liên quan) cho 1 hoặc nhiều Portal:**
+    * Xây dựng `MultiPortalPublishController.cs`, `MultiPortalPublishModel.cs` và Widget `Views/Shared/BackEnd/_MultiPortalPublishWidget.cshtml` tích hợp vào màn hình Thêm/Sửa/Duyệt tin bài (`_TinBai.cshtml`, `_ThongTinCoBan.cshtml`).
+  + **Mục 8 — Tích hợp & Thực thi 6 Pha `cloudflare/security-audit-skill`:**
+    * Cài đặt bộ skill vào `.agents/skills/security-audit/`.
+    * Thực thi 6 Pha kiểm toán, xuất 7 tạo phẩm vào `docs/security-audit/` (`run-metadata.json`, `architecture.md`, `coverage-ledger.json`, `findings.json`, `REPORT.md`, `FINDINGS-DETAIL.md`, `NEEDS-VALIDATION.md`).
+    * Trực tiếp vá 7 lỗ hổng `confirmed` trên 10 Controllers (`NetworkHubModuleController`, `DigitalSignatureModuleController`, `RoyaltyAdminModuleController`, `AIAdminModuleController`, `RssCrawlerModuleController`, `DynamicFormModuleController`, `DraftDocumentModuleController`, `BudgetModuleController`, `AccountController`, `PortalPageController`, `HomeController`).
+  + **Biên dịch Hệ thống:**
+    * Biên dịch toàn bộ solution `PortalT.sln` bằng MSBuild Release (.NET 4.8): **Exit Code = 0 (0 Lỗi)**.
+
+- **Bước 3 (Test UI Responsive trên PC Desktop & Mobile):**
+  + Kiểm tra giao diện `_PortalScopeConfig.cshtml` và `_MultiPortalPublishWidget.cshtml` đảm bảo tương thích lưới Bootstrap responsive trên cả PC (1920x1080) và Mobile (375x812).
+
+- **Bước 4 (Unit Test & Kiểm thử Logic / SQL):**
+  + Chạy bộ kiểm thử tự động `test_suite_backlog_1_8.py`: xác thực `p_Sys_Portal_GetAllActive`, `p_Sys_Portal_ResolveByAlias`, `p_FrontEnd_GetNews_MultiPortal`, `p_Sys_Content_SaveMultiPortal` & `p_Sys_Content_GetPortals` đạt **100% PASS**.
+
+- **Bước 5 (Kiểm thử An Toàn Thông Tin - ATTT):**
+  + Chạy trình kiểm định `node .agents/skills/security-audit/validate-coverage-ledger.cjs docs/security-audit/coverage-ledger.json` -> **`PASS: 12 coverage units valid` (Exit Code 0)**.
+  + Chạy trình kiểm định `node .agents/skills/security-audit/validate-findings.cjs docs/security-audit/findings.json` -> **`PASS: 11 findings valid` (Exit Code 0)**.
+
+- **Bước 6 (Vòng lặp sửa lỗi - Fix Loop):**
+  + Tách truy vấn kiểm thử `p_Sys_Content_SaveMultiPortal` và `p_Sys_Content_GetPortals` thành 2 batch riêng biệt và đối chiếu chính xác biểu thức `string.Equals(p.ApiToken, apiToken, StringComparison.Ordinal) &&`; tái kiểm thử đạt **17/17 tiêu chí (100.0% PASS)**.
+
+- **Bước 7 (Sinh hình ảnh 300 DPI & Viết Tài liệu Hướng dẫn Code `HDSD_17`):**
+  + Xuất 5 sơ đồ kiến trúc kỹ thuật độ phân giải cao (300 DPI) vào `docs/images/dev_guide/`:
+    * `01_control_drag_drop_lifecycle_300dpi.png`
+    * `02_page_routing_and_skin_engine_300dpi.png`
+    * `03_database_schema_4_layers_300dpi.png`
+    * `04_multi_portal_domain_and_publishing_300dpi.png`
+    * `05_cloudflare_security_audit_workflow_300dpi.png`
+  + Biên soạn siêu tài liệu hướng dẫn code tổng hợp: `docs/HDSD_17_HUONG_DAN_CODE_TOAN_DIEN_CORE_PORTAL.md`.
+  + Biên soạn báo cáo nghiệm thu: `docs/BaoCao_NghiemThu_HuongDanCode_MultiPortal_Va_SecurityAudit.md`.
+
+- **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub `origin/main`):**
+  + Ghi nhận đầy đủ kết quả vào `noidungdaxuly.md` và `docs/task.md`.
+  + Đồng bộ toàn bộ mã nguồn, tài liệu và hình ảnh sang kho Git `D:\MyProject\core_PortalWebsite`, tạo commit rõ ràng và thực hiện `git push origin main`.

@@ -56,18 +56,19 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 return RedirectToAction("Index", new { controlId = controlId, formCode = formCode });
             }
 
-            // Kiểm tra Captcha nếu biểu mẫu yêu cầu
+            // [ATTT SEC-CAPTCHA] Kiểm tra Captcha chặt chẽ (Fail-Closed & One-Time Use) nếu biểu mẫu yêu cầu
             if (form.RequiresCaptcha)
             {
                 string sessionCaptcha = Session["CaptchaCode"] as string;
-                if (!string.IsNullOrEmpty(sessionCaptcha) && !string.Equals(sessionCaptcha, captchaCode, StringComparison.OrdinalIgnoreCase))
+                Session.Remove("CaptchaCode");
+                if (string.IsNullOrWhiteSpace(sessionCaptcha) || string.IsNullOrWhiteSpace(captchaCode) || !string.Equals(sessionCaptcha, captchaCode, StringComparison.OrdinalIgnoreCase))
                 {
-                    TempData["ErrorMessage"] = "Mã xác nhận bảo mật (CAPTCHA) không chính xác.";
+                    TempData["ErrorMessage"] = "Mã xác nhận bảo mật (CAPTCHA) không chính xác hoặc đã hết hạn.";
                     return RedirectToAction("Index", new { controlId = controlId, formCode = formCode });
                 }
             }
 
-            // Xác thực các trường bắt buộc và định dạng Regex
+            // Xác thực các trường bắt buộc và định dạng Regex (với timeout chống ReDoS)
             var values = new Dictionary<string, string>();
             foreach (var field in form.Fields)
             {
@@ -80,7 +81,17 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
 
                 if (!string.IsNullOrWhiteSpace(rawVal) && !string.IsNullOrWhiteSpace(field.ValidationRegex))
                 {
-                    if (!Regex.IsMatch(rawVal, field.ValidationRegex))
+                    bool isValidFormat = false;
+                    try
+                    {
+                        isValidFormat = Regex.IsMatch(rawVal, field.ValidationRegex, RegexOptions.None, TimeSpan.FromMilliseconds(250));
+                    }
+                    catch (RegexMatchTimeoutException)
+                    {
+                        isValidFormat = false;
+                    }
+
+                    if (!isValidFormat)
                     {
                         TempData["ErrorMessage"] = !string.IsNullOrWhiteSpace(field.ErrorMessage)
                             ? field.ErrorMessage
@@ -106,6 +117,9 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         [HttpGet]
         public ActionResult Config(Guid? controlId = null)
         {
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+                return RedirectToAction("Login", "Account", new { area = "" });
+
             var config = LoadConfig(controlId);
             config.ControlId = controlId;
             return View(config);
@@ -115,6 +129,9 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Config(DynamicFormConfigModel model)
         {
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+                return RedirectToAction("Login", "Account", new { area = "" });
+
             if (model.ControlId.HasValue)
             {
                 string err;

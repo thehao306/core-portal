@@ -1,0 +1,89 @@
+@model CenIT.CMS.WebApp.Areas.Controls.Models.IMultiPortalControlConfig
+@using TSFramework.App.Portal
+@{
+    var activePortals = PortalContext.GetAllActivePortals();
+    var currentPortal = PortalContext.Current;
+    int scopeMode = Model != null ? Model.PortalScopeMode : 0;
+    string rawTargetIds = Model != null && !string.IsNullOrWhiteSpace(Model.TargetPortalIds) ? Model.TargetPortalIds : currentPortal.PortalId.ToString();
+    var selectedSet = new HashSet<string>(rawTargetIds.Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries));
+    string uid = Guid.NewGuid().ToString("N").Substring(0, 8);
+}
+
+<div class="card border-1 brc-primary-m4 bgc-primary-l5 mb-3 p-3 rounded" id="portalScopeBox_@uid">
+    <div class="form-group row mb-2">
+        <label class="col-sm-3 col-form-label font-weight-bold text-primary-d2">
+            <i class="fa fa-sitemap mr-1"></i>Phạm vi Portal áp dụng:
+        </label>
+        <div class="col-sm-9">
+            <select name="PortalScopeMode" id="selPortalScopeMode_@uid" class="form-control border-primary">
+                <option value="0" @(scopeMode == 0 ? "selected" : "")>1. Chỉ hiển thị dữ liệu của Portal hiện tại (@currentPortal.PortalName)</option>
+                <option value="1" @(scopeMode == 1 ? "selected" : "")>2. Áp dụng liên thông từ các Portal được chọn (1 hoặc nhiều Portal)</option>
+                <option value="2" @(scopeMode == 2 ? "selected" : "")>3. Tổng hợp dữ liệu từ tất cả các Portal thành viên đang hoạt động</option>
+            </select>
+            <input type="hidden" name="TargetPortalIds" id="hdnTargetPortalIds_@uid" value="@rawTargetIds" />
+        </div>
+    </div>
+
+    <div class="form-group row mb-0" id="divTargetPortals_@uid" style="@(scopeMode == 1 ? "" : "display:none;")">
+        <label class="col-sm-3 col-form-label font-weight-bold text-dark-m2">
+            Chọn các Portal nguồn:
+        </label>
+        <div class="col-sm-9">
+            <div class="bg-white border rounded p-2">
+                @foreach (var p in activePortals)
+                {
+                    bool isChecked = selectedSet.Contains(p.PortalId.ToString());
+                    <div class="custom-control custom-checkbox mb-1">
+                        <input type="checkbox"
+                               class="custom-control-input chk-portal-item-@uid"
+                               id="chkPortal_@(uid)_@(p.PortalId)"
+                               value="@p.PortalId"
+                               @(isChecked ? "checked" : "") />
+                        <label class="custom-control-label" for="chkPortal_@(uid)_@(p.PortalId)">
+                            <span class="badge badge-info mr-1">#@p.PortalId - @p.PortalCode</span>
+                            <strong>@p.PortalName</strong>
+                            <small class="text-muted ml-1">(@p.PrimaryHttpAlias)</small>
+                        </label>
+                    </div>
+                }
+            </div>
+            <small class="form-text text-muted mt-1">
+                Control sẽ tự động truy vấn và hợp nhất dữ liệu đã xuất bản trên các Portal được tích chọn.
+            </small>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var uid = '@uid';
+        var $sel = $('#selPortalScopeMode_' + uid);
+        var $divList = $('#divTargetPortals_' + uid);
+        var $hdn = $('#hdnTargetPortalIds_' + uid);
+
+        function syncSelectedPortalIds() {
+            var ids = [];
+            $('.chk-portal-item-' + uid + ':checked').each(function () {
+                ids.push($(this).val());
+            });
+            if (ids.length === 0) {
+                ids.push('@currentPortal.PortalId');
+            }
+            $hdn.val(ids.join(','));
+        }
+
+        $sel.on('change', function () {
+            var mode = parseInt($(this).val(), 10);
+            if (mode === 1) {
+                $divList.slideDown(150);
+                syncSelectedPortalIds();
+            } else {
+                $divList.slideUp(150);
+            }
+        });
+
+        $(document).on('change', '.chk-portal-item-' + uid, function () {
+            syncSelectedPortalIds();
+        });
+    })();
+</script>

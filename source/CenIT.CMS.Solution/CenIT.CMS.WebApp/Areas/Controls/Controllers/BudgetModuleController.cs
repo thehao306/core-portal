@@ -71,9 +71,9 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 }
                 return View($"~/Areas/Controls/Views/BudgetModule/{viewName}.cshtml", vm);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return Content("DEBUG ERROR: " + ex.ToString());
+                return Content("Không thể tải dữ liệu công khai ngân sách vào lúc này.");
             }
         }
 
@@ -93,7 +93,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         [HttpGet]
         public ActionResult Config(Guid? controlId = null)
         {
-            if (!User.Identity.IsAuthenticated)
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
                 return RedirectToAction("Login", "Account", new { area = "" });
 
             var config = LoadConfig(controlId);
@@ -105,7 +105,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult SaveConfig(BudgetConfigModel model)
         {
-            if (!User.Identity.IsAuthenticated)
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
                 return Json(new { success = false, message = "Bạn không có quyền thực hiện thao tác này." });
 
             if (model.ControlId.HasValue && !string.IsNullOrWhiteSpace(model.ViewTemplate))

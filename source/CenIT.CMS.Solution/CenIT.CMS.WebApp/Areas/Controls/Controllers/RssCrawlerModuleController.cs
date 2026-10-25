@@ -3,6 +3,7 @@ using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using System;
 using System.IO;
 using System.Net;
+using System.Net.Sockets;
 using System.Text;
 using System.Web.Mvc;
 using System.Xml;
@@ -37,9 +38,10 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult CrawlNow(int feedId)
         {
-            if (!User.Identity.IsAuthenticated)
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
                 return Json(new { success = false, message = "Bạn không có quyền thực hiện thao tác này." });
 
             var feeds = _networkService.GetCrawlerFeeds();
@@ -58,11 +60,21 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 return Json(new { success = false, message = "Nguồn tin RSS không tồn tại." });
             }
 
+            // [ATTT SEC-SSRF] Chỉ cho phép giao thức HTTP/HTTPS và chặn kết nối tới địa chỉ nội bộ / Loopback / Metadata
+            Uri feedUri;
+            if (!Uri.TryCreate(targetFeed.FeedUrl, UriKind.Absolute, out feedUri) ||
+                (feedUri.Scheme != Uri.UriSchemeHttp && feedUri.Scheme != Uri.UriSchemeHttps) ||
+                !IsSafeExternalUri(feedUri))
+            {
+                return Json(new { success = false, message = "Địa chỉ nguồn tin RSS không hợp lệ hoặc bị từ chối bởi chính sách an toàn mạng." });
+            }
+
             int count = 0;
             try
             {
                 // Thử tải và bóc tách XML RSS 2.0 (với timeout ngắn 3s chống treo)
-                var req = (HttpWebRequest)WebRequest.Create(targetFeed.FeedUrl);
+                var req = (HttpWebRequest)WebRequest.Create(feedUri);
+                req.AllowAutoRedirect = false;
                 req.Timeout = 3000;
                 req.UserAgent = "PortalT-RssCrawler/2.0";
 
@@ -112,9 +124,10 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult ApproveItem(long itemId, bool isApproved)
         {
-            if (!User.Identity.IsAuthenticated)
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
                 return Json(new { success = false, message = "Bạn không có quyền thực hiện thao tác này." });
 
             string actor = User.Identity.Name ?? "Admin";
@@ -125,6 +138,44 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 success = ok,
                 message = isApproved ? "Tin bài đã được phê duyệt chuyển vào kho tin xuất bản!" : "Đã từ chối tin bài."
             });
+        }
+
+        private static bool IsSafeExternalUri(Uri uri)
+        {
+            if (uri.IsLoopback) return false;
+            string host = uri.DnsSafeHost;
+            if (string.IsNullOrWhiteSpace(host) ||
+                host.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
+                host.EndsWith(".local", StringComparison.OrdinalIgnoreCase) ||
+                host.EndsWith(".internal", StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            IPAddress ip;
+            if (IPAddress.TryParse(host, out ip))
+            {
+                return !IsPrivateOrLoopbackIp(ip);
+            }
+            return true;
+        }
+
+        private static bool IsPrivateOrLoopbackIp(IPAddress ip)
+        {
+            if (IPAddress.IsLoopback(ip)) return true;
+            if (ip.AddressFamily == AddressFamily.InterNetwork)
+            {
+                byte[] b = ip.GetAddressBytes();
+                if (b[0] == 10 || b[0] == 127 || b[0] == 0) return true;
+                if (b[0] == 172 && b[1] >= 16 && b[1] <= 31) return true;
+                if (b[0] == 192 && b[1] == 168) return true;
+                if (b[0] == 169 && b[1] == 254) return true;
+            }
+            else if (ip.AddressFamily == AddressFamily.InterNetworkV6)
+            {
+                if (ip.IsIPv6LinkLocal || ip.IsIPv6SiteLocal) return true;
+            }
+            return false;
         }
     }
 }

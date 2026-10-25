@@ -167,8 +167,6 @@ D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProce
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Microsoft.IdentityModel.Logging.dll
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Microsoft.IdentityModel.JsonWebTokens.dll
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\System.Web.WebPages.Deployment.dll
-D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.Core.dll
-D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.dll
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\AngleSharp.dll
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Microsoft.IdentityModel.Abstractions.dll
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\TSFramework.App.pdb
@@ -199,12 +197,14 @@ D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProce
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Microsoft.IdentityModel.Logging.xml
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Microsoft.IdentityModel.JsonWebTokens.xml
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\System.Web.WebPages.Deployment.xml
-D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.Core.pdb
-D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.Core.xml
-D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.pdb
-D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.xml
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\AngleSharp.xml
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Microsoft.IdentityModel.Abstractions.xml
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\obj\Release\Plugable.SQLStoreProcedure.csproj.AssemblyReference.cache
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\obj\Release\Plugable.SQLStoreProcedure.csproj.CoreCompileInputs.cache
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\obj\Release\Plugable.E374712A.Up2Date
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.Core.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.Core.pdb
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.Core.xml
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.pdb
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\Plugable.SQLStoreProcedure\bin\Release\Common.Logging.xml

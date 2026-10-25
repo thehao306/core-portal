@@ -163,6 +163,7 @@ namespace CenIT.CMS.WebApp.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Add)]
         public ActionResult Add(RegisterNewsModel model)
         {
@@ -227,6 +228,7 @@ namespace CenIT.CMS.WebApp.Controllers
         /// <param name="model"></param>
         /// <returns></returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Delete)]
         public ActionResult Delete(RegisterNewsModel model)
         {
@@ -347,26 +349,12 @@ namespace CenIT.CMS.WebApp.Controllers
         //// Tạo shortcut
         public FileResult urlShortcutToDesktop()
         {
-            string fileName = Request.Url.Host + ".url";
-            // Lấy đường dẫn 
-            //_albumFolderPath mặc định là (\trunk\Source\CenIT.CMS.Solution\CenIT.CMS.WebApp\Contents\imgs\albums)
-            var absoluteAlbumFolderPath = HostingEnvironment.MapPath(_albumFolderPath);
-            absoluteAlbumFolderPath = Path.Combine(absoluteAlbumFolderPath, fileName);
-            // Nếu file tồn tại thì xóa (vì file url chỉ nhận 1 đường dẫn đầu tiên, chỉnh sửa cũng không thay đổi đường dẫn)
-            if (System.IO.File.Exists(absoluteAlbumFolderPath))
-            {
-                System.IO.File.Delete(absoluteAlbumFolderPath);
-            }
-            // Chỉnh sửa nội dung đường dẫn
-            FileStream fs = new FileStream(absoluteAlbumFolderPath, FileMode.OpenOrCreate);
-            using (StreamWriter writer = new StreamWriter(fs))
-            {
-                string hostName = Request.Url.Host;
-                writer.WriteLine("[InternetShortcut]");
-                writer.Write("URL=" + hostName);
-            }
-            // Tải file
-            byte[] byteArray = System.IO.File.ReadAllBytes(absoluteAlbumFolderPath);
+            string rawHost = Request.Url != null ? Request.Url.Host : "portal.gov.vn";
+            string safeHost = Regex.Replace(rawHost ?? "portal.gov.vn", @"[^a-zA-Z0-9\.\-]", "");
+            if (string.IsNullOrWhiteSpace(safeHost)) safeHost = "portal.gov.vn";
+            string fileName = safeHost + ".url";
+            string shortcutContent = "[InternetShortcut]\r\nURL=https://" + safeHost + "/\r\n";
+            byte[] byteArray = System.Text.Encoding.UTF8.GetBytes(shortcutContent);
             return File(byteArray, "application/octet-stream", fileName);
         }
     }

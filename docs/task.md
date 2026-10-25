@@ -132,3 +132,15 @@
 - [x] **[AVATAR-02]** Cập nhật thẻ `<img>` avatar Header BackEnd Desktop & Mobile với fallback an toàn và sự kiện `onerror` nội bộ (`_Header.cshtml`).
 - [x] **[AVATAR-03]** Đo kiểm tự động Obscura CDP: 100% PASS trên tất cả kịch bản (FrontEnd Desktop, FrontEnd Mobile, Login, BackEnd Header Admin, BackEnd Header trildm.kha, BackEnd Mobile Header).
 - [x] **[DOC-01]** Biên soạn `docs/HDSD_16_CHUAN_HOA_FONT_CHU_VA_XU_LY_AVATAR_HEADER.md`, Báo cáo nghiệm thu `docs/BaoCao_NghiemThu_ChuanHoa_Font_Va_Avatar_Header.md`, xuất 7 ảnh minh chứng và sơ đồ kiến trúc 300 DPI tại `docs/images/font_avatar_fix/`.
+
+
+## 🟢 Giai Đoạn 12: Cẩm Nang Hướng Dẫn Code Toàn Diện (`HDSD_17`), Đa Cổng (`Multi-Portal`) & Tích Hợp `cloudflare/security-audit-skill` (`F8`) (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+- [x] **[BL-01]** Xây dựng HDSD Cách thực hiện code 1 Control để kéo thả chuẩn DNN (`BaseControlController<T>`, `IMultiPortalControlConfig`, `AllowedTemplates`, `ControlSetting.xml`).
+- [x] **[BL-02]** Xây dựng HDSD Cách khai báo các Page (`Sys_Pages`, `PortalPageRoute`, 5 Skin Layouts, SEO/DCMI, `Sys_PagePermissions` *Deny Wins*).
+- [x] **[BL-03]** Xây dựng HDSD Cách khai báo các Portal (`Sys_Portals`, `/Portals/{PortalId}/`) và kéo thả Control trên Visual Page Builder 3 chế độ.
+- [x] **[BL-04]** Xây dựng HDSD Các định nghĩa Table Database (4 phân lớp CSDL `coreportal.cenit.vn` & `Sys_StoredProcedures.xml`).
+- [x] **[BL-05]** Nâng cấp `PortalContext.ResolveFromRequest` (tra cứu `Sys_PortalAliases` + Cache RAM + Regex chống Host Header Injection) & HDSD gán Domain trỏ tới đúng Portal.
+- [x] **[BL-06]** Xây dựng các Control áp dụng cho 1 hoặc nhiều Portal (`IMultiPortalControlConfig`, `_PortalScopeConfig.cshtml`, `p_FrontEnd_GetNews_MultiPortal`).
+- [x] **[BL-07]** Điều chỉnh Post Tin bài và nội dung liên quan áp dụng cho 1 hoặc nhiều Portal (`News_News_Portals`, `Sys_Content_Portals`, `MultiPortalPublishController`, `_MultiPortalPublishWidget.cshtml`).
+- [x] **[BL-08]** Tích hợp `cloudflare/security-audit-skill` vào `.agents/skills/security-audit/`, thực thi đủ 6 Pha kiểm toán (`PASS: 12 coverage units valid`, `PASS: 11 findings valid`) và vá trực tiếp 7 lỗ hổng `confirmed` trên 10 Controllers.
+- [x] **[DOC-17]** Biên soạn `docs/HDSD_17_HUONG_DAN_CODE_TOAN_DIEN_CORE_PORTAL.md`, `docs/Backlog_HuongDanCode_MultiPortal_Va_SecurityAudit.md`, `docs/BaoCao_NghiemThu_HuongDanCode_MultiPortal_Va_SecurityAudit.md` và xuất 5 sơ đồ 300 DPI vào `docs/images/dev_guide/`.

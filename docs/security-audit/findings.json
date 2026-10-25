@@ -1,0 +1,762 @@
+[
+  {
+    "verdict": "rejected",
+    "fingerprint": "CenIT.CMS.Module.BackEnd/Cores/Apps/BaseControlController.cs:LoadConfig:json-deserialization-typenamehandling",
+    "title": "Unsafe TypeNameHandling in BaseControlController JSON Config Deserialization",
+    "description": "Hypothesis that module configuration JSON stored in Sys_ControlConfigs could trigger polymorphic .NET deserialization RCE via Newtonsoft.Json when BaseControlController.LoadConfig deserializes TConfigModel.",
+    "claimed_root_cause": "Potential use of permissive JsonSerializerSettings (such as TypeNameHandling.All or TypeNameHandling.Auto) during JsonConvert.DeserializeObject in BaseControlController.LoadConfig.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "CenIT.CMS.Module.BackEnd/Cores/Apps/BaseControlController.cs",
+        "line": 35,
+        "scope": "BaseControlController.LoadConfig",
+        "description": "Reads raw ConfigJson string from Sys_ControlConfigs table for the given ControlId."
+      },
+      {
+        "kind": "sink",
+        "file": "CenIT.CMS.Module.BackEnd/Cores/Apps/BaseControlController.cs",
+        "line": 39,
+        "scope": "JsonConvert.DeserializeObject<TConfigModel>",
+        "description": "Passes explicit JsonSerializerSettings with TypeNameHandling = TypeNameHandling.None."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "CenIT.CMS.Module.BackEnd/Cores/Apps/BaseControlController.cs",
+        "line": 39,
+        "description": "BaseControlController.LoadConfig explicitly sets new JsonSerializerSettings { TypeNameHandling = TypeNameHandling.None, NullValueHandling = NullValueHandling.Ignore }."
+      }
+    ],
+    "reason": "Refuted by direct source inspection: BaseControlController.LoadConfig explicitly enforces TypeNameHandling.None, preventing Newtonsoft.Json from resolving $type gadget chains."
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIAdminModuleController.cs:AnalyzeText:unprotected-admin-ai-and-crawler-actions",
+    "title": "Missing Editor Authorization, CSRF Protection, and External URI Validation in AIAdminModule and RssCrawlerModule",
+    "description": "Administrative AI assistant endpoints (AnalyzeText, ExtractPdf, and non-widget Index templates in AIAdminModuleController) allowed anonymous access without anti-forgery tokens, and RssCrawlerModuleController.CrawlNow/ApproveItem lacked [ValidateAntiForgeryToken] and outbound URI loopback/private-IP filtering.",
+    "root_cause": "AIAdminModuleController decorated Index, AnalyzeText, and ExtractPdf with [AllowAnonymous] without checking User.IsEditor or [ValidateAntiForgeryToken], while RssCrawlerModuleController.CrawlNow and ApproveItem checked only User.Identity.IsAuthenticated without [ValidateAntiForgeryToken] and passed targetFeed.FeedUrl directly to WebRequest.Create.",
+    "intended_behavior": "Only authenticated editorial/administrative users (User.IsEditor) with a valid anti-forgery token should access editorial AI tools or trigger RSS crawling/approval, and outbound RSS requests must only target external HTTP/HTTPS hosts.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIAdminModuleController.cs",
+        "line": 69,
+        "scope": "AIAdminModuleController.AnalyzeText",
+        "description": "Receives HTTP POST request to /Controls/AIAdminModule/AnalyzeText or /Controls/RssCrawlerModule/CrawlNow."
+      },
+      {
+        "kind": "propagation",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RssCrawlerModuleController.cs",
+        "line": 42,
+        "scope": "RssCrawlerModuleController.CrawlNow",
+        "description": "Previously lacked [ValidateAntiForgeryToken], User.IsEditor verification, and external URI validation on targetFeed.FeedUrl."
+      },
+      {
+        "kind": "sink",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RssCrawlerModuleController.cs",
+        "line": 76,
+        "scope": "WebRequest.Create(feedUri)",
+        "description": "Executes AI text analysis/audit logging or initiates an outbound HTTP request to the feed URL."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIAdminModuleController.cs",
+        "line": 69,
+        "description": "AnalyzeText and ExtractPdf were marked [HttpPost] [AllowAnonymous] without [ValidateAntiForgeryToken] or User.IsEditor checks."
+      },
+      {
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RssCrawlerModuleController.cs",
+        "line": 76,
+        "description": "CrawlNow initiated HttpWebRequest.Create(targetFeed.FeedUrl) without [ValidateAntiForgeryToken] or loopback/private IP filtering."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "authentication_level",
+        "description": "AIAdminModule endpoints were callable by unauthenticated users; RssCrawlerModule endpoints were callable via cross-site requests against any authenticated session."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Remote unauthenticated attacker or cross-site attacker targeting a logged-in editor browser session.",
+      "payloads": [
+        "POST /Controls/AIAdminModule/AnalyzeText Content=Test&AnalysisType=ALL",
+        "POST /Controls/RssCrawlerModule/CrawlNow feedId=1"
+      ],
+      "instructions": [
+        "Send an unauthenticated HTTP POST request to /Controls/AIAdminModule/AnalyzeText or /Controls/AIAdminModule/ExtractPdf.",
+        "Alternatively, trigger a cross-site POST to /Controls/RssCrawlerModule/CrawlNow without a __RequestVerificationToken."
+      ],
+      "observed_result": "The server executes AI analysis/OCR processing or initiates an outbound RSS crawl request without verifying editor role or anti-forgery token."
+    },
+    "remediation": {
+      "strategy": "Restrict administrative AI templates and POST actions (AnalyzeText, ExtractPdf, CrawlNow, ApproveItem) to authenticated editors (User.IsEditor), enforce [ValidateAntiForgeryToken], sanitize exception messages, and validate outbound RSS URIs via IsSafeExternalUri (HTTP/HTTPS only, blocking loopback and RFC1918/link-local IPs with AllowAutoRedirect = false).",
+      "code_changes": [
+        {
+          "file_name": "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIAdminModuleController.cs",
+          "fixed_code": "[HttpPost]\n[ValidateAntiForgeryToken]\npublic ActionResult AnalyzeText(AITextAnalysisRequest request)\n{\n    if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))\n        return Json(new AITextAnalysisResponse { Success = false, ErrorMessage = \"Bạn không có quyền sử dụng công cụ phân tích AI biên tập.\" });"
+        },
+        {
+          "file_name": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RssCrawlerModuleController.cs",
+          "fixed_code": "Uri feedUri;\nif (!Uri.TryCreate(targetFeed.FeedUrl, UriKind.Absolute, out feedUri) || (feedUri.Scheme != Uri.UriSchemeHttp && feedUri.Scheme != Uri.UriSchemeHttps) || !IsSafeExternalUri(feedUri))\n    return Json(new { success = false, message = \"Địa chỉ nguồn tin RSS không hợp lệ hoặc bị từ chối bởi chính sách an toàn mạng.\" });"
+        }
+      ]
+    },
+    "severity": {
+      "likelihood": {
+        "score": "medium",
+        "reason": "Endpoints are directly routable under /Controls/{Controller}/{Action} without CSRF tokens or editor role gates."
+      },
+      "impact": {
+        "score": "medium",
+        "reason": "Allows unauthorized invocation of editorial AI/OCR endpoints, audit log pollution, and cross-site or internal network RSS fetch attempts."
+      },
+      "overall_severity": "medium"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Directly verified in AIAdminModuleController.cs and RssCrawlerModuleController.cs."
+    }
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIChatbotModuleController.cs:Index:outputcache-shared-session-guid",
+    "title": "Potential Shared Chatbot SessionGuid Across Concurrent Anonymous Users Due to 5-Second OutputCache",
+    "description": "AIChatbotModuleController.Index is decorated with [OutputCache(Duration = 5, VaryByParam = \"*\")] while generating a fresh SessionGuid = Guid.NewGuid() inside the action body.",
+    "claimed_root_cause": "Caching the rendered widget HTML for 5 seconds across anonymous requests with identical query parameters can cause concurrent visitors within the cache window to receive the same SessionGuid.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIChatbotModuleController.cs",
+        "line": 27,
+        "scope": "AIChatbotModuleController.Index",
+        "description": "Renders the public AI chatbot widget with a 5-second OutputCache duration."
+      },
+      {
+        "kind": "sink",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIChatbotModuleController.cs",
+        "line": 37,
+        "scope": "AIChatbotViewModel.SessionGuid",
+        "description": "Assigns Guid.NewGuid() into the cached view model."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIChatbotModuleController.cs",
+        "line": 25,
+        "description": "Applies [OutputCache(Duration = 5, VaryByParam = \"*\")] to AIChatbotModuleController.Index."
+      },
+      {
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIChatbotModuleController.cs",
+        "line": 37,
+        "description": "Generates SessionGuid = Guid.NewGuid() on the server during Index execution."
+      }
+    ],
+    "blockers": [
+      "Runtime behavior depends on IIS OutputCache configuration and whether the control is invoked exclusively as a ChildAction with unique controlId parameters per page."
+    ],
+    "validation_plan": {
+      "local": "Inspect AIChatbotModule/Index.cshtml to verify how Model.SessionGuid is submitted to /Controls/AIChatbotModule/SendMessage.",
+      "deployment": "Issue two concurrent anonymous GET requests within 5 seconds to the target IIS server and compare the rendered data-session-guid attributes."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DigitalSignatureModuleController.cs:Sign:anonymous-signature-forgery",
+    "title": "Unauthenticated Digital Signature Creation and Stack Trace Disclosure in DigitalSignatureModuleController",
+    "description": "DigitalSignatureModuleController.Sign was decorated with [HttpPost] and [AllowAnonymous] without [ValidateAntiForgeryToken] or any authentication/role check, allowing unauthenticated callers to create or overwrite digital signature verification records for portal articles and documents.",
+    "root_cause": "Sign(SignActionRequest request) explicitly used [AllowAnonymous] and omitted both [ValidateAntiForgeryToken] and User.IsEditor authorization checks before invoking _networkService.SaveDigitalSignature(request).",
+    "intended_behavior": "Only authenticated editors or authorized leaders with a valid anti-forgery token should be permitted to sign documents and persist digital signature metadata.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DigitalSignatureModuleController.cs",
+        "line": 34,
+        "scope": "DigitalSignatureModuleController.Sign",
+        "description": "Receives HTTP POST request with SignActionRequest payload."
+      },
+      {
+        "kind": "propagation",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DigitalSignatureModuleController.cs",
+        "line": 46,
+        "scope": "DigitalSignatureModuleController.Sign",
+        "description": "Previously checked only string.IsNullOrWhiteSpace(request.TargetTitle) with no authentication or role check."
+      },
+      {
+        "kind": "sink",
+        "file": "CenIT.CMS.WebApp/Services/Network/NetworkService.cs",
+        "line": 348,
+        "scope": "NetworkService.SaveDigitalSignature",
+        "description": "Executes stored procedure dbo.p_Network_Signature_Save to store or overwrite the target document's digital signature record."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DigitalSignatureModuleController.cs",
+        "line": 34,
+        "description": "Sign action was marked [HttpPost] [AllowAnonymous] without [ValidateAntiForgeryToken] or User.IsEditor check."
+      },
+      {
+        "file": "CenIT.CMS.WebApp/Services/Network/NetworkService.cs",
+        "line": 348,
+        "description": "SaveDigitalSignature persists SignerName, SignerRole, CertificateSerial, CertificateIssuer, and SignatureHash into the database."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "authentication_level",
+        "description": "Callable by any unauthenticated network client over HTTP/HTTPS."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Unauthenticated external user.",
+      "payloads": [
+        "POST /Controls/DigitalSignatureModule/Sign TargetType=ARTICLE&TargetId=1&TargetTitle=Forged&SignerName=Attacker&CertificateIssuer=FakeCA"
+      ],
+      "instructions": [
+        "Send an unauthenticated HTTP POST request to /Controls/DigitalSignatureModule/Sign with TargetType, TargetId, TargetTitle, and SignerName.",
+        "Query /Controls/DigitalSignatureModule/Verify?targetType=ARTICLE&targetId=1 to observe the forged signature metadata."
+      ],
+      "observed_result": "The forged digital signature metadata is saved and returned as a valid signature on subsequent verification requests."
+    },
+    "remediation": {
+      "strategy": "Remove [AllowAnonymous] from DigitalSignatureModuleController.Sign, add [ValidateAntiForgeryToken], enforce User.Identity.IsAuthenticated && (User?.IsEditor ?? false), and replace raw exception disclosures in Index and Sign with generic error messages.",
+      "code_changes": [
+        {
+          "file_name": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DigitalSignatureModuleController.cs",
+          "fixed_code": "[HttpPost]\n[ValidateAntiForgeryToken]\npublic ActionResult Sign(SignActionRequest request)\n{\n    if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))\n    {\n        return Json(new SignActionResponse { Success = false, Message = \"Bạn không có quyền thực hiện ký số tài liệu xuất bản.\" });\n    }"
+        }
+      ]
+    },
+    "severity": {
+      "likelihood": {
+        "score": "high",
+        "reason": "Endpoint was publicly reachable with [AllowAnonymous] and required no CSRF token or prior state."
+      },
+      "impact": {
+        "score": "high",
+        "reason": "Allows unauthenticated forgery or replacement of official digital signature attribution on portal articles and legal documents."
+      },
+      "overall_severity": "high"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Confirmed by direct inspection of DigitalSignatureModuleController.cs and NetworkService.cs."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController.cs:Submit:fail-open-captcha-bypass",
+    "title": "Fail-Open CAPTCHA Validation, Token Reuse, and Unbounded Regex Evaluation in Citizen Form & Draft Comment Controllers",
+    "description": "DynamicFormModuleController.Submit and DraftDocumentModuleController.SubmitComment validated Session['CaptchaCode'] only when the session key was non-empty and failed to clear the solved CAPTCHA code from session after validation. Additionally, DynamicFormModuleController.Submit evaluated database-configured regular expressions without a matchTimeout.",
+    "root_cause": "Both controllers used the fail-open guard if (!string.IsNullOrEmpty(sessionCaptcha) && !string.Equals(sessionCaptcha, captchaCode, StringComparison.OrdinalIgnoreCase)) and omitted Session.Remove(\"CaptchaCode\"), while Regex.IsMatch(rawVal, field.ValidationRegex) was called without a TimeSpan timeout.",
+    "intended_behavior": "When CAPTCHA protection is required, missing or empty session CAPTCHA state must fail closed, solved CAPTCHA tokens must be invalidated immediately after a single check, and custom regex validation must enforce a strict execution timeout.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController.cs",
+        "line": 50,
+        "scope": "DynamicFormModuleController.Submit",
+        "description": "Accepts anonymous POST form submission or draft document comment."
+      },
+      {
+        "kind": "propagation",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController.cs",
+        "line": 62,
+        "scope": "DynamicFormModuleController.Submit",
+        "description": "Previously skipped CAPTCHA comparison when Session['CaptchaCode'] was null/empty, retained solved tokens in session, and evaluated Regex.IsMatch without timeout."
+      },
+      {
+        "kind": "sink",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController.cs",
+        "line": 109,
+        "scope": "CitizenService.SubmitFormValues",
+        "description": "Persists citizen survey response or draft legislation comment into the database."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController.cs",
+        "line": 62,
+        "description": "Checked Session['CaptchaCode'] using a fail-open condition when sessionCaptcha was null and invoked Regex.IsMatch without timeout."
+      },
+      {
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DraftDocumentModuleController.cs",
+        "line": 81,
+        "description": "SubmitComment used the same fail-open Session['CaptchaCode'] condition without clearing the session token after verification."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "authentication_level",
+        "description": "Public citizen-facing POST endpoints accessible to anonymous users."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Anonymous internet user or automated bot.",
+      "payloads": [
+        "POST /Controls/DynamicFormModule/Submit formId=1&formCode=KHAO_SAT_HAI_LONG&captchaCode=",
+        "POST /Controls/DraftDocumentModule/SubmitComment DraftId=1&SenderName=Bot&CommentContent=Spam&captchaCode="
+      ],
+      "instructions": [
+        "Obtain an anti-forgery token from the form page without initializing Session['CaptchaCode'] (or solve one CAPTCHA once).",
+        "Submit repeated POST requests to /Controls/DynamicFormModule/Submit or /Controls/DraftDocumentModule/SubmitComment."
+      ],
+      "observed_result": "Submissions bypass CAPTCHA verification and are stored in the database."
+    },
+    "remediation": {
+      "strategy": "Enforce fail-closed CAPTCHA validation (rejecting whenever sessionCaptcha or captchaCode is null/whitespace), immediately remove Session['CaptchaCode'] upon check (one-time token), add a 250ms timeout to Regex.IsMatch, and require User.IsEditor on Config actions.",
+      "code_changes": [
+        {
+          "file_name": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController.cs",
+          "fixed_code": "string sessionCaptcha = Session[\"CaptchaCode\"] as string;\nSession.Remove(\"CaptchaCode\");\nif (string.IsNullOrWhiteSpace(sessionCaptcha) || string.IsNullOrWhiteSpace(captchaCode) || !string.Equals(sessionCaptcha, captchaCode, StringComparison.OrdinalIgnoreCase))\n{\n    TempData[\"ErrorMessage\"] = \"Mã xác nhận bảo mật (CAPTCHA) không chính xác hoặc đã hết hạn.\";\n    return RedirectToAction(\"Index\", new { controlId = controlId, formCode = formCode });\n}"
+        },
+        {
+          "file_name": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DraftDocumentModuleController.cs",
+          "fixed_code": "string sessionCaptcha = Session[\"CaptchaCode\"] as string;\nSession.Remove(\"CaptchaCode\");\nif (string.IsNullOrWhiteSpace(sessionCaptcha) || string.IsNullOrWhiteSpace(captchaCode) || !string.Equals(sessionCaptcha, captchaCode, StringComparison.OrdinalIgnoreCase))"
+        }
+      ]
+    },
+    "severity": {
+      "likelihood": {
+        "score": "medium",
+        "reason": "Trivially triggered by omitting CAPTCHA session initialization or replaying a solved CAPTCHA code."
+      },
+      "impact": {
+        "score": "medium",
+        "reason": "Allows automated spam flooding of public surveys and draft law consultations and potential ReDoS on form validation."
+      },
+      "overall_severity": "medium"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Confirmed by direct inspection of DynamicFormModuleController.cs and DraftDocumentModuleController.cs."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController.cs:PushNewsApi:auth-bypass-logical-or",
+    "title": "Authentication Bypass via Logical OR in NetworkHubModuleController.PushNewsApi and Public Exposure of Member Portal ApiTokens",
+    "description": "NetworkHubModuleController.PushNewsApi verified member portal credentials using a logical OR (||) between p.ApiToken == apiToken and p.PortalCode.Equals(portalCode), allowing any unauthenticated caller to bypass API token verification by supplying any dummy apiToken alongside a known portalCode. Additionally, NetworkHubModuleController.Index passed unmasked ApiToken values in AllPortals to public views.",
+    "root_cause": "PushNewsApi used logical OR (||) instead of logical AND (&&) when matching apiToken and portalCode against registered member portals, and Index did not strip ApiToken from NetworkDashboardViewModel.AllPortals for anonymous visitors.",
+    "intended_behavior": "PushNewsApi must require both a valid non-empty ApiToken AND a matching PortalCode for the same member portal, and public dashboard views must never receive raw ApiToken secrets.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController.cs",
+        "line": 90,
+        "scope": "NetworkHubModuleController.PushNewsApi",
+        "description": "Receives anonymous HTTP POST request with apiToken, portalCode, title, content, and category."
+      },
+      {
+        "kind": "propagation",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController.cs",
+        "line": 100,
+        "scope": "NetworkHubModuleController.PushNewsApi",
+        "description": "Previously matched member portal if (p.ApiToken == apiToken || p.PortalCode.Equals(portalCode, StringComparison.OrdinalIgnoreCase))."
+      },
+      {
+        "kind": "sink",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController.cs",
+        "line": 116,
+        "scope": "NetworkService.LogSync",
+        "description": "Logs a PUSH_TO_HUB news synchronization event attributed to the matched member portal."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController.cs",
+        "line": 100,
+        "description": "Used logical OR (||) between p.ApiToken == apiToken and p.PortalCode.Equals(portalCode) in PushNewsApi."
+      },
+      {
+        "file": "CenIT.CMS.WebApp/Services/Network/NetworkService.cs",
+        "line": 144,
+        "description": "GetNetworkPortals populates ApiToken from dbo.p_Network_Portal_GetList into AllPortals."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "authentication_level",
+        "description": "Endpoint is marked [AllowAnonymous] and reachable without authentication."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Unauthenticated external attacker.",
+      "payloads": [
+        "POST /Controls/NetworkHubModule/PushNewsApi apiToken=dummy&portalCode=SO_TTTT&title=UnauthorizedArticle&content=Body&category=TinTuc"
+      ],
+      "instructions": [
+        "Send an HTTP POST request to /Controls/NetworkHubModule/PushNewsApi with apiToken=dummy, portalCode=SO_TTTT, and a non-empty title.",
+        "Observe that the endpoint returns success=true and logs a PUSH_TO_HUB event for Sở Thông tin và Truyền thông."
+      ],
+      "observed_result": "Authentication succeeds with an invalid apiToken because portalCode matches, recording a spoofed cross-portal sync entry."
+    },
+    "remediation": {
+      "strategy": "Replace logical OR (||) with logical AND (&&) requiring both a non-empty matching ApiToken and matching PortalCode in PushNewsApi, mask ApiToken on AllPortals for non-editors in Index, add [ValidateAntiForgeryToken] and User.IsEditor checks to SyncNews, and sanitize error responses.",
+      "code_changes": [
+        {
+          "file_name": "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController.cs",
+          "fixed_code": "if (!string.IsNullOrWhiteSpace(p.ApiToken) &&\n    string.Equals(p.ApiToken, apiToken, StringComparison.Ordinal) &&\n    p.PortalCode.Equals(portalCode, StringComparison.OrdinalIgnoreCase))\n{\n    matchedPortal = p;\n    break;\n}"
+        }
+      ]
+    },
+    "severity": {
+      "likelihood": {
+        "score": "high",
+        "reason": "Portal codes (e.g. SO_TTTT, UBND_TP) are publicly displayed on the Network Hub directory and PushNewsApi is [AllowAnonymous]."
+      },
+      "impact": {
+        "score": "high",
+        "reason": "Complete bypass of cross-portal API authentication allowing spoofed news pushes into the central hub."
+      },
+      "overall_severity": "high"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Directly verified in NetworkHubModuleController.cs and NetworkService.cs."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs:Index:anonymous-royalty-pii-disclosure",
+    "title": "Unauthenticated Access to Author Bank Account PII, Unauthenticated Royalty Approval Fallback, and CSV Formula Injection in RoyaltyAdminModuleController",
+    "description": "RoyaltyAdminModuleController exposed author royalty records and bank account PII (AuthorName, AuthorBankAccount, AuthorBankName, TotalAmount) to unauthenticated users on Index and ExportCsv, allowed unauthenticated POST requests to Approve (defaulting the actor to 'TruongBanBienTap'), and concatenated unsanitized strings into CSV exports.",
+    "root_cause": "Index was marked [AllowAnonymous], Approve and ExportCsv had no authentication or role checks, Approve lacked [ValidateAntiForgeryToken] and fell back to actor = 'TruongBanBienTap' when unauthenticated, and ExportCsv did not escape leading formula characters ('=', '+', '-', '@').",
+    "intended_behavior": "All actions in RoyaltyAdminModuleController (Index, Approve, ExportCsv) must require an authenticated editor/administrator (User.IsEditor), state-changing approvals must validate anti-forgery tokens, and CSV exports must neutralize spreadsheet formula prefixes.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs",
+        "line": 19,
+        "scope": "RoyaltyAdminModuleController.Index",
+        "description": "Receives GET/POST requests to Index, Approve, or ExportCsv."
+      },
+      {
+        "kind": "propagation",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs",
+        "line": 67,
+        "scope": "RoyaltyAdminModuleController.Approve",
+        "description": "Previously permitted unauthenticated callers and defaulted actor to 'TruongBanBienTap'."
+      },
+      {
+        "kind": "sink",
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs",
+        "line": 81,
+        "scope": "NetworkService.ApproveRoyalty / ExportCsv",
+        "description": "Discloses author bank account PII, approves royalty payments in the database, or outputs unsanitized CSV cells."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs",
+        "line": 19,
+        "description": "Index was decorated with [AllowAnonymous] and loaded GetRoyaltyList containing AuthorBankAccount and AuthorBankName."
+      },
+      {
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs",
+        "line": 67,
+        "description": "Approve lacked [ValidateAntiForgeryToken] and used string actor = User != null && User.Identity.IsAuthenticated ? User.Identity.Name : \"TruongBanBienTap\"."
+      },
+      {
+        "file": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs",
+        "line": 92,
+        "description": "ExportCsv allowed anonymous downloads and wrote ArticleTitle and AuthorName without formula prefix neutralization."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "authentication_level",
+        "description": "Index, Approve, and ExportCsv were accessible without authentication."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Unauthenticated external user.",
+      "payloads": [
+        "GET /Controls/RoyaltyAdminModule/ExportCsv",
+        "POST /Controls/RoyaltyAdminModule/Approve recordId=1&actionType=APPROVE_LEVEL2&notes=Approved"
+      ],
+      "instructions": [
+        "Send an unauthenticated GET request to /Controls/RoyaltyAdminModule/ExportCsv to download the CSV containing author bank accounts.",
+        "Send an unauthenticated POST request to /Controls/RoyaltyAdminModule/Approve with recordId=1&actionType=APPROVE_LEVEL2."
+      ],
+      "observed_result": "The server returns the full CSV of author bank account numbers and processes the royalty approval under the fallback identity 'TruongBanBienTap'."
+    },
+    "remediation": {
+      "strategy": "Enforce User.Identity.IsAuthenticated && (User?.IsEditor ?? false) across Index, Approve, and ExportCsv, add [ValidateAntiForgeryToken] to Approve, remove the 'TruongBanBienTap' fallback, remove raw stack trace output, and sanitize CSV cells with SanitizeCsvCell.",
+      "code_changes": [
+        {
+          "file_name": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs",
+          "fixed_code": "[HttpPost]\n[ValidateAntiForgeryToken]\npublic ActionResult Approve(int recordId, string actionType, string notes = null)\n{\n    if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))\n        return Json(new { success = false, message = \"Bạn không có quyền phê duyệt hồ sơ nhuận bút.\" });"
+        }
+      ]
+    },
+    "severity": {
+      "likelihood": {
+        "score": "high",
+        "reason": "Endpoints were directly accessible to anonymous users without authentication or CSRF tokens."
+      },
+      "impact": {
+        "score": "high",
+        "reason": "Exposes sensitive author banking PII, permits unauthorized financial workflow approvals, and enables CSV formula injection."
+      },
+      "overall_severity": "high"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Confirmed by direct inspection of RoyaltyAdminModuleController.cs."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "CenIT.CMS.WebApp/Controllers/AccountController.cs:GenerateOTP:weak-prng-and-activemail-csrf",
+    "title": "Predictable System.Random Instantiation in Loop for OTP Generation and Missing Anti-Forgery Validation on ActiveMail POST",
+    "description": "AccountController.GenerateOTP instantiated new Random() inside a tight inner loop to generate 6-digit OTP codes, and AccountController.ActiveMail [HttpPost] was decorated with [AllowAnonymous] without [ValidateAntiForgeryToken].",
+    "root_cause": "In .NET Framework, new Random() seeds from Environment.TickCount (millisecond resolution), so instantiating it inside a loop produces predictable clock-derived digits; meanwhile, ActiveMail [HttpPost] omitted [ValidateAntiForgeryToken].",
+    "intended_behavior": "OTP codes must be generated using a cryptographically secure random number generator (RNGCryptoServiceProvider), and state-changing POST actions such as ActiveMail must validate anti-forgery tokens.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "CenIT.CMS.WebApp/Controllers/AccountController.cs",
+        "line": 1011,
+        "scope": "AccountController.GenerateOTP",
+        "description": "Generates a 6-digit OTP code or receives POST /Account/ActiveMail."
+      },
+      {
+        "kind": "propagation",
+        "file": "CenIT.CMS.WebApp/Controllers/AccountController.cs",
+        "line": 1024,
+        "scope": "AccountController.GenerateOTP",
+        "description": "Previously called new Random().Next(0, len) on each loop iteration and accepted POST /Account/ActiveMail without anti-forgery validation."
+      },
+      {
+        "kind": "sink",
+        "file": "CenIT.CMS.WebApp/Controllers/AccountController.cs",
+        "line": 1225,
+        "scope": "SysUserCache.SaveEmailRegister",
+        "description": "Returns the generated OTP or overwrites the user's registration activation token and sends an activation email."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "CenIT.CMS.WebApp/Controllers/AccountController.cs",
+        "line": 1024,
+        "description": "GenerateOTP instantiated new Random().Next(0, len) inside a do-while loop."
+      },
+      {
+        "file": "CenIT.CMS.WebApp/Controllers/AccountController.cs",
+        "line": 1173,
+        "description": "ActiveMail [HttpPost] was marked [AllowAnonymous] without [ValidateAntiForgeryToken]."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "authentication_level",
+        "description": "Callable by unauthenticated users or via cross-site POST requests."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "External attacker predicting TickCount-seeded OTPs or triggering cross-site POSTs to /Account/ActiveMail.",
+      "payloads": [
+        "POST /Account/ActiveMail EmailConfirmPassword=victim@example.gov.vn"
+      ],
+      "instructions": [
+        "Submit a cross-site POST request to /Account/ActiveMail with EmailConfirmPassword set to a registered user's email without an anti-forgery token.",
+        "Observe that SaveEmailRegister overwrites the activation key and dispatches an activation email."
+      ],
+      "observed_result": "Cross-site POST succeeds without CSRF validation, and GenerateOTP relies on Environment.TickCount seed entropy."
+    },
+    "remediation": {
+      "strategy": "Replace new Random() in AccountController.GenerateOTP with System.Security.Cryptography.RNGCryptoServiceProvider and add [ValidateAntiForgeryToken] to [HttpPost] ActiveMail.",
+      "code_changes": [
+        {
+          "file_name": "CenIT.CMS.WebApp/Controllers/AccountController.cs",
+          "fixed_code": "using (var rng = new System.Security.Cryptography.RNGCryptoServiceProvider())\n{\n    byte[] buf = new byte[4];\n    for (int i = 0; i < otpDigit; i++)\n    {\n        string finalDigit;\n        do\n        {\n            rng.GetBytes(buf);\n            int getIndex = (int)(BitConverter.ToUInt32(buf, 0) % (uint)len);\n            finalDigit = nums[getIndex].ToString();\n        } while (otp.IndexOf(finalDigit, StringComparison.Ordinal) != -1);\n        otp += finalDigit;\n    }\n}"
+        }
+      ]
+    },
+    "severity": {
+      "likelihood": {
+        "score": "medium",
+        "reason": "ActiveMail is publicly reachable without CSRF protection and GenerateOTP uses clock-seeded PRNG."
+      },
+      "impact": {
+        "score": "medium",
+        "reason": "Reduces OTP entropy to millisecond TickCount values and allows cross-site triggering of account activation emails."
+      },
+      "overall_severity": "medium"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Confirmed by direct inspection of AccountController.cs."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "CenIT.CMS.WebApp/Controllers/PortalPageController.cs:ChangeSkinLayout:missing-page-acl-and-exception-leak",
+    "title": "Missing Per-Page EDIT Permission Check in Visual Page Builder Endpoints and Shared Disk File Creation in HomeController.urlShortcutToDesktop",
+    "description": "PortalPageController.ChangeSkinLayout and ChangeContainer checked only the global User.IsEditor flag without verifying per-page EDIT permissions via PagePermissionService.HasPermission(pageId, userId, \"EDIT\"), and returned raw exception messages. Additionally, HomeController.urlShortcutToDesktop deleted and recreated a shared .url file in the public albums folder on every anonymous GET request, and HomeController.Add/Delete lacked [ValidateAntiForgeryToken].",
+    "root_cause": "ChangeSkinLayout and ChangeContainer omitted PagePermissionService.HasPermission(pageId, userId, \"EDIT\") prior to executing UPDATE Sys_Pages / UPDATE Sys_PagePanelControls, while HomeController.urlShortcutToDesktop used FileStream on disk instead of in-memory byte generation.",
+    "intended_behavior": "Visual Page Builder mutations must verify per-page EDIT permission (honoring Deny Wins in Sys_PagePermissions), newsletter POST endpoints must enforce [ValidateAntiForgeryToken], and desktop shortcut downloads must be generated in memory without mutating shared disk files.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+        "line": 193,
+        "scope": "PortalPageController.ChangeSkinLayout",
+        "description": "Receives AJAX POST request to update page skin layout or container, or GET request to /Home/urlShortcutToDesktop."
+      },
+      {
+        "kind": "propagation",
+        "file": "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+        "line": 196,
+        "scope": "PortalPageController.ChangeSkinLayout",
+        "description": "Previously checked only !(User?.IsEditor ?? false) without checking PagePermissionService.HasPermission(pageId, userId, \"EDIT\")."
+      },
+      {
+        "kind": "sink",
+        "file": "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+        "line": 215,
+        "scope": "SqlCommand.ExecuteNonQuery",
+        "description": "Executes UPDATE Sys_Pages / UPDATE Sys_PagePanelControls or writes/deletes shared .url file on disk."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+        "line": 196,
+        "description": "ChangeSkinLayout and ChangeContainer checked User.IsEditor globally without calling PagePermissionService.HasPermission(pageId, userId, \"EDIT\")."
+      },
+      {
+        "file": "CenIT.CMS.WebApp/Controllers/HomeController.cs",
+        "line": 350,
+        "description": "urlShortcutToDesktop previously wrote and deleted Request.Url.Host + \".url\" inside the public albums directory on every request."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "authorization_role",
+        "description": "ChangeSkinLayout/ChangeContainer require an authenticated editor account; urlShortcutToDesktop and HomeController.Add/Delete are callable by anonymous users."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Authenticated editor restricted from a specific page via Sys_PagePermissions, or concurrent anonymous callers to /Home/urlShortcutToDesktop.",
+      "payloads": [
+        "POST /PortalPage/ChangeSkinLayout pageId=<restricted-page-guid>&skinLayout=FullWidth",
+        "GET /Home/urlShortcutToDesktop"
+      ],
+      "instructions": [
+        "As an editor with an explicit DENY rule on EDIT for a target PageId, send an AJAX POST to /PortalPage/ChangeSkinLayout.",
+        "Send concurrent anonymous GET requests to /Home/urlShortcutToDesktop."
+      ],
+      "observed_result": "The restricted page's SkinSrc is updated despite the per-page DENY rule, and concurrent requests to urlShortcutToDesktop contend on a shared physical file."
+    },
+    "remediation": {
+      "strategy": "Enforce PagePermissionService.HasPermission(pageId, userId, \"EDIT\") and generic error messages in ChangeSkinLayout and ChangeContainer, add [ValidateAntiForgeryToken] to HomeController.Add and Delete, and generate the .url file in memory in HomeController.urlShortcutToDesktop.",
+      "code_changes": [
+        {
+          "file_name": "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+          "fixed_code": "int userId = (User as AppPrincipal)?.UserId ?? 0;\nif (!(User?.IsEditor ?? false) || !PagePermissionService.HasPermission(pageId, userId, \"EDIT\"))\n{\n    return Json(new { status = false, message = \"Bạn không có quyền thay đổi bố cục của trang này.\" });\n}"
+        },
+        {
+          "file_name": "CenIT.CMS.WebApp/Controllers/HomeController.cs",
+          "fixed_code": "public FileResult urlShortcutToDesktop()\n{\n    string rawHost = Request.Url != null ? Request.Url.Host : \"portal.gov.vn\";\n    string safeHost = Regex.Replace(rawHost ?? \"portal.gov.vn\", @\"[^a-zA-Z0-9\\.\\-]\", \"\");\n    if (string.IsNullOrWhiteSpace(safeHost)) safeHost = \"portal.gov.vn\";\n    string fileName = safeHost + \".url\";\n    string shortcutContent = \"[InternetShortcut]\\r\\nURL=https://\" + safeHost + \"/\\r\\n\";\n    byte[] byteArray = System.Text.Encoding.UTF8.GetBytes(shortcutContent);\n    return File(byteArray, \"application/octet-stream\", fileName);\n}"
+        }
+      ]
+    },
+    "severity": {
+      "likelihood": {
+        "score": "medium",
+        "reason": "Requires an editor session for page layout changes or concurrent anonymous requests for shortcut downloads."
+      },
+      "impact": {
+        "score": "medium",
+        "reason": "Bypasses per-page EDIT ACLs in Sys_PagePermissions and causes unnecessary disk I/O contention."
+      },
+      "overall_severity": "medium"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Confirmed by direct inspection of PortalPageController.cs and HomeController.cs."
+    }
+  },
+  {
+    "verdict": "rejected",
+    "fingerprint": "CenIT.CMS.WebApp/Controllers/PortalPageController.cs:Render:skinlayout-path-traversal",
+    "title": "Path Traversal / Arbitrary Razor View Execution via skinLayout Query Parameter in PortalPageController.Render",
+    "description": "Hypothesis that supplying path traversal sequences in the skinLayout query string parameter to PortalPageController.Render could load arbitrary .cshtml views outside ~/Views/Skins/_Default/Layouts/.",
+    "claimed_root_cause": "String interpolation of the user-supplied skinLayout parameter into ~/Views/Skins/_Default/Layouts/{layoutName}.cshtml.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+        "line": 50,
+        "scope": "PortalPageController.Render",
+        "description": "Accepts optional skinLayout parameter from the query string."
+      },
+      {
+        "kind": "sink",
+        "file": "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+        "line": 160,
+        "scope": "AllowedSkinLayouts.Contains(layoutName)",
+        "description": "Validates layoutName against a static 5-element allowlist before constructing layoutPath."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+        "line": 31,
+        "description": "Defines static readonly AllowedSkinLayouts = { \"HomeLayout\", \"TwoColRight\", \"TwoColLeft\", \"ThreeCol\", \"FullWidth\" }."
+      },
+      {
+        "file": "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+        "line": 160,
+        "description": "Overwrites layoutName with HomeLayout or TwoColRight whenever !AllowedSkinLayouts.Contains(layoutName)."
+      }
+    ],
+    "reason": "Refuted by direct source inspection: AllowedSkinLayouts strictly restricts layoutName to five static strings prior to path construction."
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "CenIT.CMS.WebApp/Controllers/RedirectController.cs:DomainName:host-header-trust",
+    "title": "Reliance on Request.Url.Authority / Host for Password Reset Links, Redirects, and Multi-Portal Alias Resolution When IIS Binding Is Wildcard",
+    "description": "RedirectController.DomainName, AccountController password reset/activation emails, and HomeController newsletter confirmation emails construct absolute URLs from Request.Url.Authority or Request.Url.Host.",
+    "claimed_root_cause": "Reading Request.Url.Host or Request.Url.Authority directly when building outbound email links without cross-checking against the canonical primary alias in Sys_PortalAliases.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "CenIT.CMS.WebApp/Controllers/RedirectController.cs",
+        "line": 24,
+        "scope": "RedirectController.DomainName",
+        "description": "Reads HTTP Host/Authority from the incoming HttpRequest."
+      },
+      {
+        "kind": "sink",
+        "file": "CenIT.CMS.WebApp/Controllers/AccountController.cs",
+        "line": 482,
+        "scope": "AccountController.ForgotPassword",
+        "description": "Assigns HostUrl = Request.Url?.Host into outgoing email template models."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "CenIT.CMS.WebApp/Controllers/RedirectController.cs",
+        "line": 28,
+        "description": "Reads HttpContext.Request.Url.Authority to construct redirect URLs."
+      },
+      {
+        "file": "CenIT.CMS.WebApp/Controllers/AccountController.cs",
+        "line": 482,
+        "description": "Populates SysMailUserModel.HostUrl from Request.Url?.Host."
+      }
+    ],
+    "blockers": [
+      "Exploitability depends on whether the production IIS site or upstream reverse proxy (Nginx/Cloudflare) uses wildcard host bindings or strict hostname allowlisting."
+    ],
+    "validation_plan": {
+      "local": "Review setup_iis_portal.ps1 and PortalContext.ResolveFromRequest to ensure only registered Sys_PortalAliases are accepted.",
+      "deployment": "Send an HTTP request with a spoofed Host header (curl -H 'Host: untrusted.example.com') to the staging IIS server and verify that IIS rejects the request with HTTP 400/404."
+    }
+  }
+]

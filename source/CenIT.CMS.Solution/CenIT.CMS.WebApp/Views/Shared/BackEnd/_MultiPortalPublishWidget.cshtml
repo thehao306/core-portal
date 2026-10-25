@@ -1,0 +1,219 @@
+@model CenIT.CMS.WebApp.Models.MultiPortalPublishWidgetModel
+@using TSFramework.App.Portal
+@{
+    var currentPortal = PortalContext.Current;
+    string widgetUid = Guid.NewGuid().ToString("N").Substring(0, 8);
+    string contentType = Model != null && !string.IsNullOrWhiteSpace(Model.ContentType) ? Model.ContentType : "News";
+    long contentId = Model != null ? Model.ContentId : 0;
+    int scopeMode = Model != null ? Model.ScopeMode : 1;
+    string selectedCsv = Model != null && !string.IsNullOrWhiteSpace(Model.SelectedPortalIdsCsv) ? Model.SelectedPortalIdsCsv : currentPortal.PortalId.ToString();
+}
+
+<div class="card border-1 brc-info-m3 bgc-info-l5 my-3 shadow-sm" id="multiPortalPublishWidget_@widgetUid" data-content-type="@contentType" data-content-id="@contentId">
+    <div class="card-header bgc-info-l4 border-b-1 brc-info-m3 py-2 px-3 d-flex align-items-center justify-content-between">
+        <h6 class="mb-0 text-info-d2 font-weight-bold">
+            <i class="fa fa-globe mr-1"></i>Xuất bản liên thông Đa Cổng (Multi-Portal Publishing)
+        </h6>
+        <span class="badge badge-primary px-2 py-1">
+            Đang chọn: <span id="lblSelectedPortalCount_@widgetUid">@(Model?.Portals?.Count(x => x.IsSelected) ?? 1)</span> / @(Model?.Portals?.Count ?? 1) Portal
+        </span>
+    </div>
+
+    <div class="card-body p-3 bg-white">
+        <input type="hidden" name="MultiPortal_ContentType" id="hdnMpContentType_@widgetUid" value="@contentType" />
+        <input type="hidden" name="MultiPortal_ContentId" id="hdnMpContentId_@widgetUid" class="js-mp-content-id" value="@contentId" />
+        <input type="hidden" name="MultiPortal_PortalIds" id="hdnMpPortalIds_@widgetUid" class="js-mp-portal-ids" value="@selectedCsv" />
+
+        <div class="form-group row mb-2">
+            <label class="col-sm-3 col-form-label font-weight-bold text-dark-m2">
+                Chế độ xuất bản Portal:
+            </label>
+            <div class="col-sm-9">
+                <select id="selMpScopeMode_@widgetUid" name="MultiPortal_ScopeMode" class="form-control js-mp-scope-mode">
+                    <option value="0" @(scopeMode == 0 ? "selected" : "")>1. Chỉ xuất bản trên Portal hiện tại (@currentPortal.PortalName)</option>
+                    <option value="1" @(scopeMode == 1 ? "selected" : "")>2. Xuất bản lên 1 hoặc nhiều Portal thành viên được chọn</option>
+                    <option value="2" @(scopeMode == 2 ? "selected" : "")>3. Xuất bản đồng thời lên tất cả các Portal đang hoạt động</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group row mb-2" id="divMpPortalChecklist_@widgetUid">
+            <label class="col-sm-3 col-form-label font-weight-bold text-dark-m2">
+                Danh sách Portal đích:
+            </label>
+            <div class="col-sm-9">
+                <div class="table-responsive border rounded">
+                    <table class="table table-sm table-hover mb-0">
+                        <thead class="bg-light text-secondary-d1 text-85">
+                            <tr>
+                                <th style="width: 45px;" class="text-center">Chọn</th>
+                                <th style="width: 140px;">Mã Portal</th>
+                                <th>Tên Cổng thông tin (Portal)</th>
+                                <th>Tên miền chính (Primary Alias)</th>
+                                <th style="width: 130px;" class="text-center">Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Portals != null)
+                            {
+                                foreach (var p in Model.Portals)
+                                {
+                                    <tr>
+                                        <td class="text-center align-middle">
+                                            <input type="checkbox"
+                                                   class="chk-mp-portal-@widgetUid"
+                                                   value="@p.PortalId"
+                                                   data-portal-name="@p.PortalName"
+                                                   @(p.IsSelected ? "checked" : "") />
+                                        </td>
+                                        <td class="align-middle">
+                                            <span class="badge badge-secondary">#@p.PortalId - @p.PortalCode</span>
+                                        </td>
+                                        <td class="align-middle font-weight-bold text-dark-m1">
+                                            @p.PortalName
+                                            @if (p.IsPrimaryPortal)
+                                            {
+                                                <span class="badge badge-info ml-1">Cổng gốc</span>
+                                            }
+                                        </td>
+                                        <td class="align-middle text-muted">
+                                            <code>@p.PrimaryHttpAlias</code>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            @if (p.IsSelected)
+                                            {
+                                                <span class="badge badge-success"><i class="fa fa-check mr-1"></i>Đã bật</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-light border text-muted">Chưa gán</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between pt-2 border-t-1 brc-grey-l3">
+            <small class="text-muted">
+                <i class="fa fa-info-circle mr-1 text-info"></i>
+                Khi lưu bài viết, hệ thống tự động đồng bộ ánh xạ xuất bản vào bảng <code>News_News_Portals</code> &amp; <code>Sys_Content_Portals</code>.
+            </small>
+            <div>
+                <span id="msgMpStatus_@widgetUid" class="mr-2 text-90 font-weight-bold"></span>
+                <button type="button"
+                        id="btnSaveMultiPortalNow_@widgetUid"
+                        class="btn btn-sm btn-info px-3 @(contentId > 0 ? "" : "d-none")">
+                    <i class="fa fa-share-alt mr-1"></i>Cập nhật xuất bản Đa Cổng ngay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var uid = '@widgetUid';
+        var currentPortalId = '@currentPortal.PortalId';
+        var $widget = $('#multiPortalPublishWidget_' + uid);
+        var $selMode = $('#selMpScopeMode_' + uid);
+        var $hdnPortalIds = $('#hdnMpPortalIds_' + uid);
+        var $hdnContentId = $('#hdnMpContentId_' + uid);
+        var $lblCount = $('#lblSelectedPortalCount_' + uid);
+        var $btnSaveNow = $('#btnSaveMultiPortalNow_' + uid);
+        var $msgStatus = $('#msgMpStatus_' + uid);
+
+        function refreshPortalSelection() {
+            var mode = parseInt($selMode.val(), 10);
+            var $checkboxes = $('.chk-mp-portal-' + uid);
+
+            if (mode === 0) {
+                $checkboxes.each(function () {
+                    $(this).prop('checked', $(this).val() === currentPortalId);
+                    $(this).prop('disabled', true);
+                });
+            } else if (mode === 2) {
+                $checkboxes.prop('checked', true).prop('disabled', true);
+            } else {
+                $checkboxes.prop('disabled', false);
+            }
+
+            var selected = [];
+            $checkboxes.filter(':checked').each(function () {
+                selected.push($(this).val());
+            });
+            if (selected.length === 0) {
+                selected.push(currentPortalId);
+            }
+
+            $hdnPortalIds.val(selected.join(','));
+            $lblCount.text(selected.length);
+        }
+
+        $selMode.on('change', function () {
+            refreshPortalSelection();
+        });
+
+        $(document).on('change', '.chk-mp-portal-' + uid, function () {
+            refreshPortalSelection();
+        });
+
+        function saveMultiPortalMapping(contentIdToSave, isSilent) {
+            if (!contentIdToSave || parseInt(contentIdToSave, 10) <= 0) {
+                return;
+            }
+            refreshPortalSelection();
+
+            var token = $('input[name="__RequestVerificationToken"]').first().val();
+            var catId = $('#thongtincoban #CatID').val() || null;
+
+            $.ajax({
+                url: '/MultiPortalPublish/SaveContentPortals',
+                type: 'POST',
+                data: {
+                    __RequestVerificationToken: token,
+                    contentType: $('#hdnMpContentType_' + uid).val() || 'News',
+                    contentId: contentIdToSave,
+                    scopeMode: $selMode.val(),
+                    portalIds: $hdnPortalIds.val(),
+                    targetCatId: catId
+                },
+                success: function (res) {
+                    if (res && res.status) {
+                        $msgStatus.removeClass('text-danger').addClass('text-success')
+                            .html('<i class="fa fa-check-circle mr-1"></i>Đã đồng bộ ' + res.totalMappedPortals + ' Portal!');
+                        $btnSaveNow.removeClass('d-none');
+                    } else if (!isSilent) {
+                        $msgStatus.removeClass('text-success').addClass('text-danger')
+                            .text(res ? res.message : 'Lỗi lưu đa cổng');
+                    }
+                },
+                error: function () {
+                    if (!isSilent) {
+                        $msgStatus.removeClass('text-success').addClass('text-danger')
+                            .text('Không thể kết nối máy chủ khi lưu đa cổng.');
+                    }
+                }
+            });
+        }
+
+        $btnSaveNow.on('click', function () {
+            var cid = $hdnContentId.val() || $('#thongtincoban #ID').val() || $('#ID').val();
+            saveMultiPortalMapping(cid, false);
+        });
+
+        // Đăng ký global hook để khi formSaveNews lưu thành công (cả thêm mới lẫn cập nhật) sẽ tự động lưu xuất bản đa cổng
+        window.CenIT_SaveMultiPortalForNews = function (savedNewsId) {
+            if (savedNewsId && parseInt(savedNewsId, 10) > 0) {
+                $hdnContentId.val(savedNewsId);
+                saveMultiPortalMapping(savedNewsId, true);
+            }
+        };
+
+        refreshPortalSelection();
+    })();
+</script>

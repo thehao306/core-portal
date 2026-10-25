@@ -192,9 +192,10 @@ namespace CenIT.CMS.WebApp.Controllers
         [AjaxOnly]
         public ActionResult ChangeSkinLayout(Guid pageId, string skinLayout)
         {
-            if (!(User?.IsEditor ?? false))
+            int userId = (User as AppPrincipal)?.UserId ?? 0;
+            if (!(User?.IsEditor ?? false) || !PagePermissionService.HasPermission(pageId, userId, "EDIT"))
             {
-                return Json(new { status = false, message = "Bạn không có quyền thay đổi bố cục trang." });
+                return Json(new { status = false, message = "Bạn không có quyền thay đổi bố cục của trang này." });
             }
 
             if (!AllowedSkinLayouts.Contains(skinLayout))
@@ -219,9 +220,9 @@ namespace CenIT.CMS.WebApp.Controllers
 
                 return Json(new { status = true, message = $"Đã chuyển đổi bố cục sang '{skinLayout}' thành công!" });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return Json(new { status = false, message = "Lỗi khi lưu bố cục: " + ex.Message });
+                return Json(new { status = false, message = "Đã xảy ra lỗi hệ thống khi lưu bố cục trang." });
             }
         }
 
@@ -230,9 +231,10 @@ namespace CenIT.CMS.WebApp.Controllers
         [AjaxOnly]
         public ActionResult ChangeContainer(Guid pageId, Guid controlId, string containerSrc)
         {
-            if (!(User?.IsEditor ?? false))
+            int userId = (User as AppPrincipal)?.UserId ?? 0;
+            if (!(User?.IsEditor ?? false) || !PagePermissionService.HasPermission(pageId, userId, "EDIT"))
             {
-                return Json(new { status = false, message = "Bạn không có quyền sửa khung Container." });
+                return Json(new { status = false, message = "Bạn không có quyền sửa khung Container trên trang này." });
             }
 
             if (!AllowedContainers.Contains(containerSrc))
@@ -255,9 +257,9 @@ namespace CenIT.CMS.WebApp.Controllers
 
                 return Json(new { status = true, message = $"Đã áp dụng Container '{containerSrc}' cho module." });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return Json(new { status = false, message = "Lỗi khi đổi container: " + ex.Message });
+                return Json(new { status = false, message = "Đã xảy ra lỗi hệ thống khi đổi khung Container." });
             }
         }
 

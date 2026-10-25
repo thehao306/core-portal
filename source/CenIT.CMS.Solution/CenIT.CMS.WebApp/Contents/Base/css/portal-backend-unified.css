@@ -91,7 +91,23 @@ body {
 .navbar-inner {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow: visible;
+}
+
+/* Đảm bảo dropdown avatar menu không bị cắt bởi overflow trên navbar */
+.navbar .nav-item.dropdown {
+    position: relative;
+}
+.navbar .nav-item.dropdown > .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    z-index: 1050;
+    min-width: 200px;
+    margin-top: 2px;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 /* Khắc phục nút mở thông tin tài khoản bị ẩn trên mobile */

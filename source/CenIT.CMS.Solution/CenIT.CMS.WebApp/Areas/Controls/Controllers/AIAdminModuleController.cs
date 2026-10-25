@@ -41,7 +41,20 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 viewName = requestedTemplate;
             }
 
-            ViewBag.Providers = _aiService.GetProviders(null, false);
+            // [ATTT SEC-AUTH] Chỉ cho phép người dùng công khai xem _TtsPlayerWidget; các giao diện quản trị AI yêu cầu quyền Editor
+            if (!viewName.Equals("_TtsPlayerWidget", StringComparison.OrdinalIgnoreCase) &&
+                (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false)))
+            {
+                if (ControllerContext.IsChildAction)
+                {
+                    return Content("<div class=\"alert alert-warning\">Chức năng Trợ lý AI Biên tập chỉ dành cho Cán bộ biên tập đã đăng nhập.</div>");
+                }
+                return RedirectToAction("Login", "Account", new { area = "" });
+            }
+
+            ViewBag.Providers = viewName.Equals("_ProviderSettings", StringComparison.OrdinalIgnoreCase)
+                ? _aiService.GetProviders(null, false)
+                : new List<AIProviderConfigModel>();
             ViewBag.TargetId = targetId ?? 1;
             ViewBag.TargetType = targetType ?? "ARTICLE";
             ViewBag.DocumentTitle = !string.IsNullOrWhiteSpace(title) ? title : "Bản tin tổng hợp tình hình kinh tế - xã hội địa phương";
@@ -53,20 +66,29 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         /// [E9-04..E9-07] API phân tích văn bản: Kiểm tra chính tả, Rà soát nhạy cảm, Tóm tắt Sapo, Gợi ý Tag SEO
         /// </summary>
         [HttpPost]
-        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
         public ActionResult AnalyzeText(AITextAnalysisRequest request)
         {
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+            {
+                return Json(new AITextAnalysisResponse
+                {
+                    Success = false,
+                    ErrorMessage = "Bạn không có quyền sử dụng công cụ phân tích AI biên tập."
+                });
+            }
+
             try
             {
                 var result = _aiService.AnalyzeText(request);
                 return Json(result);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return Json(new AITextAnalysisResponse
                 {
                     Success = false,
-                    ErrorMessage = "Lỗi phân tích: " + ex.Message
+                    ErrorMessage = "Đã xảy ra lỗi hệ thống khi phân tích văn bản."
                 });
             }
         }
@@ -100,9 +122,9 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
 
                 return Json(new { success = false, message = "Không thể khởi tạo âm thanh." }, JsonRequestBehavior.AllowGet);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, message = "Không thể tải tệp âm thanh vào lúc này." }, JsonRequestBehavior.AllowGet);
             }
         }
 
@@ -110,24 +132,29 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         /// [E9-08] API bóc tách dữ liệu PDF / Công báo
         /// </summary>
         [HttpPost]
-        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
         public ActionResult ExtractPdf(string fileName, string snippet)
         {
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+            {
+                return Json(new AIOcrExtractResponse { Success = false, ProcessingNote = "Bạn không có quyền sử dụng công cụ bóc tách OCR." });
+            }
+
             try
             {
                 var result = _aiService.ExtractPdfDocumentMetadata(fileName, snippet);
                 return Json(result);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return Json(new AIOcrExtractResponse { Success = false, ProcessingNote = ex.Message });
+                return Json(new AIOcrExtractResponse { Success = false, ProcessingNote = "Đã xảy ra lỗi khi bóc tách siêu dữ liệu tệp PDF." });
             }
         }
 
         [HttpGet]
         public ActionResult Config(Guid? controlId = null)
         {
-            if (!User.Identity.IsAuthenticated)
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
                 return RedirectToAction("Login", "Account", new { area = "" });
 
             var config = LoadConfig(controlId);
@@ -139,7 +166,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult SaveConfig(BaseGovControlConfig model)
         {
-            if (!User.Identity.IsAuthenticated)
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
                 return Json(new { success = false, message = "Bạn không có quyền thực hiện thao tác này." });
 
             if (model.ControlId.HasValue && !string.IsNullOrWhiteSpace(model.ViewTemplate))

@@ -77,11 +77,12 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 return RedirectToAction("Index", new { controlId = controlId, draftId = comment?.DraftId });
             }
 
-            // Kiểm tra Captcha chống spam
+            // [ATTT SEC-CAPTCHA] Kiểm tra Captcha chặt chẽ (Fail-Closed & One-Time Use) chống spam
             string sessionCaptcha = Session["CaptchaCode"] as string;
-            if (!string.IsNullOrEmpty(sessionCaptcha) && !string.Equals(sessionCaptcha, captchaCode, StringComparison.OrdinalIgnoreCase))
+            Session.Remove("CaptchaCode");
+            if (string.IsNullOrWhiteSpace(sessionCaptcha) || string.IsNullOrWhiteSpace(captchaCode) || !string.Equals(sessionCaptcha, captchaCode, StringComparison.OrdinalIgnoreCase))
             {
-                TempData["ErrorMessage"] = "Mã xác nhận bảo mật (CAPTCHA) không chính xác.";
+                TempData["ErrorMessage"] = "Mã xác nhận bảo mật (CAPTCHA) không chính xác hoặc đã hết hạn.";
                 return RedirectToAction("Index", new { controlId = controlId, draftId = comment.DraftId });
             }
 
@@ -95,6 +96,9 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         [HttpGet]
         public ActionResult Config(Guid? controlId = null)
         {
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+                return RedirectToAction("Login", "Account", new { area = "" });
+
             var config = LoadConfig(controlId);
             config.ControlId = controlId;
             ViewBag.DraftList = CitizenService.GetDraftDocuments(1);
@@ -105,6 +109,9 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Config(DraftDocumentConfigModel model)
         {
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+                return RedirectToAction("Login", "Account", new { area = "" });
+
             if (model.ControlId.HasValue)
             {
                 string err;

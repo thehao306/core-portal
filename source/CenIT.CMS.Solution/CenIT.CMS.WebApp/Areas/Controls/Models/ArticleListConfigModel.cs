@@ -4,7 +4,7 @@ using CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai;
 
 namespace CenIT.CMS.WebApp.Areas.Controls.Models
 {
-    public class ArticleListConfigModel
+    public class ArticleListConfigModel : IMultiPortalControlConfig
     {
         public Guid? ControlId { get; set; }
         public Guid? PanelId { get; set; }
@@ -19,6 +19,10 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Models
         public bool ShowDate { get; set; } = true;
         public bool ShowSummary { get; set; } = true;
         public bool ShowThumb { get; set; } = true;
+
+        // Cấu hình áp dụng cho 1 hoặc nhiều Portal (Mục 6)
+        public int PortalScopeMode { get; set; } = 0;
+        public string TargetPortalIds { get; set; } = "0";
 
         // Dữ liệu tin bài hiển thị tại runtime
         public List<QTTBNewsModel> ListNews { get; set; } = new List<QTTBNewsModel>();

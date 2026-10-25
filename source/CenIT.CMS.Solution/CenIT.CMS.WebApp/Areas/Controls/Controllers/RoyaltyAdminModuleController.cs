@@ -16,9 +16,18 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
     {
         private readonly NetworkService _networkService = new NetworkService();
 
-        [AllowAnonymous]
         public ActionResult Index(string status = null, int pageIndex = 1, int pageSize = 20)
         {
+            // [ATTT SEC-AUTH] Bảo vệ thông tin PII và tài khoản ngân hàng tác giả: yêu cầu quyền Biên tập / Quản trị
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+            {
+                if (ControllerContext.IsChildAction)
+                {
+                    return Content("<div class=\"alert alert-warning\">Vui lòng đăng nhập tài khoản Quản trị/Biên tập để truy cập phân hệ Quản lý Nhuận bút.</div>");
+                }
+                return RedirectToAction("Login", "Account", new { area = "" });
+            }
+
             try
             {
                 int totalRows = 0;
@@ -48,21 +57,27 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
 
                 return ControllerContext.IsChildAction ? (ActionResult)PartialView("~/Areas/Controls/Views/RoyaltyAdminModule/Index.cshtml", vm) : View("~/Areas/Controls/Views/RoyaltyAdminModule/Index.cshtml", vm);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return Content("DEBUG ERROR: " + ex.ToString());
+                return Content("Không thể tải dữ liệu quản lý nhuận bút vào lúc này.");
             }
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Approve(int recordId, string actionType, string notes = null)
         {
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+            {
+                return Json(new { success = false, message = "Bạn không có quyền phê duyệt hồ sơ nhuận bút." });
+            }
+
             if (recordId <= 0 || string.IsNullOrWhiteSpace(actionType))
             {
                 return Json(new { success = false, message = "Thông tin duyệt không hợp lệ." });
             }
 
-            string actor = User != null && User.Identity.IsAuthenticated ? User.Identity.Name : "TruongBanBienTap";
+            string actor = User.Identity.Name;
             bool ok = _networkService.ApproveRoyalty(recordId, actionType, actor, notes);
 
             if (ok)
@@ -80,6 +95,11 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         [HttpGet]
         public ActionResult ExportCsv(string status = null)
         {
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+            {
+                return new HttpStatusCodeResult(403, "Bạn không có quyền xuất bảng kê nhuận bút.");
+            }
+
             int totalRows = 0;
             var records = _networkService.GetRoyaltyList(0, status, 1, 1000, out totalRows);
 
@@ -89,14 +109,14 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
             {
                 sb.AppendLine(string.Format("{0},\"{1}\",\"{2}\",\"{3}\",\"{4}\",\"{5}\",{6},{7},{8},{9:yyyy-MM-dd}",
                     r.RecordId,
-                    r.ArticleTitle.Replace("\"", "\"\""),
-                    r.AuthorName.Replace("\"", "\"\""),
-                    r.AuthorBankAccount,
-                    r.AuthorBankName,
-                    r.CategoryName,
+                    SanitizeCsvCell(r.ArticleTitle),
+                    SanitizeCsvCell(r.AuthorName),
+                    SanitizeCsvCell(r.AuthorBankAccount),
+                    SanitizeCsvCell(r.AuthorBankName),
+                    SanitizeCsvCell(r.CategoryName),
                     r.CoefficientK,
                     r.TotalAmount,
-                    r.Status,
+                    SanitizeCsvCell(r.Status),
                     r.ProposedDate));
             }
 
@@ -107,6 +127,20 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
             Buffer.BlockCopy(content, 0, full, bytes.Length, content.Length);
 
             return File(full, "text/csv", string.Format("BangKeNhuatBut_{0:yyyyMMdd}.csv", DateTime.Now));
+        }
+
+        private static string SanitizeCsvCell(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return string.Empty;
+            string escaped = value.Replace("\"", "\"\"");
+            if (escaped.StartsWith("=", StringComparison.Ordinal) ||
+                escaped.StartsWith("+", StringComparison.Ordinal) ||
+                escaped.StartsWith("-", StringComparison.Ordinal) ||
+                escaped.StartsWith("@", StringComparison.Ordinal))
+            {
+                escaped = "'" + escaped;
+            }
+            return escaped;
         }
     }
 }

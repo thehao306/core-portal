@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
@@ -386,6 +386,7 @@
     <Compile Include="Areas\Controls\Controllers\DynamicFormModuleController.cs" />
     <Compile Include="Areas\Controls\Controllers\PartnerModuleController.cs" />
     <Compile Include="Areas\Controls\ControlsAreaRegistration.cs" />
+    <Compile Include="Areas\Controls\Models\IMultiPortalControlConfig.cs" />
     <Compile Include="Areas\Controls\Models\ArticleListConfigModel.cs" />
     <Compile Include="Areas\Controls\Models\NotificationConfigModel.cs" />
     <Compile Include="Areas\Controls\Models\BannerModuleConfigModel.cs" />
@@ -393,6 +394,8 @@
     <Compile Include="Areas\Controls\Models\DocumentModuleConfigModel.cs" />
     <Compile Include="Areas\Controls\Models\WorkScheduleConfigModel.cs" />
     <Compile Include="Areas\Controls\Models\ArticleViewModel.cs" />
+    <Compile Include="Models\MultiPortalPublishModel.cs" />
+    <Compile Include="Controllers\MultiPortalPublishController.cs" />
     <Compile Include="Areas\Controls\Controllers\ArticleListController.cs" />
     <Compile Include="Areas\Controls\Controllers\NotificationController.cs" />
     <Compile Include="Areas\Controls\Controllers\ArticleViewController.cs" />

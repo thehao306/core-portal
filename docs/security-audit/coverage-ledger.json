@@ -1,0 +1,730 @@
+[
+  {
+    "coverage_id": "CenIT.CMS.Module.BackEnd%2FCores%2FApps%2FBaseControlController::editor-to-control-config-store::dnn-control-engine::insecure-deserialization-and-template-whitelist::config-load-save",
+    "canonical_refs": {
+      "surface": "CenIT.CMS.Module.BackEnd/Cores/Apps/BaseControlController",
+      "boundary": "editor-to-control-config-store",
+      "subsystem": "dnn-control-engine",
+      "attack_class": "insecure-deserialization-and-template-whitelist",
+      "lifecycle": "config-load-save"
+    },
+    "surface": "CenIT.CMS.Module.BackEnd/Cores/Apps/BaseControlController",
+    "boundary": "editor-to-control-config-store",
+    "subsystem": "dnn-control-engine",
+    "attack_class": "insecure-deserialization-and-template-whitelist",
+    "starting_paths": [
+      "CenIT.CMS.Module.BackEnd/Cores/Apps/BaseControlController.cs",
+      "CenIT.CMS.WebApp/Controllers/ControlController.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-data-isolation",
+    "reviewed_paths": [
+      "CenIT.CMS.Module.BackEnd/Cores/Apps/BaseControlController.cs",
+      "CenIT.CMS.WebApp/Controllers/ControlController.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-data-isolation",
+        "reviewed_paths": [
+          "CenIT.CMS.Module.BackEnd/Cores/Apps/BaseControlController.cs",
+          "CenIT.CMS.WebApp/Controllers/ControlController.cs"
+        ],
+        "invariant": "json-deserialization-and-control-acl-check",
+        "method": "source",
+        "result": "refuted: BaseControlController enforces TypeNameHandling.None on JsonConvert.DeserializeObject and parameterized SQL for Sys_ControlConfigs.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "CenIT.CMS.Module.BackEnd/Cores/Apps/BaseControlController.cs:LoadConfig:json-deserialization-typenamehandling"
+    ],
+    "unresolved": [],
+    "lifecycle": "config-load-save"
+  },
+  {
+    "coverage_id": "CenIT.CMS.WebApp%2FAreas%2FControls%2FControllers%2FAIAdminModuleController::user-to-ai-and-rss-ingestion-services::ai-editorial-assistant-and-rss-crawler::unauthorized-tool-invocation-and-ssrf::content-analysis-and-crawl",
+    "canonical_refs": {
+      "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIAdminModuleController",
+      "boundary": "user-to-ai-and-rss-ingestion-services",
+      "subsystem": "ai-editorial-assistant-and-rss-crawler",
+      "attack_class": "unauthorized-tool-invocation-and-ssrf",
+      "lifecycle": "content-analysis-and-crawl"
+    },
+    "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIAdminModuleController",
+    "boundary": "user-to-ai-and-rss-ingestion-services",
+    "subsystem": "ai-editorial-assistant-and-rss-crawler",
+    "attack_class": "unauthorized-tool-invocation-and-ssrf",
+    "starting_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIAdminModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIChatbotModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/RssCrawlerModuleController.cs",
+      "CenIT.CMS.WebApp/Services/AI/AIService.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-ai-and-ssrf",
+    "reviewed_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIAdminModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIChatbotModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/RssCrawlerModuleController.cs",
+      "CenIT.CMS.WebApp/Services/AI/AIService.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-ai-and-ssrf",
+        "reviewed_paths": [
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIAdminModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIChatbotModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/RssCrawlerModuleController.cs",
+          "CenIT.CMS.WebApp/Services/AI/AIService.cs"
+        ],
+        "invariant": "ai-endpoint-auth-and-rss-xml-ssrf-audit",
+        "method": "source",
+        "result": "confirmed: XmlResolver = null prevented XXE in RssCrawlerModule, and AIService masked API keys, but AIAdminModule actions allowed anonymous access and CrawlNow lacked CSRF token and external URI host validation.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIAdminModuleController.cs:AnalyzeText:unprotected-admin-ai-and-crawler-actions",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/AIChatbotModuleController.cs:Index:outputcache-shared-session-guid"
+    ],
+    "unresolved": [
+      "Verify whether IIS OutputCache shares AIChatbotModule SessionGuid across concurrent anonymous requests."
+    ],
+    "lifecycle": "content-analysis-and-crawl"
+  },
+  {
+    "coverage_id": "CenIT.CMS.WebApp%2FAreas%2FControls%2FControllers%2FCitizenServiceControls::citizen-to-public-service-modules::citizen-feedback-faq-poll-and-search::xss-and-sql-injection::citizen-interaction",
+    "canonical_refs": {
+      "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/CitizenServiceControls",
+      "boundary": "citizen-to-public-service-modules",
+      "subsystem": "citizen-feedback-faq-poll-and-search",
+      "attack_class": "xss-and-sql-injection",
+      "lifecycle": "citizen-interaction"
+    },
+    "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/CitizenServiceControls",
+    "boundary": "citizen-to-public-service-modules",
+    "subsystem": "citizen-feedback-faq-poll-and-search",
+    "attack_class": "xss-and-sql-injection",
+    "starting_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/FeedbackModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/FaqModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/PollModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/SearchModuleController.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-client-side",
+    "reviewed_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/FeedbackModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/FaqModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/PollModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/SearchModuleController.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-client-side",
+        "reviewed_paths": [
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/FeedbackModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/FaqModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/PollModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/SearchModuleController.cs"
+        ],
+        "invariant": "input-sanitization-anti-csrf-and-sql-check",
+        "method": "source",
+        "result": "clean: FeedbackModuleController strips script/HTML tags and validates file extensions (.pdf, .doc, .docx, .jpg, .jpeg, .png <= 5MB) and fail-closed CAPTCHA; Poll, FAQ, and Search use parameterized stored procedures.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "lifecycle": "citizen-interaction"
+  },
+  {
+    "coverage_id": "CenIT.CMS.WebApp%2FAreas%2FControls%2FControllers%2FCoreContentControls::anonymous-to-multiportal-content-controls::core-content-and-media-modules::sql-injection-and-template-lfi::module-render",
+    "canonical_refs": {
+      "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/CoreContentControls",
+      "boundary": "anonymous-to-multiportal-content-controls",
+      "subsystem": "core-content-and-media-modules",
+      "attack_class": "sql-injection-and-template-lfi",
+      "lifecycle": "module-render"
+    },
+    "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/CoreContentControls",
+    "boundary": "anonymous-to-multiportal-content-controls",
+    "subsystem": "core-content-and-media-modules",
+    "attack_class": "sql-injection-and-template-lfi",
+    "starting_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/ArticleListController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/ArticleViewController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/CategoryMenuController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/DocumentModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/NotificationModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/BannerModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/MediaGalleryController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/WorkScheduleController.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-data-isolation",
+    "reviewed_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/ArticleListController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/ArticleViewController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/CategoryMenuController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/DocumentModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/NotificationModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/BannerModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/MediaGalleryController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/WorkScheduleController.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-data-isolation",
+        "reviewed_paths": [
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/ArticleListController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/ArticleViewController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/CategoryMenuController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/DocumentModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/NotificationModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/BannerModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/MediaGalleryController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/WorkScheduleController.cs"
+        ],
+        "invariant": "template-allowlist-and-parameterized-sql-audit",
+        "method": "source",
+        "result": "clean: All 8 core content controls enforce case-insensitive HashSet<string> AllowedTemplates allowlists and use parameterized SqlCommand queries.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "lifecycle": "module-render"
+  },
+  {
+    "coverage_id": "CenIT.CMS.WebApp%2FAreas%2FControls%2FControllers%2FDigitalSignatureModuleController::anonymous-to-digital-signature-api::pki-digital-signature-verification::missing-authentication-for-critical-function::document-signing",
+    "canonical_refs": {
+      "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DigitalSignatureModuleController",
+      "boundary": "anonymous-to-digital-signature-api",
+      "subsystem": "pki-digital-signature-verification",
+      "attack_class": "missing-authentication-for-critical-function",
+      "lifecycle": "document-signing"
+    },
+    "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DigitalSignatureModuleController",
+    "boundary": "anonymous-to-digital-signature-api",
+    "subsystem": "pki-digital-signature-verification",
+    "attack_class": "missing-authentication-for-critical-function",
+    "starting_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/DigitalSignatureModuleController.cs",
+      "CenIT.CMS.WebApp/Services/Network/NetworkService.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-web-auth",
+    "reviewed_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/DigitalSignatureModuleController.cs",
+      "CenIT.CMS.WebApp/Services/Network/NetworkService.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-web-auth",
+        "reviewed_paths": [
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/DigitalSignatureModuleController.cs",
+          "CenIT.CMS.WebApp/Services/Network/NetworkService.cs"
+        ],
+        "invariant": "signature-endpoint-authorization-check",
+        "method": "source",
+        "result": "confirmed: DigitalSignatureModuleController.Sign was marked [AllowAnonymous] without [ValidateAntiForgeryToken] or editor role enforcement.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/DigitalSignatureModuleController.cs:Sign:anonymous-signature-forgery"
+    ],
+    "unresolved": [],
+    "lifecycle": "document-signing"
+  },
+  {
+    "coverage_id": "CenIT.CMS.WebApp%2FAreas%2FControls%2FControllers%2FDynamicFormModuleController::citizen-to-interactive-submission-forms::citizen-surveys-and-draft-legislation-comments::captcha-bypass-and-regex-dos::form-submission",
+    "canonical_refs": {
+      "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController",
+      "boundary": "citizen-to-interactive-submission-forms",
+      "subsystem": "citizen-surveys-and-draft-legislation-comments",
+      "attack_class": "captcha-bypass-and-regex-dos",
+      "lifecycle": "form-submission"
+    },
+    "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController",
+    "boundary": "citizen-to-interactive-submission-forms",
+    "subsystem": "citizen-surveys-and-draft-legislation-comments",
+    "attack_class": "captcha-bypass-and-regex-dos",
+    "starting_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/DraftDocumentModuleController.cs",
+      "CenIT.CMS.WebApp/Services/CitizenServices/CitizenService.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-web-auth",
+    "reviewed_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/DraftDocumentModuleController.cs",
+      "CenIT.CMS.WebApp/Services/CitizenServices/CitizenService.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-web-auth",
+        "reviewed_paths": [
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/DraftDocumentModuleController.cs",
+          "CenIT.CMS.WebApp/Services/CitizenServices/CitizenService.cs"
+        ],
+        "invariant": "captcha-state-and-regex-timeout-audit",
+        "method": "source",
+        "result": "confirmed: Both Submit and SubmitComment skipped CAPTCHA verification when Session['CaptchaCode'] was null and did not clear solved CAPTCHA codes; DynamicFormModuleController.Submit called Regex.IsMatch without timeout.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/DynamicFormModuleController.cs:Submit:fail-open-captcha-bypass"
+    ],
+    "unresolved": [],
+    "lifecycle": "form-submission"
+  },
+  {
+    "coverage_id": "CenIT.CMS.WebApp%2FAreas%2FControls%2FControllers%2FGovSpecializedControls::anonymous-to-nd42-gov-disclosure-modules::decree-42-specialized-government-modules::sql-injection-and-information-exposure::public-data-rendering",
+    "canonical_refs": {
+      "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/GovSpecializedControls",
+      "boundary": "anonymous-to-nd42-gov-disclosure-modules",
+      "subsystem": "decree-42-specialized-government-modules",
+      "attack_class": "sql-injection-and-information-exposure",
+      "lifecycle": "public-data-rendering"
+    },
+    "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/GovSpecializedControls",
+    "boundary": "anonymous-to-nd42-gov-disclosure-modules",
+    "subsystem": "decree-42-specialized-government-modules",
+    "attack_class": "sql-injection-and-information-exposure",
+    "starting_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/BudgetModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/PlanningMapModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/OpenDataModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/OrgStructureModuleController.cs",
+      "CenIT.CMS.WebApp/Services/GovSpecialized/GovSpecializedService.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-data-isolation",
+    "reviewed_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/BudgetModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/PlanningMapModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/OpenDataModuleController.cs",
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/OrgStructureModuleController.cs",
+      "CenIT.CMS.WebApp/Services/GovSpecialized/GovSpecializedService.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-data-isolation",
+        "reviewed_paths": [
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/BudgetModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/PlanningMapModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/OpenDataModuleController.cs",
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/OrgStructureModuleController.cs",
+          "CenIT.CMS.WebApp/Services/GovSpecialized/GovSpecializedService.cs"
+        ],
+        "invariant": "nd42-stored-procedure-and-export-check",
+        "method": "source",
+        "result": "clean: GovSpecializedService uses CommandType.StoredProcedure with SqlParameters across all Decree 42 queries; removed residual DEBUG ERROR stack trace output in BudgetModuleController.cs.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "lifecycle": "public-data-rendering"
+  },
+  {
+    "coverage_id": "CenIT.CMS.WebApp%2FAreas%2FControls%2FControllers%2FNetworkHubModuleController::spoke-portal-to-central-hub-api::hub-and-spoke-federation::authentication-bypass-and-secret-exposure::cross-portal-sync",
+    "canonical_refs": {
+      "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController",
+      "boundary": "spoke-portal-to-central-hub-api",
+      "subsystem": "hub-and-spoke-federation",
+      "attack_class": "authentication-bypass-and-secret-exposure",
+      "lifecycle": "cross-portal-sync"
+    },
+    "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController",
+    "boundary": "spoke-portal-to-central-hub-api",
+    "subsystem": "hub-and-spoke-federation",
+    "attack_class": "authentication-bypass-and-secret-exposure",
+    "starting_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController.cs",
+      "CenIT.CMS.WebApp/Services/Network/NetworkService.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-web-auth",
+    "reviewed_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController.cs",
+      "CenIT.CMS.WebApp/Services/Network/NetworkService.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-web-auth",
+        "reviewed_paths": [
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController.cs",
+          "CenIT.CMS.WebApp/Services/Network/NetworkService.cs"
+        ],
+        "invariant": "api-token-verification-and-view-leak-check",
+        "method": "source",
+        "result": "confirmed: PushNewsApi used logical OR (||) instead of logical AND (&&) when validating apiToken and portalCode, and Index exposed ApiToken in AllPortals.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/NetworkHubModuleController.cs:PushNewsApi:auth-bypass-logical-or"
+    ],
+    "unresolved": [],
+    "lifecycle": "cross-portal-sync"
+  },
+  {
+    "coverage_id": "CenIT.CMS.WebApp%2FAreas%2FControls%2FControllers%2FRoyaltyAdminModuleController::anonymous-to-royalty-accounting-module::royalty-approval-and-csv-export::broken-access-control-pii-and-csv-injection::royalty-review-and-export",
+    "canonical_refs": {
+      "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController",
+      "boundary": "anonymous-to-royalty-accounting-module",
+      "subsystem": "royalty-approval-and-csv-export",
+      "attack_class": "broken-access-control-pii-and-csv-injection",
+      "lifecycle": "royalty-review-and-export"
+    },
+    "surface": "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController",
+    "boundary": "anonymous-to-royalty-accounting-module",
+    "subsystem": "royalty-approval-and-csv-export",
+    "attack_class": "broken-access-control-pii-and-csv-injection",
+    "starting_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs",
+      "CenIT.CMS.WebApp/Services/Network/NetworkService.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-data-isolation",
+    "reviewed_paths": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs",
+      "CenIT.CMS.WebApp/Services/Network/NetworkService.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-data-isolation",
+        "reviewed_paths": [
+          "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs",
+          "CenIT.CMS.WebApp/Services/Network/NetworkService.cs"
+        ],
+        "invariant": "royalty-pii-access-and-csv-export-audit",
+        "method": "source",
+        "result": "confirmed: Index, Approve, and ExportCsv allowed unauthenticated access to author bank account PII, fallback approval as TruongBanBienTap, and unescaped CSV formulas.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "CenIT.CMS.WebApp/Areas/Controls/Controllers/RoyaltyAdminModuleController.cs:Index:anonymous-royalty-pii-disclosure"
+    ],
+    "unresolved": [],
+    "lifecycle": "royalty-review-and-export"
+  },
+  {
+    "coverage_id": "CenIT.CMS.WebApp%2FControllers%2FAccountController::anonymous-to-authentication-pipeline::identity-authentication-and-session::weak-crypto-prng-and-csrf::login-otp-password-reset",
+    "canonical_refs": {
+      "surface": "CenIT.CMS.WebApp/Controllers/AccountController",
+      "boundary": "anonymous-to-authentication-pipeline",
+      "subsystem": "identity-authentication-and-session",
+      "attack_class": "weak-crypto-prng-and-csrf",
+      "lifecycle": "login-otp-password-reset"
+    },
+    "surface": "CenIT.CMS.WebApp/Controllers/AccountController",
+    "boundary": "anonymous-to-authentication-pipeline",
+    "subsystem": "identity-authentication-and-session",
+    "attack_class": "weak-crypto-prng-and-csrf",
+    "starting_paths": [
+      "CenIT.CMS.WebApp/Controllers/AccountController.cs",
+      "TSFramework.App/Attributes/AuthenticateAttribute.cs",
+      "TSFramework.App/Session/AppSession.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-web-auth",
+    "reviewed_paths": [
+      "CenIT.CMS.WebApp/Controllers/AccountController.cs",
+      "TSFramework.App/Attributes/AuthenticateAttribute.cs",
+      "TSFramework.App/Session/AppSession.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-web-auth",
+        "reviewed_paths": [
+          "CenIT.CMS.WebApp/Controllers/AccountController.cs",
+          "TSFramework.App/Attributes/AuthenticateAttribute.cs",
+          "TSFramework.App/Session/AppSession.cs"
+        ],
+        "invariant": "auth-session-otp-and-csrf-audit",
+        "method": "source",
+        "result": "confirmed: Confirmed session fixation mitigation and anti-automation lockout on Login, but identified weak new Random() in GenerateOTP and missing [ValidateAntiForgeryToken] on ActiveMail POST.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "CenIT.CMS.WebApp/Controllers/AccountController.cs:GenerateOTP:weak-prng-and-activemail-csrf"
+    ],
+    "unresolved": [],
+    "lifecycle": "login-otp-password-reset"
+  },
+  {
+    "coverage_id": "CenIT.CMS.WebApp%2FControllers%2FPortalPageController::anonymous-and-editor-to-page-engine::visual-page-builder-and-routing::broken-object-level-authorization-and-path-traversal::page-render-and-layout-mutation",
+    "canonical_refs": {
+      "surface": "CenIT.CMS.WebApp/Controllers/PortalPageController",
+      "boundary": "anonymous-and-editor-to-page-engine",
+      "subsystem": "visual-page-builder-and-routing",
+      "attack_class": "broken-object-level-authorization-and-path-traversal",
+      "lifecycle": "page-render-and-layout-mutation"
+    },
+    "surface": "CenIT.CMS.WebApp/Controllers/PortalPageController",
+    "boundary": "anonymous-and-editor-to-page-engine",
+    "subsystem": "visual-page-builder-and-routing",
+    "attack_class": "broken-object-level-authorization-and-path-traversal",
+    "starting_paths": [
+      "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+      "CenIT.CMS.WebApp/Routing/PortalPageRoute.cs",
+      "CenIT.CMS.WebApp/Services/PagePermissionService.cs",
+      "CenIT.CMS.WebApp/Controllers/HomeController.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-web-auth",
+    "reviewed_paths": [
+      "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+      "CenIT.CMS.WebApp/Routing/PortalPageRoute.cs",
+      "CenIT.CMS.WebApp/Services/PagePermissionService.cs",
+      "CenIT.CMS.WebApp/Controllers/HomeController.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-web-auth",
+        "reviewed_paths": [
+          "CenIT.CMS.WebApp/Controllers/PortalPageController.cs",
+          "CenIT.CMS.WebApp/Routing/PortalPageRoute.cs",
+          "CenIT.CMS.WebApp/Services/PagePermissionService.cs",
+          "CenIT.CMS.WebApp/Controllers/HomeController.cs"
+        ],
+        "invariant": "page-acl-and-layout-allowlist-audit",
+        "method": "source",
+        "result": "confirmed: Render enforces AllowedSkinLayouts and VIEW permissions, but ChangeSkinLayout/ChangeContainer lacked per-page EDIT permission checks and HomeController.urlShortcutToDesktop wrote shared files to disk.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "CenIT.CMS.WebApp/Controllers/PortalPageController.cs:ChangeSkinLayout:missing-page-acl-and-exception-leak",
+      "CenIT.CMS.WebApp/Controllers/PortalPageController.cs:Render:skinlayout-path-traversal"
+    ],
+    "unresolved": [],
+    "lifecycle": "page-render-and-layout-mutation"
+  },
+  {
+    "coverage_id": "TSFramework.App%2FPortal%2FPortalContext::internet-to-iis-multiportal-resolver::multi-portal-domain-resolution::host-header-and-tenant-isolation::request-init",
+    "canonical_refs": {
+      "surface": "TSFramework.App/Portal/PortalContext",
+      "boundary": "internet-to-iis-multiportal-resolver",
+      "subsystem": "multi-portal-domain-resolution",
+      "attack_class": "host-header-and-tenant-isolation",
+      "lifecycle": "request-init"
+    },
+    "surface": "TSFramework.App/Portal/PortalContext",
+    "boundary": "internet-to-iis-multiportal-resolver",
+    "subsystem": "multi-portal-domain-resolution",
+    "attack_class": "host-header-and-tenant-isolation",
+    "starting_paths": [
+      "TSFramework.App/Portal/PortalContext.cs",
+      "TSFramework.App/Portal/PortalSettings.cs",
+      "CenIT.CMS.WebApp/Controllers/RedirectController.cs"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#authentication-authorization-and-session-management",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#authentication-and-session-state",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#tenant-isolation"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "HARDWARE-AND-SIDE-CHANNELS.md",
+        "reason": "Out of scope for ASP.NET MVC 5 web portal application audit."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-web-auth",
+    "reviewed_paths": [
+      "TSFramework.App/Portal/PortalContext.cs",
+      "TSFramework.App/Portal/PortalSettings.cs",
+      "CenIT.CMS.WebApp/Controllers/RedirectController.cs",
+      "CenIT.CMS.WebApp/Controllers/AccountController.cs"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-web-auth",
+        "reviewed_paths": [
+          "TSFramework.App/Portal/PortalContext.cs",
+          "TSFramework.App/Portal/PortalSettings.cs",
+          "CenIT.CMS.WebApp/Controllers/RedirectController.cs",
+          "CenIT.CMS.WebApp/Controllers/AccountController.cs"
+        ],
+        "invariant": "host-header-and-alias-resolution-audit",
+        "method": "source",
+        "result": "candidate: PortalContext resolves aliases via Sys_PortalAliases cache, while RedirectController and AccountController email templates read Request.Url.Host/Authority directly.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "CenIT.CMS.WebApp/Controllers/RedirectController.cs:DomainName:host-header-trust"
+    ],
+    "unresolved": [
+      "Requires verification of production IIS Host Header bindings and upstream reverse-proxy host filtering."
+    ],
+    "lifecycle": "request-init"
+  }
+]

@@ -1,4 +1,4 @@
-﻿﻿﻿﻿@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleListConfigModel
+@model CenIT.CMS.WebApp.Areas.Controls.Models.ArticleListConfigModel
 @{
     var categories = ViewBag.Categories as List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBChuyenMucModel> ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBChuyenMucModel>();
 }
@@ -9,6 +9,8 @@
     @Html.HiddenFor(m => m.ControlId)
     @Html.HiddenFor(m => m.PanelId)
     @Html.HiddenFor(m => m.PageId)
+
+    @Html.Partial("~/Areas/Controls/Views/Shared/_PortalScopeConfig.cshtml", Model)
 
     <div class="form-group row mb-3">
         <label class="col-sm-3 col-form-label font-weight-bold">Tiêu đề Module:</label>

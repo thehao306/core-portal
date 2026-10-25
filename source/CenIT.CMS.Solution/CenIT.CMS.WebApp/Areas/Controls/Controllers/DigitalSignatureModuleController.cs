@@ -23,16 +23,26 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 var sig = _networkService.VerifyDigitalSignature(targetType, targetId);
                 return ControllerContext.IsChildAction ? (ActionResult)PartialView("~/Areas/Controls/Views/DigitalSignatureModule/Index.cshtml", sig) : View("~/Areas/Controls/Views/DigitalSignatureModule/Index.cshtml", sig);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return Content("DEBUG ERROR: " + ex.ToString());
+                return Content("Không thể tải thông tin chữ ký số vào lúc này.");
             }
         }
 
         [HttpPost]
-        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
         public ActionResult Sign(SignActionRequest request)
         {
+            // [ATTT SEC-AUTH] Chỉ cho phép Biên tập viên / Lãnh đạo đã xác thực thực hiện ký số xuất bản
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+            {
+                return Json(new SignActionResponse
+                {
+                    Success = false,
+                    Message = "Bạn không có quyền thực hiện ký số tài liệu xuất bản."
+                });
+            }
+
             if (request == null || string.IsNullOrWhiteSpace(request.TargetTitle))
             {
                 return Json(new SignActionResponse
@@ -47,12 +57,12 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 var response = _networkService.SaveDigitalSignature(request);
                 return Json(response);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return Json(new SignActionResponse
                 {
                     Success = false,
-                    Message = "Lỗi trong quá trình ký số: " + ex.Message
+                    Message = "Đã xảy ra lỗi hệ thống trong quá trình ký số tài liệu."
                 });
             }
         }

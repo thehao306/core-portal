@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 using CenIT.CMS.Module.BackEnd.Cores.Biz.Sys;
 using CenIT.CMS.Module.BackEnd.Cores.Caches.Sys;
 using CenIT.CMS.Module.BackEnd.Cores.Models.Sys;
 using Newtonsoft.Json;
 using TSFramework.App.Attributes;
+using TSFramework.App.Portal;
 using TSFramework.Core.Enums;
 
 namespace CenIT.CMS.Module.BackEnd.Cores.Apps
@@ -19,6 +22,43 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Apps
         {
             ConfigCache = new SysControlConfigCache();
             ConfigBiz = new SysControlConfigBiz();
+        }
+
+        /// <summary>
+        /// [Mục 6] Xác định danh sách PortalId hiệu lực cho Control (1 Portal hiện tại, nhiều Portal được chọn, hoặc tất cả Portal).
+        /// </summary>
+        protected virtual IReadOnlyList<int> GetEffectivePortalIds(int portalScopeMode, string targetPortalIds)
+        {
+            int currentPortalId = PortalContext.Current != null ? PortalContext.Current.PortalId : 0;
+
+            if (portalScopeMode == 2) // AllPortals
+            {
+                var allActive = PortalContext.GetAllActivePortals();
+                if (allActive != null && allActive.Count > 0)
+                {
+                    return allActive.Select(p => p.PortalId).Distinct().ToList();
+                }
+                return new List<int> { currentPortalId };
+            }
+
+            if (portalScopeMode == 1 && !string.IsNullOrWhiteSpace(targetPortalIds)) // SelectedPortals
+            {
+                var parsed = new List<int>();
+                foreach (var token in targetPortalIds.Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    int pid;
+                    if (int.TryParse(token.Trim(), out pid) && pid >= 0 && !parsed.Contains(pid))
+                    {
+                        parsed.Add(pid);
+                    }
+                }
+                if (parsed.Count > 0)
+                {
+                    return parsed;
+                }
+            }
+
+            return new List<int> { currentPortalId };
         }
 
         /// <summary>
