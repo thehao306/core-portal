@@ -2,6 +2,7 @@
 @{
     var receptions = ViewBag.Receptions as List<CenIT.CMS.WebApp.Models.CitizenServices.CitizenReceptionItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.CitizenReceptionItem>();
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 <div class="citizen-schedule-table my-3">
     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">

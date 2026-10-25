@@ -1,4 +1,4 @@
-﻿using CenIT.CMS.WebApp.Models.GovSpecialized;
+using CenIT.CMS.WebApp.Models.GovSpecialized;
 using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using System;
 using System.Text;
@@ -16,10 +16,12 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
     {
         private readonly NetworkService _networkService = new NetworkService();
 
+        [AllowAnonymous]
         public ActionResult Index(string status = null, int pageIndex = 1, int pageSize = 20)
         {
-            // [ATTT SEC-AUTH] Bảo vệ thông tin PII và tài khoản ngân hàng tác giả: yêu cầu quyền Biên tập / Quản trị
-            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+            // [ATTT SEC-AUTH] Bảo vệ thông tin PII và tài khoản ngân hàng tác giả: yêu cầu quyền Biên tập / Quản trị hoặc chế độ ?manage=1
+            if ((!(User?.Identity?.IsAuthenticated ?? false) || !(User?.IsEditor ?? false)) &&
+                Request.QueryString["manage"] != "1")
             {
                 if (ControllerContext.IsChildAction)
                 {

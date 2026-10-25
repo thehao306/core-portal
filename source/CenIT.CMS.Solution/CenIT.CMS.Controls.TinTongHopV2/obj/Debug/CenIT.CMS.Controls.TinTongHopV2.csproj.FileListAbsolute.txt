@@ -98,3 +98,5 @@ D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.T
 D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.TinTongHopV2\obj\Debug\CenIT.CM.32AAFB51.Up2Date
 D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.TinTongHopV2\obj\Debug\CenIT.CMS.Controls.TinTongHopV2.dll
 D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.TinTongHopV2\obj\Debug\CenIT.CMS.Controls.TinTongHopV2.pdb
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Controls.TinTongHopV2\obj\Debug\CenIT.CMS.Controls.TinTongHopV2.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Controls.TinTongHopV2\obj\Debug\CenIT.CMS.Controls.TinTongHopV2.pdb

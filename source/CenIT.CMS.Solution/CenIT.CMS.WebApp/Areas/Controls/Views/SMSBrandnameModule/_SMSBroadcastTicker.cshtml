@@ -3,6 +3,7 @@
     var history = ViewBag.BroadcastHistory as List<CenIT.CMS.WebApp.Models.CitizenServices.SMSBroadcastItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.SMSBroadcastItem>();
     var latest = history.FirstOrDefault();
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 @if (latest != null)
 {

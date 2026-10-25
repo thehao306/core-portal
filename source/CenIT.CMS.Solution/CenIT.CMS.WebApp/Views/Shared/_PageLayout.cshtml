@@ -1,4 +1,4 @@
-﻿@using CenIT.CMS.Core.Models
+@using CenIT.CMS.Core.Models
 @using CenIT.CMS.Module.BackEnd.Cores.Models.Sys
 @{
     Layout = "_Main.cshtml";
@@ -43,9 +43,9 @@
 @{
     //bool isAuthenticated = User?.Identity.IsAuthenticated ?? false;
     bool isAuthenticated = User?.IsEditor ?? false;
-    var lstDefaultPanel = ViewBag.DefaultPanels as List<Guid?>;
-    var leftPanelId = lstDefaultPanel?[0];
-    var rightPanelId = lstDefaultPanel?[1];
+    var lstDefaultPanel = ViewBag.DefaultPanels as List<Guid?> ?? new List<Guid?>();
+    var leftPanelId = lstDefaultPanel.Count > 0 ? lstDefaultPanel[0] : null;
+    var rightPanelId = lstDefaultPanel.Count > 1 ? lstDefaultPanel[1] : null;
 }
 
 <div class="col-md-9 p-0 card bgc-transparent panel @(isAuthenticated ? "" : "border-0")" panel="@leftPanelId" id="panel_@leftPanelId" page="@(pageModel?.PageId)" width="12">
@@ -83,7 +83,7 @@
     }
     <div class="row card-body m-0 p-1 controls" style="min-height: 150px;" item-idx="0">
         @{
-            if (pageModel.ControlsViaPanel.ContainsKey(rightPanelId))
+            if (pageModel?.ControlsViaPanel != null && rightPanelId != null && pageModel.ControlsViaPanel.ContainsKey(rightPanelId))
             {
                 var controlsInPanel = pageModel.ControlsViaPanel[rightPanelId];
                 List<ControlSetting> Controls = ViewBag.Controls as List<ControlSetting>;
@@ -116,56 +116,59 @@
 </div>
 
 @{
-    foreach (var p in pageModel.ListPanels)
+    if (pageModel?.ListPanels != null)
     {
-        if (!lstDefaultPanel.Contains(p.PanelId))
+        foreach (var p in pageModel.ListPanels)
         {
-            <div class="col-md-@p.Width p-0 card bgc-transparent panel @(isAuthenticated ? "" : "border-0")" panel="@p.PanelId" id="panel_@p.PanelId" page="@p.PageId" width="@p.Width">
-                @if (isAuthenticated)
-                {
-                    <div class="card-header bgc-transparent ui-sortable-handle">
-                        <h5 class="card-title mb-2 mb-md-0 text-120 text-grey-d3"></h5>
-                        <div class="card-toolbar">
-                            @Html.Button(true, "ResizePanel", Url.Action("ResizePanel", "Control", new { area = "", panelId = p.PanelId, width = p.Width }), "<i class='fas fa-expand-alt'></i>", "", new { @class = "card-toolbar-btn text-green ResizePanel", data_toggle = "tooltip", data_placement = "auto", title = "Kích thước" })
-                            <a href="#" data-action="close" class="card-toolbar-btn text-danger" data-toggle="tooltip" data-placement="auto" title="Xoá Panel" onclick="_onRemoveEle('@p.PanelId')">
-                                <i class="fa fa-times"></i>
-                            </a>
+            if (!lstDefaultPanel.Contains(p.PanelId))
+            {
+                <div class="col-md-@p.Width p-0 card bgc-transparent panel @(isAuthenticated ? "" : "border-0")" panel="@p.PanelId" id="panel_@p.PanelId" page="@p.PageId" width="@p.Width">
+                    @if (isAuthenticated)
+                    {
+                        <div class="card-header bgc-transparent ui-sortable-handle">
+                            <h5 class="card-title mb-2 mb-md-0 text-120 text-grey-d3"></h5>
+                            <div class="card-toolbar">
+                                @Html.Button(true, "ResizePanel", Url.Action("ResizePanel", "Control", new { area = "", panelId = p.PanelId, width = p.Width }), "<i class='fas fa-expand-alt'></i>", "", new { @class = "card-toolbar-btn text-green ResizePanel", data_toggle = "tooltip", data_placement = "auto", title = "Kích thước" })
+                                <a href="#" data-action="close" class="card-toolbar-btn text-danger" data-toggle="tooltip" data-placement="auto" title="Xoá Panel" onclick="_onRemoveEle('@p.PanelId')">
+                                    <i class="fa fa-times"></i>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                }
-                <div class="row card-body m-0 p-1 controls" style="min-height: 150px;" item-idx="0">
-                    @{
-                        if (pageModel.ControlsViaPanel.ContainsKey(p.PanelId))
-                        {
-                            var controlsViaPanel = pageModel.ControlsViaPanel[p.PanelId];
-                            List<ControlSetting> Controls = ViewBag.Controls as List<ControlSetting>;
-                            if (Controls != null)
+                    }
+                    <div class="row card-body m-0 p-1 controls" style="min-height: 150px;" item-idx="0">
+                        @{
+                            if (pageModel?.ControlsViaPanel != null && p.PanelId != null && pageModel.ControlsViaPanel.ContainsKey(p.PanelId))
                             {
-                                foreach (var control in controlsViaPanel)
+                                var controlsViaPanel = pageModel.ControlsViaPanel[p.PanelId];
+                                List<ControlSetting> Controls = ViewBag.Controls as List<ControlSetting>;
+                                if (Controls != null)
                                 {
-                                    var controlSetting = Controls.FirstOrDefault(c => c.ControlKey == control.TypeControl);
-                                    if (controlSetting != null)
+                                    foreach (var control in controlsViaPanel)
                                     {
-                                        var ctrl = new ControlSetting
+                                        var controlSetting = Controls.FirstOrDefault(c => c.ControlKey == control.TypeControl);
+                                        if (controlSetting != null)
                                         {
-                                            ControlKey = controlSetting.ControlKey,
-                                            ControlName = controlSetting.ControlName,
-                                            ControlDesc = controlSetting.ControlDesc,
-                                            MainController = controlSetting.MainController,
-                                            ActionConfig = controlSetting.ActionConfig,
-                                            WithModalConfig = controlSetting.WithModalConfig,
-                                            ControlId = control.ControlId,
-                                            PanelId = p.PanelId,
-                                            Width = control.Width > 0 && control.Width <= 12 ? control.Width : 12
-                                        };
-                                        Html.RenderPartial("~/Views/Control/_Control.cshtml", ctrl);
+                                            var ctrl = new ControlSetting
+                                            {
+                                                ControlKey = controlSetting.ControlKey,
+                                                ControlName = controlSetting.ControlName,
+                                                ControlDesc = controlSetting.ControlDesc,
+                                                MainController = controlSetting.MainController,
+                                                ActionConfig = controlSetting.ActionConfig,
+                                                WithModalConfig = controlSetting.WithModalConfig,
+                                                ControlId = control.ControlId,
+                                                PanelId = p.PanelId,
+                                                Width = control.Width > 0 && control.Width <= 12 ? control.Width : 12
+                                            };
+                                            Html.RenderPartial("~/Views/Control/_Control.cshtml", ctrl);
+                                        }
                                     }
                                 }
                             }
                         }
-                    }
+                    </div>
                 </div>
-            </div>
+            }
         }
     }
 }

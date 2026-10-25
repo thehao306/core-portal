@@ -6,6 +6,7 @@
     string customCss = Model.Config?.CustomCssClass ?? "";
     string xmlUrl = Model.CurrentReport != null ? Url.Action("ExportXml", "BudgetModule", new { area = "Controls", id = Model.CurrentReport.ReportId }) : "";
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 <div class="gov-specialized-module budget-module @customCss" id="budgetModuleContainer">
     <div class="card border-0 shadow-sm mb-4">

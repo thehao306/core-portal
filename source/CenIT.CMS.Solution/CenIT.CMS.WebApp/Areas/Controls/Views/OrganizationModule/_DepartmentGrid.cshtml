@@ -2,6 +2,7 @@
 @{
     var departments = ViewBag.Departments as List<CenIT.CMS.WebApp.Models.CitizenServices.DepartmentItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.DepartmentItem>();
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 <div class="dept-grid-container my-3">
     <div class="row">

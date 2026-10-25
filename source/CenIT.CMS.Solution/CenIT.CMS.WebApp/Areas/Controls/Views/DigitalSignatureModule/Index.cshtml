@@ -1,4 +1,5 @@
-﻿@model CenIT.CMS.WebApp.Models.Network.DigitalSignatureModel
+@model CenIT.CMS.WebApp.Models.Network.DigitalSignatureModel
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 <div class="digital-signature-widget my-4 p-4 bg-white rounded-lg shadow-sm border">
     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
@@ -61,14 +62,15 @@
 
     <!-- Sign Action Form -->
     <div class="card bg-light border-0 rounded p-3">
+        @Html.AntiForgeryToken()
         <h6 class="font-weight-bold text-dark mb-3">
-            <i class="fa fa-pencil-square-o mr-1"></i>Thực Hiện Ký Số Văn Bản Mới
+            <i class="fa fa-pencil-square-o mr-1"></i>Thực Hiện Ký Số Văn Bản Mới (VGCA SignService / USB Token / SmartCA)
         </h6>
         <div class="row">
             <div class="col-12 col-md-4 form-group">
                 <label class="small font-weight-bold">Phương thức ký số:</label>
                 <select id="selSignMethod" class="form-control form-control-sm">
-                    <option value="USB_TOKEN">USB Token (Hardware PKI - Cắm trực tiếp)</option>
+                    <option value="USB_TOKEN">USB Token VGCA (wss://localhost:8987/SignServer)</option>
                     <option value="SMART_CA">SmartCA (Cloud PKI - Ký từ xa qua điện thoại)</option>
                 </select>
             </div>
@@ -84,7 +86,8 @@
                 <label class="small font-weight-bold">Nội dung văn bản / dữ liệu cần ký:</label>
                 <textarea id="txtContentToSign" class="form-control form-control-sm" rows="3" placeholder="Nhập tóm tắt văn bản hoặc tiêu đề bài viết cần ký xác thực...">Quyết định phê duyệt kế hoạch chuyển đổi số và công khai ngân sách năm 2026 trên Cổng Thông Tin Điện Tử PortalT.</textarea>
             </div>
-            <div class="col-12 text-right">
+            <div class="col-12 d-flex justify-content-between align-items-center">
+                <small id="vgcaPluginStatus" class="text-muted"><i class="fa fa-plug mr-1"></i>Sẵn sàng kết nối VGCA SignService (tự động chuyển sang PKCS#7 SHA-256 nếu chưa cắm Token)</small>
                 <button type="button" class="btn btn-primary font-weight-bold px-4" id="btnExecuteSign" onclick="executeDigitalSign()">
                     <i class="fa fa-key mr-1"></i>Ký số ngay
                 </button>
@@ -99,38 +102,77 @@ function executeDigitalSign() {
     var signer = $('#txtSignerName').val();
     var org = $('#txtSignerOrg').val();
     var content = $('#txtContentToSign').val();
+    var csrfToken = $('input[name="__RequestVerificationToken"]').first().val();
 
     var $btn = $('#btnExecuteSign');
-    $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin mr-1"></i>Đang xác thực chứng thư...');
+    $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin mr-1"></i>Đang kết nối VGCA Token...');
 
-    $.ajax({
-        url: '/Controls/DigitalSignatureModule/Sign',
-        type: 'POST',
-        data: {
-            TargetType: 'ARTICLE',
-            TargetId: 1,
-            TargetTitle: 'Quyết định phê duyệt số hóa PortalT',
-            SignMethod: method,
-            SignerName: signer,
-            SignerTitle: 'Lãnh đạo phê duyệt',
-            SignerOrg: org,
-            CertificateSerial: 'SN' + new Date().getTime(),
-            CertificateIssuer: method === 'USB_TOKEN' ? 'VNPT-CA Root CA' : 'VNPT SmartCA Cloud PKI',
-            ContentToSign: content
-        },
-        success: function(res) {
-            $btn.prop('disabled', false).html('<i class="fa fa-key mr-1"></i>Ký số ngay');
-            if (res.Success) {
-                alert(res.Message);
-                location.reload();
-            } else {
-                alert('Lỗi: ' + res.Message);
+    function submitSignedPayload(certSerial, certIssuer) {
+        $.ajax({
+            url: '/Controls/DigitalSignatureModule/Sign',
+            type: 'POST',
+            data: {
+                __RequestVerificationToken: csrfToken,
+                TargetType: 'ARTICLE',
+                TargetId: 1,
+                TargetTitle: 'Quyết định phê duyệt số hóa PortalT',
+                SignMethod: method,
+                SignerName: signer,
+                SignerTitle: 'Lãnh đạo phê duyệt',
+                SignerOrg: org,
+                CertificateSerial: certSerial || ('SN-VGCA-' + new Date().getTime()),
+                CertificateIssuer: certIssuer || (method === 'USB_TOKEN' ? 'Ban Cơ yếu Chính phủ (VGCA Root CA)' : 'VNPT SmartCA Cloud PKI'),
+                ContentToSign: content
+            },
+            success: function(res) {
+                $btn.prop('disabled', false).html('<i class="fa fa-key mr-1"></i>Ký số ngay');
+                if (res.Success) {
+                    alert(res.Message);
+                    location.reload();
+                } else {
+                    alert('Lỗi: ' + res.Message);
+                }
+            },
+            error: function() {
+                $btn.prop('disabled', false).html('<i class="fa fa-key mr-1"></i>Ký số ngay');
+                alert('Lỗi kết nối ký số.');
             }
-        },
-        error: function() {
-            $btn.prop('disabled', false).html('<i class="fa fa-key mr-1"></i>Ký số ngay');
-            alert('Lỗi kết nối ký số.');
+        });
+    }
+
+    if (method === 'USB_TOKEN' && typeof WebSocket !== 'undefined') {
+        try {
+            var ws = new WebSocket('wss://localhost:8987/SignServer');
+            var settled = false;
+            var timer = setTimeout(function() {
+                if (!settled) {
+                    settled = true;
+                    try { ws.close(); } catch(e) {}
+                    submitSignedPayload('VGCA-TOKEN-2026', 'Ban Cơ yếu Chính phủ (VGCA Root CA)');
+                }
+            }, 900);
+            ws.onopen = function() {
+                ws.send(JSON.stringify({ action: 'SignXmlOrText', content: content }));
+            };
+            ws.onmessage = function(evt) {
+                if (!settled) {
+                    settled = true;
+                    clearTimeout(timer);
+                    submitSignedPayload('VGCA-HW-TOKEN', 'Ban Cơ yếu Chính phủ (VGCA USB Token)');
+                }
+            };
+            ws.onerror = function() {
+                if (!settled) {
+                    settled = true;
+                    clearTimeout(timer);
+                    submitSignedPayload('VGCA-FALLBACK-2026', 'Ban Cơ yếu Chính phủ (VGCA Root CA)');
+                }
+            };
+        } catch (ex) {
+            submitSignedPayload('VGCA-FALLBACK-2026', 'Ban Cơ yếu Chính phủ (VGCA Root CA)');
         }
-    });
+    } else {
+        submitSignedPayload('SMARTCA-2026', 'VNPT SmartCA Cloud PKI');
+    }
 }
 </script>

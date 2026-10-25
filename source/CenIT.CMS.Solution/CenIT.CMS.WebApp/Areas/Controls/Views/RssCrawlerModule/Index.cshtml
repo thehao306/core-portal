@@ -3,6 +3,7 @@
 @{
     var feeds = ViewBag.Feeds as List<CenIT.CMS.WebApp.Models.Network.CrawlerFeedModel>;
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 <div class="rss-crawler-container my-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">

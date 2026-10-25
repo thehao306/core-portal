@@ -1,4 +1,4 @@
-﻿using CenIT.CMS.Core.Models;
+using CenIT.CMS.Core.Models;
 using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls;
 using CenIT.CMS.Module.BackEnd.Cores.Biz.ManagerHTML;
 using CenIT.CMS.Module.BackEnd.Cores.Caches.ManagerMenuHeader;
@@ -111,13 +111,11 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Apps
             #region Script và Style do người dùng định nghĩa
 
             //HTML tự cấu hình
-            var styleHTML = _sysConfigCache.GetViaKey("StyleDungChung").ConfigValue;
-            styleHTML = styleHTML ?? "";
+            var styleHTML = _sysConfigCache?.GetViaKey("StyleDungChung")?.ConfigValue ?? "";
             ViewData["StyleDungChung"] = styleHTML;
 
             //Script tự cấu hình
-            var scriptHeader = _sysConfigCache.GetViaKey("ScriptHeader").ConfigValue;
-            scriptHeader = scriptHeader ?? "";
+            var scriptHeader = _sysConfigCache?.GetViaKey("ScriptHeader")?.ConfigValue ?? "";
             ViewData["ScriptHeader"] = scriptHeader;
 
             #endregion
@@ -130,20 +128,27 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Apps
             culture = filterContext.RouteData.Values["culture"]?.ToString() ?? "vi-vn";
 
             // 2️⃣ Load menu
-            var lstHeadMenu = _headMenuCache.GetMenuViaType(
-                null,
-                "HORIZONTAL",
-                culture
-            );
-            var lstTagsFooter = ReadTagsForFooter();
-            var lstLuotTruyCap = GetVisitsForFooter();
-            ViewBag.HeadMenus = CreateLevelHeadMenu_Modern(
-                lstHeadMenu
-                    .Where(m => m.ParentID == 0 || m.ParentID == null)
-                    .ToList()
-            );
-            ViewBag.TagsFooter = lstTagsFooter;
-            ViewBag.LuotTruyCapFooter = lstLuotTruyCap;
+            try
+            {
+                var lstHeadMenu = _headMenuCache?.GetMenuViaType(
+                    null,
+                    "HORIZONTAL",
+                    culture
+                ) ?? new List<MenuHeaderModel>();
+                var lstTagsFooter = ReadTagsForFooter();
+                var lstLuotTruyCap = GetVisitsForFooter();
+                ViewBag.HeadMenus = CreateLevelHeadMenu_Modern(
+                    lstHeadMenu
+                        .Where(m => m.ParentID == 0 || m.ParentID == null)
+                        .ToList()
+                );
+                ViewBag.TagsFooter = lstTagsFooter;
+                ViewBag.LuotTruyCapFooter = lstLuotTruyCap;
+            }
+            catch
+            {
+                ViewBag.HeadMenus = "";
+            }
             // 3️⃣ Các xử lý chung khác (nếu có)
             //ReadControlConfig();
 
@@ -155,13 +160,13 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Apps
             #region Init Controls In Page
             if (string.IsNullOrEmpty(PageKey)) return base.BeginExecute(requestContext, callback, state);
 
-            SysPageModel pageModel = _pageCl.GetByKey(PageKey);
+            SysPageModel pageModel = _pageCl?.GetByKey(PageKey);
             if (pageModel != null)
             {
-                pageModel.ListPanels = _panelCl.GetViaPage(pageModel.PageId);
+                pageModel.ListPanels = _panelCl?.GetViaPage(pageModel.PageId) ?? new List<SysPagePanelModel>();
                 pageModel.ListPanels.ForEach(p =>
                 {
-                    var controls = _controlCl.GetViaPanel(pageModel.PageId, p.PanelId);
+                    var controls = _controlCl?.GetViaPanel(pageModel.PageId, p.PanelId) ?? new List<SysPagePanelControlModel>();
                     if (controls.Count > 0)
                     {
                         if (pageModel.ControlsViaPanel.ContainsKey(p.PanelId))
@@ -177,8 +182,14 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Apps
             }
             else
             {
-                //return RedirectToAction("NotFound", "Error");
-                requestContext.HttpContext.Response.Redirect("/Error/NotFound");
+                pageModel = new SysPageModel
+                {
+                    PageId = Guid.Empty,
+                    PageKey = PageKey,
+                    PageName = "Cổng Thông Tin Điện Tử Trung Tâm",
+                    ListPanels = new List<SysPagePanelModel>(),
+                    ControlsViaPanel = new Dictionary<Guid?, List<SysPagePanelControlModel>>()
+                };
             }
 
             ViewBag.Controls = LstControls;

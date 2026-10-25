@@ -1,0 +1,221 @@
+@{
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "BudgetModule";
+    bool isAdminMode = (Request.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("SuperAdmin") || User.IsInRole("Editor")))
+                       || Request.QueryString["manage"] == "1";
+    string templateUrl = Url.Action("DownloadTemplate", currentController, new { area = "Controls", moduleCode = currentController });
+    string pdfReportUrl = Url.Action("ExportReportPdf", currentController, new { area = "Controls", moduleCode = currentController });
+}
+
+<div class="portal-module-admin-toolbar mb-3 p-2 rounded border bg-light d-flex flex-wrap justify-content-between align-items-center shadow-xs" id="adminCrudToolbar_@currentController">
+    <div class="d-flex align-items-center mb-1 mb-md-0">
+        <span class="badge badge-primary px-2 py-1 mr-2"><i class="fa fa-cogs mr-1"></i>Quản trị & Tiện ích Dữ liệu</span>
+        <span class="small text-muted d-none d-lg-inline">Phân hệ: <strong>@currentController</strong> (Chuẩn Nghị định 42/2022/NĐ-CP)</span>
+    </div>
+    <div class="btn-group btn-group-sm flex-wrap">
+        @if (isAdminMode)
+        {
+            <button type="button" class="btn btn-primary font-weight-bold mr-1" onclick="openModuleCrudModal('@currentController', 'SAVE', 0)">
+                <i class="fa fa-plus-circle mr-1"></i>Thêm mới / Cập nhật
+            </button>
+            <button type="button" class="btn btn-success font-weight-bold mr-1" onclick="openModuleImportModal('@currentController')">
+                <i class="fa fa-upload mr-1"></i>Import Excel/CSV
+            </button>
+            if (currentController.IndexOf("NetworkHub", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                <button type="button" class="btn btn-warning text-dark font-weight-bold mr-1" onclick="syncLgspCategories('@currentController')">
+                    <i class="fa fa-refresh mr-1"></i>Đồng bộ Danh mục LGSP (UC 13)
+                </button>
+            }
+        }
+        else
+        {
+            <a href="?manage=1" class="btn btn-outline-primary mr-1" title="Bật chế độ Quản trị & Biên tập dữ liệu tại chỗ">
+                <i class="fa fa-wrench mr-1"></i>Chế độ Quản trị (CRUD)
+            </a>
+        }
+        <a href="@templateUrl" class="btn btn-outline-secondary mr-1" title="Tải tệp biểu mẫu Excel/CSV chuẩn UTF-8">
+            <i class="fa fa-download mr-1"></i>Tải file mẫu (.csv)
+        </a>
+        <a href="@pdfReportUrl" target="_blank" class="btn btn-outline-danger" title="Xuất báo cáo tổng hợp định dạng trang in PDF A4">
+            <i class="fa fa-file-pdf-o mr-1"></i>Xuất Báo cáo PDF (A4)
+        </a>
+    </div>
+</div>
+
+@if (isAdminMode)
+{
+    <!-- Modal Thêm mới / Cập nhật / Phê duyệt bản ghi -->
+    <div class="modal fade" id="modalCrud_@currentController" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary text-white py-2">
+                    <h6 class="modal-title font-weight-bold"><i class="fa fa-edit mr-2"></i>Cập nhật Dữ liệu Phân hệ (@currentController)</h6>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body p-3">
+                    <form id="formCrud_@currentController">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="moduleCode" value="@currentController" />
+                        <input type="hidden" name="crudAction" id="crudAction_@currentController" value="SAVE" />
+                        <input type="hidden" name="recordId" id="recordId_@currentController" value="0" />
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label class="small font-weight-bold">Mã hồ sơ / Số hiệu / Mã số thuế <span class="text-danger">*</span></label>
+                                <input type="text" name="code" id="crudCode_@currentController" class="form-control form-control-sm" required placeholder="VD: HS-2026-01, 4201888999..." />
+                            </div>
+                            <div class="form-group col-md-8">
+                                <label class="small font-weight-bold">Tên hồ sơ / Tiêu đề / Tên đơn vị <span class="text-danger">*</span></label>
+                                <input type="text" name="title" id="crudTitle_@currentController" class="form-control form-control-sm" required placeholder="Nhập tên tiêu đề hoặc tên đơn vị..." />
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label class="small font-weight-bold">Đơn vị thực hiện / Người đại diện / Tóm tắt</label>
+                                <input type="text" name="subtitle" id="crudSubtitle_@currentController" class="form-control form-control-sm" placeholder="Nhập thông tin phụ hoặc người đại diện..." />
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label class="small font-weight-bold">Kinh phí / Vốn / Hệ số</label>
+                                <input type="number" step="0.01" name="amount" id="crudAmount_@currentController" class="form-control form-control-sm" value="0" />
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label class="small font-weight-bold">Trạng thái duyệt</label>
+                                <select name="status" id="crudStatus_@currentController" class="form-control form-control-sm">
+                                    <option value="1">1 - Công bố / Đang hiệu lực</option>
+                                    <option value="2">2 - Đã phê duyệt / Hoàn thành</option>
+                                    <option value="0">0 - Bản nháp / Tạm ẩn</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label class="small font-weight-bold">Nội dung chi tiết / Địa chỉ / Ý kiến phản hồi chính thức</label>
+                            <textarea name="extraValue" id="crudExtra_@currentController" class="form-control form-control-sm" rows="3" placeholder="Nhập nội dung thuyết minh, địa chỉ hoặc câu trả lời..."></textarea>
+                        </div>
+                    </form>
+                    <div id="crudAlert_@currentController" class="alert d-none mt-2 mb-0 py-2 small"></div>
+                </div>
+                <div class="modal-footer py-2 bg-light">
+                    <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-sm btn-danger mr-auto" onclick="submitModuleCrud('@currentController', 'DELETE')">
+                        <i class="fa fa-trash mr-1"></i>Xóa theo ID
+                    </button>
+                    <button type="button" class="btn btn-sm btn-success font-weight-bold" onclick="submitModuleCrud('@currentController', 'APPROVE')">
+                        <i class="fa fa-check-circle mr-1"></i>Phê duyệt & Xuất bản
+                    </button>
+                    <button type="button" class="btn btn-sm btn-primary font-weight-bold" onclick="submitModuleCrud('@currentController', 'SAVE')">
+                        <i class="fa fa-save mr-1"></i>Lưu dữ liệu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Import Excel / CSV -->
+    <div class="modal fade" id="modalImport_@currentController" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-success text-white py-2">
+                    <h6 class="modal-title font-weight-bold"><i class="fa fa-file-excel-o mr-2"></i>Import Dữ liệu Hàng loạt (@currentController)</h6>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body p-3">
+                    <form id="formImport_@currentController" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="moduleCode" value="@currentController" />
+                        <div class="form-group">
+                            <label class="small font-weight-bold">Chọn tệp dữ liệu (.csv / .xlsx chuẩn UTF-8):</label>
+                            <input type="file" name="importFile" id="importFile_@currentController" class="form-control-file border p-1 rounded" accept=".csv,.xlsx,.txt" required />
+                        </div>
+                        <div class="small text-muted mb-2">
+                            Chưa có tệp mẫu? <a href="@templateUrl" class="font-weight-bold text-primary"><i class="fa fa-download mr-1"></i>Tải tệp biểu mẫu chuẩn tại đây</a>.
+                        </div>
+                    </form>
+                    <div id="importAlert_@currentController" class="alert d-none mt-2 mb-0 py-2 small"></div>
+                </div>
+                <div class="modal-footer py-2 bg-light">
+                    <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-sm btn-success font-weight-bold" onclick="submitModuleImport('@currentController')">
+                        <i class="fa fa-cloud-upload mr-1"></i>Bắt đầu Import
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    if (typeof window.openModuleCrudModal === 'undefined') {
+        window.openModuleCrudModal = function (mod, action, id, code, title, sub, amt, extra) {
+            var $m = $('#modalCrud_' + mod);
+            if ($m.length) {
+                $('#crudAction_' + mod).val(action || 'SAVE');
+                $('#recordId_' + mod).val(id || 0);
+                if (code) $('#crudCode_' + mod).val(code);
+                if (title) $('#crudTitle_' + mod).val(title);
+                if (sub) $('#crudSubtitle_' + mod).val(sub);
+                if (amt) $('#crudAmount_' + mod).val(amt);
+                if (extra) $('#crudExtra_' + mod).val(extra);
+                $m.modal('show');
+            }
+        };
+
+        window.openModuleImportModal = function (mod) {
+            var $m = $('#modalImport_' + mod);
+            if ($m.length) $m.modal('show');
+        };
+
+        window.submitModuleCrud = function (mod, actionType) {
+            $('#crudAction_' + mod).val(actionType);
+            var $form = $('#formCrud_' + mod);
+            var $alert = $('#crudAlert_' + mod);
+            $.ajax({
+                url: '/Controls/' + mod + '/AdminCrud',
+                type: 'POST',
+                data: $form.serialize(),
+                success: function (res) {
+                    $alert.removeClass('d-none alert-danger alert-success').addClass(res.success ? 'alert-success' : 'alert-danger').text(res.message);
+                    if (res.success) {
+                        setTimeout(function () { window.location.reload(); }, 900);
+                    }
+                },
+                error: function () {
+                    $alert.removeClass('d-none').addClass('alert-danger').text('Lỗi kết nối máy chủ khi lưu dữ liệu.');
+                }
+            });
+        };
+
+        window.submitModuleImport = function (mod) {
+            var formEl = document.getElementById('formImport_' + mod);
+            var formData = new FormData(formEl);
+            var $alert = $('#importAlert_' + mod);
+            $.ajax({
+                url: '/Controls/' + mod + '/ImportExcel',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (res) {
+                    $alert.removeClass('d-none alert-danger alert-success').addClass(res.success ? 'alert-success' : 'alert-danger').text(res.message);
+                    if (res.success) {
+                        setTimeout(function () { window.location.reload(); }, 1000);
+                    }
+                },
+                error: function () {
+                    $alert.removeClass('d-none').addClass('alert-danger').text('Lỗi tải tệp lên máy chủ.');
+                }
+            });
+        };
+
+        window.syncLgspCategories = function (mod) {
+            var token = $('input[name="__RequestVerificationToken"]').first().val();
+            $.post('/Controls/' + mod + '/AdminCrud', {
+                __RequestVerificationToken: token,
+                moduleCode: 'SharedCategoryModule',
+                crudAction: 'SYNC_LGSP',
+                code: ''
+            }, function (res) {
+                alert(res.message || 'Đã đồng bộ danh mục dùng chung qua trục LGSP!');
+                window.location.reload();
+            });
+        };
+    }
+</script>

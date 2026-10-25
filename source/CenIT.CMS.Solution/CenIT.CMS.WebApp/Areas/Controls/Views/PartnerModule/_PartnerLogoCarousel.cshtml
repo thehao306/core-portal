@@ -2,6 +2,7 @@
 @{
     var partners = ViewBag.Partners as List<CenIT.CMS.WebApp.Models.CitizenServices.PartnerItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.PartnerItem>();
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 <div class="partner-carousel-container my-3 py-2 bg-white rounded shadow-sm">
     <div class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center">

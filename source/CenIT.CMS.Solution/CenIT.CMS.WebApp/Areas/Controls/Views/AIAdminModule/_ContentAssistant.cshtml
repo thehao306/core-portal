@@ -3,6 +3,7 @@
     string moduleTitle = !string.IsNullOrWhiteSpace(Model.ModuleTitle) ? Model.ModuleTitle : "Trợ Lý Biên Tập AI (Chính Tả, Nhạy Cảm, Tag SEO, Sapo)";
     string customCss = Model.CustomCssClass ?? "";
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 <div class="gov-specialized-module ai-assistant-view @customCss" id="aiAssistantContainer">
     <div class="card border-0 shadow-sm mb-4">
@@ -34,6 +35,7 @@
                         <button type="button" class="btn btn-outline-info mr-2 mb-2" id="btnSummarize">
                             <i class="fa fa-align-left mr-1"></i> Tóm tắt Sapo (E9-07)
                         </button>
+                        <button type="button" class="btn btn-outline-secondary mr-2 mb-2" id="btnSpeechToText" onclick="runSpeechToTextDemo()"><i class="fa fa-microphone mr-1"></i> Bóc băng Giọng nói STT (UC 118)</button>
                         <button type="button" class="btn btn-primary mb-2 font-weight-bold" id="btnAnalyzeAll">
                             <i class="fa fa-bolt mr-1"></i> Chạy Toàn Bộ AI
                         </button>
@@ -211,5 +213,6 @@
         if (btnMod) btnMod.addEventListener("click", function () { triggerAnalyze("MODERATION"); });
         if (btnTag) btnTag.addEventListener("click", function () { triggerAnalyze("AUTOTAG"); });
         if (btnSum) btnSum.addEventListener("click", function () { triggerAnalyze("SUMMARIZE"); });
+        window.runSpeechToTextDemo = function () { $.post("/Controls/AIAdminModule/TranscribeSpeech", { audioFileName: "Phien_hop_UBND_Thang10_2026.wav" }, function (res) { if (res && res.success) { input.value = res.transcript; triggerAnalyze("ALL"); } }); };
     })();
 </script>

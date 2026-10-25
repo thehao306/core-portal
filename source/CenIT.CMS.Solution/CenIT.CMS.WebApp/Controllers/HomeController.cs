@@ -1,4 +1,4 @@
-﻿using CenIT.CMS.Module.BackEnd.Cores.Apps;
+using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using CenIT.CMS.Module.BackEnd.Cores.Caches.QuanTriTinBai;
 using CenIT.CMS.Module.BackEnd.Cores.Caches.Sys;
 using CenIT.CMS.Module.BackEnd.Cores.Models.Sys;
@@ -48,14 +48,24 @@ namespace CenIT.CMS.WebApp.Controllers
         {
             var culture = RouteData.Values["culture"]?.ToString() ?? "vi-vn";
             // var culture = CultureHelper.GetCultureFromUrl();
-            SysPageModel pageModel = _pageCl.GetByKey(id);
-            pageModel = pageModel ?? _pageCl.GetHomePage();
-            ViewBag.Title = $"{pageModel?.PageName}";
-            pageModel.ListPanels = _panelCl.GetViaPage(pageModel.PageId);
+            SysPageModel pageModel = _pageCl?.GetByKey(id) ?? _pageCl?.GetHomePage() ?? new SysPageModel
+            {
+                PageId = Guid.Empty,
+                PageKey = id,
+                PageName = "Cổng Thông Tin Điện Tử Trung Tâm",
+                ListPanels = new List<SysPagePanelModel>(),
+                ControlsViaPanel = new Dictionary<Guid?, List<SysPagePanelControlModel>>()
+            };
+            ViewBag.Title = $"{pageModel?.PageName ?? "Cổng Thông Tin Điện Tử"}";
+            pageModel.ListPanels = _panelCl?.GetViaPage(pageModel.PageId) ?? new List<SysPagePanelModel>();
+            if (pageModel.ControlsViaPanel == null)
+            {
+                pageModel.ControlsViaPanel = new Dictionary<Guid?, List<SysPagePanelControlModel>>();
+            }
 
             pageModel.ListPanels.ForEach(p =>
             {
-                var controls = _controlCl.GetViaPanel(pageModel.PageId, p.PanelId);
+                var controls = _controlCl?.GetViaPanel(pageModel.PageId, p.PanelId) ?? new List<SysPagePanelControlModel>();
                 if (controls.Count > 0)
                 {
                     if (pageModel.ControlsViaPanel.ContainsKey(p.PanelId))
@@ -72,19 +82,19 @@ namespace CenIT.CMS.WebApp.Controllers
             ViewBag.Controls = LstControls;
 
             #region Infor Meta
-            var anhDaiDien = _sysConfigCache.GetViaKey("meta_image_default").ConfigValue;
-            TempData["PageType"] = _sysConfigCache.GetViaKey("meta_Home_PageType").ConfigValue;
-            TempData["PageTitle"] = _sysConfigCache.GetViaKey("meta_Home_PageTitle").ConfigValue;
-            TempData["Description"] = _sysConfigCache.GetViaKey("meta_Home_Description").ConfigValue;
-            TempData["Keywords"] = _sysConfigCache.GetViaKey("meta_Home_Keywords").ConfigValue;
-            TempData["Url"] = Request.Url.AbsoluteUri;
-            TempData["SiteName"] = Request.Url.Host;
-            TempData["Image"] = $"{Request.Url.GetLeftPart(System.UriPartial.Authority)}{anhDaiDien}";
-            TempData["ImageSecureUrl"] = $"{Request.Url.GetLeftPart(System.UriPartial.Authority)}{anhDaiDien}";
-            TempData["ImageHeight"] = _sysConfigCache.GetViaKey("meta_ImageHeight").ConfigValue;
-            TempData["ImageWidth"] = _sysConfigCache.GetViaKey("meta_ImageWidth").ConfigValue;
-            TempData["Copyright"] = _sysConfigCache.GetViaKey("meta_Copyright").ConfigValue;
-            TempData["FaceboolAppId"] = _sysConfigCache.GetViaKey("meta_FB_AppID").ConfigValue;
+            var anhDaiDien = _sysConfigCache?.GetViaKey("meta_image_default")?.ConfigValue ?? "";
+            TempData["PageType"] = _sysConfigCache?.GetViaKey("meta_Home_PageType")?.ConfigValue ?? "website";
+            TempData["PageTitle"] = _sysConfigCache?.GetViaKey("meta_Home_PageTitle")?.ConfigValue ?? "Cổng Thông Tin Điện Tử";
+            TempData["Description"] = _sysConfigCache?.GetViaKey("meta_Home_Description")?.ConfigValue ?? "";
+            TempData["Keywords"] = _sysConfigCache?.GetViaKey("meta_Home_Keywords")?.ConfigValue ?? "";
+            TempData["Url"] = Request.Url?.AbsoluteUri ?? "";
+            TempData["SiteName"] = Request.Url?.Host ?? "";
+            TempData["Image"] = $"{Request.Url?.GetLeftPart(System.UriPartial.Authority)}{anhDaiDien}";
+            TempData["ImageSecureUrl"] = $"{Request.Url?.GetLeftPart(System.UriPartial.Authority)}{anhDaiDien}";
+            TempData["ImageHeight"] = _sysConfigCache?.GetViaKey("meta_ImageHeight")?.ConfigValue ?? "630";
+            TempData["ImageWidth"] = _sysConfigCache?.GetViaKey("meta_ImageWidth")?.ConfigValue ?? "1200";
+            TempData["Copyright"] = _sysConfigCache?.GetViaKey("meta_Copyright")?.ConfigValue ?? "";
+            TempData["FaceboolAppId"] = _sysConfigCache?.GetViaKey("meta_FB_AppID")?.ConfigValue ?? "";
             #endregion
 
             return View(pageModel);

@@ -2,6 +2,7 @@
 @{
     var officers = ViewBag.Officers as List<CenIT.CMS.WebApp.Models.CitizenServices.OfficerItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.OfficerItem>();
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 <div class="org-directory-container my-3">
     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">

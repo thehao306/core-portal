@@ -13,6 +13,7 @@
     string cadUrl = Model.CurrentPlanning != null ? Model.CurrentPlanning.CadFilePath : "";
     string pdfUrl = Model.CurrentPlanning != null ? Model.CurrentPlanning.PdfFilePath : "";
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 <div class="gov-specialized-module planning-module @customCss" id="planningModuleContainer">
     <div class="card border-0 shadow-sm mb-4">

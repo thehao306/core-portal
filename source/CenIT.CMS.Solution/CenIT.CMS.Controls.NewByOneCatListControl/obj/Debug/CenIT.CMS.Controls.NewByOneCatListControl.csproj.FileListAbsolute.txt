@@ -102,3 +102,5 @@ D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.N
 D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.NewByOneCatListControl\obj\Debug\CenIT.CM.3444F825.Up2Date
 D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.NewByOneCatListControl\obj\Debug\CenIT.CMS.Controls.NewByOneCatListControl.dll
 D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.NewByOneCatListControl\obj\Debug\CenIT.CMS.Controls.NewByOneCatListControl.pdb
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Controls.NewByOneCatListControl\obj\Debug\CenIT.CMS.Controls.NewByOneCatListControl.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Controls.NewByOneCatListControl\obj\Debug\CenIT.CMS.Controls.NewByOneCatListControl.pdb

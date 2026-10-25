@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -67,10 +67,17 @@ namespace CenIT.CMS.WebApp.Routing
                 segStart = 1;
             }
 
-            // Nếu chỉ có culture: ví dụ "/vi-vn" -> nạp trang chủ
-            if (segStart >= segments.Length)
+            // Nếu chỉ có culture: ví dụ "/vi-vn" hoặc "/vi-vn/trang-chu" -> nạp trang chủ
+            if (segStart >= segments.Length || segments[segStart].Equals("trang-chu", StringComparison.OrdinalIgnoreCase))
             {
-                return CreateRouteDataForHome(httpContext, culture);
+                var homeRoute = CreateRouteDataForHome(httpContext, culture);
+                if (homeRoute != null) return homeRoute;
+                var fallbackHome = new RouteData(this, new MvcRouteHandler());
+                fallbackHome.Values["controller"] = "Home";
+                fallbackHome.Values["action"] = "Index";
+                fallbackHome.Values["culture"] = culture;
+                fallbackHome.DataTokens["Namespaces"] = new[] { "CenIT.CMS.WebApp.Controllers" };
+                return fallbackHome;
             }
 
             string firstSegment = segments[segStart];

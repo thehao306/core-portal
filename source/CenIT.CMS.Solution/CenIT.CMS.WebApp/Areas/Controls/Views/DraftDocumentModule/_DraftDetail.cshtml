@@ -2,6 +2,7 @@
 @{
     var doc = ViewBag.DraftDocument as CenIT.CMS.WebApp.Models.CitizenServices.DraftDocumentItem;
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 @if (doc == null)
 {

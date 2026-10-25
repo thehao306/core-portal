@@ -1,3 +1,6 @@
-﻿@{
-    Layout = "~/Views/Shared/BackEnd/_PageContent.cshtml";
+@{
+    // Nếu truy cập trực tiếp các trang /Controls/... từ phía người dân (chưa đăng nhập quản trị),
+    // sử dụng Layout công khai FrontEnd (_PageContent.cshtml -> _Default.cshtml) thay vì Layout BackEnd để không phụ thuộc Menu/User quản trị.
+    bool isBackEndSession = Request.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("SuperAdmin") || User.IsInRole("Editor"));
+    Layout = isBackEndSession ? "~/Views/Shared/BackEnd/_PageContent.cshtml" : "~/Views/Shared/_PageContent.cshtml";
 }

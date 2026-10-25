@@ -3,6 +3,7 @@
     var audios = ViewBag.Audios as List<CenIT.CMS.WebApp.Models.CitizenServices.AudioItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.AudioItem>();
     var topAudio = audios.FirstOrDefault();
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 <div class="audio-widget-container card shadow-sm border-0 border-left-danger my-2">
     <div class="card-body p-3">

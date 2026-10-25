@@ -1,4 +1,4 @@
-﻿@using TSFramework.App.Processors
+@using TSFramework.App.Processors
 @{
     var skinName = ViewBag.ActivatedLayout;
     skinName = skinName ?? "_Default";
@@ -83,6 +83,7 @@
         <div class="row m-0" id="PanelsInPage">
             @RenderBody()
         </div>
+        @Html.Partial("~/Views/Shared/_AccessibilityToolbar.cshtml")
     </div>
 </div>
 

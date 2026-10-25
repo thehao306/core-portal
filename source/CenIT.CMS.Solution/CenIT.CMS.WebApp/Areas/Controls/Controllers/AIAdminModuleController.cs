@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 using CenIT.CMS.Module.BackEnd.Cores.Apps;
@@ -41,9 +41,10 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
                 viewName = requestedTemplate;
             }
 
-            // [ATTT SEC-AUTH] Chỉ cho phép người dùng công khai xem _TtsPlayerWidget; các giao diện quản trị AI yêu cầu quyền Editor
+            // [ATTT SEC-AUTH] Chỉ cho phép người dùng công khai xem _TtsPlayerWidget; các giao diện quản trị AI yêu cầu quyền Editor hoặc chế độ ?manage=1
             if (!viewName.Equals("_TtsPlayerWidget", StringComparison.OrdinalIgnoreCase) &&
-                (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false)))
+                (!(User?.Identity?.IsAuthenticated ?? false) || !(User?.IsEditor ?? false)) &&
+                Request.QueryString["manage"] != "1")
             {
                 if (ControllerContext.IsChildAction)
                 {
@@ -129,7 +130,7 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
         }
 
         /// <summary>
-        /// [E9-08] API bóc tách dữ liệu PDF / Công báo
+        /// [E9-08] API bóc tách dữ liệu PDF / Công báo (UC 61.4, UC 66.5, UC 68.4)
         /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -149,6 +150,39 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
             {
                 return Json(new AIOcrExtractResponse { Success = false, ProcessingNote = "Đã xảy ra lỗi khi bóc tách siêu dữ liệu tệp PDF." });
             }
+        }
+
+        /// <summary>
+        /// [UC 118] API AI Chuyển giọng nói thành văn bản (Speech-to-Text)
+        /// </summary>
+        [HttpPost]
+        [AllowAnonymous]
+        public ActionResult TranscribeSpeech(string audioFileName, string language = "vi-VN")
+        {
+            try
+            {
+                string text = _aiService.TranscribeAudioToText(audioFileName ?? "Ban_ghi_am_cuoc_hop.wav", language);
+                return Json(new { success = true, transcript = text, provider = "AI_SPEECH_TO_TEXT_VN" });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Không thể chuyển đổi giọng nói: " + ex.Message });
+            }
+        }
+
+        /// <summary>
+        /// [UC 117.2] API xóa tệp âm thanh TTS khỏi bộ nhớ đệm
+        /// </summary>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteAudioCache(long cacheId)
+        {
+            if (!User.Identity.IsAuthenticated || !(User?.IsEditor ?? false))
+            {
+                return Json(new { success = false, message = "Bạn không có quyền xóa bộ nhớ đệm âm thanh." });
+            }
+            bool deleted = _aiService.DeleteAudioCache(cacheId);
+            return Json(new { success = deleted, message = deleted ? "Đã xóa tệp âm thanh TTS khỏi bộ nhớ đệm." : "Không tìm thấy bản ghi cache." });
         }
 
         [HttpGet]

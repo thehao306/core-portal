@@ -206,3 +206,5 @@ D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.V
 D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.VanBanTabControl\bin\AngleSharp.xml
 D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.VanBanTabControl\bin\Microsoft.IdentityModel.Abstractions.xml
 D:\DuAnVNPT\CMS_TayNhaTrang\trunk\source\CenIT.CMS.Solution\CenIT.CMS.Controls.VanBanTabControl\obj\Debug\CenIT.CM.E23BF4F3.Up2Date
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Controls.VanBanTabControl\obj\Debug\CenIT.CMS.Controls.VanBanTabControl.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Controls.VanBanTabControl\obj\Debug\CenIT.CMS.Controls.VanBanTabControl.pdb

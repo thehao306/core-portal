@@ -2,6 +2,7 @@
 @{
     var draftList = ViewBag.DraftList as List<CenIT.CMS.WebApp.Models.CitizenServices.DraftDocumentItem> ?? new List<CenIT.CMS.WebApp.Models.CitizenServices.DraftDocumentItem>();
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 <div class="draft-list-container my-3">
     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">

@@ -3,6 +3,7 @@
 @{
     var article = Model != null ? Model.CurrentArticle : null;
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 @if (article != null)
 {

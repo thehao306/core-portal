@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -64,91 +64,154 @@ namespace Plugable.SQLStoreProcedure
 
         public Dictionary<string, ProcedureModel> GetProcedures()
         {
-            var qCommand = new QueryCommand(PROCEDURE_QUERY, ProviderName);
-            var spReader = SPProvider.GetReader(qCommand);
-            var dtSPs = new DataTable();
-            dtSPs.Load(spReader);
+            try
+            {
+                var qCommand = new QueryCommand(PROCEDURE_QUERY, ProviderName);
+                var spReader = SPProvider.GetReader(qCommand);
+                var dtSPs = new DataTable();
+                dtSPs.Load(spReader);
 
-            var lstProcedures = dtSPs.AsEnumerable()
-                .GroupBy(row => row.Field<string>("ProcedureName"))
-                .ToDictionary(
-                    g => g.Key.ToString(),
-                    g => new ProcedureModel
-                    {
-                        Name = g.Key.ToString(),
-                        Params = g.Select(p => new ProcedureParamModel
+                var lstProcedures = dtSPs.AsEnumerable()
+                    .GroupBy(row => row.Field<string>("ProcedureName"))
+                    .ToDictionary(
+                        g => g.Key.ToString(),
+                        g => new ProcedureModel
                         {
-                            Name = p.Field<string>("ParameterName"),
-                            DataType = SPProvider.GetDbType(p.Field<string>("DataType")),
-                            NumberPrecision = p.Field<byte?>("NumberPrecision"),
-                            NumberScale = p.Field<int?>("NumberScale")
-                        }).ToList()
-                    });
+                            Name = g.Key.ToString(),
+                            Params = g.Select(p => new ProcedureParamModel
+                            {
+                                Name = p.Field<string>("ParameterName"),
+                                DataType = SPProvider.GetDbType(p.Field<string>("DataType")),
+                                NumberPrecision = p.Field<byte?>("NumberPrecision"),
+                                NumberScale = p.Field<int?>("NumberScale")
+                            }).ToList()
+                        });
 
-            return lstProcedures;
+                return lstProcedures;
+            }
+            catch
+            {
+                return new Dictionary<string, ProcedureModel>();
+            }
         }
 
         public ProcedureModel GetProcedureInfoByName(string spName)
         {
-            return ListProcedures[spName];
+            if (string.IsNullOrEmpty(spName) || ListProcedures == null) return null;
+            return ListProcedures.ContainsKey(spName) ? ListProcedures[spName] : null;
         }
 
         public DataTable ExecuteProcedureDataTable(string spName, params object[] parameters)
         {
-            var sp = InitStoreProcedure(spName, parameters);
-            if (sp == null) return null;
-            var spReader = sp.Provider.GetReader(sp.Command);
-            var dtSPs = new DataTable();
-            dtSPs.Load(spReader);
-            return dtSPs;
+            try
+            {
+                var sp = InitStoreProcedure(spName, parameters);
+                if (sp == null) return new DataTable();
+                var spReader = sp.Provider.GetReader(sp.Command);
+                var dtSPs = new DataTable();
+                dtSPs.Load(spReader);
+                return dtSPs;
+            }
+            catch
+            {
+                return new DataTable();
+            }
         }
 
         public int? ExecuteProcedure(string spName, params object[] parameters)
         {
-            var sp = InitStoreProcedure(spName, parameters);
-            if (sp == null) return -1;
-            sp.Execute();
-            var outputSp = (int?)sp.OutputValues[0];
-            return outputSp ?? -1;
+            try
+            {
+                var sp = InitStoreProcedure(spName, parameters);
+                if (sp == null) return -1;
+                sp.Execute();
+                var outputSp = sp.OutputValues != null && sp.OutputValues.Count > 0 ? (int?)sp.OutputValues[0] : -1;
+                return outputSp ?? -1;
+            }
+            catch
+            {
+                return -1;
+            }
         }
 
         public List<T> ExecuteQueryTypedList<T>(string sQuery) where T : new()
         {
-            var cmd = new QueryCommand(sQuery, ProviderName);
-            var dataQuery = SPProvider.GetDataSet(cmd)?.Tables[0];
-            var lstObject = dataQuery.ToList<T>();
-            return lstObject;
+            try
+            {
+                var cmd = new QueryCommand(sQuery, ProviderName);
+                var ds = SPProvider.GetDataSet(cmd);
+                var dataQuery = ds != null && ds.Tables.Count > 0 ? ds.Tables[0] : null;
+                if (dataQuery == null) return new List<T>();
+                var lstObject = dataQuery.ToList<T>();
+                return lstObject ?? new List<T>();
+            }
+            catch
+            {
+                return new List<T>();
+            }
         }
 
         public object ExecuteQueryScalar<T>(string sQuery)
         {
-            var cmd = new QueryCommand(sQuery, ProviderName);
-            var lstObject = SPProvider.ExecuteScalar(cmd);
-            return lstObject;
+            try
+            {
+                var cmd = new QueryCommand(sQuery, ProviderName);
+                var lstObject = SPProvider.ExecuteScalar(cmd);
+                return lstObject;
+            }
+            catch
+            {
+                return default(T);
+            }
         }
 
         public object ExecuteProcedureScalar(string spName, params object[] parameters)
         {
-            var sp = InitStoreProcedure(spName, parameters);
-            return sp?.ExecuteScalar();
+            try
+            {
+                var sp = InitStoreProcedure(spName, parameters);
+                return sp?.ExecuteScalar();
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         public object ExecuteProcedureScalar<T>(string spName, params object[] parameters)
         {
-            var sp = InitStoreProcedure(spName, parameters);
-            return (T)sp?.ExecuteScalar<T>();
+            try
+            {
+                var sp = InitStoreProcedure(spName, parameters);
+                if (sp == null) return default(T);
+                return (T)sp.ExecuteScalar<T>();
+            }
+            catch
+            {
+                return default(T);
+            }
         }
 
         public List<T> ExecuteProcedureTypedList<T>(string spName, params object[] parameters) where T : new()
         {
-            var sp = InitStoreProcedure(spName, parameters);
-            return sp?.ExecuteTypedList<T>();
+            try
+            {
+                var sp = InitStoreProcedure(spName, parameters);
+                return sp != null ? (sp.ExecuteTypedList<T>() ?? new List<T>()) : new List<T>();
+            }
+            catch
+            {
+                return new List<T>();
+            }
         }
 
         private StoredProcedure InitStoreProcedure(string keySpName, params object[] parameters)
         {
-            var spName = MappingProcedure?[keySpName] ?? string.Empty;
+            if (MappingProcedure == null || string.IsNullOrEmpty(keySpName) || !MappingProcedure.ContainsKey(keySpName))
+                return null;
+            var spName = MappingProcedure[keySpName];
             if (string.IsNullOrEmpty(spName)) return null;
+            if (ListProcedures == null || !ListProcedures.ContainsKey(spName)) return null;
             var spInfo = ListProcedures[spName];
             if (spInfo == null) return null;
             var sp = new StoredProcedure(spName, SPProvider);
@@ -157,7 +220,10 @@ namespace Plugable.SQLStoreProcedure
             spInfo.Params?.ForEach(p =>
             {
                 if (pIdx >= parameters.Length) return;
-                sp.Command.AddParameter(p.Name, parameters[pIdx], p.DataType, p.NumberScale, p.NumberPrecision);
+                if (!string.IsNullOrEmpty(p.Name))
+                {
+                    sp.Command.AddParameter(p.Name, parameters[pIdx], p.DataType, p.NumberScale, p.NumberPrecision);
+                }
                 pIdx++;
             });
             sp.Command.AddReturnParameter();

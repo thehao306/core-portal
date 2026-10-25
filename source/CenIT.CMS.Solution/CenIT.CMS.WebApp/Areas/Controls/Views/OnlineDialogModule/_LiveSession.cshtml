@@ -2,6 +2,7 @@
 @{
     var session = ViewBag.Session as CenIT.CMS.WebApp.Models.CitizenServices.DialogSessionItem;
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 @if (session == null)
 {

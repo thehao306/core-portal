@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
@@ -14,15 +14,17 @@ namespace TSFramework.App.Attributes
 
         public CustomRequiredAttribute()
         {
-            ErrorMessage = AppProcessor.Messagor.GetMessage("Common_RequiredMessage");
+            var msg = AppProcessor.Messagor?.GetMessage("Common_RequiredMessage");
+            ErrorMessage = !string.IsNullOrWhiteSpace(msg) ? msg : "Vui lòng nhập {0}.";
         }
 
         public IEnumerable<ModelClientValidationRule> GetClientValidationRules(ModelMetadata metadata,
             ControllerContext context)
         {
+            var disp = metadata?.GetDisplayName() ?? "Trường dữ liệu";
             var rule = new ModelClientValidationRule
             {
-                ErrorMessage = string.Format(FormatErrorMessage(metadata.GetDisplayName()), metadata.GetDisplayName()),
+                ErrorMessage = FormatErrorMessage(disp),
                 ValidationType = "required"
             };
             return new[] { rule };
@@ -41,8 +43,9 @@ namespace TSFramework.App.Attributes
 
         public override string FormatErrorMessage(string name)
         {
-            _displayName = name;
-            return string.Format(ErrorMessageString, name);
+            _displayName = name ?? "";
+            var err = !string.IsNullOrWhiteSpace(ErrorMessage) ? ErrorMessage : "Vui lòng nhập {0}.";
+            return err.Contains("{0}") ? string.Format(err, _displayName) : err;
         }
     }
 
@@ -52,7 +55,8 @@ namespace TSFramework.App.Attributes
 
         public RequiredIf(string otherProperty, object otherPropertyValue)
         {
-            ErrorMessage = AppProcessor.Messagor.GetMessage("Common_RequiredMessage");
+            var msg = AppProcessor.Messagor?.GetMessage("Common_RequiredMessage");
+            ErrorMessage = !string.IsNullOrWhiteSpace(msg) ? msg : "Vui lòng nhập {0}.";
             OtherProperty = otherProperty;
             OtherPropertyValue = otherPropertyValue;
         }
@@ -94,8 +98,9 @@ namespace TSFramework.App.Attributes
 
         public override string FormatErrorMessage(string name)
         {
-            _displayName = name;
-            return string.Format(ErrorMessageString, name);
+            _displayName = name ?? "";
+            var err = !string.IsNullOrWhiteSpace(ErrorMessage) ? ErrorMessage : "Vui lòng nhập {0}.";
+            return err.Contains("{0}") ? string.Format(err, _displayName) : err;
         }
     }
 
@@ -107,7 +112,8 @@ namespace TSFramework.App.Attributes
         {
             OtherProperty = otherProperty;
             OtherPropertyValue = otherPropertyValue;
-            ErrorMessage = AppProcessor.Messagor.GetMessage("Common_RequiredMessage");
+            var msg = AppProcessor.Messagor?.GetMessage("Common_RequiredMessage");
+            ErrorMessage = !string.IsNullOrWhiteSpace(msg) ? msg : "Vui lòng nhập {0}.";
         }
 
         public string OtherProperty { get; }
@@ -118,7 +124,7 @@ namespace TSFramework.App.Attributes
         {
             var rule = new ModelClientValidationRule
             {
-                ErrorMessage = FormatErrorMessage(metadata.GetDisplayName()),
+                ErrorMessage = FormatErrorMessage(metadata?.GetDisplayName() ?? "Trường dữ liệu"),
                 ValidationType = "requiredifnot"
             };
             // data-val-requiredif
@@ -147,8 +153,9 @@ namespace TSFramework.App.Attributes
 
         public override string FormatErrorMessage(string name)
         {
-            _displayName = name;
-            return string.Format(ErrorMessageString, name);
+            _displayName = name ?? "";
+            var err = !string.IsNullOrWhiteSpace(ErrorMessage) ? ErrorMessage : "Vui lòng nhập {0}.";
+            return err.Contains("{0}") ? string.Format(err, _displayName) : err;
         }
     }
 }

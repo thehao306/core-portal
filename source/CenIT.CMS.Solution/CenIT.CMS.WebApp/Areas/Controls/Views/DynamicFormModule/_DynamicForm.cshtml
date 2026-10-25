@@ -2,6 +2,7 @@
 @{
     var form = ViewBag.Form as CenIT.CMS.WebApp.Models.CitizenServices.DynamicFormItem;
 }
+@Html.Partial("~/Areas/Controls/Views/Shared/_ModuleAdminCrudToolbar.cshtml")
 
 @if (form == null)
 {
