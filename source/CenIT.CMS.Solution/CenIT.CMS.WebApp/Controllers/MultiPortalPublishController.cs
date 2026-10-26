@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -16,7 +16,7 @@ namespace CenIT.CMS.WebApp.Controllers
     /// [Mục 7] Controller phục vụ cấu hình xuất bản Tin bài và nội dung liên quan (Notification, Document, Banner, Event...)
     /// áp dụng cho 1 hoặc nhiều Portal.
     /// </summary>
-    public class MultiPortalPublishController : AppController
+    public class MultiPortalPublishController : Controller
     {
         private static readonly Regex SafeContentTypeRegex = new Regex(@"^[a-zA-Z0-9_]{2,50}$", RegexOptions.Compiled);
 
@@ -65,9 +65,9 @@ namespace CenIT.CMS.WebApp.Controllers
 
             // Giải quyết danh sách PortalId theo ScopeMode (0: CurrentPortal, 1: SelectedPortals, 2: AllPortals)
             string effectivePortalIdsCsv = ResolvePortalIdsByScope(scopeMode, portalIds);
-            string updatedBy = (User != null && !string.IsNullOrWhiteSpace(User.UserName))
-                ? User.UserName
-                : (User?.Identity?.Name ?? "Editor");
+            string updatedBy = (User != null && User.Identity != null && !string.IsNullOrWhiteSpace(User.Identity.Name))
+                ? User.Identity.Name
+                : "Editor";
 
             try
             {

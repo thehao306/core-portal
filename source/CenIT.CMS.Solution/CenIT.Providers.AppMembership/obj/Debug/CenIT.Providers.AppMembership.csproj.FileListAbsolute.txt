@@ -296,3 +296,8 @@ D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.Providers.AppMem
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\obj\Debug\CenIT.Pr.87EC2AD8.Up2Date
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\obj\Debug\CenIT.Providers.AppMembership.dll
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\obj\Debug\CenIT.Providers.AppMembership.pdb
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\bin\Debug\Syncfusion.Compression.Base.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\bin\Debug\Syncfusion.OfficeChart.Base.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\bin\Debug\Syncfusion.Licensing.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\bin\Debug\Syncfusion.Compression.Base.xml
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.Providers.AppMembership\bin\Debug\Syncfusion.OfficeChart.Base.xml

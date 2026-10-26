@@ -179,6 +179,30 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         {
             string response;
             //check cac du lieu bat buoc
+                        // Đồng bộ Đa Chuyên mục (SelectedCatIds -> CatID chính + CatIDsCsv)
+            if (obj.SelectedCatIds != null && obj.SelectedCatIds.Any(x => !string.IsNullOrWhiteSpace(x)))
+            {
+                var cleanCats = obj.SelectedCatIds.Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => x.Trim()).Distinct().ToList();
+                obj.CatID = cleanCats.First();
+                obj.CatIDsCsv = string.Join(",", cleanCats);
+            }
+            else if (!string.IsNullOrWhiteSpace(obj.CatID))
+            {
+                obj.CatIDsCsv = obj.CatID.Trim();
+            }
+
+            // Đồng bộ Đa Thể loại (SelectedTheLoaiIds -> TheLoai_ID chính + TheLoaiIDsCsv)
+            if (obj.SelectedTheLoaiIds != null && obj.SelectedTheLoaiIds.Any(x => !string.IsNullOrWhiteSpace(x)))
+            {
+                var cleanTls = obj.SelectedTheLoaiIds.Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => x.Trim()).Distinct().ToList();
+                obj.TheLoai_ID = cleanTls.First();
+                obj.TheLoaiIDsCsv = string.Join(",", cleanTls);
+            }
+            else if (!string.IsNullOrWhiteSpace(obj.TheLoai_ID))
+            {
+                obj.TheLoaiIDsCsv = obj.TheLoai_ID.Trim();
+            }
+
             if (Validate(obj) == false)
             {
                 if (obj.ID != 0) _saveLog.AddLog(obj.ID, 2, 0, User.UserName);
@@ -300,7 +324,37 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
                 obj.Content = XuLyUrlAnh(obj.Content, keyImageInContent, null);
             }
 
-            var newsID = _newsCache.Save(obj, dtTags);
+                        var newsID = _newsCache.Save(obj, dtTags);
+            if (newsID > 0)
+            {
+                try
+                {
+                    string portalIdsCsv = Request?.Form["MultiPortal_PortalIds"] ?? obj.MultiPortal_PortalIds ?? "0";
+                    int scopeMode = 1;
+                    int.TryParse(Request?.Form["MultiPortal_ScopeMode"] ?? obj.MultiPortal_ScopeMode.ToString(), out scopeMode);
+                    var connSetting = ConfigurationManager.ConnectionStrings["CMSConn"];
+                    if (connSetting != null && !string.IsNullOrWhiteSpace(connSetting.ConnectionString))
+                    {
+                        using (var conn = new System.Data.SqlClient.SqlConnection(connSetting.ConnectionString))
+                        {
+                            conn.Open();
+                            using (var cmd = new System.Data.SqlClient.SqlCommand("dbo.p_News_SaveMultiMeta", conn))
+                            {
+                                cmd.CommandType = System.Data.CommandType.StoredProcedure;
+                                cmd.Parameters.AddWithValue("@NewsId", newsID);
+                                cmd.Parameters.AddWithValue("@CatIdsCsv", (object)obj.CatIDsCsv ?? DBNull.Value);
+                                cmd.Parameters.AddWithValue("@TheLoaiIdsCsv", (object)obj.TheLoaiIDsCsv ?? DBNull.Value);
+                                cmd.Parameters.AddWithValue("@PortalIdsCsv", (object)portalIdsCsv ?? "0");
+                                cmd.Parameters.AddWithValue("@ScopeMode", scopeMode);
+                                cmd.Parameters.AddWithValue("@UpdatedBy", User?.UserName ?? "admin");
+                                cmd.ExecuteNonQuery();
+                            }
+                        }
+                    }
+                    _newsCache.InvalidateCache("NewsByID-" + newsID);
+                }
+                catch { }
+            }
             var data = newsID;
             var dataHeadline = EString.ConvertToUnSign(obj.Headline.Replace(" ", "-"));
             var dataImg = obj.ImageUrl;

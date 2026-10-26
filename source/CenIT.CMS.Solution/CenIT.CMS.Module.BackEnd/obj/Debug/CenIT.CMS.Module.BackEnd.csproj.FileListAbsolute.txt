@@ -322,3 +322,10 @@ D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Module.BackE
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Module.BackEnd\bin\AngleSharp.xml
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Module.BackEnd\bin\Microsoft.IdentityModel.Abstractions.xml
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Module.BackEnd\obj\Debug\CenIT.CM.27CD1583.Up2Date
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Module.BackEnd\bin\PresentationCore.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Module.BackEnd\bin\PresentationFramework.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Module.BackEnd\bin\WindowsBase.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Module.BackEnd\bin\UIAutomationProvider.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Module.BackEnd\bin\UIAutomationTypes.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Module.BackEnd\bin\System.Printing.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.Module.BackEnd\bin\ReachFramework.dll

@@ -1084,3 +1084,46 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
   + Ghi nhận đầy đủ kết quả nghiệm thu vào `noidungdaxuly.md`.
   + Đồng bộ toàn bộ mã nguồn, SQL script, hình ảnh 300 DPI và tài liệu HDSD sang workspace Git, tạo commit rõ ràng và thực hiện `git push origin main`.
 
+
+---
+
+## 20. Hạng Mục 20: Đăng Tin Bài Đa Chuyên Mục (`Multi-Category`), Đa Thể Loại (`Multi-Genre`) & Hiển Thị / Cấu Hình Xuất Bản Đa Cổng (`Multi-Portal`) Tại 3 Vị Trí (✅ ĐÃ HOÀN THÀNH)
+
+> **Căn cứ yêu cầu:** *"1 bài viết có thể thuộc nhiều chuyên mục, thể loại. Và chỗ nào để biết post bài cho nhiều portal"*  
+> **Thời gian thực hiện:** Ngày 26/10/2026  
+> **Quy trình:** Tuân thủ nghiêm ngặt 8 Bước bắt buộc theo `AGENTS.md`.
+
+### 20.1. Kết quả thực hiện theo Quy trình 8 Bước bắt buộc
+
+- **Bước 1 (Làm rõ yêu cầu & Thống nhất phương án với Người dùng):**
+  + Trao đổi và được Người dùng xác nhận 2 quyết định kiến trúc qua `ask_question`:
+    1. **Cơ chế Đa Chuyên mục & Đa Thể loại:** Cho phép chọn **1 hoặc nhiều Chuyên mục** (`SelectedCatIds`) và **1 hoặc nhiều Thể loại** (`SelectedTheLoaiIds`) bằng Select2 Multi-select ngay trên form Thêm/Sửa tin bài (`/BackEnd/DetailNews`). Chuyên mục/Thể loại đầu tiên làm giá trị chính (`CatID`, `TheLoai_ID`) để giữ nguyên URL chuẩn SEO, đồng thời lưu toàn bộ ánh xạ N-N vào `dbo.News_News_Categories` và `dbo.News_News_TheLoais` để bài viết xuất hiện ở tất cả các chuyên mục đã chọn.
+    2. **Hiển thị & Cấu hình Xuất bản Đa Cổng (`Multi-Portal`) ở cả 3 vị trí:**
+       - **(1) Trong Form Thêm/Sửa tin bài (`/BackEnd/DetailNews` — `_TinBai.cshtml`)**: Khung cấu hình Xuất bản liên thông Đa Cổng (`_MultiPortalPublishWidget.cshtml`).
+       - **(2) Trên Bảng Danh sách Quản lý tin bài (`/BackEnd/ManagerNews` — `Index.cshtml` & `ManagerNews.js`)**: Cột **`Chuyên mục & Thể loại`** và cột **`Portal xuất bản`** hiển thị các nhãn màu (`badge-info`, `badge-secondary`, `badge-success`) liệt kê đầy đủ các Chuyên mục, Thể loại và các Portal đang đăng bài viết.
+       - **(3) Trong Popup Xem chi tiết & Duyệt tin bài (`/BackEnd/ManagerNews/Detail` — `_ThongTinCoBan.cshtml`)**: Hiển thị đầy đủ danh sách badge Chuyên mục, Thể loại, Portal xuất bản kèm Widget cấu hình Xuất bản Đa Cổng trực tiếp.
+
+- **Bước 2 (Code triển khai C#, Razor View, JS & Cập nhật CSDL SQL Server `10.57.30.16`):**
+  + **Tầng CSDL SQL Server (`docs/sql/Update_MultiCategory_MultiGenre_MultiPortal_News.sql`):**
+    * Khởi tạo bảng ánh xạ N-N `dbo.News_News_Categories` (`NewsId, CatID, IsPrimary, DisplayOrder`) và `dbo.News_News_TheLoais` (`NewsId, TheLoai_ID, IsPrimary, DisplayOrder`), đồng bộ dữ liệu lịch sử từ `dbo.News_News` và gán dữ liệu mẫu đa chuyên mục / đa thể loại / đa cổng (`dbo.News_News_Portals`).
+    * Xây dựng Stored Procedure `dbo.p_News_SaveMultiMeta` đồng bộ tự động `@CatIdsCsv`, `@TheLoaiIdsCsv`, `@PortalIdsCsv`, `@ScopeMode` khi lưu bài viết.
+    * Nâng cấp `dbo.News_NewsByID`, `dbo.News_NewsByCat` và `dbo.News_News_GetAllByCatIDRelates` trả về `CatName` (toàn bộ chuyên mục), `CatIDsCsv`, `TheLoai_Name` (toàn bộ thể loại), `TheLoaiIDsCsv`, `PortalIDsCsv` và `PortalNames` (toàn bộ Portal xuất bản), đồng thời lọc bài viết theo bảng N-N `dbo.News_News_Categories`.
+  + **Tầng C# Backend (`CenIT.CMS.Module.BackEnd` & `CenIT.CMS.WebApp`):**
+    * Nâng cấp `QTTBNewsModel.cs`, `DetailNewsController.cs`, `ManagerNewsController.cs` (tự động đồng bộ `SelectedCatIds`, `SelectedTheLoaiIds` và gọi `dbo.p_News_SaveMultiMeta` trong Action `Save`) và `MultiPortalPublishController.cs`.
+  + **Tầng Giao diện Razor Views & JavaScript:**
+    * Cập nhật `Areas/BackEnd/Views/DetailNews/_TinBai.cshtml`, `Areas/BackEnd/Views/ManagerNews/_ThongTinCoBan.cshtml`, `Areas/BackEnd/Views/ManagerNews/Index.cshtml` và `Areas/BackEnd/Views/ManagerNews/ManagerNews.js` trên cả `CenIT.CMS.Module.BackEnd` và `CenIT.CMS.WebApp`.
+  + **Biên dịch Hệ thống:** Biên dịch `CenIT.CMS.Module.BackEnd.csproj` và `CenIT.CMS.WebApp.csproj` đạt **`Exit Code: 0` (0 lỗi)**, loại bỏ các bản sao assembly WPF 32-bit thừa trong `bin\`.
+
+- **Bước 3, 4, 5, 6 (Kiểm thử UI Responsive, Unit Test SQL, ATTT & Vòng lặp Fix):**
+  + Thực thi kịch bản kiểm thử tự động `docs/scripts/verify_multi_cat_genre_portal_news.py` trên máy chủ live `http://portal.tdt.vn` và CSDL `10.57.30.16`:
+    * **HTTP-01 .. HTTP-03:** `/Login`, `/MultiPortalPublish/GetPortalsForContent?contentType=News&contentId=3853` và `/MultiPortalPublish/Widget?contentType=News&contentId=3853` hoạt động chính xác (`HTTP 200 OK`, trả về `selectedPortalIds=0,1,2`).
+    * **ATTT-01 .. ATTT-02:** Chặn 100% POST không có AntiForgeryToken / chưa xác thực vào `/MultiPortalPublish/SaveContentPortals`; lọc sạch SQLi payload trên `contentType` bằng `SafeContentTypeRegex`.
+    * **SQL-01 .. SQL-03:** `dbo.News_NewsByID`, `dbo.p_News_SaveMultiMeta` và 3 bảng N-N (`News_News_Categories`, `News_News_TheLoais`, `News_News_Portals`) đạt **100% PASS (`ExitCode 0`)**.
+    * **UI-01 .. UI-04:** Xác nhận đầy đủ Select2 Multi-select và hiển thị badge Đa cổng tại cả 3 vị trí giao diện (**`12/12 CHECKS PASSED`**).
+
+- **Bước 7 (Sinh hình ảnh 300 DPI & Biên soạn HDSD 20):**
+  + Xuất sơ đồ kiến trúc & hướng dẫn vị trí giao diện độ phân giải cao 300 DPI tại `docs/images/hdsd_20_multi_category_genre_portal_news.png`.
+  + Biên soạn tài liệu hướng dẫn sử dụng chi tiết tại `docs/HDSD_20_DANG_TIN_DA_CHUYEN_MUC_DA_THE_LOAI_VA_DA_PORTAL.md`.
+
+- **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub `origin/main`):**
+  + Ghi nhận đầy đủ kết quả vào `noidungdaxuly.md`, đồng bộ giữa 2 thư mục làm việc, tạo commit rõ ràng và thực hiện `git push origin main`.

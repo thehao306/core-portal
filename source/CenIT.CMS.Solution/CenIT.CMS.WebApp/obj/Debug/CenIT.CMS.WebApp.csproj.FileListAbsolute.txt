@@ -425,3 +425,10 @@ D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\bin\M
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\obj\Debug\CenIT.CMS.WebApp.csproj.AssemblyReference.cache
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\obj\Debug\CenIT.CMS.WebApp.csproj.CoreCompileInputs.cache
 D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\obj\Debug\CenIT.CM.CC7B4C10.Up2Date
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\bin\PresentationCore.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\bin\PresentationFramework.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\bin\WindowsBase.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\bin\UIAutomationProvider.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\bin\UIAutomationTypes.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\bin\System.Printing.dll
+D:\MyProject\core_PortalWebsite\source\CenIT.CMS.Solution\CenIT.CMS.WebApp\bin\ReachFramework.dll

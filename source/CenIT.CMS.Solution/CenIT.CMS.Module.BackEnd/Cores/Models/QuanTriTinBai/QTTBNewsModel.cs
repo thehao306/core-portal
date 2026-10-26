@@ -79,7 +79,15 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai
         public List<QTTBQuanLyTagModel> ListTags { get; set; }
         public List<TagsType> ListTagSelected { get; set; }
         public List<TheLoaiTinBaiModel> ListTheLoaiTinBais { get; set; }
-        public List<string> SelectedTagIds { get; set; }
+                public List<string> SelectedTagIds { get; set; }
+        public List<string> SelectedCatIds { get; set; } = new List<string>();
+        public string CatIDsCsv { get; set; } = "";
+        public List<string> SelectedTheLoaiIds { get; set; } = new List<string>();
+        public string TheLoaiIDsCsv { get; set; } = "";
+        public string PortalIDsCsv { get; set; } = "0";
+        public string PortalNames { get; set; } = "";
+        public int MultiPortal_ScopeMode { get; set; } = 1;
+        public string MultiPortal_PortalIds { get; set; } = "0";
         public List<QTTBMucLucModel> ListMucLucs { get; set; }
         public string Tags { get; set; }
         // dung de lay du lieu tu trng bao khanh hoa
@@ -263,7 +271,15 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai
         public List<QTTBQuanLyTagModel> ListTags { get; set; }
         public List<TagsType> ListTagSelected { get; set; }
         public List<TheLoaiTinBaiModel> ListTheLoaiTinBais { get; set; }
-        public List<string> SelectedTagIds { get; set; }
+                public List<string> SelectedTagIds { get; set; }
+        public List<string> SelectedCatIds { get; set; } = new List<string>();
+        public string CatIDsCsv { get; set; } = "";
+        public List<string> SelectedTheLoaiIds { get; set; } = new List<string>();
+        public string TheLoaiIDsCsv { get; set; } = "";
+        public string PortalIDsCsv { get; set; } = "0";
+        public string PortalNames { get; set; } = "";
+        public int MultiPortal_ScopeMode { get; set; } = 1;
+        public string MultiPortal_PortalIds { get; set; } = "0";
         public List<QTTBMucLucModel> ListMucLucs { get; set; }
         public string Tags { get; set; }
         public List<QTTBNewsModel> ListRelatedArticles { get; set; }
