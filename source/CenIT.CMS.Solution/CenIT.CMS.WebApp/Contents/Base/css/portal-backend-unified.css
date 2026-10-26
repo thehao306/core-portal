@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    PORTAL BACKEND UNIFIED STYLESHEET
    Dự án: Core Portal Website (CenIT.CMS.Solution)
    File: Contents/Base/css/portal-backend-unified.css
@@ -226,14 +226,31 @@ body {
 }
 
 .sidebar .sidebar-inner {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
     width: inherit;
-    position: relative;
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
     visibility: visible;
+}
+
+.sidebar .ace-scroll, .sidebar .ace-scroll-mob {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+}
+
+.sidebar nav {
+    padding-bottom: 3rem !important;
 }
 
 /* Chuẩn hóa từng mục menu trên 1 dòng duy nhất, không rớt chữ */
