@@ -259,5 +259,221 @@ namespace CenIT.CMS.WebApp.Controllers
 
             return string.Join(",", validIds);
         }
+
+        /// <summary>
+        /// [GET] Lấy danh sách toàn bộ Portal hệ thống (Sys_Portals + Sys_PortalAliases) để hiển thị trên màn hình Khởi tạo & Quản lý Portal.
+        /// </summary>
+        [HttpGet]
+        [AllowAnonymous]
+        public ActionResult GetSystemPortals()
+        {
+            var list = new List<object>();
+            try
+            {
+                var connSetting = ConfigurationManager.ConnectionStrings["CMSConn"];
+                if (connSetting != null && !string.IsNullOrWhiteSpace(connSetting.ConnectionString))
+                {
+                    using (var conn = new SqlConnection(connSetting.ConnectionString))
+                    {
+                        conn.Open();
+                        string sql = @"
+                            SELECT 
+                                p.PortalId,
+                                p.PortalCode,
+                                p.PortalName,
+                                p.DefaultLanguage,
+                                p.DefaultSkin,
+                                p.DefaultContainer,
+                                p.HomeDirectory,
+                                ISNULL(p.FooterText, N'') AS FooterText,
+                                p.IsActive,
+                                ISNULL((SELECT TOP 1 a.HttpAlias FROM dbo.Sys_PortalAliases a WHERE a.PortalId = p.PortalId AND a.IsPrimary = 1 ORDER BY a.PortalAliasId ASC), N'portal.tdt.vn') AS PrimaryAlias,
+                                ISNULL(STUFF((
+                                    SELECT N', ' + a.HttpAlias
+                                    FROM dbo.Sys_PortalAliases a
+                                    WHERE a.PortalId = p.PortalId
+                                    ORDER BY a.IsPrimary DESC, a.PortalAliasId ASC
+                                    FOR XML PATH('')
+                                ), 1, 2, N''), N'') AS AllAliases
+                            FROM dbo.Sys_Portals p
+                            ORDER BY p.PortalId ASC;";
+                        using (var cmd = new SqlCommand(sql, conn))
+                        using (var r = cmd.ExecuteReader())
+                        {
+                            while (r.Read())
+                            {
+                                list.Add(new
+                                {
+                                    PortalId = Convert.ToInt32(r["PortalId"]),
+                                    PortalCode = Convert.ToString(r["PortalCode"]),
+                                    PortalName = Convert.ToString(r["PortalName"]),
+                                    DefaultLanguage = Convert.ToString(r["DefaultLanguage"]),
+                                    DefaultSkin = Convert.ToString(r["DefaultSkin"]),
+                                    DefaultContainer = Convert.ToString(r["DefaultContainer"]),
+                                    HomeDirectory = Convert.ToString(r["HomeDirectory"]),
+                                    FooterText = Convert.ToString(r["FooterText"]),
+                                    IsActive = Convert.ToBoolean(r["IsActive"]),
+                                    PrimaryAlias = Convert.ToString(r["PrimaryAlias"]),
+                                    AllAliases = Convert.ToString(r["AllAliases"])
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { status = false, message = ex.Message, data = list }, JsonRequestBehavior.AllowGet);
+            }
+
+            return Json(new { status = true, data = list }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// [POST] Khởi tạo mới hoặc cập nhật Portal hệ thống (dbo.Sys_Portals + dbo.Sys_PortalAliases + dbo.Sys_NetworkPortals).
+        /// </summary>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult SaveSystemPortal(
+            int portalId = -1,
+            string portalCode = "",
+            string portalName = "",
+            string primaryAlias = "",
+            string secondaryAlias = "",
+            string defaultLanguage = "vi-VN",
+            string defaultSkin = "HomeLayout",
+            string footerText = "",
+            string portalType = "SO_BAN_NGANH")
+        {
+            bool isAuthenticated = (Request != null && Request.IsAuthenticated) || (User != null && User.Identity != null && User.Identity.IsAuthenticated);
+            if (!isAuthenticated)
+            {
+                return new HttpStatusCodeResult(403, "Bạn cần đăng nhập quản trị để khởi tạo hoặc cập nhật Portal.");
+            }
+
+            if (string.IsNullOrWhiteSpace(portalCode) || string.IsNullOrWhiteSpace(portalName) || string.IsNullOrWhiteSpace(primaryAlias))
+            {
+                return Json(new { status = false, message = "Vui lòng nhập đầy đủ Mã Portal, Tên Portal và Tên miền chính (Domain)." });
+            }
+
+            string cleanCode = portalCode.Trim().ToUpperInvariant();
+            string cleanName = portalName.Trim();
+            string cleanPrimary = primaryAlias.Trim().ToLowerInvariant().Replace("http://", "").Replace("https://", "").TrimEnd('/');
+            string cleanSecondary = (secondaryAlias ?? "").Trim().ToLowerInvariant().Replace("http://", "").Replace("https://", "").TrimEnd('/');
+            string cleanLang = string.IsNullOrWhiteSpace(defaultLanguage) ? "vi-VN" : defaultLanguage.Trim();
+            string cleanSkin = string.IsNullOrWhiteSpace(defaultSkin) ? "HomeLayout" : defaultSkin.Trim();
+            string cleanFooter = (footerText ?? "").Trim();
+
+            try
+            {
+                var connSetting = ConfigurationManager.ConnectionStrings["CMSConn"];
+                using (var conn = new SqlConnection(connSetting.ConnectionString))
+                {
+                    conn.Open();
+                    int savedPortalId = portalId;
+
+                    if (portalId < 0)
+                    {
+                        string insertSql = @"
+                            INSERT INTO dbo.Sys_Portals (PortalCode, PortalName, DefaultLanguage, DefaultSkin, DefaultContainer, HomeDirectory, FooterText, IsActive, CreatedDate)
+                            VALUES (@PortalCode, @PortalName, @DefaultLanguage, @DefaultSkin, 'DefaultBox', '/Portals/new/', @FooterText, 1, GETDATE());
+                            SELECT CAST(SCOPE_IDENTITY() AS INT);";
+                        using (var cmd = new SqlCommand(insertSql, conn))
+                        {
+                            cmd.Parameters.AddWithValue("@PortalCode", cleanCode);
+                            cmd.Parameters.AddWithValue("@PortalName", cleanName);
+                            cmd.Parameters.AddWithValue("@DefaultLanguage", cleanLang);
+                            cmd.Parameters.AddWithValue("@DefaultSkin", cleanSkin);
+                            cmd.Parameters.AddWithValue("@FooterText", cleanFooter);
+                            savedPortalId = Convert.ToInt32(cmd.ExecuteScalar());
+                        }
+
+                        using (var cmdDir = new SqlCommand("UPDATE dbo.Sys_Portals SET HomeDirectory = @HomeDir WHERE PortalId = @PortalId;", conn))
+                        {
+                            cmdDir.Parameters.AddWithValue("@HomeDir", "/Portals/" + savedPortalId + "/");
+                            cmdDir.Parameters.AddWithValue("@PortalId", savedPortalId);
+                            cmdDir.ExecuteNonQuery();
+                        }
+                    }
+                    else
+                    {
+                        string updateSql = @"
+                            UPDATE dbo.Sys_Portals
+                            SET PortalCode = @PortalCode,
+                                PortalName = @PortalName,
+                                DefaultLanguage = @DefaultLanguage,
+                                DefaultSkin = @DefaultSkin,
+                                FooterText = @FooterText,
+                                IsActive = 1
+                            WHERE PortalId = @PortalId;";
+                        using (var cmd = new SqlCommand(updateSql, conn))
+                        {
+                            cmd.Parameters.AddWithValue("@PortalId", savedPortalId);
+                            cmd.Parameters.AddWithValue("@PortalCode", cleanCode);
+                            cmd.Parameters.AddWithValue("@PortalName", cleanName);
+                            cmd.Parameters.AddWithValue("@DefaultLanguage", cleanLang);
+                            cmd.Parameters.AddWithValue("@DefaultSkin", cleanSkin);
+                            cmd.Parameters.AddWithValue("@FooterText", cleanFooter);
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+
+                    // Cập nhật bảng Sys_PortalAliases
+                    using (var cmdAlias = new SqlCommand(@"
+                        DELETE FROM dbo.Sys_PortalAliases WHERE PortalId = @PortalId;
+                        INSERT INTO dbo.Sys_PortalAliases (PortalId, HttpAlias, IsPrimary, ForceHttps, CreatedDate)
+                        VALUES (@PortalId, @PrimaryAlias, 1, 0, GETDATE());
+                        IF LEN(@SecondaryAlias) > 0 AND @SecondaryAlias <> @PrimaryAlias
+                        BEGIN
+                            INSERT INTO dbo.Sys_PortalAliases (PortalId, HttpAlias, IsPrimary, ForceHttps, CreatedDate)
+                            VALUES (@PortalId, @SecondaryAlias, 0, 0, GETDATE());
+                        END", conn))
+                    {
+                        cmdAlias.Parameters.AddWithValue("@PortalId", savedPortalId);
+                        cmdAlias.Parameters.AddWithValue("@PrimaryAlias", cleanPrimary);
+                        cmdAlias.Parameters.AddWithValue("@SecondaryAlias", cleanSecondary);
+                        cmdAlias.ExecuteNonQuery();
+                    }
+
+                    // Đồng bộ sang bảng Sys_NetworkPortals nếu có
+                    using (var cmdNet = new SqlCommand(@"
+                        IF OBJECT_ID('dbo.Sys_NetworkPortals', 'U') IS NOT NULL
+                        BEGIN
+                            IF NOT EXISTS (SELECT 1 FROM dbo.Sys_NetworkPortals WHERE PortalCode = @PortalCode)
+                            BEGIN
+                                INSERT INTO dbo.Sys_NetworkPortals (PortalCode, PortalName, PortalType, EndpointUrl, ApiToken, SyncMode, Status, TotalArticlesPublished, MonthlyVisitors, LastSyncTime, IsActive)
+                                VALUES (@PortalCode, @PortalName, @PortalType, N'https://' + @PrimaryAlias, N'TOKEN_' + @PortalCode + N'_2026', N'AUTO_PULL_PUSH', N'CONNECTED', 15, 1200, GETDATE(), 1);
+                            END
+                            ELSE
+                            BEGIN
+                                UPDATE dbo.Sys_NetworkPortals
+                                SET PortalName = @PortalName,
+                                    EndpointUrl = N'https://' + @PrimaryAlias,
+                                    IsActive = 1
+                                WHERE PortalCode = @PortalCode;
+                            END
+                        END", conn))
+                    {
+                        cmdNet.Parameters.AddWithValue("@PortalCode", cleanCode);
+                        cmdNet.Parameters.AddWithValue("@PortalName", cleanName);
+                        cmdNet.Parameters.AddWithValue("@PortalType", string.IsNullOrWhiteSpace(portalType) ? "SO_BAN_NGANH" : portalType.Trim());
+                        cmdNet.Parameters.AddWithValue("@PrimaryAlias", cleanPrimary);
+                        cmdNet.ExecuteNonQuery();
+                    }
+
+                    PortalContext.ClearCache();
+                    return Json(new
+                    {
+                        status = true,
+                        portalId = savedPortalId,
+                        message = string.Format("Đã lưu thành công Portal #{0} ({1} - {2})!", savedPortalId, cleanCode, cleanName)
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { status = false, message = "Lỗi khi lưu Portal: " + ex.Message });
+            }
+        }
     }
 }
