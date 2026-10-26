@@ -1,4 +1,21 @@
-﻿.sidebar .sidebar-inner {
+/* Chuẩn hóa độ rộng Sidebar & chống rớt dòng / rớt chữ tiếng Việt */
+@media (min-width: 1200px) {
+    .sidebar {
+        --sidebar-width: 17.5rem !important;
+    }
+
+    .sidebar:not(.collapsed),
+    .sidebar:not(.collapsed) .sidebar-inner,
+    .sidebar:not(.collapsed) .ace-scroll,
+    .sidebar:not(.collapsed) .sidebar-section {
+        width: 17.5rem !important;
+        min-width: 17.5rem !important;
+        max-width: 17.5rem !important;
+        flex: 0 0 17.5rem !important;
+    }
+}
+
+.sidebar .sidebar-inner {
     -ms-flex-direction: column;
     display: -ms-flexbox;
     display: flex;
@@ -18,6 +35,7 @@
     display: flex !important;
     align-items: center !important;
     flex-wrap: nowrap !important;
+    white-space: nowrap !important;
 }
 
 .sidebar .submenu .nav-link {
@@ -28,17 +46,48 @@
     font-size: 1em;
     margin-left: 0 !important;
     margin-right: 0.5rem !important;
-    width: 1.35rem;
-    flex: 0 0 1.35rem;
+    width: 1.35rem !important;
+    flex: 0 0 1.35rem !important;
     text-align: center;
 }
 
 .sidebar .submenu .nav-icon {
     font-size: 0.95em;
-    width: 1.25em;
-    margin-right: 0.4rem;
-    flex: 0 0 1.25em;
+    width: 1.25em !important;
+    margin-left: 0 !important;
+    margin-right: 0.45rem !important;
+    flex: 0 0 1.25em !important;
     text-align: center;
+}
+
+/* Chống rớt chữ 1 ký tự như 'Mạng lưới Cổng & Xuất bản' */
+.sidebar .nav-text,
+.sidebar .nav-text > span {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* Triệt tiêu hoàn toàn dấu chấm tròn (bullet dot ::before) của Ace v4 khi hover/active trên submenu đã có icon */
+.sidebar .submenu .nav-text::before,
+.sidebar .submenu .nav-text::after,
+.sidebar .submenu .nav-item > .nav-link:hover > .nav-text::before,
+.sidebar .submenu .nav-item.active > .nav-link > .nav-text::before,
+.sidebar .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
+.sidebar-dark .submenu .nav-text::before,
+.sidebar-dark .submenu .nav-item > .nav-link:hover > .nav-text::before,
+.sidebar-dark .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
+.sidebar-color .submenu .nav-text::before,
+.sidebar-color .submenu .nav-item > .nav-link:hover > .nav-text::before,
+.sidebar-color .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
+.sidebar-light .submenu .nav-text::before {
+    display: none !important;
+    content: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
 }
 
 .mprofile {

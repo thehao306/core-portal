@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    PORTAL BACKEND UNIFIED STYLESHEET
    Dự án: Core Portal Website (CenIT.CMS.Solution)
    File: Contents/Base/css/portal-backend-unified.css
@@ -314,6 +314,26 @@ body {
     margin-left: auto !important;
     padding-left: 0.35rem !important;
     flex: 0 0 auto !important;
+}
+
+/* Triệt tiêu hoàn toàn dấu chấm tròn (bullet dot ::before) của Ace v4 khi hover/active trên submenu đã có icon */
+.sidebar .submenu .nav-text::before,
+.sidebar .submenu .nav-text::after,
+.sidebar .submenu .nav-item > .nav-link:hover > .nav-text::before,
+.sidebar .submenu .nav-item.active > .nav-link > .nav-text::before,
+.sidebar .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
+.sidebar-dark .submenu .nav-text::before,
+.sidebar-dark .submenu .nav-item > .nav-link:hover > .nav-text::before,
+.sidebar-dark .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
+.sidebar-color .submenu .nav-text::before,
+.sidebar-color .submenu .nav-item > .nav-link:hover > .nav-text::before,
+.sidebar-color .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
+.sidebar-light .submenu .nav-text::before {
+    display: none !important;
+    content: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
 }
 
 .mprofile {
