@@ -1,8 +1,8 @@
-﻿@using CenIT.CMS.WebApp.Helper
+@using CenIT.CMS.WebApp.Helper
 @model CenIT.CMS.Core.Models.ControlSetting
 @{
     bool isAuthenticated = User?.IsEditor ?? false;
-    string builderMode = ViewBag.BuilderMode as string ?? "view";
+    string builderMode = ViewBag.BuilderMode as string ?? (isAuthenticated ? "layout" : "view");
     bool isLayoutMode = isAuthenticated && builderMode == "layout";
     bool isEditMode = isAuthenticated && (builderMode == "edit" || builderMode == "layout");
     
@@ -16,7 +16,7 @@
 <div class="container-gov-accent card bgc-white border-1 brc-red-m3 shadow-sm mb-3 @(Model.CustomCssClass)">
     @if (!string.IsNullOrEmpty(title) || isEditMode)
     {
-        <div class="card-header bgc-white border-b-2 brc-red-m2 py-2 d-flex align-items-center justify-content-between position-relative" style="border-bottom: 2px solid #b71c1c !important;">
+        <div class="card-header bgc-white border-b-2 brc-red-m2 py-2 d-flex align-items-center justify-content-between position-relative @(isEditMode ? "ui-sortable-handle" : "")" style="border-bottom: 2px solid #b71c1c !important; @(isEditMode ? "cursor: move;" : "")">
             <div class="gov-title-wrapper d-flex align-items-center">
                 <span class="gov-accent-bar bgc-red mr-2" style="display:inline-block; width: 4px; height: 18px; background-color: #b71c1c;"></span>
                 <i class="fa fa-star text-warning-d2 mr-2 text-90"></i>

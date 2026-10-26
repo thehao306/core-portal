@@ -1,8 +1,8 @@
-﻿@using CenIT.CMS.WebApp.Helper
+@using CenIT.CMS.WebApp.Helper
 @model CenIT.CMS.Core.Models.ControlSetting
 @{
     bool isAuthenticated = User?.IsEditor ?? false;
-    string builderMode = ViewBag.BuilderMode as string ?? "view";
+    string builderMode = ViewBag.BuilderMode as string ?? (isAuthenticated ? "layout" : "view");
     bool isLayoutMode = isAuthenticated && builderMode == "layout";
     bool isEditMode = isAuthenticated && (builderMode == "edit" || builderMode == "layout");
     
@@ -16,7 +16,7 @@
 <div class="container-default-box card bgc-white border-1 brc-default-l2 shadow-sm mb-3 @(Model.CustomCssClass)">
     @if (!string.IsNullOrEmpty(title) || isEditMode)
     {
-        <div class="card-header bgc-grey-l4 brc-primary-m3 border-b-2 py-2 d-flex align-items-center justify-content-between">
+        <div class="card-header bgc-grey-l4 brc-primary-m3 border-b-2 py-2 d-flex align-items-center justify-content-between @(isEditMode ? "ui-sortable-handle" : "")" style="@(isEditMode ? "cursor: move;" : "")">
             <h5 class="card-title text-primary-d2 text-600 text-95 m-0 d-flex align-items-center">
                 <i class="fa fa-th-list text-primary mr-2 text-90"></i>
                 <span>@(string.IsNullOrEmpty(title) ? Model.ControlName : title)</span>
