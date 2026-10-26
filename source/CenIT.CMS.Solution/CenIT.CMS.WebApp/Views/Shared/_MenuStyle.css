@@ -1,157 +1,162 @@
-/* Chuẩn hóa độ rộng Sidebar, cố định chiều cao 100vh có thanh cuộn dọc mượt mà & chống rớt chữ tiếng Việt */
-@media (min-width: 1200px) {
-    .sidebar {
-        --sidebar-width: 17.5rem !important;
-    }
-
-    .sidebar:not(.collapsed),
-    .sidebar:not(.collapsed) .sidebar-inner,
-    .sidebar:not(.collapsed) .ace-scroll,
-    .sidebar:not(.collapsed) .sidebar-section {
-        width: 17.5rem !important;
-        min-width: 17.5rem !important;
-        max-width: 17.5rem !important;
-        flex: 0 0 17.5rem !important;
-    }
-
-    .sidebar:not(.collapsed) .sidebar-inner {
-        position: fixed !important;
-        top: 0 !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        height: 100vh !important;
-        max-height: 100vh !important;
-        z-index: 1020 !important;
-    }
-}
-
-.sidebar .sidebar-inner {
-    -ms-flex-direction: column;
-    display: -ms-flexbox !important;
-    display: flex !important;
-    flex-direction: column !important;
-    height: 100vh !important;
-    max-height: 100vh !important;
-    overflow-x: hidden !important;
-    overflow-y: hidden !important;
-    padding: inherit;
-    visibility: visible;
-    width: inherit;
-}
-
-/* Cho phép vùng menu cuộn dọc mượt mà bằng chuột (mouse wheel) khi mở nhiều menu con */
-.sidebar .ace-scroll,
-.sidebar .ace-scroll-mob {
-    flex: 1 1 0% !important;
-    min-height: 0 !important;
-    height: auto !important;
-    max-height: 100% !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: thin !important;
-    scrollbar-color: rgba(255, 255, 255, 0.35) transparent !important;
-}
-
-.sidebar .ace-scroll::-webkit-scrollbar {
-    width: 6px !important;
-}
-
-.sidebar .ace-scroll::-webkit-scrollbar-thumb {
-    background-color: rgba(255, 255, 255, 0.32) !important;
-    border-radius: 3px !important;
-    border: none !important;
-}
-
-.sidebar .ace-scroll::-webkit-scrollbar-track {
-    background-color: transparent !important;
-    border: none !important;
-}
-
-.sidebar nav {
-    padding-bottom: 3rem !important;
-}
-
-.sidebar .nav-link {
-    min-height: 2.5em !important;
-    padding: .5em .65em .5em .75em !important;
-    display: flex !important;
-    align-items: center !important;
-    flex-wrap: nowrap !important;
-    white-space: nowrap !important;
-}
-
-.sidebar .submenu .nav-link {
-    padding: .35rem .65rem .35rem 1.35rem !important;
-}
-
-.sidebar .nav > .nav-item > .nav-link > .nav-icon {
-    font-size: 1em;
-    margin-left: 0 !important;
-    margin-right: 0.5rem !important;
-    width: 1.35rem !important;
-    flex: 0 0 1.35rem !important;
-    text-align: center;
-}
-
-.sidebar .submenu .nav-icon {
-    font-size: 0.95em;
-    width: 1.25em !important;
-    margin-left: 0 !important;
-    margin-right: 0.45rem !important;
-    flex: 0 0 1.25em !important;
-    text-align: center;
-}
-
-/* Chống rớt chữ 1 ký tự như 'Mạng lưới Cổng & Xuất bản' */
-.sidebar .nav-text,
-.sidebar .nav-text > span {
-    white-space: nowrap !important;
-    word-break: normal !important;
-    overflow-wrap: normal !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-}
-
-/* Triệt tiêu hoàn toàn dấu chấm tròn (bullet dot ::before) của Ace v4 khi hover/active trên submenu đã có icon */
-.sidebar .submenu .nav-text::before,
-.sidebar .submenu .nav-text::after,
-.sidebar .submenu .nav-item > .nav-link:hover > .nav-text::before,
-.sidebar .submenu .nav-item.active > .nav-link > .nav-text::before,
-.sidebar .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
-.sidebar-dark .submenu .nav-text::before,
-.sidebar-dark .submenu .nav-item > .nav-link:hover > .nav-text::before,
-.sidebar-dark .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
-.sidebar-color .submenu .nav-text::before,
-.sidebar-color .submenu .nav-item > .nav-link:hover > .nav-text::before,
-.sidebar-color .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
-.sidebar-light .submenu .nav-text::before {
-    display: none !important;
-    content: none !important;
-    width: 0 !important;
-    height: 0 !important;
-    opacity: 0 !important;
-}
-
-.mprofile {
-    display: none !important;
-}
-
-@media screen and (max-width:992px) {
-    .mprofile {
-        display: block !important;
-    }
-}
-
-@media screen and (max-width:768px) {
-    .mprofile {
-        display: block !important;
-    }
-}
-
-@media screen and (max-width:365px) {
-    .mprofile {
-        display: block !important;
-    }
-}
+/* Chuẩn hóa độ rộng Sidebar (18.5rem = 296px), cố định chiều cao 100vh có thanh cuộn dọc mượt mà & chống rớt chữ tiếng Việt */
+#sidebar.sidebar {
+    --sidebar-width: 18.5rem !important;
+}
+
+#sidebar.sidebar:not(.collapsed),
+#sidebar.sidebar:not(.collapsed) .sidebar-inner,
+#sidebar.sidebar:not(.collapsed) .ace-scroll,
+#sidebar.sidebar:not(.collapsed) .sidebar-section {
+    width: 18.5rem !important;
+    min-width: 18.5rem !important;
+    max-width: 18.5rem !important;
+    flex: 0 0 18.5rem !important;
+}
+
+@media (min-width: 1200px) {
+    #sidebar.sidebar:not(.collapsed) .sidebar-inner {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        z-index: 1020 !important;
+    }
+}
+
+#sidebar.sidebar .sidebar-inner {
+    -ms-flex-direction: column;
+    display: -ms-flexbox !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+    padding: inherit;
+    visibility: visible;
+    width: inherit;
+}
+
+/* Cho phép vùng menu cuộn dọc mượt mà bằng chuột (mouse wheel) khi mở nhiều menu con */
+#sidebar.sidebar .ace-scroll,
+#sidebar.sidebar .ace-scroll-mob {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(255, 255, 255, 0.35) transparent !important;
+}
+
+#sidebar.sidebar .ace-scroll::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+#sidebar.sidebar .ace-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.32) !important;
+    border-radius: 3px !important;
+    border: none !important;
+}
+
+#sidebar.sidebar .ace-scroll::-webkit-scrollbar-track {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+#sidebar.sidebar nav {
+    padding-bottom: 3.5rem !important;
+}
+
+#sidebar.sidebar .nav-link {
+    min-height: 2.45em !important;
+    padding: 0.45rem 0.55rem 0.45rem 0.7rem !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    font-size: 0.92rem !important;
+}
+
+#sidebar.sidebar .submenu .nav-link {
+    min-height: 2.2rem !important;
+    padding: 0.35rem 0.5rem 0.35rem 1.05rem !important;
+    font-size: 0.86rem !important;
+}
+
+#sidebar.sidebar .nav > .nav-item > .nav-link > .nav-icon {
+    font-size: 1rem !important;
+    margin-left: 0 !important;
+    margin-right: 0.45rem !important;
+    width: 1.25rem !important;
+    flex: 0 0 1.25rem !important;
+    text-align: center;
+}
+
+#sidebar.sidebar .submenu .nav-icon {
+    font-size: 0.88rem !important;
+    width: 1.1rem !important;
+    margin-left: 0 !important;
+    margin-right: 0.4rem !important;
+    flex: 0 0 1.1rem !important;
+    text-align: center;
+}
+
+/* Chống rớt dòng, rớt chữ tuyệt đối cho toàn bộ mục menu cha & con */
+#sidebar.sidebar .nav-text,
+#sidebar.sidebar .nav-text > span,
+.sidebar .nav-text,
+.sidebar .nav-text > span {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+    line-height: 1.4 !important;
+}
+
+#sidebar.sidebar .nav-link > .caret {
+    margin-left: auto !important;
+    padding-left: 0.25rem !important;
+    flex: 0 0 auto !important;
+}
+
+/* Triệt tiêu hoàn toàn dấu chấm tròn (bullet dot ::before) của Ace v4 khi hover/active trên submenu đã có icon */
+#sidebar.sidebar .submenu .nav-text::before,
+#sidebar.sidebar .submenu .nav-text::after,
+#sidebar.sidebar .submenu .nav-item > .nav-link:hover > .nav-text::before,
+#sidebar.sidebar .submenu .nav-item.active > .nav-link > .nav-text::before,
+#sidebar.sidebar .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
+.sidebar .submenu .nav-text::before,
+.sidebar .submenu .nav-text::after,
+.sidebar-dark .submenu .nav-text::before,
+.sidebar-dark .submenu .nav-item > .nav-link:hover > .nav-text::before,
+.sidebar-dark .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
+.sidebar-color .submenu .nav-text::before,
+.sidebar-color .submenu .nav-item > .nav-link:hover > .nav-text::before,
+.sidebar-color .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
+.sidebar-light .submenu .nav-text::before {
+    display: none !important;
+    content: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+}
+
+.mprofile {
+    display: none !important;
+}
+
+@media screen and (max-width:992px) {
+    .mprofile {
+        display: block !important;
+    }
+}

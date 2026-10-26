@@ -5050,7 +5050,7 @@ thead[class*="sticky-nav"] { position: static; }
     flex-grow: 1;
     margin-right: 3px;
     white-space: normal;
-    word-break: break-all;
+    word-break: normal;
 }
 
 .sidebar .nav-text .badge { margin-left: auto; }
@@ -14781,7 +14781,7 @@ a[data-toggle="collapse"]:not(.collapsed) .toggle-icon[class*="-right"], .accord
     -ms-flex: 0 0 auto;
     flex: 0 0 auto;
     width: 3rem;
-    word-break: break-all;
+    word-break: normal;
 }
 
 .ace-aside.aside-right {
