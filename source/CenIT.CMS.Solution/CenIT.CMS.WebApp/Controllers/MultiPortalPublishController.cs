@@ -461,7 +461,8 @@ namespace CenIT.CMS.WebApp.Controllers
                         cmdNet.ExecuteNonQuery();
                     }
 
-                    PortalContext.ClearCache();
+                    System.Web.HttpRuntime.Cache.Remove("Sys_PortalAliases_Map");
+                    System.Web.HttpRuntime.Cache.Remove("Sys_Portals_ActiveList");
                     return Json(new
                     {
                         status = true,
