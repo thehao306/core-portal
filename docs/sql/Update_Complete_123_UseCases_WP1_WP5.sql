@@ -47,7 +47,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_Sys_SharedCategory_GetList]
+IF OBJECT_ID('dbo.p_Sys_SharedCategory_GetList', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_Sys_SharedCategory_GetList];
+GO
+CREATE PROCEDURE [dbo].[p_Sys_SharedCategory_GetList]
     @CategoryGroup VARCHAR(50) = NULL,
     @Keyword NVARCHAR(200) = NULL
 AS
@@ -60,7 +62,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_Sys_SharedCategory_Save]
+IF OBJECT_ID('dbo.p_Sys_SharedCategory_Save', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_Sys_SharedCategory_Save];
+GO
+CREATE PROCEDURE [dbo].[p_Sys_SharedCategory_Save]
     @CategoryId INT = 0,
     @CategoryGroup VARCHAR(50),
     @CategoryCode VARCHAR(50),
@@ -95,7 +99,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_Sys_SharedCategory_Delete]
+IF OBJECT_ID('dbo.p_Sys_SharedCategory_Delete', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_Sys_SharedCategory_Delete];
+GO
+CREATE PROCEDURE [dbo].[p_Sys_SharedCategory_Delete]
     @CategoryId INT
 AS
 BEGIN
@@ -105,7 +111,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_Sys_SharedCategory_SyncLGSP]
+IF OBJECT_ID('dbo.p_Sys_SharedCategory_SyncLGSP', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_Sys_SharedCategory_SyncLGSP];
+GO
+CREATE PROCEDURE [dbo].[p_Sys_SharedCategory_SyncLGSP]
     @CategoryGroup VARCHAR(50) = NULL
 AS
 BEGIN
@@ -190,7 +198,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_KS_Extended_GetOverview]
+IF OBJECT_ID('dbo.p_KS_Extended_GetOverview', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_KS_Extended_GetOverview];
+GO
+CREATE PROCEDURE [dbo].[p_KS_Extended_GetOverview]
     @UnitTypeId INT = NULL,
     @UnitId INT = NULL,
     @IsCompleted BIT = NULL,
@@ -253,7 +263,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_Emagazine_Article_Save]
+IF OBJECT_ID('dbo.p_Emagazine_Article_Save', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_Emagazine_Article_Save];
+GO
+CREATE PROCEDURE [dbo].[p_Emagazine_Article_Save]
     @ArticleId INT = 0,
     @PortalId INT = 0,
     @Title NVARCHAR(500),
@@ -293,7 +305,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_Emagazine_Article_ChangeStatus]
+IF OBJECT_ID('dbo.p_Emagazine_Article_ChangeStatus', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_Emagazine_Article_ChangeStatus];
+GO
+CREATE PROCEDURE [dbo].[p_Emagazine_Article_ChangeStatus]
     @ArticleId INT,
     @ApprovalStatus INT
 AS
@@ -331,7 +345,9 @@ GO
 -- =========================================================================================
 
 -- 5.1 Công khai Ngân sách (UC 50, UC 51)
-CREATE OR ALTER PROCEDURE [dbo].[p_NS_BudgetReport_Save]
+IF OBJECT_ID('dbo.p_NS_BudgetReport_Save', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_NS_BudgetReport_Save];
+GO
+CREATE PROCEDURE [dbo].[p_NS_BudgetReport_Save]
     @ReportId INT = 0,
     @BudgetYear INT = 2026,
     @CategoryId INT = 1,
@@ -380,7 +396,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_NS_BudgetReport_Delete]
+IF OBJECT_ID('dbo.p_NS_BudgetReport_Delete', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_NS_BudgetReport_Delete];
+GO
+CREATE PROCEDURE [dbo].[p_NS_BudgetReport_Delete]
     @ReportId INT
 AS
 BEGIN
@@ -392,7 +410,9 @@ END
 GO
 
 -- 5.2 Quy hoạch đô thị (UC 52)
-CREATE OR ALTER PROCEDURE [dbo].[p_QH_Planning_Save]
+IF OBJECT_ID('dbo.p_QH_Planning_Save', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_QH_Planning_Save];
+GO
+CREATE PROCEDURE [dbo].[p_QH_Planning_Save]
     @PlanningId INT = 0,
     @TypeId INT = 1,
     @ProjectName NVARCHAR(500),
@@ -432,7 +452,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_QH_Planning_Delete]
+IF OBJECT_ID('dbo.p_QH_Planning_Delete', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_QH_Planning_Delete];
+GO
+CREATE PROCEDURE [dbo].[p_QH_Planning_Delete]
     @PlanningId INT
 AS
 BEGIN
@@ -444,7 +466,9 @@ END
 GO
 
 -- 5.3 Doanh nghiệp địa phương & Import Excel (UC 53)
-CREATE OR ALTER PROCEDURE [dbo].[p_DN_Enterprise_Save]
+IF OBJECT_ID('dbo.p_DN_Enterprise_Save', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_DN_Enterprise_Save];
+GO
+CREATE PROCEDURE [dbo].[p_DN_Enterprise_Save]
     @EnterpriseId INT = 0,
     @TaxCode VARCHAR(50),
     @EnterpriseName NVARCHAR(300),
@@ -485,7 +509,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_DN_Enterprise_Delete]
+IF OBJECT_ID('dbo.p_DN_Enterprise_Delete', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_DN_Enterprise_Delete];
+GO
+CREATE PROCEDURE [dbo].[p_DN_Enterprise_Delete]
     @EnterpriseId INT
 AS
 BEGIN
@@ -496,7 +522,9 @@ END
 GO
 
 -- 5.4 Dự án đầu tư công & Import Excel (UC 54)
-CREATE OR ALTER PROCEDURE [dbo].[p_DA_Project_Save]
+IF OBJECT_ID('dbo.p_DA_Project_Save', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_DA_Project_Save];
+GO
+CREATE PROCEDURE [dbo].[p_DA_Project_Save]
     @ProjectId INT = 0,
     @ProjectCode VARCHAR(50),
     @ProjectName NVARCHAR(500),
@@ -538,7 +566,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_DA_Project_Delete]
+IF OBJECT_ID('dbo.p_DA_Project_Delete', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_DA_Project_Delete];
+GO
+CREATE PROCEDURE [dbo].[p_DA_Project_Delete]
     @ProjectId INT
 AS
 BEGIN
@@ -550,7 +580,9 @@ END
 GO
 
 -- 5.5 Đề tài khoa học công nghệ (UC 55, 56, 57)
-CREATE OR ALTER PROCEDURE [dbo].[p_KH_Topic_Save]
+IF OBJECT_ID('dbo.p_KH_Topic_Save', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_KH_Topic_Save];
+GO
+CREATE PROCEDURE [dbo].[p_KH_Topic_Save]
     @TopicId INT = 0,
     @TopicCode VARCHAR(50),
     @TopicName NVARCHAR(500),
@@ -590,7 +622,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_KH_Topic_Delete]
+IF OBJECT_ID('dbo.p_KH_Topic_Delete', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_KH_Topic_Delete];
+GO
+CREATE PROCEDURE [dbo].[p_KH_Topic_Delete]
     @TopicId INT
 AS
 BEGIN
@@ -601,7 +635,9 @@ END
 GO
 
 -- 5.6 Thủ tục hành chính (UC 58, 59, 60)
-CREATE OR ALTER PROCEDURE [dbo].[p_TTHC_Procedure_Save]
+IF OBJECT_ID('dbo.p_TTHC_Procedure_Save', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_TTHC_Procedure_Save];
+GO
+CREATE PROCEDURE [dbo].[p_TTHC_Procedure_Save]
     @ProcedureId INT = 0,
     @ProcedureCode VARCHAR(50),
     @ProcedureName NVARCHAR(500),
@@ -639,7 +675,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_TTHC_Procedure_Delete]
+IF OBJECT_ID('dbo.p_TTHC_Procedure_Delete', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_TTHC_Procedure_Delete];
+GO
+CREATE PROCEDURE [dbo].[p_TTHC_Procedure_Delete]
     @ProcedureId INT
 AS
 BEGIN
@@ -650,7 +688,9 @@ END
 GO
 
 -- 5.7 Công báo điện tử (UC 67, 68)
-CREATE OR ALTER PROCEDURE [dbo].[p_CB_GazetteIssue_Save]
+IF OBJECT_ID('dbo.p_CB_GazetteIssue_Save', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_CB_GazetteIssue_Save];
+GO
+CREATE PROCEDURE [dbo].[p_CB_GazetteIssue_Save]
     @IssueId INT = 0,
     @IssueNumber VARCHAR(50),
     @Year INT = 2026,
@@ -684,7 +724,9 @@ BEGIN
 END
 GO
 
-CREATE OR ALTER PROCEDURE [dbo].[p_CB_GazetteIssue_Delete]
+IF OBJECT_ID('dbo.p_CB_GazetteIssue_Delete', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_CB_GazetteIssue_Delete];
+GO
+CREATE PROCEDURE [dbo].[p_CB_GazetteIssue_Delete]
     @IssueId INT
 AS
 BEGIN
@@ -696,7 +738,9 @@ END
 GO
 
 -- 5.8 Tổng hợp Dispatcher CRUD Quản trị Đa Phân hệ (p_Portal_AdminCrud_Execute)
-CREATE OR ALTER PROCEDURE [dbo].[p_Portal_AdminCrud_Execute]
+IF OBJECT_ID('dbo.p_Portal_AdminCrud_Execute', 'P') IS NOT NULL DROP PROCEDURE [dbo].[p_Portal_AdminCrud_Execute];
+GO
+CREATE PROCEDURE [dbo].[p_Portal_AdminCrud_Execute]
     @ModuleCode VARCHAR(50),
     @Action VARCHAR(30), -- SAVE, DELETE, APPROVE, SYNC_LGSP
     @RecordId INT = 0,

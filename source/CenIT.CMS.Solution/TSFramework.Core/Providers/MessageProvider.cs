@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using TSFramework.Core.Consts;
@@ -9,13 +10,25 @@ namespace TSFramework.Core.Providers
 {
     public class MessageProvider
     {
-        private MessageProvider(IStoreProcedure storeProceduror, string langCode = "vi-Vn")
+        private static readonly Dictionary<string, string> DefaultFallbacks =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "App_Title", "Cổng Thông Tin Điện Tử" },
+                { "Button_Login", "Đăng nhập" },
+                { "Authorize_UserName", "Tên đăng nhập" },
+                { "Authorize_Password", "Mật khẩu" },
+                { "Message_ForgotPassword", "Quên mật khẩu?" },
+                { "Authorize_RecoverPassword", "Khôi phục mật khẩu" },
+                { "Common_RequiredMessage", "Vui lòng nhập {0}." }
+            };
+
+        private MessageProvider(IStoreProcedure storeProceduror, string langCode = "vi-VN")
         {
-            var tableName = ConfigurationManager.AppSettings[AppSettingConst.AppMessageTableNameKey] ?? "AppMessages";
-            LangCode = langCode;
+            var tableName = ConfigurationManager.AppSettings[AppSettingConst.AppMessageTableNameKey] ?? "Sys_Messages";
+            LangCode = string.IsNullOrWhiteSpace(langCode) ? "vi-VN" : langCode;
             TableName = tableName;
             StoreProceduror = storeProceduror;
-            Messages = LoadDataMessages(langCode);
+            Messages = LoadDataMessages(LangCode);
         }
 
         private string TableName { get; }
@@ -25,7 +38,7 @@ namespace TSFramework.Core.Providers
         private List<AppMessage> Messages { get; set; }
 
         public static MessageProvider Instance(Dictionary<string, IStoreProcedure> dicStoreProceduror,
-            string langCode = "vi-Vn")
+            string langCode = "vi-VN")
         {
             var sTypeDataProvider =
                 ConfigurationManager.AppSettings[AppSettingConst.AppMessageTypeDataProviderKey] ?? "";
@@ -34,36 +47,59 @@ namespace TSFramework.Core.Providers
             return new MessageProvider(storeProceduror, langCode);
         }
 
-        private List<AppMessage> LoadDataMessages(string langCode = "vi-Vn")
+        private List<AppMessage> LoadDataMessages(string langCode = "vi-VN")
         {
-            var queryString = $@"SELECT
+            try
+            {
+                var safeLang = (langCode ?? "vi-VN").Replace("'", "''");
+                var queryString = $@"SELECT
 	                                    am.LangCode,
 	                                    am.LabelKey,
 	                                    am.[Message]
                                     FROM
 	                                    {TableName} AS am
-                                    WHERE am.LangCode = '{langCode}'
+                                    WHERE LOWER(am.LangCode) = LOWER('{safeLang}')
                                     ORDER BY am.LabelKey";
 
-            var msgs = StoreProceduror.ExecuteQueryTypedList<AppMessage>(queryString);
-            return msgs;
+                var msgs = StoreProceduror?.ExecuteQueryTypedList<AppMessage>(queryString);
+                return msgs ?? new List<AppMessage>();
+            }
+            catch
+            {
+                return new List<AppMessage>();
+            }
+        }
+
+        private void EnsureMessagesLoaded()
+        {
+            if (Messages == null || Messages.Count == 0)
+            {
+                Messages = LoadDataMessages(LangCode);
+            }
         }
 
         public string GetMessage(string langCode, string labelKey)
         {
-            if (Messages == null) return string.Empty;
-            var message = Messages.FirstOrDefault(m => m.LabelKey == labelKey && m.LangCode == langCode);
-            return message != null ? message.Message : string.Empty;
+            if (string.IsNullOrWhiteSpace(labelKey)) return string.Empty;
+            EnsureMessagesLoaded();
+            if (Messages != null && Messages.Count > 0)
+            {
+                var message = Messages.FirstOrDefault(m =>
+                    string.Equals(m.LabelKey, labelKey, StringComparison.OrdinalIgnoreCase) &&
+                    (string.IsNullOrWhiteSpace(langCode) || string.Equals(m.LangCode, langCode, StringComparison.OrdinalIgnoreCase)));
+                if (message != null && !string.IsNullOrEmpty(message.Message))
+                    return message.Message;
+            }
+            string fallback;
+            return DefaultFallbacks.TryGetValue(labelKey, out fallback) ? fallback : string.Empty;
         }
 
         public string GetMessage(string labelKey)
         {
-            if (Messages == null) return string.Empty;
-            var message = Messages.FirstOrDefault(m => m.LabelKey == labelKey && m.LangCode == LangCode);
-            return message != null ? message.Message : string.Empty;
+            return GetMessage(LangCode, labelKey);
         }
 
-        public void Refresh(string langCode = "vi-Vn")
+        public void Refresh(string langCode = "vi-VN")
         {
             Messages = LoadDataMessages(langCode);
         }

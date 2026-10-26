@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Kinh tế</title>
+    <link>http://portal.tdt.vn/Contents/Rss/kinh-te.xml</link>
+    <description>RSS</description>
+    <item>
+      <title>Chính sách thuế liên quan đến việc kê khai thông tin số tài khoản của hộ kinh doanh, cá nhân kinh doanh</title>
+      <description>Chính sách thuế liên quan đến việc kê khai thông tin số tài khoản của hộ kinh doanh, cá nhân kinh doanh
+</description>
+      <pubDate>Mon, 06 Apr 2026 14:14:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/kinh-te/chinh-sach-thue-lien-quan-den-viec-ke-khai-thong-tin-so-tai-khoan-cua-ho-kinh-doanh-ca-nhan-kinh-doanh-2288" />
+    </item>
+    <item>
+      <title>Tuyên truyền chống khai thác hải sản bất hợp pháp, không báo cáo và không theo quy định (IUU)</title>
+      <description>Tuyên truyền chống khai thác hải sản bất hợp pháp, không báo cáo và không theo quy định (IUU)
+</description>
+      <pubDate>Wed, 28 Jan 2026 14:11:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/kinh-te/tuyen-truyen-chong-khai-thac-hai-san-bat-hop-phap-khong-bao-cao-va-khong-theo-quy-dinh-iuu-2289" />
+    </item>
+    <item>
+      <title>Phường Tây Nha Trang: Tiềm năng phát triển du lịch sinh thái độc đáo</title>
+      <description>Phường Tây Nha Trang: Tiềm năng phát triển du lịch sinh thái độc đáo
+</description>
+      <pubDate>Thu, 07 Aug 2025 07:56:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/kinh-te/phuong-tay-nha-trang-tiem-nang-phat-trien-du-lich-sinh-thai-doc-dao-2290" />
+    </item>
+    <item>
+      <title>Phường Tây Nha Trang: Đô thị hiện đại, phồn vinh và bản sắc</title>
+      <description>Phường Tây Nha Trang: Đô thị hiện đại, phồn vinh và bản sắc
+</description>
+      <pubDate>Thu, 07 Aug 2025 07:54:00 +0700</pubDate>
+      <a10:link href="http://portal.tdt.vn/tin-bai/kinh-te/phuong-tay-nha-trang-do-thi-hien-dai-phon-vinh-va-ban-sac-2291" />
+    </item>
+  </channel>
+</rss>
