@@ -1,12 +1,14 @@
 @model CenIT.CMS.WebApp.Models.PanelModel
 @{
     int pWidth = (Model.Width.HasValue && Model.Width.Value > 0 && Model.Width.Value <= 12) ? Model.Width.Value : 12;
+    string shortId = (Model.PanelId ?? Guid.Empty).ToString().Substring(0, 8).ToUpperInvariant();
 }
-<div class="portal-pane col-12 col-md-@pWidth px-1 mb-2 card bgc-transparent panel border-1 border-dashed brc-primary-m2 p-2 mb-3 bgc-grey-l5" panel="@Model.PanelId" id="panel_@Model.PanelId" page="@Model.PageId" width="@pWidth">
+<div class="portal-pane col-12 col-md-@pWidth px-1 mb-2 card bgc-transparent panel border-1 border-dashed brc-primary-m2 p-2 mb-3 bgc-grey-l5" data-pane-name="Panel mới" panel="@Model.PanelId" id="panel_@Model.PanelId" page="@Model.PageId" width="@pWidth">
     <div class="card-header bgc-white-tp1 border-b-1 brc-default-l2 ui-sortable-handle py-1 px-2 d-flex align-items-center justify-content-between mb-2" style="cursor: move;" title="Giữ chuột để kéo thả sắp xếp vị trí Panel">
-        <div class="d-flex align-items-center">
+        <div class="d-flex align-items-center flex-wrap">
             <i class="fa fa-arrows-alt text-primary mr-2"></i>
-            <span class="badge badge-success mr-2 font-bolder">Kéo thả Panel (Panel mới)</span>
+            <span class="badge badge-warning text-dark mr-2 font-bolder panel-id-badge" data-panel-guid="@Model.PanelId" data-panel-short="@shortId" onclick="if(window._selectPanelByBadge){_selectPanelByBadge(this);} return false;" style="cursor: pointer; font-size: 12px; border: 1px solid #d97706;" title="Mã ID của Panel này (Bấm để copy ID dùng khi Thêm Module)">ID: @shortId</span>
+            <span class="badge badge-success mr-2 font-bolder panel-name-badge">Kéo thả Panel (Panel mới)</span>
             <span class="text-80 text-grey-d1 panel-width-badge">Độ rộng: @pWidth/12 cột</span>
         </div>
         <div class="card-toolbar d-flex align-items-center">

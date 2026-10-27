@@ -394,7 +394,7 @@
 
             $("#btnAddPanel").on("click", function () {
                 var pageId = $('input[type="hidden"][id="PageId"]').val();
-                $.get("@Url.Action("Panel", "Control", new { area = "" })", { pageId: pageId }, function (data) { var $targetRow = $("#Content .main-panels-row").length > 0 ? $("#Content .main-panels-row") : $("#Content #PanelsInPage"); var $newEl = $(data); $targetRow.append($newEl); if (typeof _initSortable === "function") { _initSortable(); } if ($newEl.length > 0 && $newEl.offset()) { $('html, body').animate({ scrollTop: $newEl.offset().top - 100 }, 350); } if (typeof toastr !== "undefined") { toastr.success("Đã thêm Panel mới! Bạn có thể kéo thả Panel hoặc chèn Module vào Panel rồi bấm Lưu."); } });
+                $.get("@Url.Action("Panel", "Control", new { area = "" })", { pageId: pageId }, function (data) { var $targetRow = $("#Content .main-panels-row").length > 0 ? $("#Content .main-panels-row") : $("#Content #PanelsInPage"); var $newEl = $(data); $targetRow.append($newEl); if (typeof _initSortable === "function") { _initSortable(); } if (typeof window._refreshPanelIdBadges === "function") { window._refreshPanelIdBadges(); } if ($newEl.length > 0 && $newEl.offset()) { $('html, body').animate({ scrollTop: $newEl.offset().top - 100 }, 350); } if (typeof toastr !== "undefined") { toastr.success("Đã thêm Panel mới! Bạn có thể xem mã ID trên tiêu đề Panel để chèn Module hoặc kéo thả rồi bấm Lưu."); } });
                 if (false) $("#Content #NewPanel").load("@Url.Action("Panel", "Control", new { area = "" })/pageId=" + pageId, function (data, textStatus, xhr) {
                     $("#Content #PanelsInPage").append(data);
                 });
@@ -413,7 +413,7 @@
             function _onRemoveEle(controlId) {
                 if (!controlId || controlId === 'null' || controlId === 'undefined' || controlId === '') return;
                 $("[id='" + controlId + "'], [id='panel_" + controlId + "']").remove();
-                $('.tooltip').tooltip('hide');
+                $('.tooltip').tooltip('hide'); if (typeof window._refreshPanelIdBadges === "function") { window._refreshPanelIdBadges(); }
             }
 
             function _initSortable() {

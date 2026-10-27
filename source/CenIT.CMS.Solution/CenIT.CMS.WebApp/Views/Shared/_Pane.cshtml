@@ -49,10 +49,12 @@
 
         @if (isLayoutMode)
         {
+            string shortId = panelId.ToString().Substring(0, 8).ToUpperInvariant();
             <div class="card-header bgc-white-tp1 border-b-1 brc-default-l2 ui-sortable-handle py-1 px-2 d-flex align-items-center justify-content-between mb-2" style="cursor: move;" title="Giữ chuột để kéo thả sắp xếp vị trí Panel">
-                <div class="d-flex align-items-center">
+                <div class="d-flex align-items-center flex-wrap">
                     <i class="fa fa-arrows-alt text-primary mr-2"></i>
-                    <span class="badge badge-primary mr-2 font-bolder">Kéo thả Panel (@paneName)</span>
+                    <span class="badge badge-warning text-dark mr-2 font-bolder panel-id-badge" data-panel-guid="@panelId" data-panel-short="@shortId" onclick="if(window._selectPanelByBadge){_selectPanelByBadge(this);} return false;" style="cursor: pointer; font-size: 12px; border: 1px solid #d97706;" title="Mã ID của Panel này (Bấm để copy ID dùng khi Thêm Module)">ID: @shortId</span>
+                    <span class="badge badge-primary mr-2 font-bolder panel-name-badge">Kéo thả Panel (@paneName)</span>
                     <span class="text-80 text-grey-d1 panel-width-badge">Độ rộng: @panelWidth/12 cột</span>
                 </div>
                 <div class="card-toolbar d-flex align-items-center">

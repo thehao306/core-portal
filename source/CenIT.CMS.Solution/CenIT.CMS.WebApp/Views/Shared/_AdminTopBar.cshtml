@@ -82,8 +82,27 @@
         </button>
     </div>
 
-    <!-- Tìm kiếm Module -->
+    <!-- Chọn / Nhập ID Panel đích & Tìm kiếm Module -->
     <div class="p-2 bgc-grey-l4 border-b-1 brc-grey-l2">
+        <div class="mb-2 p-2 bgc-white border-1 brc-primary-m3 radius-1 shadow-sm">
+            <label class="text-80 font-bolder text-primary-d2 mb-1 d-block">
+                <i class="fa fa-bullseye mr-1"></i>1. Nhập ID Panel cần thêm vào:
+            </label>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text bgc-warning-l2 text-dark font-bolder">ID Panel</span>
+                </div>
+                <input type="text" id="drawerTargetPanelId" class="form-control font-bolder text-primary-d2" placeholder="Nhập ID (VD: P1, P2 hoặc mã 8 ký tự...)" />
+            </div>
+            <div id="drawerPanelQuickList" class="d-flex flex-wrap align-items-center mt-1" style="gap: 4px;"></div>
+            <small class="text-muted d-block mt-1" style="font-size: 11px;">
+                * Xem mã <b>ID: P1 (...)</b> màu vàng trên thanh tiêu đề của từng Panel ngoài trang hoặc bấm trực tiếp vào mã dưới đây.
+            </small>
+        </div>
+
+        <label class="text-80 font-bolder text-primary-d2 mb-1 d-block">
+            <i class="fa fa-search mr-1"></i>2. Tìm và bấm "+ Thêm" Module:
+        </label>
         <div class="input-group input-group-sm">
             <input type="text" id="drawerSearchInput" class="form-control" placeholder="Tìm theo tên module (tin, banner, văn bản...)" onkeyup="_filterModules(this.value)">
             <div class="input-group-append">
@@ -93,7 +112,7 @@
     </div>
 
     <!-- Danh mục Module chia nhóm -->
-    <div class="drawer-body p-2" style="max-height: calc(100vh - 140px); overflow-y: auto;">
+    <div class="drawer-body p-2" style="max-height: calc(100vh - 260px); overflow-y: auto;">
         <div class="list-group" id="drawerModuleList">
             @foreach (var ctrl in registeredControls)
             {
@@ -258,6 +277,9 @@
 
         function toggleDrawer(open) {
             if (open) {
+                if (typeof window._refreshPanelIdBadges === "function") {
+                    window._refreshPanelIdBadges();
+                }
                 drawer.classList.add("open");
                 overlay.classList.add("open");
             } else {
@@ -265,11 +287,103 @@
                 overlay.classList.remove("open");
             }
         }
+        window._toggleModuleDrawer = toggleDrawer;
 
         if (btnToggle) btnToggle.addEventListener("click", function () { toggleDrawer(true); });
         if (btnClose) btnClose.addEventListener("click", function () { toggleDrawer(false); });
         if (overlay) overlay.addEventListener("click", function () { toggleDrawer(false); });
+
+        setTimeout(function () {
+            if (typeof window._refreshPanelIdBadges === "function") {
+                window._refreshPanelIdBadges();
+            }
+        }, 150);
     });
+
+    window._refreshPanelIdBadges = function () {
+        var panels = document.querySelectorAll("#Content .panel");
+        var quickList = document.getElementById("drawerPanelQuickList");
+        var htmlChips = "";
+        panels.forEach(function (p, idx) {
+            var code = "P" + (idx + 1);
+            var guid = (p.getAttribute("panel") || "").replace(/"/g, "");
+            var shortHex = guid.length >= 8 ? guid.substring(0, 8).toUpperCase() : guid.toUpperCase();
+            var paneName = p.getAttribute("data-pane-name") || ("Panel " + (idx + 1));
+            p.setAttribute("data-panel-code", code);
+            p.setAttribute("data-panel-short", shortHex);
+
+            var badge = p.querySelector(":scope > .card-header .panel-id-badge") || p.querySelector(".panel-id-badge");
+            if (!badge) {
+                var hdr = p.querySelector(":scope > .card-header") || p.querySelector(".card-header");
+                if (hdr) {
+                    badge = document.createElement("span");
+                    badge.className = "badge badge-warning text-dark mr-2 font-bolder panel-id-badge";
+                    badge.style.cssText = "cursor: pointer; font-size: 12px; border: 1px solid #d97706;";
+                    badge.title = "Mã ID của Panel này (Bấm để copy ID dùng khi Thêm Module)";
+                    badge.onclick = function () { if (window._selectPanelByBadge) _selectPanelByBadge(this); return false; };
+                    hdr.insertBefore(badge, hdr.firstChild);
+                }
+            }
+            if (badge) {
+                badge.setAttribute("data-panel-code", code);
+                badge.setAttribute("data-panel-short", shortHex);
+                badge.setAttribute("data-panel-guid", guid);
+                badge.innerHTML = "<i class='fa fa-tag mr-1'></i>ID: " + code + " (" + shortHex + ")";
+            }
+
+            htmlChips += "<button type='button' class='btn btn-xs btn-outline-warning text-dark font-bolder py-0 px-1' style='font-size:11.5px; border-color:#d97706;' onclick=\"_setDrawerPanelId('" + code + "')\" title='Bấm để điền ID " + code + " (" + shortHex + ") - " + paneName + "'>" + code + " (" + shortHex + ") - " + paneName + "</button>";
+        });
+
+        if (quickList) {
+            quickList.innerHTML = htmlChips || "<span class='text-danger text-75'>Chưa có Panel nào trên trang. Hãy bấm '+ Thêm Panel' trước.</span>";
+        }
+    };
+
+    window._setDrawerPanelId = function (code) {
+        var inp = document.getElementById("drawerTargetPanelId");
+        if (inp) {
+            inp.value = code;
+            inp.focus();
+        }
+    };
+
+    window._selectPanelByBadge = function (badgeEl) {
+        var code = badgeEl.getAttribute("data-panel-code") || badgeEl.getAttribute("data-panel-short") || "";
+        var shortHex = badgeEl.getAttribute("data-panel-short") || "";
+        var inp = document.getElementById("drawerTargetPanelId");
+        if (inp) {
+            inp.value = code;
+        }
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code);
+            }
+        } catch (e) { }
+        if (typeof toastr !== "undefined") {
+            toastr.info("Đã chọn & sao chép ID Panel: " + code + (shortHex ? " (" + shortHex + ")" : ""));
+        }
+    };
+
+    window._resolvePanelByIdInput = function (rawInput) {
+        var val = (rawInput || "").trim().toUpperCase();
+        if (!val) return null;
+        // Chấp nhận nhập "ID: P1", "P1", "1", mã 8 ký tự "6F7DCED9", tên Pane "ContentPane", hoặc full GUID
+        val = val.replace(/^ID\s*:\s*/i, "").trim();
+        var panels = document.querySelectorAll("#Content .panel");
+        for (var i = 0; i < panels.length; i++) {
+            var p = panels[i];
+            var code = (p.getAttribute("data-panel-code") || ("P" + (i + 1))).toUpperCase();
+            var numOnly = String(i + 1);
+            var guid = (p.getAttribute("panel") || "").replace(/"/g, "").toUpperCase();
+            var shortHex = guid.length >= 8 ? guid.substring(0, 8) : guid;
+            var paneName = (p.getAttribute("data-pane-name") || "").toUpperCase();
+
+            if (val === code || val === numOnly || val === shortHex || val === guid || (paneName && val === paneName) || (code + " (" + shortHex + ")") === val) {
+                return p;
+            }
+        }
+        return null;
+    };
 
     function _filterModules(keyword) {
         keyword = (keyword || '').toLowerCase().trim();
@@ -286,16 +400,68 @@
     }
 
     function _quickInsertControl(controlKey, controlName) {
-        var firstPanel = document.querySelector(".portal-pane .panel");
-        if (!firstPanel) {
-            alert("Vui lòng thêm ít nhất một Panel trên trang để chèn Module.");
+        if (typeof window._refreshPanelIdBadges === "function") {
+            window._refreshPanelIdBadges();
+        }
+        var panels = document.querySelectorAll("#Content .panel");
+        if (!panels || panels.length === 0) {
+            alert("Chưa có Panel nào trên trang. Vui lòng bấm nút '+ Thêm Panel' trên thanh công cụ trước.");
             return;
         }
-        var panelId = firstPanel.getAttribute("panel");
+
+        var inp = document.getElementById("drawerTargetPanelId");
+        var enteredId = inp ? inp.value.trim() : "";
+
+        // Nếu chưa nhập ở ô trên, hiển thị hộp thoại cho người dùng nhập ID Panel (kèm gợi ý danh sách ID)
+        if (!enteredId) {
+            var hintList = [];
+            panels.forEach(function (p, idx) {
+                var c = p.getAttribute("data-panel-code") || ("P" + (idx + 1));
+                var s = p.getAttribute("data-panel-short") || "";
+                var n = p.getAttribute("data-pane-name") || ("Panel " + (idx + 1));
+                hintList.push("• " + c + " (hoặc mã " + s + ") — " + n);
+            });
+            var defaultCode = panels[0].getAttribute("data-panel-code") || "P1";
+            var promptMsg = "Nhập ID Panel bạn muốn gắn Module [" + controlName + "]:\n\nCác Panel hiện có trên trang:\n" + hintList.join("\n") + "\n\n(Nhập P1, P2... hoặc mã 8 ký tự trên tiêu đề Panel):";
+            var userPrompt = window.prompt(promptMsg, defaultCode);
+            if (userPrompt === null) {
+                return; // Người dùng bấm Cancel
+            }
+            enteredId = userPrompt.trim();
+            if (inp && enteredId) {
+                inp.value = enteredId;
+            }
+        }
+
+        var targetPanel = window._resolvePanelByIdInput(enteredId);
+        if (!targetPanel) {
+            alert("Không tìm thấy Panel có ID '" + enteredId + "'. Vui lòng kiểm tra lại mã ID màu vàng trên tiêu đề Panel (ví dụ: P1, P2...).");
+            if (inp) inp.focus();
+            return;
+        }
+
+        var panelId = targetPanel.getAttribute("panel");
+        var panelCode = targetPanel.getAttribute("data-panel-code") || enteredId;
+        var panelShort = targetPanel.getAttribute("data-panel-short") || "";
         if (typeof _addControl === "function") {
             _addControl(controlKey, panelId);
+            if (typeof window._toggleModuleDrawer === "function") {
+                window._toggleModuleDrawer(false);
+            }
+            // Cuộn tới Panel vừa được gắn Module và làm nổi bật viền
+            try {
+                var $tp = $(targetPanel);
+                if ($tp.length > 0 && $tp.offset()) {
+                    $('html, body').animate({ scrollTop: $tp.offset().top - 90 }, 350);
+                    $tp.css("box-shadow", "0 0 0 3px #f59e0b");
+                    setTimeout(function () { $tp.css("box-shadow", ""); }, 2200);
+                }
+            } catch (e) { }
+            if (typeof toastr !== "undefined") {
+                toastr.success("Đã thêm '" + controlName + "' vào Panel ID: " + panelCode + (panelShort ? " (" + panelShort + ")" : "") + "!");
+            }
         } else {
-            alert("Đang chuẩn bị chèn Module " + controlName + " vào Panel.");
+            alert("Không thể khởi tạo chức năng chèn Module. Vui lòng tải lại trang (Ctrl+F5).");
         }
     }
 
