@@ -1,4 +1,4 @@
-﻿@using CenIT.CMS.Core.Models
+@using CenIT.CMS.Core.Models
 @using CenIT.CMS.Module.BackEnd.Cores.Models.Sys
 @model SysPageModel
 
@@ -51,6 +51,8 @@
             </div>
 
             <!-- Nút mở Drawer Thêm Module -->
+            <button type="button" id="btnAddPanelTopBar" class="btn btn-xs btn-warning text-dark mr-2 font-bolder" onclick="$('#btnAddPanel').click();" title="Thêm một Panel mới vào trang"><i class="fa fa-plus mr-1"></i>Thêm Panel</button>
+            <button type="button" id="btnOpenControlsModalTopBar" class="btn btn-xs btn-info mr-2 font-bolder" onclick="$('#btnOpenControlsDrawer').click();" title="Mở Kho Control để kéo thả vào Panel"><i class="fa fa-arrows-alt mr-1"></i>Kéo thả Control</button>
             <button type="button" id="btnToggleModuleDrawer" class="btn btn-xs btn-success mr-2 font-bolder">
                 <i class="fa fa-plus-circle mr-1"></i>Thêm Module
             </button>
@@ -227,7 +229,7 @@
 
         // Khôi phục mode đã lưu
         var savedMode = "layout";
-        try { savedMode = localStorage.getItem("portal_builder_mode") || "layout"; } catch (e) { }
+        try { var m = localStorage.getItem("portal_builder_mode"); savedMode = (m === "edit" || m === "layout") ? m : "layout"; } catch (e) { }
         setBuilderMode(savedMode);
 
         // Drawer toggle

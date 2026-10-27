@@ -1,7 +1,7 @@
-﻿@using TSFramework.App.Processors
+@using TSFramework.App.Processors
 @model CenIT.CMS.WebApp.Models.PanelModel
 @{
-    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Resize"), "Control");
+    ViewBag.Title = string.Format(AppProcessor.Messagor.GetMessage("Modal_Title_Resize"), "Panel");
     Layout = "~/Views/Shared/_Form.cshtml";
 }
 
@@ -22,7 +22,6 @@
     }
 
     <script type="text/javascript">
-        
         $('form#ResizePanel').ajaxForm({
             success: function (response) {
                 if (response.status != undefined) {
@@ -34,15 +33,20 @@
                                 response.status = undefined;
                                 if (response.data != null) {
                                     var panel = $(("#panel_{0}").format(response.data.PanelId));
-                                    var arrCls = $.grep(panel.attr('class').split(' '), function (cls, idx) { return cls.indexOf('col-md-') < 0 && cls.indexOf('col-sm-') < 0; });
+                                    var arrCls = $.grep((panel.attr('class') || '').split(' '), function (cls, idx) {
+                                        return cls.indexOf('col-md-') < 0 && cls.indexOf('col-sm-') < 0 && cls.indexOf('col-lg-') < 0;
+                                    });
                                     panel.attr('class', arrCls.join(' '));
-                                    panel.addClass('col-sm-' + response.data.Width).val(response.data.Width + '/12');
+                                    panel.addClass('col-md-' + response.data.Width).addClass('col-sm-' + response.data.Width);
                                     panel.attr('width', response.data.Width);
-                                    
+                                    panel.find('.panel-width-badge').text('Độ rộng: ' + response.data.Width + '/12 cột');
+
                                     var btnEdit = panel.find('[class*="ResizePanel"]');
                                     var hrefEdit = btnEdit.attr('href');
-                                    hrefEdit = _updateQueryStringParameter(hrefEdit, "width", response.data.Width);
-                                    btnEdit.attr('href', hrefEdit);
+                                    if (hrefEdit) {
+                                        hrefEdit = _updateQueryStringParameter(hrefEdit, "width", response.data.Width);
+                                        btnEdit.attr('href', hrefEdit);
+                                    }
                                 }
                             }
                         });
@@ -51,7 +55,5 @@
                 }
             }
         });
-
-    
     </script>
 }

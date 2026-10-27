@@ -1,4 +1,4 @@
-﻿@using CenIT.CMS.Core.Models
+@using CenIT.CMS.Core.Models
 @using CenIT.CMS.Module.BackEnd.Cores.Models.Sys
 @model SysPageModel
 @{
@@ -7,28 +7,26 @@
     string extraClass = ViewData["ExtraClass"] as string ?? "";
 
     bool isAuthenticated = User?.IsEditor ?? false;
-    string builderMode = ViewBag.BuilderMode as string ?? "view";
+    string builderMode = ViewBag.BuilderMode as string ?? (isAuthenticated ? "layout" : "view");
     bool isLayoutMode = isAuthenticated && builderMode == "layout";
 
-    // 1. Tìm Panel khớp chính xác PaneName
-    SysPagePanelModel targetPanel = null;
-    if (Model?.ListPanels != null && Model.ListPanels.Count > 0)
+    // 1. Ưu tiên Panel được truyền trực tiếp từ Layout (tránh trùng lặp khi có nhiều Panel cùng PaneName)
+    SysPagePanelModel targetPanel = ViewData["TargetPanel"] as SysPagePanelModel;
+
+    // 2. Nếu chưa truyền trực tiếp, tìm Panel khớp chính xác PaneName
+    if (targetPanel == null && Model?.ListPanels != null && Model.ListPanels.Count > 0)
     {
-        targetPanel = Model.ListPanels.FirstOrDefault(p => !string.IsNullOrEmpty(p.PaneName) && 
+        targetPanel = Model.ListPanels.FirstOrDefault(p => !string.IsNullOrEmpty(p.PaneName) &&
             p.PaneName.Equals(paneName, StringComparison.OrdinalIgnoreCase));
 
         // Fallback theo số thứ tự Ordinal nếu chưa đặt PaneName
         if (targetPanel == null)
         {
-            if (paneName.Equals("ContentPane", StringComparison.OrdinalIgnoreCase) || paneName.Equals("TopPane", StringComparison.OrdinalIgnoreCase))
+            if (paneName.Equals("ContentPane", StringComparison.OrdinalIgnoreCase))
             {
                 targetPanel = Model.ListPanels.FirstOrDefault(p => p.Ordinal == 1);
             }
-            else if (paneName.Equals("RightPane", StringComparison.OrdinalIgnoreCase))
-            {
-                targetPanel = Model.ListPanels.FirstOrDefault(p => p.Ordinal == 2);
-            }
-            else if (paneName.Equals("LeftPane", StringComparison.OrdinalIgnoreCase))
+            else if (paneName.Equals("RightPane", StringComparison.OrdinalIgnoreCase) || paneName.Equals("LeftPane", StringComparison.OrdinalIgnoreCase))
             {
                 targetPanel = Model.ListPanels.FirstOrDefault(p => p.Ordinal == 2);
             }
@@ -44,74 +42,76 @@
     if (panelWidth <= 0 || panelWidth > 12) { panelWidth = defaultWidth; }
 }
 
-<div class="portal-pane @extraClass" data-pane-name="@paneName">
-    @if (targetPanel != null && targetPanel.PanelId.HasValue && targetPanel.PanelId.Value != Guid.Empty)
-    {
-        <div class="col-12 p-0 card bgc-transparent panel @(isAuthenticated ? "" : "border-0") @(isLayoutMode ? "border-1 border-dashed brc-primary-m2 p-2 mb-3 bgc-grey-l5" : "")" 
-             panel="@panelId" id="panel_@panelId" page="@(Model?.PageId)" width="@panelWidth">
-            
-            @if (isLayoutMode)
-            {
-                <div class="card-header bgc-white-tp1 border-b-1 brc-default-l2 ui-sortable-handle py-1 px-2 d-flex align-items-center justify-content-between mb-2">
-                    <div class="d-flex align-items-center">
-                        <i class="fa fa-arrows-alt text-grey-m1 mr-2"></i>
-                        <span class="badge badge-primary mr-2 font-bolder">@paneName</span>
-                        <span class="text-75 text-grey-d1">Width: @panelWidth/12</span>
-                    </div>
-                    <div class="card-toolbar d-flex align-items-center">
-                        @Html.Button(true, "ResizePanel", Url.Action("ResizePanel", "Control", new { area = "", panelId = panelId, width = panelWidth }), "<i class='fas fa-expand-alt'></i>", "", new { @class = "card-toolbar-btn text-green ResizePanel px-2", data_toggle = "tooltip", data_placement = "auto", title = "Đổi kích thước Panel" })
-                        <a href="#" data-action="close" class="card-toolbar-btn text-danger px-2" data-toggle="tooltip" data-placement="auto" title="Xoá Panel" onclick="_onRemoveEle('@panelId')">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
+@if (targetPanel != null && targetPanel.PanelId.HasValue && targetPanel.PanelId.Value != Guid.Empty)
+{
+    <div class="portal-pane col-12 col-md-@panelWidth px-1 mb-2 card bgc-transparent panel @(isAuthenticated ? "" : "border-0") @(isLayoutMode ? "border-1 border-dashed brc-primary-m2 p-2 mb-3 bgc-grey-l5" : "") @extraClass"
+         data-pane-name="@paneName" panel="@panelId" id="panel_@panelId" page="@(Model?.PageId)" width="@panelWidth">
+
+        @if (isLayoutMode)
+        {
+            <div class="card-header bgc-white-tp1 border-b-1 brc-default-l2 ui-sortable-handle py-1 px-2 d-flex align-items-center justify-content-between mb-2" style="cursor: move;" title="Giữ chuột để kéo thả sắp xếp vị trí Panel">
+                <div class="d-flex align-items-center">
+                    <i class="fa fa-arrows-alt text-primary mr-2"></i>
+                    <span class="badge badge-primary mr-2 font-bolder">Kéo thả Panel (@paneName)</span>
+                    <span class="text-80 text-grey-d1 panel-width-badge">Độ rộng: @panelWidth/12 cột</span>
                 </div>
-            }
+                <div class="card-toolbar d-flex align-items-center">
+                    @Html.Button(true, "ResizePanel", Url.Action("ResizePanel", "Control", new { area = "", panelId = panelId, width = panelWidth }), "<i class='fas fa-expand-alt'></i>", "", new { @class = "card-toolbar-btn text-green ResizePanel px-2", data_toggle = "tooltip", data_placement = "auto", title = "Đổi kích thước Panel (1-12 cột)" })
+                    <a href="#" data-action="close" class="card-toolbar-btn text-danger px-2" data-toggle="tooltip" data-placement="auto" title="Xoá Panel" onclick="_onRemoveEle('@panelId'); return false;">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </div>
+            </div>
+        }
 
-            <div class="row card-body m-0 p-0 controls" style="min-height: @(isLayoutMode ? "120px" : "auto");" item-idx="0">
-                @{
-                    if (Model?.ControlsViaPanel != null && Model.ControlsViaPanel.ContainsKey(panelId))
+        <div class="row card-body m-0 p-1 controls" style="min-height: @(isLayoutMode ? "120px" : "auto");" item-idx="0">
+            @{
+                if (Model?.ControlsViaPanel != null && Model.ControlsViaPanel.ContainsKey(panelId))
+                {
+                    var controlsViaPanel = Model.ControlsViaPanel[panelId];
+                    List<ControlSetting> registeredControls = ViewBag.Controls as List<ControlSetting>;
+                    if (registeredControls != null)
                     {
-                        var controlsViaPanel = Model.ControlsViaPanel[panelId];
-                        List<ControlSetting> registeredControls = ViewBag.Controls as List<ControlSetting>;
-                        if (registeredControls != null)
+                        foreach (var control in controlsViaPanel)
                         {
-                            foreach (var control in controlsViaPanel)
+                            var controlSetting = registeredControls.FirstOrDefault(c => c.ControlKey == control.TypeControl);
+                            if (controlSetting != null)
                             {
-                                var controlSetting = registeredControls.FirstOrDefault(c => c.ControlKey == control.TypeControl);
-                                if (controlSetting != null)
+                                var ctrl = new ControlSetting
                                 {
-                                    var ctrl = new ControlSetting
-                                    {
-                                        ControlKey = controlSetting.ControlKey,
-                                        ControlName = controlSetting.ControlName,
-                                        ControlDesc = controlSetting.ControlDesc,
-                                        MainController = controlSetting.MainController,
-                                        ActionConfig = controlSetting.ActionConfig,
-                                        WithModalConfig = controlSetting.WithModalConfig,
-                                        ControlId = control.ControlId,
-                                        PanelId = panelId,
-                                        Width = control.Width > 0 && control.Width <= 12 ? control.Width : 12,
-                                        ControlTitle = !string.IsNullOrEmpty(control.ControlTitle) ? control.ControlTitle : controlSetting.ControlName,
-                                        ContainerSrc = control.ContainerSrc,
-                                        ViewTemplate = control.ViewTemplate,
-                                        CustomCssClass = control.CustomCssClass
-                                    };
+                                    ControlKey = controlSetting.ControlKey,
+                                    ControlName = controlSetting.ControlName,
+                                    ControlDesc = controlSetting.ControlDesc,
+                                    MainController = controlSetting.MainController,
+                                    ActionConfig = controlSetting.ActionConfig,
+                                    WithModalConfig = controlSetting.WithModalConfig,
+                                    ControlId = control.ControlId,
+                                    PanelId = panelId,
+                                    Width = control.Width > 0 && control.Width <= 12 ? control.Width : 12,
+                                    ControlTitle = !string.IsNullOrEmpty(control.ControlTitle) ? control.ControlTitle : controlSetting.ControlName,
+                                    ContainerSrc = control.ContainerSrc,
+                                    ViewTemplate = control.ViewTemplate,
+                                    CustomCssClass = control.CustomCssClass
+                                };
 
-                                    Html.RenderPartial("~/Views/Control/_Control.cshtml", ctrl);
-                                }
+                                Html.RenderPartial("~/Views/Control/_Control.cshtml", ctrl);
                             }
                         }
                     }
                 }
-            </div>
+            }
         </div>
-    }
-    else if (isLayoutMode)
-    {
-        @* Khung placeholder rỗng trong Layout Mode để quản trị viên có thể thả Module vào Pane mới *@
-        <div class="empty-pane-placeholder border-2 border-dashed brc-secondary-l2 p-4 text-center radius-2 my-2 bgc-grey-l5" data-pane-name="@paneName">
-            <span class="badge badge-secondary mb-2">@paneName (Trống)</span>
-            <p class="text-secondary text-85 mb-0"><i class="fa fa-arrow-down mr-1"></i> Kéo thả Module vào đây hoặc nhấn Thêm</p>
+    </div>
+}
+else if (isLayoutMode)
+{
+    @* Khung placeholder rỗng trong Layout Mode để quản trị viên có thể thêm nhanh Panel mới *@
+    <div class="col-12 px-1 mb-2 empty-pane-placeholder-wrap">
+        <div class="empty-pane-placeholder border-2 border-dashed brc-secondary-l2 p-3 text-center radius-2 my-1 bgc-grey-l5" data-pane-name="@paneName">
+            <span class="badge badge-secondary mb-1">@paneName (Đang trống)</span>
+            <p class="text-secondary text-85 mb-0">
+                <a href="javascript:void(0);" onclick="$('#btnAddPanel').click();" class="text-primary font-bolder"><i class="fa fa-plus-circle mr-1"></i>Nhấn vào đây để Thêm Panel mới</a> hoặc dùng thanh công cụ phía trên
+            </p>
         </div>
-    }
-</div>
+    </div>
+}

@@ -1,12 +1,18 @@
-﻿@model CenIT.CMS.WebApp.Models.PanelModel
+@model CenIT.CMS.WebApp.Models.PanelModel
+@{
+    int pWidth = (Model.Width.HasValue && Model.Width.Value > 0 && Model.Width.Value <= 12) ? Model.Width.Value : 12;
+}
+<div class="portal-pane col-12 col-md-@pWidth px-1 mb-2 card bgc-transparent panel border-1 border-dashed brc-primary-m2 p-2 mb-3 bgc-grey-l5" panel="@Model.PanelId" id="panel_@Model.PanelId" page="@Model.PageId" width="@pWidth">
+    <div class="card-header bgc-white-tp1 border-b-1 brc-default-l2 ui-sortable-handle py-1 px-2 d-flex align-items-center justify-content-between mb-2" style="cursor: move;" title="Giữ chuột để kéo thả sắp xếp vị trí Panel">
+        <div class="d-flex align-items-center">
+            <i class="fa fa-arrows-alt text-primary mr-2"></i>
+            <span class="badge badge-success mr-2 font-bolder">Kéo thả Panel (Panel mới)</span>
+            <span class="text-80 text-grey-d1 panel-width-badge">Độ rộng: @pWidth/12 cột</span>
+        </div>
+        <div class="card-toolbar d-flex align-items-center">
+            @Html.Button(true, "ResizePanel", Url.Action("ResizePanel", "Control", new { area = "", panelId = Model.PanelId, width = pWidth }), "<i class='fas fa-expand-alt'></i>", "", new { @class = "card-toolbar-btn text-green ResizePanel px-2", data_toggle = "tooltip", data_placement = "auto", title = "Đổi kích thước Panel (1-12 cột)" })
 
-<div class="col-md-@Model.Width p-0 card bgc-transparent panel" panel="@Model.PanelId" id="panel_@Model.PanelId" page="@Model.PageId" width="@Model.Width">
-    <div class="card-header bgc-transparent ui-sortable-handle">
-        <h5 class="card-title mb-2 mb-md-0 text-120 text-grey-d3"></h5>
-        <div class="card-toolbar">
-            @Html.Button(true, "ResizePanel", Url.Action("ResizePanel", "Control", new { area = "", panelId = Model.PanelId, width = Model.Width }), "<i class='fas fa-expand-alt'></i>", "", new { @class = "card-toolbar-btn text-green ResizePanel", data_toggle = "tooltip", data_placement = "auto", title = "Kích thước" })
-
-            <a href="#" data-action="close" class="card-toolbar-btn text-danger" data-toggle="tooltip" data-placement="auto" title="Xoá Panel" onclick="_onRemoveEle('@Model.PanelId')">
+            <a href="#" data-action="close" class="card-toolbar-btn text-danger px-2" data-toggle="tooltip" data-placement="auto" title="Xoá Panel" onclick="_onRemoveEle('@Model.PanelId'); return false;">
                 <i class="fa fa-times"></i>
             </a>
         </div>

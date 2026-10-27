@@ -1,8 +1,8 @@
-﻿@using CenIT.CMS.Core.Models
+@using CenIT.CMS.Core.Models
 @using CenIT.CMS.Module.BackEnd.Cores.Models.Sys
 @model SysPageModel
 @{
-    Layout = "~/Views/Skins/_Default/_Default.cshtml";
+    Layout = "~/Views/Shared/_Main.cshtml";
     bool isAuthenticated = User?.IsEditor ?? false;
 }
 
@@ -11,16 +11,14 @@
 @Html.HiddenFor(model => model.PageId)
 @Html.HiddenFor(model => model.PageKey)
 
-<div class="skin-layout layout-home container-fluid px-0">
+<div class="skin-layout layout-home container-fluid px-0 w-100">
     @* 1. TopPane / BannerPane *@
-    <div class="row m-0 mb-2">
-        <div class="col-12 p-0">
-            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "TopPane" }, { "DefaultWidth", 12 } })
-        </div>
+    <div class="row m-0 mb-2 panels-sortable">
+        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "TopPane" }, { "DefaultWidth", 12 } })
     </div>
 
-    @* 2. Khu vực chính: nếu có các panel cấu hình linh hoạt theo độ rộng *@
-    <div class="row m-0">
+    @* 2. Khu vực chính: hiển thị danh sách Panel cho phép Kéo thả, Đổi kích thước (1-12 cột) và Thêm/Xóa trực quan *@
+    <div class="row m-0 panels-sortable main-panels-row">
         @if (Model?.ListPanels != null && Model.ListPanels.Count > 0)
         {
             foreach (var panel in Model.ListPanels)
@@ -35,26 +33,18 @@
                 int pWidth = panel.Width.HasValue && panel.Width > 0 && panel.Width <= 12 ? panel.Width.Value : 12;
                 string paneName = !string.IsNullOrEmpty(panel.PaneName) ? panel.PaneName : ("Pane_" + panel.Ordinal);
 
-                <div class="col-12 col-md-@pWidth px-1 mb-2">
-                    @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", paneName }, { "DefaultWidth", pWidth } })
-                </div>
+                @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", paneName }, { "DefaultWidth", pWidth }, { "TargetPanel", panel } })
             }
         }
         else
         {
-            <div class="col-12 col-lg-9 px-1 mb-2">
-                @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "ContentPane" }, { "DefaultWidth", 9 } })
-            </div>
-            <div class="col-12 col-lg-3 px-1 mb-2">
-                @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "RightPane" }, { "DefaultWidth", 3 } })
-            </div>
+            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "ContentPane" }, { "DefaultWidth", 9 } })
+            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "RightPane" }, { "DefaultWidth", 3 } })
         }
     </div>
 
     @* 3. BottomPane *@
-    <div class="row m-0 mt-2">
-        <div class="col-12 p-0">
-            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "BottomPane" }, { "DefaultWidth", 12 } })
-        </div>
+    <div class="row m-0 mt-2 panels-sortable">
+        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "BottomPane" }, { "DefaultWidth", 12 } })
     </div>
 </div>

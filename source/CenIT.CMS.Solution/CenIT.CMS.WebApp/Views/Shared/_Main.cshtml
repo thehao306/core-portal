@@ -394,7 +394,7 @@
 
             $("#btnAddPanel").on("click", function () {
                 var pageId = $('input[type="hidden"][id="PageId"]').val();
-                $.get("@Url.Action("Panel", "Control", new { area = "" })", { pageId: pageId }, function (data) { $("#Content #PanelsInPage").append(data); if (typeof _initSortable === "function") { _initSortable(); } if (typeof toastr !== "undefined") { toastr.success("Đã thêm Panel mới vào cuối trang. Hãy kéo thả Control vào Panel và bấm Lưu."); } });
+                $.get("@Url.Action("Panel", "Control", new { area = "" })", { pageId: pageId }, function (data) { var $targetRow = $("#Content .main-panels-row").length > 0 ? $("#Content .main-panels-row") : $("#Content #PanelsInPage"); var $newEl = $(data); $targetRow.append($newEl); if (typeof _initSortable === "function") { _initSortable(); } if ($newEl.length > 0 && $newEl.offset()) { $('html, body').animate({ scrollTop: $newEl.offset().top - 100 }, 350); } if (typeof toastr !== "undefined") { toastr.success("Đã thêm Panel mới! Bạn có thể kéo thả Panel hoặc chèn Module vào Panel rồi bấm Lưu."); } });
                 if (false) $("#Content #NewPanel").load("@Url.Action("Panel", "Control", new { area = "" })/pageId=" + pageId, function (data, textStatus, xhr) {
                     $("#Content #PanelsInPage").append(data);
                 });
@@ -417,7 +417,9 @@
             }
 
             function _initSortable() {
-                $("#PanelsInPage").sortable({
+                $("#PanelsInPage, .panels-sortable").sortable({
+                    items: "> .panel",
+                    connectWith: "#PanelsInPage, .panels-sortable",
                     tolerance: 'pointer',
                     //placeholder: "highlight",
                     revert: 'invalid',
@@ -537,7 +539,7 @@
             }
 
             $(function () {
-                _initSortable();
+                _initSortable(); window._addControl = function (controlKey, panelId) { var $tpl = $("#Controls .control[controlType='" + controlKey + "']").first(); var $currentPanel = panelId ? $("#panel_" + panelId) : $("#Content .panel").first(); if ($tpl.length <= 0 || $currentPanel.length <= 0) return; if (typeof _createUUID !== 'function') { window._createUUID = function () { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8); return v.toString(16); }); }; } var controlId = _createUUID(); var pId = $currentPanel.attr('panel'); var cloneControl = $tpl.clone(); cloneControl.find('.card-toolbar').removeClass("hidden"); var btnConfig = cloneControl.find('[class*="ConfigControl"]'); var hrefConfig = btnConfig.attr('href'); if (hrefConfig) { hrefConfig = _updateQueryStringParameter(hrefConfig, "controlId", controlId); hrefConfig = _updateQueryStringParameter(hrefConfig, "panelId", pId); btnConfig.attr('href', hrefConfig); } var btnEdit = cloneControl.find('[class*="EditControl"]'); var hrefEdit = btnEdit.attr('href'); if (hrefEdit) { hrefEdit = _updateQueryStringParameter(hrefEdit, "controlId", controlId); hrefEdit = _updateQueryStringParameter(hrefEdit, "panelId", pId); hrefEdit = _updateQueryStringParameter(hrefEdit, "controlSize", 12); btnEdit.attr('href', hrefEdit); } cloneControl.attr('id', controlId); cloneControl.attr('panel', pId); cloneControl.removeClass('col-md-12 col-sm-12 col-sm-6').addClass('col-sm-12'); cloneControl.attr('width', 12); cloneControl.find('.card-body').removeClass('collapse'); var hrefLoad = cloneControl.find('.card-body').attr('data-src'); if (hrefLoad) { hrefLoad = _updateQueryStringParameter(hrefLoad, "controlId", controlId); cloneControl.find('.card-body').attr('data-src', hrefLoad); } cloneControl.find('.card-toolbar > a[data-action="close"]').attr('onclick', "_onRemoveEle('{0}'); return false;".format(controlId)); $currentPanel.children('.card-body.controls').append(cloneControl); try { $(".controls").sortable("refresh"); } catch (e) { } _onLoad(cloneControl.find('.card-body'), true); if (typeof toastr !== "undefined") { toastr.success("Đã chèn Module vào Panel! Nhấn nút Lưu để ghi nhận thay đổi."); } };
             });
             </text>
         }
