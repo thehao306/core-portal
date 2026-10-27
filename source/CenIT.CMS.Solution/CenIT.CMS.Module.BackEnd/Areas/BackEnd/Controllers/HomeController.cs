@@ -27,6 +27,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         // [ATTT] AJAX nạp số liệu cho dashboard -> mở như trang Index.
         [AllowAnyPermission]
         [HttpGet]
+        [ValidateInput(false)]
         public ActionResult GetStatictis(string forMonth)
         {
             DashboardModel model = new DashboardModel();

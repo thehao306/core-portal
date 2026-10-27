@@ -385,7 +385,7 @@
                                                         {
                                                             <li class="menu-leaf-item my-1"
                                                                 data-item-name="@child.Name (Tổng quan)"
-                                                                data-item-search="@childNorm"
+                                                                data-item-search="@(childNorm + " tong quan")"
                                                                 data-item-link="@child.Link">
                                                                 <a href="@SanitizeLink(child.Link)"
                                                                    class="menu-link-btn"
@@ -441,8 +441,8 @@
                                     else if (!string.IsNullOrEmpty(group.Link) && group.Link != "#")
                                     {
                                         <li class="menu-leaf-item my-1"
-                                            data-item-name="@group.Name"
-                                            data-item-search="@groupNorm"
+                                            data-item-name="Mở @group.Name"
+                                            data-item-search="@(groupNorm + " mo")"
                                             data-item-link="@group.Link">
                                             <a href="@SanitizeLink(group.Link)"
                                                class="menu-link-btn"
@@ -483,7 +483,7 @@
         <div id="noResultNotice" class="alert alert-warning bgc-warning-l4 border-1 brc-warning-m3 text-warning-d3 py-4 text-center radius-2 shadow-sm d-none mt-3">
             <div class="mb-2"><i class="fas fa-search-minus fa-3x text-warning-m1"></i></div>
             <h5 class="font-bold">Không tìm thấy chức năng phù hợp!</h5>
-            <p class="mb-3 text-secondary-d1">Không có chức năng hoặc nhóm phân hệ nào khớp với từ khóa "<span id="noResultKeyword" class="font-bold text-danger"></span>".</p>
+            <p class="mb-3 text-secondary-d1">Không có chức năng hoặc nhóm phân hệ nào khớp với từ khóa "<span id="noResultKeyword" class="font-bold text-danger text-break" style="word-break: break-word;"></span>".</p>
             <button type="button" class="btn btn-warning btn-bold px-4 radius-round shadow-none" onclick="resetSearchFilter()">
                 <i class="fas fa-sync-alt mr-1"></i> Hiển thị lại tất cả chức năng
             </button>
@@ -579,18 +579,20 @@
             str = str.replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g, "o");
             str = str.replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g, "u");
             str = str.replace(/ỳ|ý|ỵ|ỷ|ỹ/g, "y");
+            str = str.replace(/\s+/g, ' ');
             return str.trim();
         }
 
         var searchDebounceTimer = null;
 
         function filterMenuDashboard() {
-            var rawKeyword = ($('#menuSearchInput').val() || '').trim();
+            var inputVal = $('#menuSearchInput').val() || '';
+            var rawKeyword = inputVal.trim();
             var normKeyword = removeVietnameseTones(rawKeyword);
             var tokens = normKeyword.split(/\s+/).filter(Boolean);
             var selectedGroup = $('#cboFilterGroup').val();
 
-            if (rawKeyword.length > 0) {
+            if (inputVal.length > 0) {
                 $('#btnClearSearch').removeClass('d-none');
             } else {
                 $('#btnClearSearch').addClass('d-none');
@@ -810,6 +812,24 @@
             if (hasUrlFilter) {
                 filterMenuDashboard();
             }
+
+            // Hỗ trợ kích hoạt Tab từ URL Hash (#tab-stats hoặc #tab-blocks)
+            if (window.location.hash) {
+                var initialHash = window.location.hash;
+                if (initialHash === '#tab-stats' || initialHash === '#tab-blocks') {
+                    $('a[href="' + initialHash + '"]').tab('show');
+                }
+            }
+
+            // Đồng bộ hash khi người dùng chuyển Tab
+            $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                if (window.history && window.history.replaceState) {
+                    var tabTarget = $(e.target).attr('href');
+                    if (tabTarget && tabTarget.startsWith('#tab-')) {
+                        window.history.replaceState(null, null, tabTarget);
+                    }
+                }
+            });
         } catch (e) { }
     </script>
 }
