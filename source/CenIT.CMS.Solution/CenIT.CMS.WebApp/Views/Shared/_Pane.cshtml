@@ -73,7 +73,8 @@
                 if (Model?.ControlsViaPanel != null && Model.ControlsViaPanel.ContainsKey(panelId))
                 {
                     var controlsViaPanel = Model.ControlsViaPanel[panelId];
-                    List<ControlSetting> registeredControls = ViewBag.Controls as List<ControlSetting>;
+                    List<ControlSetting> registeredControls = ViewBag.Controls as List<ControlSetting>
+                        ?? System.Web.HttpRuntime.Cache["AppControls_LstControlSettings"] as List<ControlSetting>;
                     if (registeredControls != null)
                     {
                         foreach (var control in controlsViaPanel)

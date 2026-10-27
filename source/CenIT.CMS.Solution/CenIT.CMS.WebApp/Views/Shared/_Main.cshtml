@@ -1,4 +1,4 @@
-@using TSFramework.App.Processors
+﻿@using TSFramework.App.Processors
 @{
     var skinName = ViewBag.ActivatedLayout;
     skinName = skinName ?? "_Default";
@@ -46,6 +46,7 @@
 
     @if (isAuthenticated)
     {
+        @Html.AntiForgeryToken()
         <div class="page-header pb-2" id="HeaderToolbar">
             <div class="d-inline-flex">
                 <button type="button" id="btnAddPanel" class="btn btn-light-green btn-h-green btn-a-green border-0 py-2 text-600 text-90">
@@ -341,7 +342,7 @@
 						                arrPanelIdx.push("{0}_{1}_{2}".format(pId, index + 1, width));
 						                $(this).find(".control").each(function (index, control) {
 						                    var controlType = ($(this).attr('controlType') || '').replace(/"/g, '');
-						                    var controlId = ($(this).attr('id') || '').replace(/"/g, '');
+						                    var controlId = ($(this).attr('id') || '').replace(/"/g, ''); if (!controlId || !controlType) return;
 						                    var controlSize = parseInt($(this).attr('width'));
 						                    if (isNaN(controlSize) || controlSize <= 0 || controlSize > 12) {
 						                        var cMatch = ($(this).attr('class') || '').match(/col-(?:sm|md)-(\d+)/);
@@ -363,18 +364,19 @@
 						            });
 
 						            var panels = arrPanelIdx.join(',');
-						            var pageId = $('input[type="hidden"][id="PageId"]').val();
+						            var pageId = $('input[type="hidden"][id="PageId"]').val(); var antiForgeryToken = $('input[name="__RequestVerificationToken"]').first().val();
 						            $.ajax({
 						                type: "POST",
 						                url: "@Url.Action("SaveContentPage", "Page", new { area = "BackEnd" })",
 						                dataType: "JSON",
 						                data: {
+						                    __RequestVerificationToken: antiForgeryToken,
 						                    PageId: pageId,
 						                    Panels: panels,
 						                    Controls: arrControls
 						                },
 						                success: function (response) {
-						                    eval(response.message);
+						                    window.onbeforeunload = null; if (response && response.message) { eval(response.message); } setTimeout(function () { window.location.reload(); }, 800);
 						                }
 						            });
 						        }
@@ -494,10 +496,10 @@
                             }
                             cloneControl.find('.card-toolbar > a[data-action="close"]').attr('onclick', "_onRemoveEle('{0}')".format(controlId));
 
-                            panelBody.append(cloneControl);
+                            if (ui.item.parent().closest('.panel').length > 0) { ui.item.before(cloneControl); } else { panelBody.append(cloneControl); }
 
                             $(this).sortable('cancel');
-                            _onLoad(cloneControl.find('.card-body'), true);
+                            _onLoad(cloneControl.find('.card-body'), true); if (typeof toastr !== 'undefined') { toastr.success('Đã kéo Control vào Panel! Bấm nút Lưu để lưu lại thay đổi.'); }
                         }
                     },
                     start: function (event, ui) {
@@ -539,7 +541,7 @@
             }
 
             $(function () {
-                _initSortable(); window._addControl = function (controlKey, panelId) { var $tpl = $("#Controls .control[controlType='" + controlKey + "']").first(); var $currentPanel = panelId ? $("#panel_" + panelId) : $("#Content .panel").first(); if ($tpl.length === 0 || $currentPanel.length === 0) return; if (typeof _createUUID !== 'function') { window._createUUID = function () { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8); return v.toString(16); }); }; } var controlId = _createUUID(); var pId = $currentPanel.attr('panel'); var cloneControl = $tpl.clone(); cloneControl.find('.card-toolbar').removeClass("hidden").addClass("d-flex align-items-center"); var btnConfig = cloneControl.find('[class*="ConfigControl"]'); var hrefConfig = btnConfig.attr('href'); if (hrefConfig) { hrefConfig = _updateQueryStringParameter(hrefConfig, "controlId", controlId); hrefConfig = _updateQueryStringParameter(hrefConfig, "panelId", pId); btnConfig.attr('href', hrefConfig); } var btnEdit = cloneControl.find('[class*="EditControl"]'); var hrefEdit = btnEdit.attr('href'); if (hrefEdit) { hrefEdit = _updateQueryStringParameter(hrefEdit, "controlId", controlId); hrefEdit = _updateQueryStringParameter(hrefEdit, "panelId", pId); hrefEdit = _updateQueryStringParameter(hrefEdit, "controlSize", 12); btnEdit.attr('href', hrefEdit); } cloneControl.attr('id', controlId); cloneControl.attr('panel', pId); cloneControl.removeClass('col-md-12 col-sm-12 col-sm-6').addClass('col-sm-12'); cloneControl.attr('width', 12); cloneControl.find('.card-body').removeClass('collapse'); var hrefLoad = cloneControl.find('.card-body').attr('data-src'); if (hrefLoad) { hrefLoad = _updateQueryStringParameter(hrefLoad, "controlId", controlId); cloneControl.find('.card-body').attr('data-src', hrefLoad); } cloneControl.find('.card-toolbar > a[data-action="close"]').attr('onclick', "_onRemoveEle('{0}'); return false;".format(controlId)); $currentPanel.children('.card-body.controls').append(cloneControl); try { $(".controls").sortable("refresh"); } catch (e) { } _onLoad(cloneControl.find('.card-body'), true); if (typeof toastr !== "undefined") { toastr.success("Đã chèn Module vào Panel! Nhấn nút Lưu để ghi nhận thay đổi."); } };
+                _initSortable(); window._addControl = function (controlKey, panelId) { var $tpl = $("#Controls .control[controlType='" + controlKey + "']").first(); var $currentPanel = panelId ? $("#panel_" + panelId) : $("#Content .panel").first(); if ($tpl.length === 0 || $currentPanel.length === 0) return; if (typeof _createUUID !== 'function') { window._createUUID = function () { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8); return v.toString(16); }); }; } var controlId = _createUUID(); var pId = $currentPanel.attr('panel'); var cloneControl = $tpl.clone(); cloneControl.find('.card-toolbar').removeClass("hidden").addClass("d-flex align-items-center"); var btnConfig = cloneControl.find('[class*="ConfigControl"]'); var hrefConfig = btnConfig.attr('href'); if (hrefConfig) { hrefConfig = _updateQueryStringParameter(hrefConfig, "controlId", controlId); hrefConfig = _updateQueryStringParameter(hrefConfig, "panelId", pId); btnConfig.attr('href', hrefConfig); } var btnEdit = cloneControl.find('[class*="EditControl"]'); var hrefEdit = btnEdit.attr('href'); if (hrefEdit) { hrefEdit = _updateQueryStringParameter(hrefEdit, "controlId", controlId); hrefEdit = _updateQueryStringParameter(hrefEdit, "panelId", pId); hrefEdit = _updateQueryStringParameter(hrefEdit, "controlSize", 12); btnEdit.attr('href', hrefEdit); } cloneControl.attr('id', controlId); cloneControl.attr('panel', pId); cloneControl.removeClass('col-md-12 col-sm-12 col-sm-6').addClass('col-sm-12'); cloneControl.attr('width', 12); cloneControl.find('.card-body').removeClass('collapse'); var hrefLoad = cloneControl.find('.card-body').attr('data-src'); if (hrefLoad) { hrefLoad = _updateQueryStringParameter(hrefLoad, "controlId", controlId); cloneControl.find('.card-body').attr('data-src', hrefLoad); } cloneControl.find('.card-toolbar > a[data-action="close"]').attr('onclick', "_onRemoveEle('{0}'); return false;".format(controlId)); $currentPanel.children('.card-body.controls').prepend(cloneControl); try { $(".controls").sortable("refresh"); } catch (e) { } _onLoad(cloneControl.find('.card-body'), true); if (typeof toastr !== "undefined") { toastr.success("Đã chèn Module vào Panel! Nhấn nút Lưu để ghi nhận thay đổi."); } };
             });
             </text>
         }

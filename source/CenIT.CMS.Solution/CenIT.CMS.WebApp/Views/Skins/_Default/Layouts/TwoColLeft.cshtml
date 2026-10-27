@@ -12,17 +12,34 @@
 <div class="skin-layout layout-twocol-left container-fluid px-0 w-100">
     @* TopPane *@
     <div class="row m-0 mb-2 panels-sortable">
-        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "TopPane" }, { "DefaultWidth", 12 } })
+        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary(ViewData) { { "PaneName", "TopPane" }, { "DefaultWidth", 12 } })
     </div>
 
     @* Main Row: Left (3) + Content (9) *@
     <div class="row m-0 panels-sortable main-panels-row">
-        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "LeftPane" }, { "DefaultWidth", 3 } })
-        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "ContentPane" }, { "DefaultWidth", 9 } })
+        @if (Model?.ListPanels != null && Model.ListPanels.Count > 0)
+        {
+            foreach (var panel in Model.ListPanels)
+            {
+                if (string.Equals(panel.PaneName, "TopPane", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(panel.PaneName, "BottomPane", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                int pWidth = panel.Width.HasValue && panel.Width > 0 && panel.Width <= 12 ? panel.Width.Value : 12;
+                string paneName = !string.IsNullOrEmpty(panel.PaneName) ? panel.PaneName : ("Pane_" + panel.Ordinal);
+                @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary(ViewData) { { "PaneName", paneName }, { "DefaultWidth", pWidth }, { "TargetPanel", panel } })
+            }
+        }
+        else
+        {
+            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary(ViewData) { { "PaneName", "LeftPane" }, { "DefaultWidth", 3 } })
+            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary(ViewData) { { "PaneName", "ContentPane" }, { "DefaultWidth", 9 } })
+        }
     </div>
 
     @* BottomPane *@
     <div class="row m-0 mt-2 panels-sortable">
-        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "BottomPane" }, { "DefaultWidth", 12 } })
+        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary(ViewData) { { "PaneName", "BottomPane" }, { "DefaultWidth", 12 } })
     </div>
 </div>

@@ -14,7 +14,7 @@
 <div class="skin-layout layout-home container-fluid px-0 w-100">
     @* 1. TopPane / BannerPane *@
     <div class="row m-0 mb-2 panels-sortable">
-        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "TopPane" }, { "DefaultWidth", 12 } })
+        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary(ViewData) { { "PaneName", "TopPane" }, { "DefaultWidth", 12 } })
     </div>
 
     @* 2. Khu vực chính: hiển thị danh sách Panel cho phép Kéo thả, Đổi kích thước (1-12 cột) và Thêm/Xóa trực quan *@
@@ -33,18 +33,18 @@
                 int pWidth = panel.Width.HasValue && panel.Width > 0 && panel.Width <= 12 ? panel.Width.Value : 12;
                 string paneName = !string.IsNullOrEmpty(panel.PaneName) ? panel.PaneName : ("Pane_" + panel.Ordinal);
 
-                @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", paneName }, { "DefaultWidth", pWidth }, { "TargetPanel", panel } })
+                @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary(ViewData) { { "PaneName", paneName }, { "DefaultWidth", pWidth }, { "TargetPanel", panel } })
             }
         }
         else
         {
-            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "ContentPane" }, { "DefaultWidth", 9 } })
-            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "RightPane" }, { "DefaultWidth", 3 } })
+            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary(ViewData) { { "PaneName", "ContentPane" }, { "DefaultWidth", 9 } })
+            @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary(ViewData) { { "PaneName", "RightPane" }, { "DefaultWidth", 3 } })
         }
     </div>
 
     @* 3. BottomPane *@
     <div class="row m-0 mt-2 panels-sortable">
-        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary { { "PaneName", "BottomPane" }, { "DefaultWidth", 12 } })
+        @Html.Partial("~/Views/Shared/_Pane.cshtml", Model, new ViewDataDictionary(ViewData) { { "PaneName", "BottomPane" }, { "DefaultWidth", 12 } })
     </div>
 </div>
