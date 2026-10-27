@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -39,7 +39,7 @@ namespace CenIT.CMS.WebApp.Services
 
             string cacheKey = $"DynamicMenu_{portalId}_{culture}_{location}_{userId}_{sourceType}";
             var cachedMenu = HttpRuntime.Cache[cacheKey] as List<MenuItemModel>;
-            if (cachedMenu != null)
+            if (cachedMenu != null && cachedMenu.Count > 0)
             {
                 return cachedMenu;
             }
@@ -87,15 +87,18 @@ namespace CenIT.CMS.WebApp.Services
             menuTree = PruneEmptyBranches(menuTree);
 
             // LÆ°u vÃ o Cache RAM 10 phÃºt vá»›i Sliding Expiration
-            HttpRuntime.Cache.Insert(
-                cacheKey,
-                menuTree,
-                null,
-                Cache.NoAbsoluteExpiration,
-                TimeSpan.FromMinutes(10),
-                CacheItemPriority.Normal,
-                null
-            );
+            if (menuTree != null && menuTree.Count > 0)
+            {
+                HttpRuntime.Cache.Insert(
+                    cacheKey,
+                    menuTree,
+                    null,
+                    Cache.NoAbsoluteExpiration,
+                    TimeSpan.FromMinutes(10),
+                    CacheItemPriority.Normal,
+                    null
+                );
+            }
 
             return menuTree;
         }

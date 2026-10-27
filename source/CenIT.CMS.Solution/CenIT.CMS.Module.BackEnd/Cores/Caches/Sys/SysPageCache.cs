@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using CenIT.CMS.Module.BackEnd.Cores.Biz.Sys;
@@ -24,10 +24,11 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.Sys
             var rawKey = "AllPages";
             // See if the item is in the cache
             var pages = GetCacheItem(rawKey) as List<SysPageModel>;
-            if (pages != null) return pages;
+            if (pages != null && pages.Count > 0) return pages;
             // Item not found in cache - retrieve it and insert it into the cache
             pages = Api.GetAll();
-            AddCacheItem(rawKey, pages);
+            if (pages != null && pages.Count > 0)
+                AddCacheItem(rawKey, pages);
 
             return pages;
         }
@@ -44,11 +45,14 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.Sys
             var cacheTotal = (int?)GetCacheItem(rawKeyTotal);
             total = cacheTotal ?? 0;
 
-            if (pages != null) return pages;
+            if (pages != null && pages.Count > 0) return pages;
             // Item not found in cache - retrieve it and insert it into the cache
             pages = Api.GetList(out total, search);
-            AddCacheItem(rawKey, pages);
-            AddCacheItem(rawKeyTotal, total);
+            if (pages != null && pages.Count > 0)
+            {
+                AddCacheItem(rawKey, pages);
+                AddCacheItem(rawKeyTotal, total);
+            }
 
             return pages;
         }
@@ -138,10 +142,11 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.Sys
         {
             var rawKey = string.Concat("PageTree-Portal-", portalId);
             var tree = GetCacheItem(rawKey) as List<SysPageModel>;
-            if (tree != null) return tree;
+            if (tree != null && tree.Count > 0) return tree;
 
             tree = Api.GetTree(portalId);
-            AddCacheItem(rawKey, tree);
+            if (tree != null && tree.Count > 0)
+                AddCacheItem(rawKey, tree);
             return tree;
         }
 

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.IO;
@@ -21,64 +21,56 @@ namespace TSFramework.Core.Providers
 
         private static string _providerName { get; set; }
 
+        private static readonly object _xmlLock = new object();
         private static XmlProviders _xmlProviders { get; set; }
 
         private static XmlProviders XmlProviders
         {
             get
             {
-                //if (_xmlProviders?.Procedures != null) return _xmlProviders;
-                var xmlProcedureFullPath = HostingEnvironment.MapPath(StoredProcedureConfigPath);
-                var allProcedureXmlFiles = Directory.GetFiles(xmlProcedureFullPath, "*.xml", SearchOption.AllDirectories);
-                foreach (var procedureXmlFile in allProcedureXmlFiles)
-                    using (var reader = XmlReader.Create(procedureXmlFile))
-                    {
-                        var serializer = new XmlSerializer(typeof(XmlProviders));
-                        var procedureXmlProvider = (XmlProviders)serializer.Deserialize(reader);
-                        if (procedureXmlProvider == null || procedureXmlProvider.Procedures.Count == 0) continue;
-                        if (_xmlProviders == null)
+                if (_xmlProviders?.Procedures != null && _xmlProviders.Procedures.Count > 0)
+                    return _xmlProviders;
+
+                lock (_xmlLock)
+                {
+                    if (_xmlProviders?.Procedures != null && _xmlProviders.Procedures.Count > 0)
+                        return _xmlProviders;
+
+                    XmlProviders loadedProviders = null;
+                    var xmlProcedureFullPath = HostingEnvironment.MapPath(StoredProcedureConfigPath);
+                    var allProcedureXmlFiles = Directory.GetFiles(xmlProcedureFullPath, "*.xml", SearchOption.AllDirectories);
+                    foreach (var procedureXmlFile in allProcedureXmlFiles)
+                        using (var reader = XmlReader.Create(procedureXmlFile))
                         {
-                            _xmlProviders = procedureXmlProvider;
-                            continue;
+                            var serializer = new XmlSerializer(typeof(XmlProviders));
+                            var procedureXmlProvider = (XmlProviders)serializer.Deserialize(reader);
+                            if (procedureXmlProvider == null || procedureXmlProvider.Procedures.Count == 0) continue;
+                            if (loadedProviders == null)
+                            {
+                                loadedProviders = procedureXmlProvider;
+                                continue;
+                            }
+
+                            procedureXmlProvider.Procedures.ForEach(p =>
+                            {
+                                var providerProcedure =
+                                    loadedProviders.Procedures.FirstOrDefault(e => e.ProviderName == p.ProviderName);
+                                if (providerProcedure == null)
+                                    loadedProviders.Procedures.Add(new XmlProcedure
+                                        { ProviderName = p.ProviderName, Procedures = p.Procedures.Clone() });
+                                else
+                                    p.Procedures.ForEach(sp =>
+                                    {
+                                        if (providerProcedure.Procedures.Exists(pp =>
+                                                sp.Name == pp.Name)) return;
+                                        providerProcedure.Procedures.Add(sp);
+                                    });
+                            });
                         }
 
-                        procedureXmlProvider.Procedures.ForEach(p =>
-                        {
-                            var providerProcedure =
-                                _xmlProviders.Procedures.FirstOrDefault(e => e.ProviderName == p.ProviderName);
-                            if (providerProcedure == null)
-                                _xmlProviders.Procedures.Add(new XmlProcedure
-                                    { ProviderName = p.ProviderName, Procedures = p.Procedures.Clone() });
-                            else
-                                //p.Procedures.Where(sp => !providerProcedure.Procedures.Exists(pp => sp.Value == pp.Value && sp.Name == pp.Name)).ToList().ForEach(
-                                //    sp =>
-                                //    {
-                                //        providerProcedure.Procedures.Add(sp);
-                                //    });
-                                p.Procedures.ForEach(sp =>
-                                {
-                                    if (providerProcedure.Procedures.Exists(pp =>
-                                            sp.Value == pp.Value && sp.Name == pp.Name)) return;
-                                    providerProcedure.Procedures.Add(sp);
-                                });
-
-                            //if (!_xmlProviders.Procedures.Exists(e => e.ProviderName == p.ProviderName)) return;
-                            //{
-                            //    var lstCurrentProcedure =
-                            //        _xmlProviders.Procedures.FirstOrDefault(e => e.ProviderName == p.ProviderName);
-                            //    if (lstCurrentProcedure == null) return;
-                            //    var procedureNotExists = p.Procedures.Where(sp =>
-                            //        !lstCurrentProcedure.Procedures.Exists(eSp => eSp.Name == sp.Name)).ToList();
-                            //    if (procedureNotExists.Any())
-                            //    {
-                            //        lstCurrentProcedure.Procedures.AddRange(procedureNotExists.ToArray());
-                            //    }
-                            //}
-                        });
-                    }
-
-
-                return _xmlProviders;
+                    _xmlProviders = loadedProviders;
+                    return _xmlProviders;
+                }
             }
         }
 
@@ -91,8 +83,9 @@ namespace TSFramework.Core.Providers
                 LibraryProvider<IStoreProcedure>.LoadLibrary(
                     ConfigurationManager.AppSettings[AppSettingConst.LibraryProcedurorKey] ?? "SPProvider");
 
-            if (spProviders != null)
-                XmlProviders.Procedures.ForEach(xp =>
+            var xmlProvs = XmlProviders;
+            if (spProviders != null && xmlProvs?.Procedures != null)
+                xmlProvs.Procedures.ForEach(xp =>
                 {
                     var dProvider = DataService.GetInstance(xp.ProviderName);
                     var libSpProvider =
@@ -101,15 +94,9 @@ namespace TSFramework.Core.Providers
                     if (storeProceduresProvider.Keys.Contains(xp.ProviderName)) return;
                     storeProceduresProvider.Add(xp.ProviderName,
                         libSpProvider.Instance(xp.ProviderName,
-                            xp.Procedures.Select(p => new { p.Name, p.Value }).Distinct()
-                                .ToDictionary(d => d.Name, d => d.Value)));
+                            xp.Procedures.GroupBy(p => p.Name)
+                                .ToDictionary(g => g.Key, g => g.First().Value)));
                 });
-
-            //storeProceduresProvider.Add("CenITProvider", new SQLStoreProcedure(
-            //    "CenITProvider", XmlProviders.Procedures
-            //        .First(xp => xp.ProviderName == "CenITProvider")?.Procedures
-            //        .Select(p => new { p.Name, p.Value }).ToDictionary(d => d.Name, d => d.Value)
-            //));
 
             var nSpProviders = new StoreProcedureProvider { DicStoreProceduresProvider = storeProceduresProvider };
 
@@ -125,8 +112,9 @@ namespace TSFramework.Core.Providers
                     ConfigurationManager.AppSettings[AppSettingConst.LibraryProcedurorKey] ?? "SPProvider");
             var dProvider = DataService.GetInstance(providerName);
 
-            if (spProviders != null)
-                XmlProviders.Procedures.Where(xp => xp.ProviderName == providerName).ToList()
+            var xmlProvs = XmlProviders;
+            if (spProviders != null && xmlProvs?.Procedures != null)
+                xmlProvs.Procedures.Where(xp => xp.ProviderName == providerName).ToList()
                     .ForEach(xp =>
                     {
                         var libSpProvider =
@@ -135,8 +123,8 @@ namespace TSFramework.Core.Providers
                         if (storeProceduresProvider.Keys.Contains(xp.ProviderName)) return;
                         storeProceduresProvider.Add(xp.ProviderName,
                             libSpProvider.Instance(xp.ProviderName,
-                                xp.Procedures.Select(p => new { p.Name, p.Value })
-                                    .ToDictionary(d => d.Name, d => d.Value)));
+                                xp.Procedures.GroupBy(p => p.Name)
+                                    .ToDictionary(g => g.Key, g => g.First().Value)));
                     });
 
             var nSpProviders = new StoreProcedureProvider { DicStoreProceduresProvider = storeProceduresProvider };
@@ -147,7 +135,6 @@ namespace TSFramework.Core.Providers
         public int? Execute(string spName, string providerName, params object[] p)
         {
             if (string.IsNullOrEmpty(spName) || string.IsNullOrEmpty(providerName)) return null;
-            //var providerName = XmlProviders.Procedures.FirstOrDefault(sp => sp.Procedures.Exists(a => a.Name == spName))?.ProviderName ?? string.Empty;
 
             var storeProcedureProvider = DicStoreProceduresProvider[providerName];
             return storeProcedureProvider?.ExecuteProcedure(spName, p);
@@ -156,7 +143,6 @@ namespace TSFramework.Core.Providers
         public DataTable ExecuteProcedure(string spName, string providerName, params object[] p)
         {
             if (string.IsNullOrEmpty(spName) || string.IsNullOrEmpty(providerName)) return null;
-            //var providerName = XmlProviders.Procedures.FirstOrDefault(sp => sp.Procedures.Exists(a => a.Name == spName))?.ProviderName ?? string.Empty;
 
             var storeProcedureProvider = DicStoreProceduresProvider[providerName];
             return storeProcedureProvider?.ExecuteProcedureDataTable(spName, p);
@@ -165,7 +151,6 @@ namespace TSFramework.Core.Providers
         public object ExecuteScalar(string spName, string providerName, params object[] p)
         {
             if (string.IsNullOrEmpty(spName) || string.IsNullOrEmpty(providerName)) return null;
-            //var providerName = XmlProviders.Procedures.FirstOrDefault(sp => sp.Procedures.Exists(a => a.Name == spName))?.ProviderName ?? string.Empty;
 
             var storeProcedureProvider = DicStoreProceduresProvider[providerName];
             return storeProcedureProvider?.ExecuteProcedureScalar(spName, p);
@@ -174,7 +159,6 @@ namespace TSFramework.Core.Providers
         public object ExecuteScalar<T>(string spName, string providerName, params object[] p)
         {
             if (string.IsNullOrEmpty(spName) || string.IsNullOrEmpty(providerName)) return null;
-            //var providerName = XmlProviders.Procedures.FirstOrDefault(sp => sp.Procedures.Exists(a => a.Name == spName))?.ProviderName ?? string.Empty;
 
             var storeProcedureProvider = DicStoreProceduresProvider[providerName];
             return storeProcedureProvider?.ExecuteProcedureScalar<T>(spName, p);
@@ -183,7 +167,6 @@ namespace TSFramework.Core.Providers
         public T ExecuteScalarObject<T>(string spName, string providerName, params object[] p) where T : new()
         {
             if (string.IsNullOrEmpty(spName) || string.IsNullOrEmpty(providerName)) return default(T);
-            //var providerName = XmlProviders.Procedures.FirstOrDefault(sp => sp.Procedures.Exists(a => a.Name == spName))?.ProviderName ?? string.Empty;
 
             var storeProcedureProvider = DicStoreProceduresProvider[providerName];
             var lstDatas = storeProcedureProvider?.ExecuteProcedureTypedList<T>(spName, p);
@@ -194,9 +177,6 @@ namespace TSFramework.Core.Providers
         public List<T> ExecuteTypedList<T>(string spName, string providerName, params object[] p) where T : new()
         {
             if (string.IsNullOrEmpty(spName) || string.IsNullOrEmpty(providerName)) return null;
-            //var providerName = XmlProviders.Procedures.FirstOrDefault(sp => sp.Procedures.Exists(a => a.Name == spName))?.ProviderName ?? string.Empty;
-
-            if (string.IsNullOrEmpty(providerName)) return null;
 
             var storeProcedureProvider = DicStoreProceduresProvider[providerName];
             return storeProcedureProvider?.ExecuteProcedureTypedList<T>(spName, p);

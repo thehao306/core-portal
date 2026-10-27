@@ -38,6 +38,7 @@ namespace Plugable.SQLStoreProcedure
             SchemaName = schemaName;
         }
 
+        private readonly object _procLock = new object();
         private Dictionary<string, string> MappingProcedure { get; set; }
 
         private Dictionary<string, ProcedureModel> DicProcedures { get; set; }
@@ -46,9 +47,27 @@ namespace Plugable.SQLStoreProcedure
         public string SchemaName { get; set; }
         public string ProviderName { get; set; }
 
-        public Dictionary<string, ProcedureModel> ListProcedures =>
-            DicProcedures ??
-            (DicProcedures = GetProcedures() ?? new Dictionary<string, ProcedureModel>());
+        public Dictionary<string, ProcedureModel> ListProcedures
+        {
+            get
+            {
+                if (DicProcedures != null && DicProcedures.Count > 0)
+                    return DicProcedures;
+
+                lock (_procLock)
+                {
+                    if (DicProcedures == null || DicProcedures.Count == 0)
+                    {
+                        var loaded = GetProcedures();
+                        if (loaded != null && loaded.Count > 0)
+                        {
+                            DicProcedures = loaded;
+                        }
+                    }
+                    return DicProcedures ?? new Dictionary<string, ProcedureModel>();
+                }
+            }
+        }
 
         public IStoreProcedure Instance(string providerName, Dictionary<string, string> mappingSp,
             string schemaName = "dbo")
@@ -67,9 +86,11 @@ namespace Plugable.SQLStoreProcedure
             try
             {
                 var qCommand = new QueryCommand(PROCEDURE_QUERY, ProviderName);
-                var spReader = SPProvider.GetReader(qCommand);
                 var dtSPs = new DataTable();
-                dtSPs.Load(spReader);
+                using (var spReader = SPProvider.GetReader(qCommand))
+                {
+                    dtSPs.Load(spReader);
+                }
 
                 var lstProcedures = dtSPs.AsEnumerable()
                     .GroupBy(row => row.Field<string>("ProcedureName"))
@@ -107,9 +128,11 @@ namespace Plugable.SQLStoreProcedure
             {
                 var sp = InitStoreProcedure(spName, parameters);
                 if (sp == null) return new DataTable();
-                var spReader = sp.Provider.GetReader(sp.Command);
                 var dtSPs = new DataTable();
-                dtSPs.Load(spReader);
+                using (var spReader = sp.Provider.GetReader(sp.Command))
+                {
+                    dtSPs.Load(spReader);
+                }
                 return dtSPs;
             }
             catch
