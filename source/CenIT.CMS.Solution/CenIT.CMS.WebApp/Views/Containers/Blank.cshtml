@@ -10,18 +10,18 @@
     var hidden = Model.ControlId == null || Model.ControlId == Guid.Empty ? "hidden" : "";
     var controlWidth = Model.Width > 0 && Model.Width <= 12 ? Model.Width : 12;
     var isPalette = Model.ControlId == null || Model.ControlId == Guid.Empty || Model.PanelId == null || Model.PanelId == Guid.Empty;
-    var title = !string.IsNullOrEmpty(Model.ControlTitle) ? Model.ControlTitle : Model.ControlName;
+    var title = !string.IsNullOrWhiteSpace(Model.ControlTitle) ? Model.ControlTitle : (!string.IsNullOrWhiteSpace(Model.ControlName) ? Model.ControlName : Model.ControlKey);
 }
 
-<div class="container-blank card bgc-transparent border-0 position-relative mb-2 @(isEditMode ? "admin-blank-editable border-1 border-dashed brc-secondary-l1 p-1" : "") @(Model.CustomCssClass)">
+<div class="container-blank card bgc-transparent border-0 position-relative mb-2 @(isEditMode || isPalette ? "admin-blank-editable border-1 border-dashed brc-secondary-l1 p-1" : "") @(Model.CustomCssClass)">
     @if (isEditMode || isPalette)
     {
-        <div class="card-header bgc-grey-l4 brc-secondary-l1 border-b-1 py-1 px-2 d-flex align-items-center justify-content-between ui-sortable-handle" style="cursor: move;">
-            <h5 class="card-title text-primary-d2 text-600 text-90 m-0 d-flex align-items-center">
-                <i class="fa fa-image text-primary mr-2 text-85"></i>
-                <span>@(string.IsNullOrEmpty(title) ? Model.ControlName : title)</span>
+        <div class="card-header bgc-grey-l4 brc-secondary-l1 border-b-1 py-2 px-2 d-flex align-items-center justify-content-between ui-sortable-handle" style="cursor: move;" title="@(string.IsNullOrWhiteSpace(Model.ControlDesc) ? title : Model.ControlDesc)">
+            <h5 class="card-title text-primary-d2 text-600 text-90 m-0 d-flex align-items-center" style="display: flex !important; visibility: visible !important; opacity: 1 !important; min-width: 0; flex: 1 1 auto;">
+                <i class="fa fa-image text-primary mr-2 text-85" style="flex-shrink: 0;"></i>
+                <span class="control-display-name" style="color: #1e293b !important; font-weight: 600 !important; font-size: 13.5px !important; line-height: 1.35 !important; white-space: normal !important; word-break: break-word !important;">@title</span>
             </h5>
-            <div class="card-toolbar admin-blank-toolbar d-flex align-items-center @hidden">
+            <div class="card-toolbar admin-blank-toolbar @(string.IsNullOrEmpty(hidden) ? "d-flex align-items-center" : "hidden")" style="flex-shrink: 0;">
                 <a data-modal="true" data-modal-id="EditControl"
                    href="@Url.Action("Edit", "Control", new { area = "", controlKey = Model.ControlKey, controlId = Model.ControlId, panelId = Model.PanelId, controlSize = controlWidth })"
                    class="card-toolbar-btn text-green EditControl px-1" data-toggle="tooltip" data-placement="auto" title="Kích thước">

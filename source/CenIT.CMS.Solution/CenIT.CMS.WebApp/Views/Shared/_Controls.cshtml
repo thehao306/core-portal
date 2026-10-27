@@ -1,26 +1,63 @@
-﻿@model List<CenIT.CMS.Core.Models.ControlSetting>
+@model List<CenIT.CMS.Core.Models.ControlSetting>
 <style type="text/css">
   .ace-aside.aside-below-nav, .ace-aside.aside-below-nav.show, .ace-aside.aside-below-nav.aside-hover:hover {
-    z-index: 1050;
+    z-index: 1085 !important;
+  }
+  #id-ace-settings-modal .modal-dialog {
+    width: 370px !important;
+    max-width: 92vw !important;
+  }
+  #Controls .card-toolbar {
+    display: none !important;
+  }
+  #Controls .control .card-header {
+    cursor: grab !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  #Controls .control .card-header:hover {
+    background-color: #eff6ff !important;
+    border-color: #3b82f6 !important;
+  }
+  #Controls .control .card-header .card-title {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #1e293b !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    word-break: break-word !important;
   }
 </style>
 <div id="id-ace-settings-modal" class="my-1 my-lg-2 modal modal-nb ace-aside aside-right aside-offset aside-below-nav" data-backdrop="false" tabindex="-1" role="dialog" aria-hidden="true">
   <div class="modal-dialog" role="document">
     <div class="modal-content w-auto flex-grow-1 pb-1px radius-0 radius-l-2 border-y-2 border-l-1 brc-default-m3 bgc-white-tp1 shadow">
-      <div class="modal-header p-0 radius-0 mx-3">
-        <h4 class="modal-title text-primary-d1 text-140 pt-2 pl-1">Controls</h4>
-        <div class="d-inline-flex">
-          <button id="reset-1" type="button" class="btn m-0 mr-n2">
-            <i class="fa fa-undo text-green-d1" aria-hidden="true"></i>
+      <div class="modal-header py-2 px-3 radius-0 bgc-primary-d2 text-white d-flex align-items-center justify-content-between">
+        <h5 class="modal-title text-white text-115 font-bolder m-0">
+          <i class="fa fa-th-large mr-2"></i>Kho Control (Kéo thả)
+        </h5>
+        <div class="d-inline-flex align-items-center">
+          <button id="reset-1" type="button" class="btn btn-xs btn-outline-light mr-1" title="Làm mới trang" onclick="location.reload();">
+            <i class="fa fa-undo" aria-hidden="true"></i>
           </button>
-          <button type="button" class="btn m-0 mr-n2" data-dismiss="modal" aria-label="Close">
+          <button type="button" class="btn btn-xs btn-outline-light" data-dismiss="modal" aria-label="Close" title="Đóng ngăn kéo">
             <i class="fa fa-times" aria-hidden="true"></i>
           </button>
         </div>
       </div>
-      <div class="modal-body mx-md-2" data-ace-scroll='{"smooth": true, "lock": true}'>
-        <div class="col-md-12 card bgc-transparent border-0">
-          <div class="row card-body p-0 controls" id="Controls">
+      <div class="p-2 bgc-grey-l4 border-b-1 brc-grey-l2">
+        <div class="input-group input-group-sm">
+          <input type="text" id="controlsDrawerSearch" class="form-control" placeholder="Tìm nhanh Control (tin bài, banner, văn bản...)" onkeyup="_filterControlsPalette(this.value)" />
+          <div class="input-group-append">
+            <span class="input-group-text"><i class="fa fa-search text-grey-m1"></i></span>
+          </div>
+        </div>
+        <small class="text-muted d-block mt-1"><i class="fa fa-hand-rock text-primary mr-1"></i>Giữ chuột vào tên Control và kéo thả sang Panel bên trái</small>
+      </div>
+      <div class="modal-body mx-md-1 p-2" data-ace-scroll='{"smooth": true, "lock": true}' style="max-height: calc(100vh - 165px); overflow-y: auto;">
+        <div class="col-md-12 card bgc-transparent border-0 p-0">
+          <div class="row card-body p-0 m-0 controls" id="Controls">
             @{
                 if (Model != null)
                 {
@@ -48,10 +85,26 @@
     </div>
     <!-- .modal-content -->
     <div class="aside-header align-self-start mt-1 mt-lg-5 text-right d-style d-none d-lg-block">
-      <button type="button" class="btn btn-template btn-lg shadow-sm pl-2 radius-l-2 f-n-hover py-1 py-md-2" data-toggle="modal" data-target="#id-ace-settings-modal">
+      <button type="button" class="btn btn-template btn-lg shadow-sm pl-2 radius-l-2 f-n-hover py-1 py-md-2" data-toggle="modal" data-target="#id-ace-settings-modal" title="Mở Kho Control (Kéo thả)">
         <i class="fa fa-cog text-110 ml-1"></i>
       </button>
     </div>
   </div>
   <!-- .modal-dialog -->
 </div>
+<script type="text/javascript">
+  function _filterControlsPalette(keyword) {
+    var kw = (keyword || '').toLowerCase().trim();
+    var items = document.querySelectorAll('#Controls > .control');
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i];
+      var text = (el.textContent || el.innerText || '').toLowerCase();
+      var key = (el.getAttribute('controlType') || '').toLowerCase();
+      if (!kw || text.indexOf(kw) >= 0 || key.indexOf(kw) >= 0) {
+        el.style.display = '';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+  }
+</script>

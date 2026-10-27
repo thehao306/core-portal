@@ -168,15 +168,34 @@
         border: none !important;
     }
 
-    /* Edit Mode: Hiện nút cấu hình, ẩn kéo thả và khung dashed */
-    body.portal-mode-edit .ui-sortable-handle .card-title,
-    body.portal-mode-edit .ui-sortable-handle i.fa-arrows-alt,
+    /* Edit Mode: Hiện nút cấu hình, ẩn kéo thả và khung dashed (nhưng LUÔN hiển thị tên Control) */
+    body.portal-mode-edit .panel > .card-header i.fa-arrows-alt,
     body.portal-mode-edit .ResizePanel,
     body.portal-mode-edit .empty-pane-placeholder {
         display: none !important;
     }
-    body.portal-mode-edit .card-toolbar {
+    body.portal-mode-edit .panel .card-toolbar:not(.hidden) {
         display: flex !important;
+    }
+
+    /* Luôn ẩn thanh công cụ Resize/Config/Xóa đối với các Control mẫu nằm trong ngăn kéo #Controls */
+    #Controls .card-toolbar,
+    .card-toolbar.hidden {
+        display: none !important;
+    }
+
+    /* Luôn đảm bảo tên Control (.card-title) hiển thị rõ ràng trong #Controls và trong các Panel */
+    #Controls .control .card-header .card-title,
+    .panel .control .card-header .card-title {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        color: #1e293b !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+        line-height: 1.35 !important;
+        white-space: normal !important;
+        word-break: break-word !important;
     }
 
     /* Layout Mode: Đầy đủ các viền nét đứt, kéo thả, resize */
@@ -222,15 +241,14 @@
 
             try { localStorage.setItem("portal_builder_mode", mode); } catch (e) { }
         }
+        window._setPortalBuilderMode = setBuilderMode;
 
         btnView.addEventListener("click", function () { setBuilderMode("view"); });
         btnEdit.addEventListener("click", function () { setBuilderMode("edit"); });
         btnLayout.addEventListener("click", function () { setBuilderMode("layout"); });
 
-        // Khôi phục mode đã lưu
-        var savedMode = "layout";
-        try { var m = localStorage.getItem("portal_builder_mode"); savedMode = (m === "edit" || m === "layout") ? m : "layout"; } catch (e) { }
-        setBuilderMode(savedMode);
+        // Mặc định bật Layout Mode để người dùng luôn thấy đầy đủ thanh kéo thả Panel & Control
+        setBuilderMode("layout");
 
         // Drawer toggle
         var drawer = document.getElementById("moduleDrawer");

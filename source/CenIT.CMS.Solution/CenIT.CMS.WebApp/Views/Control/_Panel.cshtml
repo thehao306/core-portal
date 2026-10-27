@@ -10,7 +10,9 @@
             <span class="text-80 text-grey-d1 panel-width-badge">Độ rộng: @pWidth/12 cột</span>
         </div>
         <div class="card-toolbar d-flex align-items-center">
-            @Html.Button(true, "ResizePanel", Url.Action("ResizePanel", "Control", new { area = "", panelId = Model.PanelId, width = pWidth }), "<i class='fas fa-expand-alt'></i>", "", new { @class = "card-toolbar-btn text-green ResizePanel px-2", data_toggle = "tooltip", data_placement = "auto", title = "Đổi kích thước Panel (1-12 cột)" })
+            <a data-modal="true" data-modal-id="ResizePanel" href="@Url.Action("ResizePanel", "Control", new { area = "", panelId = Model.PanelId, width = pWidth })" class="card-toolbar-btn text-green ResizePanel px-2" data-toggle="tooltip" data-placement="auto" title="Đổi kích thước Panel (1-12 cột)">
+                <i class="fas fa-expand-alt"></i>
+            </a>
 
             <a href="#" data-action="close" class="card-toolbar-btn text-danger px-2" data-toggle="tooltip" data-placement="auto" title="Xoá Panel" onclick="_onRemoveEle('@Model.PanelId'); return false;">
                 <i class="fa fa-times"></i>
