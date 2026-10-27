@@ -209,19 +209,23 @@ body {
    - Bỏ margin-left thừa của icon, căn chỉnh flex + ellipsis + caret gọn trên 1 dòng.
    ========================================================================== */
 
-.sidebar {
-    --sidebar-width: 17rem !important;
+:root, .body-container, .main-container, .sidebar {
+    --sidebar-width: 18.5rem !important;
 }
 
 @media (min-width: 1200px) {
     .sidebar:not(.collapsed) {
-        width: 17rem !important;
-        flex: 0 0 17rem !important;
+        width: 18.5rem !important;
+        flex: 0 0 18.5rem !important;
     }
 
     .sidebar:not(.collapsed) .ace-scroll,
     .sidebar:not(.collapsed) .sidebar-section {
-        width: 17rem !important;
+        width: 18.5rem !important;
+    }
+
+    .sidebar:not(.collapsed) ~ .main-content .navbar-fixed .navbar-inner {
+        left: 18.5rem !important;
     }
 }
 

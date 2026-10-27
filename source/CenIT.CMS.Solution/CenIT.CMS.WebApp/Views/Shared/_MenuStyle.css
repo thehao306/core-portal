@@ -1,5 +1,5 @@
 /* Chuẩn hóa độ rộng Sidebar (18.5rem = 296px), cố định chiều cao 100vh có thanh cuộn dọc mượt mà & chống rớt chữ tiếng Việt */
-#sidebar.sidebar {
+:root, .body-container, .main-container, #sidebar.sidebar {
     --sidebar-width: 18.5rem !important;
 }
 
@@ -21,7 +21,7 @@
         left: 0 !important;
         height: 100vh !important;
         max-height: 100vh !important;
-        z-index: 1020 !important;
+        z-index: 1020 !important; } #sidebar.sidebar:not(.collapsed) ~ .main-content .navbar-fixed .navbar-inner, .sidebar:not(.collapsed) ~ .main-content .navbar-fixed .navbar-inner { left: 18.5rem !important; } #sidebar.sidebar.collapsed ~ .main-content .navbar-fixed .navbar-inner, .sidebar.collapsed ~ .main-content .navbar-fixed .navbar-inner { left: 5rem !important; } #sidebar.sidebar.collapsed .sidebar-inner:not(.is-hover) .nav > .nav-item > .nav-link > .nav-text, #sidebar.sidebar.collapsed .sidebar-inner:not(.is-hover) .nav > .nav-item > .nav-link > .caret, #sidebar.sidebar.collapsed .sidebar-inner:not(.is-hover) .fadeable { opacity: 0 !important; visibility: hidden !important; width: 0 !important; max-width: 0 !important; flex: 0 0 0px !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; } #sidebar.sidebar.collapsed .sidebar-inner:not(.is-hover) .nav > .nav-item > .nav-link { justify-content: center !important; padding-left: 0 !important; padding-right: 0 !important; } #sidebar.sidebar.collapsed .sidebar-inner:not(.is-hover) .nav > .nav-item > .nav-link > .nav-icon { margin-left: 0 !important; margin-right: 0 !important; width: auto !important; flex: 0 0 auto !important;
     }
 }
 
