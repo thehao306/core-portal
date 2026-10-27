@@ -1,4 +1,4 @@
-﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.QTTBNewsModel
 @using TSFramework.App.Processors
 @Html.AntiForgeryToken()
 
@@ -48,14 +48,14 @@
                 <select id="SelectedCatIds" name="SelectedCatIds" multiple="multiple" class="form-control select2-multi-cat w-100" data-placeholder="-- Chọn 1 hoặc nhiều chuyên mục xuất bản --" onchange="syncPrimaryCatAndUrl()">
                     @if (Model.ListChuyenMucs != null)
                     {
-                        var selectedCats = Model.SelectedCatIds ?? new List<int>();
-                        if (!selectedCats.Any() && Model.CatID > 0)
+                        var selectedCats = Model.SelectedCatIds ?? new List<string>();
+                        if (!selectedCats.Any() && !string.IsNullOrWhiteSpace(Model.CatID))
                         {
                             selectedCats.Add(Model.CatID);
                         }
                         foreach (var cat in Model.ListChuyenMucs)
                         {
-                            bool isSelected = selectedCats.Contains(cat.CatID);
+                            bool isSelected = selectedCats.Contains(cat.CatID.ToString());
                             <option value="@cat.CatID" @(isSelected ? "selected=\"selected\"" : "")>@cat.CatView</option>
                         }
                     }
@@ -198,15 +198,15 @@
                 <select id="SelectedTheLoaiIds" name="SelectedTheLoaiIds" multiple="multiple" class="form-control select2-multi-theloai w-100" data-placeholder="-- Chọn 1 hoặc nhiều thể loại tin bài --" onchange="syncPrimaryTheLoai()">
                     @if (Model.ListTheLoaiTinBais != null)
                     {
-                        var selectedTheLoais = Model.SelectedTheLoaiIds ?? new List<int>();
-                        if (!selectedTheLoais.Any() && Model.TheLoai_ID > 0)
+                        var selectedTheLoais = Model.SelectedTheLoaiIds ?? new List<string>();
+                        if (!selectedTheLoais.Any() && !string.IsNullOrWhiteSpace(Model.TheLoai_ID))
                         {
                             selectedTheLoais.Add(Model.TheLoai_ID);
                         }
                         foreach (var tl in Model.ListTheLoaiTinBais)
                         {
-                            bool isSelected = selectedTheLoais.Contains(tl.ID);
-                            <option value="@tl.ID" @(isSelected ? "selected=\"selected\"" : "")>@tl.TenTheLoai (@tl.KyHieu)</option>
+                            bool isSelected = selectedTheLoais.Contains(tl.KyHieu);
+                            <option value="@tl.KyHieu" @(isSelected ? "selected=\"selected\"" : "")>@tl.TenTheLoai (@tl.KyHieu)</option>
                         }
                     }
                 </select>
@@ -422,7 +422,7 @@
         // xóa validate ngày
         $("input[data-val-date]").removeAttr("data-val-date");
         // Select các Tag
-        var selectedTag = "@string.Join(",", Model.Tags)";
+        var selectedTag = "@(Model.Tags ?? "")";
         $("#SelectedTagIds").val(selectedTag.split(","));
         $("#SelectedSchoolIds").trigger('change');
         // selected tin mới
