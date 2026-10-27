@@ -1,7 +1,7 @@
 @using TSFramework.App.Processors
 @model string
 
-<link href="~/Views/Shared/_MenuStyle.css?v=20261026_v5" rel="stylesheet" />
+<link href="~/Views/Shared/_MenuStyle.css?v=20261027_v6" rel="stylesheet" />
 <style id="inline-sidebar-fix">
 /* Chuẩn hóa độ rộng Sidebar (18.5rem = 296px), cố định chiều cao 100vh có thanh cuộn dọc mượt mà & chống rớt chữ tiếng Việt */
 #sidebar.sidebar {
@@ -15,7 +15,7 @@
     width: 18.5rem !important;
     min-width: 18.5rem !important;
     max-width: 18.5rem !important;
-    flex: 0 0 18.5rem !important;
+} #sidebar.sidebar:not(.collapsed) { flex: 0 0 18.5rem !important;
 }
 
 @@media (min-width: 1200px) {
@@ -47,10 +47,10 @@
 /* Cho phép vùng menu cuộn dọc mượt mà bằng chuột (mouse wheel) khi mở nhiều menu con */
 #sidebar.sidebar .ace-scroll,
 #sidebar.sidebar .ace-scroll-mob {
-    flex: 1 1 0% !important;
+    flex: 1 1 auto !important;
     min-height: 0 !important;
-    height: auto !important;
-    max-height: 100% !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     overscroll-behavior: contain !important;

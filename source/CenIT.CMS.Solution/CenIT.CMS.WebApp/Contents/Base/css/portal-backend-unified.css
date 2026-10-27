@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    PORTAL BACKEND UNIFIED STYLESHEET
    Dự án: Core Portal Website (CenIT.CMS.Solution)
    File: Contents/Base/css/portal-backend-unified.css
@@ -240,10 +240,10 @@ body {
 }
 
 .sidebar .ace-scroll, .sidebar .ace-scroll-mob {
-    flex: 1 1 0% !important;
+    flex: 1 1 auto !important;
     min-height: 0 !important;
-    height: auto !important;
-    max-height: 100% !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     overscroll-behavior: contain !important;
