@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai;
 using TSFramework.App.Models;
+using TSFramework.App.Portal;
 using TSFramework.App.Processors;
 
 namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanTriTinBai
@@ -17,6 +18,19 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanTriTinBai
         private readonly string _qttbChuyenMucGetRecurByID = "News_Category_GetRecurByID";
         private readonly string _qttbCatPublicGet = "News_Category_PublicRss_Get";
         private readonly string _qttbChuyenMucExportAll = "News_Category_ExportAll";
+
+        private static string GetPortalShortLabel(int portalId)
+        {
+            switch (portalId)
+            {
+                case 1:
+                    return "Sở KH&CN";
+                case 2:
+                    return "UBND Phường TT";
+                default:
+                    return "Cổng Trung Tâm";
+            }
+        }
 
         /// <summary>
         /// Lấy toàn bộ danh sách chuyên mục theo giá trị lọc
@@ -109,18 +123,46 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanTriTinBai
         }
 
         /// <summary>
-        /// Lấy toàn bộ danh sách category
+        /// Lấy toàn bộ danh sách category (phân nhóm & gắn nhãn theo Portal cho Dropdown cấu hình Control / Chuyên mục cha)
         /// </summary>
         /// <returns></returns>
         public List<QTTBChuyenMucModel> GetListCat()
         {
             int iTotal;
-            var dataCats = LoadList(out iTotal);
-            return dataCats;
+            var dataCats = LoadList(out iTotal) ?? new List<QTTBChuyenMucModel>();
+            int currentPortalId = 0;
+            try
+            {
+                if (PortalContext.Current != null)
+                {
+                    currentPortalId = PortalContext.Current.PortalId;
+                }
+            }
+            catch { }
+
+            return dataCats
+                .OrderBy(c => c.PortalID == currentPortalId ? 0 : 1)
+                .ThenBy(c => c.PortalID)
+                .ThenBy(c => c.OrderNumber)
+                .Select(c =>
+                {
+                    var label = GetPortalShortLabel(c.PortalID);
+                    var prefix = $"[{label}] ";
+                    if (!string.IsNullOrEmpty(c.CatName) && !c.CatName.StartsWith("["))
+                    {
+                        c.CatName = prefix + c.CatName;
+                    }
+                    if (!string.IsNullOrEmpty(c.CatView) && !c.CatView.StartsWith("["))
+                    {
+                        c.CatView = prefix + c.CatView;
+                    }
+                    return c;
+                })
+                .ToList();
         }
 
         /// <summary>
-        /// Lưu thông tin Chuyên mục
+        /// Lưu thông tin Chuyên mục (bao gồm PortalID)
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -134,10 +176,10 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanTriTinBai
                 model.CategoryCode,
                 model.Description,
                 model.OrderNumber,
-                null,
-                null,
-                null,
-                null,
+                model.DesktopListID,
+                model.DesktopViewID,
+                model.NewsID,
+                model.PortalID,
                 model.PublicRss,
                 model.Visible
             );
@@ -185,7 +227,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanTriTinBai
         /// <returns></returns>
         public List<QTTBChuyenMucModel> GetRecurByID(string CatID)
         {
-            var lst = AppProcessor.ProcedureProvider.ExecuteTypedList<QTTBChuyenMucModel>(_qttbChuyenMucGetRecurByID, DATA_PROVIDER_NAME, 
+            var lst = AppProcessor.ProcedureProvider.ExecuteTypedList<QTTBChuyenMucModel>(_qttbChuyenMucGetRecurByID, DATA_PROVIDER_NAME,
                                 CatID);
             return lst;
         }

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using System.Web.Mvc;
 using TSFramework.App.Attributes;
 using TSFramework.App.Models;
 
@@ -9,6 +10,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai
         public QTTBChuyenMucModel()
         {
             ListArticles = new List<QTTBNewsModel>();
+            LstPortals = new List<SelectListItem>();
         }
 
         [CustomRequired]
@@ -19,6 +21,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai
         public string CatName { get; set; }
         public string CatView { get; set; }
         public List<QTTBDanhSachCategoryModel> LstParentID = new List<QTTBDanhSachCategoryModel>();
+        public List<SelectListItem> LstPortals { get; set; }
         public string ParentID { get; set; }
         public string Description { get; set; }
         public int OrderNumber { get; set; }
@@ -26,6 +29,8 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai
         public int DesktopViewID { get; set; }
         public int NewsID { get; set; }
         public int PortalID { get; set; }
+        public string PortalCode { get; set; }
+        public string PortalName { get; set; }
         public int TotalNews { get; set; }
         public string CategoryCode { get; set; }
         public bool PublicRss { get; set; }

@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using CenIT.CMS.Module.BackEnd.Cores.Apps;
@@ -6,6 +7,7 @@ using CenIT.CMS.Module.BackEnd.Cores.Caches.QuanTriTinBai;
 using CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai;
 using TSFramework.App.Attributes;
 using TSFramework.App.Models;
+using TSFramework.App.Portal;
 using TSFramework.App.Processors;
 using TSFramework.Core.Enums;
 using TSFramework.Core.Utils;
@@ -22,10 +24,32 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
             _chuyenmucCache = new QTTBChuyenMucCache();
         }
 
+        private List<SelectListItem> BuildPortalSelectList(int selectedPortalId = 0)
+        {
+            var activePortals = PortalContext.GetAllActivePortals();
+            if (activePortals == null || activePortals.Count == 0)
+            {
+                return new List<SelectListItem>
+                {
+                    new SelectListItem { Value = "0", Text = "Portal 0 - Cổng Thông Tin Điện Tử Trung Tâm", Selected = selectedPortalId == 0 },
+                    new SelectListItem { Value = "1", Text = "Portal 1 - Cổng Thành Viên Sở Khoa Học và Công Nghệ", Selected = selectedPortalId == 1 },
+                    new SelectListItem { Value = "2", Text = "Portal 2 - Cổng Thành Viên UBND Phường Trung Tâm", Selected = selectedPortalId == 2 }
+                };
+            }
+
+            return activePortals.Select(p => new SelectListItem
+            {
+                Value = p.PortalId.ToString(),
+                Text = $"Portal {p.PortalId} - {p.PortalName}",
+                Selected = p.PortalId == selectedPortalId
+            }).ToList();
+        }
+
         [ActionType(Type = EnumActionType.View)]
         [HttpGet]
         public ActionResult Index()
         {
+            ViewBag.Portals = PortalContext.GetAllActivePortals();
             return View();
         }
 
@@ -36,15 +60,23 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         public ActionResult Get()
         {
             var search = Request.Form.GetValues("search[value]")?[0];
+            var portalFilter = Request.Form.GetValues("portalId")?[0] ?? Request.QueryString["portalId"];
             var draw = Request.Form.GetValues("draw")?[0];
             var order = Request.Form.GetValues("order[0][column]")?[0];
             var orderDir = Request.Form.GetValues("order[0][dir]")?[0];
             var startRec = Convert.ToInt32(Request.Form.GetValues("start")?[0]);
             var pageSize = Convert.ToInt32(Request.Form.GetValues("length")?[0]);
 
+            string effectiveSearch = string.IsNullOrEmpty(search) ? null : search;
+            int parsedPortalId;
+            if (!string.IsNullOrWhiteSpace(portalFilter) && int.TryParse(portalFilter.Trim(), out parsedPortalId) && parsedPortalId >= 0)
+            {
+                effectiveSearch = $"PORTAL:{parsedPortalId}|{effectiveSearch ?? ""}";
+            }
+
             var dataSearch = new BaseSearchModel
             {
-                Search = string.IsNullOrEmpty(search) ? null : search,
+                Search = effectiveSearch,
                 Order = order,
                 OrderDir = orderDir,
                 StartIndex = startRec,
@@ -79,6 +111,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
                         EnumProcessType.DataNotExist, EnumMsgIcon.Error)
                 });
             model.LstParentID = _chuyenmucCache.GetListCat().Select(c => new QTTBDanhSachCategoryModel { CatID = c.CatID, CatName = c.CatView }).ToList();
+            model.LstPortals = BuildPortalSelectList(model.PortalID);
             return PartialView("_Edit", model);
         }
 
@@ -93,6 +126,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         public ActionResult Edit(QTTBChuyenMucModel model)
         {
             model.LstParentID = _chuyenmucCache.GetListCat().Select(c => new QTTBDanhSachCategoryModel { CatID = c.CatID, CatName = c.CatView }).ToList();
+            model.LstPortals = BuildPortalSelectList(model.PortalID);
             if (!ModelState.IsValid)
             {
                 if (string.IsNullOrEmpty(model.CatID))
@@ -118,12 +152,15 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         [AjaxOnly]
         [ActionType(Type = EnumActionType.Add)]
         [HttpGet]
-        public ActionResult Add()
+        public ActionResult Add(int? portalId = null)
         {
+            int defaultPortalId = portalId ?? (PortalContext.Current != null ? PortalContext.Current.PortalId : 0);
             var model = new QTTBChuyenMucModel
             {
-                // list chứa danh sách các chuyên mục
-                LstParentID = _chuyenmucCache.GetListCat().Select(c => new QTTBDanhSachCategoryModel { CatID = c.CatID, CatName = c.CatView }).ToList()
+                PortalID = defaultPortalId,
+                Visible = true,
+                LstParentID = _chuyenmucCache.GetListCat().Select(c => new QTTBDanhSachCategoryModel { CatID = c.CatID, CatName = c.CatView }).ToList(),
+                LstPortals = BuildPortalSelectList(defaultPortalId)
             };
             return PartialView("_Add", model);
         }
@@ -138,6 +175,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         public ActionResult Add(QTTBChuyenMucModel model)
         {
             model.LstParentID = _chuyenmucCache.GetListCat().Select(c => new QTTBDanhSachCategoryModel { CatID = c.CatID, CatName = c.CatView }).ToList();
+            model.LstPortals = BuildPortalSelectList(model.PortalID);
             if (!ModelState.IsValid)
             {
                 if (string.IsNullOrEmpty(model.CatID))

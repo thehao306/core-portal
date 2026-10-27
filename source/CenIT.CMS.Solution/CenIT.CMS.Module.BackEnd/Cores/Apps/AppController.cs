@@ -1,4 +1,4 @@
-using CenIT.CMS.Core.Models;
+﻿using CenIT.CMS.Core.Models;
 using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls;
 using CenIT.CMS.Module.BackEnd.Cores.Biz.ManagerHTML;
 using CenIT.CMS.Module.BackEnd.Cores.Caches.ManagerMenuHeader;
@@ -153,6 +153,36 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Apps
             //ReadControlConfig();
 
             base.OnActionExecuting(filterContext);
+        }
+
+        protected override void OnActionExecuted(ActionExecutedContext filterContext)
+        {
+            base.OnActionExecuted(filterContext);
+            try
+            {
+                var area = filterContext.RouteData.DataTokens["area"] as string ?? filterContext.RouteData.Values["area"] as string;
+                var action = filterContext.ActionDescriptor.ActionName;
+                if (string.Equals(area, "Controls", StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(action, "Config", StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(filterContext.HttpContext.Request.HttpMethod, "POST", StringComparison.OrdinalIgnoreCase))
+                {
+                    var ctrlIdStr = filterContext.HttpContext.Request.Form["ControlId"] ?? filterContext.HttpContext.Request["controlId"];
+                    Guid ctrlGuid;
+                    if (!string.IsNullOrWhiteSpace(ctrlIdStr) && Guid.TryParse(ctrlIdStr.Trim(), out ctrlGuid) && ctrlGuid != Guid.Empty)
+                    {
+                        var formDataJson = Session[string.Format("Control-{0}-Config-FormData", ctrlGuid)] as string;
+                        if (!string.IsNullOrWhiteSpace(formDataJson))
+                        {
+                            new SysControlConfigCache().Save(new SysControlConfigModel
+                            {
+                                ControlId = ctrlGuid,
+                                ConfigControl = formDataJson
+                            });
+                        }
+                    }
+                }
+            }
+            catch { }
         }
 
         protected override IAsyncResult BeginExecute(RequestContext requestContext, AsyncCallback callback, object state)

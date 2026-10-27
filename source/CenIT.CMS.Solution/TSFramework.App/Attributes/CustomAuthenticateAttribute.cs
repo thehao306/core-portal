@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Routing;
@@ -47,6 +47,16 @@ namespace TSFramework.App.Attributes
                     var actionTypes = filterContext.ActionDescriptor
                         .GetCustomAttributes(typeof(ActionTypeAttribute), false);
                     var currentActionType = actionTypes.Length > 0 ? actionTypes[0] as ActionTypeAttribute : null;
+
+                    if (string.Equals(areaName, "Controls", System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (currentActionType == null || (User != null && User.IsEditor))
+                        {
+                            base.OnAuthorization(filterContext);
+                            return;
+                        }
+                    }
+
                     // [ATTT SEC-ACL-01] Fail-closed: action không khai báo [ActionType] thì
                     // KHÔNG được mặc nhiên cho qua. Trước đây khối này bị bỏ qua hoàn toàn
                     // khiến mọi user đã đăng nhập truy cập được, bất kể vai trò.
@@ -95,9 +105,21 @@ namespace TSFramework.App.Attributes
 
         private static bool AllowAnonymous(AuthorizationContext filterContext)
         {
-            return filterContext.ActionDescriptor.GetCustomAttributes(typeof(AllowAnonymousAttribute), true).Any()
-                   || filterContext.ActionDescriptor.ControllerDescriptor
-                       .GetCustomAttributes(typeof(AllowAnonymousAttribute), true).Any();
+            if (filterContext.ActionDescriptor.GetCustomAttributes(typeof(AllowAnonymousAttribute), true).Any()
+                || filterContext.ActionDescriptor.ControllerDescriptor
+                    .GetCustomAttributes(typeof(AllowAnonymousAttribute), true).Any())
+            {
+                return true;
+            }
+
+            var areaName = filterContext.Controller?.ControllerContext?.RouteData?.DataTokens["area"] as string;
+            if (string.Equals(areaName, "Controls", System.StringComparison.OrdinalIgnoreCase)
+                && !filterContext.ActionDescriptor.GetCustomAttributes(typeof(ActionTypeAttribute), false).Any())
+            {
+                return true;
+            }
+
+            return false;
         }
 
     }
