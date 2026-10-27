@@ -209,27 +209,27 @@ body {
    - Bỏ margin-left thừa của icon, căn chỉnh flex + ellipsis + caret gọn trên 1 dòng.
    ========================================================================== */
 
-:root, .body-container, .main-container, .sidebar {
+:root, .body-container, .main-container, .sidebar:not(.sidebar-h) {
     --sidebar-width: 18.5rem !important;
 }
 
 @media (min-width: 1200px) {
-    .sidebar:not(.collapsed) {
+    .sidebar:not(.sidebar-h):not(.collapsed) {
         width: 18.5rem !important;
         flex: 0 0 18.5rem !important;
     }
 
-    .sidebar:not(.collapsed) .ace-scroll,
-    .sidebar:not(.collapsed) .sidebar-section {
+    .sidebar:not(.sidebar-h):not(.collapsed) .ace-scroll,
+    .sidebar:not(.sidebar-h):not(.collapsed) .sidebar-section {
         width: 18.5rem !important;
     }
 
-    .sidebar:not(.collapsed) ~ .main-content .navbar-fixed .navbar-inner {
+    .sidebar:not(.sidebar-h):not(.collapsed) ~ .main-content .navbar-fixed .navbar-inner {
         left: 18.5rem !important;
     }
 }
 
-.sidebar .sidebar-inner {
+.sidebar:not(.sidebar-h) .sidebar-inner {
     display: flex !important;
     flex-direction: column !important;
     height: 100vh !important;
@@ -243,7 +243,7 @@ body {
     visibility: visible;
 }
 
-.sidebar .ace-scroll, .sidebar .ace-scroll-mob {
+.sidebar:not(.sidebar-h) .ace-scroll, .sidebar:not(.sidebar-h) .ace-scroll-mob {
     flex: 1 1 auto !important;
     min-height: 0 !important;
     height: 100vh !important;
@@ -253,13 +253,13 @@ body {
     overscroll-behavior: contain !important;
 }
 
-.sidebar nav {
+.sidebar:not(.sidebar-h) nav {
     padding-bottom: 3rem !important;
 }
 
 /* Chuẩn hóa từng mục menu trên 1 dòng duy nhất, không rớt chữ */
-.sidebar .nav > .nav-item > .nav-link,
-.sidebar .submenu .nav-link {
+.sidebar:not(.sidebar-h) .nav > .nav-item > .nav-link,
+.sidebar:not(.sidebar-h) .submenu .nav-link {
     display: flex !important;
     align-items: center !important;
     flex-wrap: nowrap !important;
@@ -268,27 +268,27 @@ body {
     white-space: nowrap !important;
 }
 
-.sidebar .submenu .nav-link {
+.sidebar:not(.sidebar-h) .submenu .nav-link {
     min-height: 2.25rem !important;
     padding: 0.35rem 0.65rem 0.35rem 1.35rem !important;
 }
 
 /* Khi sidebar ở chế độ thu gọn hover popout, mở rộng khung nổi để hiển thị trọn vẹn tên menu */
-.sidebar.hoverable.collapsed .nav > .nav-item > .nav-link > .nav-text,
-.sidebar.hoverable.collapsed .submenu,
-.sidebar-hover:not(.collapsed) .submenu {
+.sidebar:not(.sidebar-h).hoverable.collapsed .nav > .nav-item > .nav-link > .nav-text,
+.sidebar:not(.sidebar-h).hoverable.collapsed .submenu,
+.sidebar-hover:not(.sidebar-h):not(.collapsed) .submenu {
     min-width: 16.5rem !important;
     width: max-content !important;
     max-width: 22rem !important;
 }
 
-.sidebar.hoverable.collapsed .submenu .nav-link,
-.sidebar-hover .submenu .nav-link {
+.sidebar:not(.sidebar-h).hoverable.collapsed .submenu .nav-link,
+.sidebar-hover:not(.sidebar-h) .submenu .nav-link {
     padding: 0.4rem 0.85rem !important;
 }
 
 /* Tinh chỉnh biểu tượng menu - loại bỏ margin-left 1.25em gây hẹp diện tích chữ */
-.sidebar .nav > .nav-item > .nav-link > .nav-icon {
+.sidebar:not(.sidebar-h) .nav > .nav-item > .nav-link > .nav-icon {
     font-size: 1.05rem;
     width: 1.35rem !important;
     flex: 0 0 1.35rem !important;
@@ -297,7 +297,7 @@ body {
     margin-right: 0.55rem !important;
 }
 
-.sidebar .submenu .nav-icon {
+.sidebar:not(.sidebar-h) .submenu .nav-icon {
     font-size: 0.9rem;
     width: 1.15rem !important;
     flex: 0 0 1.15rem !important;
@@ -307,7 +307,7 @@ body {
 }
 
 /* Triệt tiêu hoàn toàn word-break: break-all của ace.min.css gây rớt chữ tiếng Việt */
-.sidebar .nav-text {
+.sidebar:not(.sidebar-h) .nav-text {
     flex: 1 1 auto !important;
     min-width: 0 !important;
     white-space: nowrap !important;
@@ -320,7 +320,7 @@ body {
     align-items: center !important;
 }
 
-.sidebar .nav-text > span {
+.sidebar:not(.sidebar-h) .nav-text > span {
     display: block !important;
     width: 100% !important;
     white-space: nowrap !important;
@@ -331,18 +331,18 @@ body {
     line-height: 1.4 !important;
 }
 
-.sidebar .nav-link > .caret {
+.sidebar:not(.sidebar-h) .nav-link > .caret {
     margin-left: auto !important;
     padding-left: 0.35rem !important;
     flex: 0 0 auto !important;
 }
 
 /* Triệt tiêu hoàn toàn dấu chấm tròn (bullet dot ::before) của Ace v4 khi hover/active trên submenu đã có icon */
-.sidebar .submenu .nav-text::before,
-.sidebar .submenu .nav-text::after,
-.sidebar .submenu .nav-item > .nav-link:hover > .nav-text::before,
-.sidebar .submenu .nav-item.active > .nav-link > .nav-text::before,
-.sidebar .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
+.sidebar:not(.sidebar-h) .submenu .nav-text::before,
+.sidebar:not(.sidebar-h) .submenu .nav-text::after,
+.sidebar:not(.sidebar-h) .submenu .nav-item > .nav-link:hover > .nav-text::before,
+.sidebar:not(.sidebar-h) .submenu .nav-item.active > .nav-link > .nav-text::before,
+.sidebar:not(.sidebar-h) .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
 .sidebar-dark .submenu .nav-text::before,
 .sidebar-dark .submenu .nav-item > .nav-link:hover > .nav-text::before,
 .sidebar-dark .submenu .nav-item.active:not(.open) > .nav-link > .nav-text::before,
@@ -363,7 +363,7 @@ body {
 
 /* Off-canvas drawer trên mobile */
 @media (max-width: 1199.98px) {
-    .sidebar {
+    .sidebar:not(.sidebar-h) {
         z-index: 1045 !important;
     }
 
@@ -371,7 +371,7 @@ body {
         display: block !important;
     }
 
-    .sidebar-visible .sidebar-inner {
+    .sidebar-visible:not(.sidebar-h) .sidebar-inner {
         position: fixed !important;
         top: 0;
         bottom: 0;
@@ -815,14 +815,14 @@ table.dataTable td .d-none.d-lg-inline button {
     max-width: 100%;
 }
 
-.page-content.container.container-plus {
+.sidebar:not(.sidebar-h) ~ .main-content .page-content.container.container-plus {
     width: 100% !important;
     padding-left: 1rem !important;
     padding-right: 1rem !important;
 }
 
 @media (min-width: 1600px) {
-    .container.container-plus {
+    .sidebar:not(.sidebar-h) ~ .main-content .container.container-plus {
         max-width: calc(100% - 2rem) !important;
     }
 }

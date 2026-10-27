@@ -1,4 +1,4 @@
-﻿@charset "utf-8";
+@charset "utf-8";
 
 /* ==========================================================================
    PORTAL FRONTEND UNIFIED STYLESHEET
@@ -619,7 +619,12 @@ a.more {
     transform: none !important;
 }
 
+@media (min-width: 992px) {
+    #sidebar.sidebar-h { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: none !important; flex: 0 0 auto !important; overflow: visible !important; }
+    #sidebar.sidebar-h .ace-scroll { width: 100% !important; height: auto !important; max-height: none !important; overflow: visible !important; }
+}
 #sidebar .sidebar-inner {
+    bottom: auto !important; max-height: none !important; display: block !important; overflow: visible !important;
     position: relative !important;
     top: auto !important;
     left: auto !important;
