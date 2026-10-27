@@ -1189,3 +1189,17 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
   + Ghi nhận đầy đủ kết quả nghiệm thu vào `noidungdaxuly.md`.
   + Biên soạn tài liệu bàn giao kỹ thuật tại `.agents/teamwork/implementer_1/handoff.md`.
   + Tạo commit git rõ ràng và thực hiện `git push origin main` lên repository GitHub.
+
+### 21.2. Bổ sung & Hoàn thiện trong Vòng Rà soát Phản biện Chuyên sâu (Reviewer Round 1):
+- **Khắc phục lỗi hiển thị & tìm kiếm khối Menu cấp 1 có link trực tiếp ("Trang chủ"):**
+  + *Hiện tượng cũ:* Nhóm "Trang chủ" có `Link = "/BackEnd/Home"` nhưng không có menu con (`Childs.Count == 0`). Màn hình hiển thị huy hiệu `1` nhưng bên trong lại báo "Chưa có chức năng nào", người dùng không thể bấm truy cập, đồng thời khi gõ tìm kiếm "Trang chủ" hoặc chọn lọc nhóm "Trang chủ" thì khối này bị ẩn và báo "Không tìm thấy chức năng phù hợp".
+  + *Xử lý triệt để:* Nâng cấp Razor view trong trường hợp `group.Childs` rỗng nhưng `group.Link` hợp lệ thì render trực tiếp nút chức năng "Mở @group.Name" (`menu-link-btn`). Đồng bộ 100% giữa huy hiệu (1) và liên kết thực tế (1). Tìm kiếm từ khóa "Trang chủ" và lọc dropdown "Trang chủ" trả về chính xác 1 khối và 1 chức năng khả dụng.
+- **Khắc phục tìm kiếm theo tên nhóm phụ cấp 2 (Subgroups):**
+  + Bổ sung cờ đánh dấu khớp `subMatches` cho `.menu-subgroup-item` để khi người dùng gõ tìm kiếm tên nhóm phụ cấp 2 thì toàn bộ các chức năng lá bên trong nhóm phụ được giữ hiển thị chính xác.
+- **Chuẩn hóa cấu trúc DOM của menu cấp 2/3:**
+  + Phân định rõ ràng giữa thẻ chứa nhóm phụ `<li class="menu-subgroup-item">` và thẻ liên kết lá `<li class="menu-leaf-item">`, loại bỏ hiện tượng lồng thẻ `menu-leaf-item` bên trong `menu-leaf-item`.
+- **Nâng cấp thuật toán chuẩn hóa tiếng Việt hỗ trợ Unicode NFD (tổ hợp dấu):**
+  + Nâng cấp cả hàm C# `NormalizeSearchText` (chuẩn hóa `NormalizationForm.FormD` + loại bỏ `IsCombiningDiacriticalMarks`) và hàm JavaScript `removeVietnameseTones` (`str.normalize('NFD')` + `replace(/[\u0300-\u036f]/g, '')` + chuẩn hóa `đ/Đ`) để hỗ trợ mọi bộ gõ tiếng Việt trên PC, MacOS, iOS/Android.
+- **Thực thi bộ kiểm thử phản biện toàn diện `scratch/comprehensive_reviewer_test_suite.py`:**
+  + Đạt kết quả **13/13 Test Cases PASSED (100%)** trên môi trường IIS thực tế `http://portal.tdt.vn/BackEnd`.
+

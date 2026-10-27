@@ -87,21 +87,25 @@ Nâng cấp này giải quyết triệt để vấn đề danh sách menu dọc 
 
 ---
 
-## 6. KẾT QUẢ KIỂM THỬ THỰC TẾ (10/10 TEST CASES PASSED)
+## 6. KẾT QUẢ KIỂM THỬ THỰC TẾ (13/13 TEST CASES PASSED)
 
-Bộ kiểm thử tự động `scratch/test_suite_dashboard.py` đã thực thi kiểm tra trực tiếp trên môi trường Full IIS `http://portal.tdt.vn/BackEnd` với kết quả:
+Bộ kiểm thử tự động chuyên sâu `scratch/comprehensive_reviewer_test_suite.py` đã thực thi kiểm tra trực tiếp trên môi trường Full IIS `http://portal.tdt.vn/BackEnd` với kết quả:
 
 | Mã kiểm thử | Tên bài kiểm thử | Trạng thái | Ghi chú nghiệm thu |
 | :--- | :--- | :---: | :--- |
 | `TEST-AUTH-01` | Trích xuất Token đăng nhập | **PASSED** | Đạt, trích xuất token chống CSRF thành công |
 | `TEST-AUTH-02` | Xác thực đăng nhập Admin | **PASSED** | Đạt, phát hành cookie `.ASPXAUTH` thành công |
-| `TEST-HTTP-01` | Mã phản hồi HTTP 200 OK | **PASSED** | Đạt, truy cập `/BackEnd` trả về mã 200 OK (177 KB) |
+| `TEST-HTTP-01` | Mã phản hồi HTTP 200 OK | **PASSED** | Đạt, truy cập `/BackEnd` trả về mã 200 OK (179 KB) |
 | `TEST-UI-01` | Thanh Menu Sidebar bên trái | **PASSED** | Đạt, Sidebar giữ nguyên 78 mục menu dọc |
 | `TEST-BLOCKS-01` | Hiển thị các Block phân nhóm | **PASSED** | Đạt, hiển thị đầy đủ 12 nhóm chức năng phân quyền |
-| `TEST-LINKS-01` | Liên kết điều hướng chức năng con | **PASSED** | Đạt, 63 liên kết chức năng trực tiếp hoạt động chính xác |
-| `TEST-SEARCH-01` | Thanh công cụ Tìm kiếm & Lọc | **PASSED** | Đạt, đầy đủ Input, Clear, Dropdown nhóm, Reset, Counter |
-| `TEST-RESP-01` | Khung lưới hiển thị Responsive | **PASSED** | Đạt, hiển thị 3-4 cột trên PC, 2 cột Tablet, 1 cột Mobile |
-| `TEST-LOGIC-01` | Tìm kiếm tiếng Việt có/không dấu | **PASSED** | Đạt 100% với các từ khóa: tin bài, văn bản, cấu hình... |
-| `TEST-TABS-01` | Tích hợp 2 Tab & Thống kê | **PASSED** | Đạt, Tab Phân hệ & Tab Thống kê số liệu hoạt động hoàn hảo |
+| `TEST-CONSIST-01` | Khớp nối số liệu Badge và Body | **PASSED** | Đạt 100% khớp nối giữa huy hiệu đếm và số nút truy cập |
+| `TEST-SEARCH-01` | Tìm kiếm khối liên kết trực tiếp (Trang chủ) | **PASSED** | Đạt, tìm kiếm 'Trang chủ' ra chính xác 1 khối và 1 nút |
+| `TEST-SEARCH-02` | Tìm kiếm tiếng Việt tổ hợp NFD | **PASSED** | Đạt, chuẩn hóa NFD tìm kiếm 'hệ thống' chuẩn xác |
+| `TEST-SEARCH-03` | Tính tương đương có dấu và không dấu | **PASSED** | Đạt 100% đối sánh giữa các cặp từ khóa tiếng Việt |
+| `TEST-FILTER-01` | Lọc nhóm chức năng qua Dropdown | **PASSED** | Đạt, toàn bộ 12 nhóm lọc ra đúng khối tương ứng |
+| `TEST-ATTT-01` | Phòng chống lỗ hổng DOM XSS | **PASSED** | Đạt, từ khóa tìm kiếm được escape qua `.text()` an toàn |
+| `TEST-RESP-01` | Khung lưới hiển thị Responsive | **PASSED** | Đạt, hiển thị 3 cột trên PC (col-xl-4), 1 cột Mobile (col-12) |
+| `TEST-TABS-01` | Tích hợp 2 Tab & Thống kê tháng | **PASSED** | Đạt, Tab Phân hệ & Tab Thống kê số liệu hoạt động hoàn hảo |
+
 
 ---

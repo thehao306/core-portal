@@ -16,15 +16,24 @@
     public static string NormalizeSearchText(string text)
     {
         if (string.IsNullOrEmpty(text)) return string.Empty;
-        string normalized = text.ToLowerInvariant();
-        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[àáạảãâầấậẩẫăằắặẳẵ]", "a");
-        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[èéẹẻẽêềếệểễ]", "e");
-        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[ìíịỉĩ]", "i");
-        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[òóọỏõôồốộổỗơờớợởỡ]", "o");
-        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[ùúụủũưừứựửữ]", "u");
-        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[ỳýỵỷỹ]", "y");
-        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[đ]", "d");
-        return normalized.Trim();
+        try
+        {
+            string normalized = text.Normalize(System.Text.NormalizationForm.FormD);
+            normalized = System.Text.RegularExpressions.Regex.Replace(normalized, @"\p{IsCombiningDiacriticalMarks}+", string.Empty);
+            normalized = normalized.Replace("đ", "d").Replace("Đ", "d");
+            normalized = normalized.ToLowerInvariant();
+            normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[àáạảãâầấậẩẫăằắặẳẵ]", "a");
+            normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[èéẹẻẽêềếệểễ]", "e");
+            normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[ìíịỉĩ]", "i");
+            normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[òóọỏõôồốộổỗơờớợởỡ]", "o");
+            normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[ùúụủũưừứựửữ]", "u");
+            normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[ỳýỵỷỹ]", "y");
+            return normalized.Trim();
+        }
+        catch
+        {
+            return (text ?? "").ToLowerInvariant().Trim();
+        }
     }
 }
 @section PageTitle
@@ -313,16 +322,24 @@
                                             var hasLink = !string.IsNullOrEmpty(child.Link) && child.Link != "#";
                                             var childNorm = NormalizeSearchText(child.Name);
 
-                                            if (hasGrandChildren && !hasLink)
+                                            if (hasGrandChildren)
                                             {
-                                                <li class="menu-subgroup-item"
+                                                <li class="menu-subgroup-item mb-2"
                                                     data-item-name="@child.Name"
                                                     data-item-search="@childNorm">
-                                                    <div class="menu-subgroup-heading d-flex align-items-center">
-                                                        <i class="@(string.IsNullOrEmpty(child.Icon) ? "fas fa-folder-open text-orange-m1" : child.Icon) mr-2"></i>
-                                                        <span class="subgroup-title text-truncate">@child.Name</span>
+                                                    <div class="menu-subgroup-heading d-flex align-items-center justify-content-between">
+                                                        <span class="d-flex align-items-center text-truncate">
+                                                            <i class="@(string.IsNullOrEmpty(child.Icon) ? "fas fa-folder-open text-orange-m1" : child.Icon) mr-2"></i>
+                                                            <span class="subgroup-title text-truncate">@child.Name</span>
+                                                        </span>
+                                                        @if (hasLink)
+                                                        {
+                                                            <a href="@child.Link" class="btn btn-xs btn-outline-primary radius-round ml-2 py-0 px-1 text-75" title="Mở @child.Name">
+                                                                <i class="fas fa-external-link-alt"></i>
+                                                            </a>
+                                                        }
                                                     </div>
-                                                    <ul class="menu-subgroup-list">
+                                                    <ul class="menu-subgroup-list pl-3 mt-1">
                                                         @foreach (var grand in child.Childs)
                                                         {
                                                             var grandNorm = NormalizeSearchText(grand.Name);
@@ -359,32 +376,26 @@
                                                         <span class="menu-link-text flex-grow-1 text-truncate">@child.Name</span>
                                                         <i class="fas fa-arrow-right menu-link-arrow text-75 ml-1 text-primary"></i>
                                                     </a>
-                                                    @if (hasGrandChildren)
-                                                    {
-                                                        <ul class="menu-subgroup-list">
-                                                            @foreach (var grand in child.Childs)
-                                                            {
-                                                                var grandNorm = NormalizeSearchText(grand.Name);
-                                                                <li class="menu-leaf-item my-1"
-                                                                    data-item-name="@grand.Name"
-                                                                    data-item-search="@grandNorm"
-                                                                    data-item-link="@grand.Link">
-                                                                    <a href="@(string.IsNullOrEmpty(grand.Link) ? "#" : grand.Link)"
-                                                                       class="menu-link-btn"
-                                                                       title="@grand.Name">
-                                                                        <span class="menu-link-icon mr-2 text-primary-m2">
-                                                                            <i class="@(string.IsNullOrEmpty(grand.Icon) ? "fas fa-chevron-right text-70" : grand.Icon)"></i>
-                                                                        </span>
-                                                                        <span class="menu-link-text flex-grow-1 text-truncate">@grand.Name</span>
-                                                                        <i class="fas fa-arrow-right menu-link-arrow text-75 ml-1 text-primary"></i>
-                                                                    </a>
-                                                                </li>
-                                                            }
-                                                        </ul>
-                                                    }
                                                 </li>
                                             }
                                         }
+                                    }
+                                    else if (!string.IsNullOrEmpty(group.Link) && group.Link != "#")
+                                    {
+                                        <li class="menu-leaf-item my-1"
+                                            data-item-name="@group.Name"
+                                            data-item-search="@groupNorm"
+                                            data-item-link="@group.Link">
+                                            <a href="@group.Link"
+                                               class="menu-link-btn"
+                                               title="@group.Name">
+                                                <span class="menu-link-icon mr-2 text-primary-m2">
+                                                    <i class="@(string.IsNullOrEmpty(group.Icon) ? "fas fa-external-link-alt text-80" : group.Icon)"></i>
+                                                </span>
+                                                <span class="menu-link-text flex-grow-1 text-truncate">Mở @group.Name</span>
+                                                <i class="fas fa-arrow-right menu-link-arrow text-75 ml-1 text-primary"></i>
+                                            </a>
+                                        </li>
                                     }
                                     else
                                     {
@@ -493,9 +504,14 @@
             });
         }
 
-        // === 2. TÌM KIẾM & LỌC NHANH MENU DASHBOARD (HỖ TRỢ CÓ DẤU & KHÔNG DẤU) ===
+        // === 2. TÌM KIẾM & LỌC NHANH MENU DASHBOARD (HỖ TRỢ CÓ DẤU & KHÔNG DẤU & NFD) ===
         function removeVietnameseTones(str) {
             if (!str) return '';
+            try {
+                str = str.normalize('NFD');
+            } catch (e) { }
+            str = str.replace(/[\u0300-\u036f]/g, '');
+            str = str.replace(/đ/g, 'd').replace(/Đ/g, 'd');
             str = str.toLowerCase();
             str = str.replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g, "a");
             str = str.replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g, "e");
@@ -503,9 +519,6 @@
             str = str.replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g, "o");
             str = str.replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g, "u");
             str = str.replace(/ỳ|ý|ỵ|ỷ|ỹ/g, "y");
-            str = str.replace(/đ/g, "d");
-            str = str.replace(/\u0300|\u0301|\u0303|\u0309|\u0323/g, "");
-            str = str.replace(/\u02C6|\u0306|\u031B/g, "");
             return str.trim();
         }
 
@@ -518,6 +531,11 @@
                 $('#btnClearSearch').removeClass('d-none');
             } else {
                 $('#btnClearSearch').addClass('d-none');
+            }
+
+            var totalBlocks = $('.menu-group-block').length;
+            if (totalBlocks === 0) {
+                return;
             }
 
             var totalVisibleBlocks = 0;
@@ -540,6 +558,16 @@
                                    (groupName.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0) ||
                                    (groupSearch.indexOf(normKeyword) >= 0);
 
+                // Đánh dấu subgroup nào khớp từ khóa
+                $block.find('.menu-subgroup-item').each(function () {
+                    var $sub = $(this);
+                    var subName = $sub.attr('data-item-name') || '';
+                    var subSearch = $sub.attr('data-item-search') || '';
+                    var subMatches = groupMatches ||
+                                     (normKeyword !== '' && (subName.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0 || subSearch.indexOf(normKeyword) >= 0));
+                    $sub.data('subMatches', subMatches);
+                });
+
                 var visibleInBlock = 0;
 
                 $block.find('.menu-leaf-item').each(function () {
@@ -548,8 +576,12 @@
                     var itemSearch = $item.attr('data-item-search') || '';
                     var itemLink = $item.attr('data-item-link') || '';
 
+                    var $parentSub = $item.closest('.menu-subgroup-item');
+                    var parentSubMatches = $parentSub.length > 0 ? ($parentSub.data('subMatches') === true) : false;
+
                     var itemMatches = (normKeyword === '') ||
                                       groupMatches ||
+                                      parentSubMatches ||
                                       (itemName.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0) ||
                                       (itemSearch.indexOf(normKeyword) >= 0) ||
                                       (itemLink.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0);

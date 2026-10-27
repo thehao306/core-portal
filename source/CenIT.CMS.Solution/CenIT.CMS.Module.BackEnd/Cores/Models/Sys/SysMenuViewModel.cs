@@ -23,24 +23,24 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Models.Sys
         {
             get
             {
-                if (Childs == null || Childs.Count == 0)
+                if (Childs != null && Childs.Count > 0)
                 {
-                    return (!string.IsNullOrEmpty(Link) && Link != "#") ? 1 : 0;
-                }
-                int count = 0;
-                foreach (var c in Childs)
-                {
-                    if (c.Childs != null && c.Childs.Count > 0)
+                    int count = 0;
+                    foreach (var c in Childs)
                     {
-                        count += c.TotalSubFunctionsCount;
-                        if (!string.IsNullOrEmpty(c.Link) && c.Link != "#") count++;
+                        if (c.Childs != null && c.Childs.Count > 0)
+                        {
+                            count += c.TotalSubFunctionsCount;
+                            if (!string.IsNullOrEmpty(c.Link) && c.Link != "#") count++;
+                        }
+                        else
+                        {
+                            count++;
+                        }
                     }
-                    else
-                    {
-                        count++;
-                    }
+                    return count;
                 }
-                return count;
+                return (!string.IsNullOrEmpty(Link) && Link != "#") ? 1 : 0;
             }
         }
     }

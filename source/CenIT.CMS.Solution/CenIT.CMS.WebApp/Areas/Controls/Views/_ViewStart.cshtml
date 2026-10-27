@@ -1,13 +1,3 @@
-@{
-    if (ViewContext.IsChildAction)
-    {
-        Layout = null;
-    }
-    else
-    {
-        // Khi người dùng đã đăng nhập quản trị (Request.IsAuthenticated) và không truyền ?frontend=1,
-        // giữ nguyên Layout BackEnd để hiển thị đầy đủ Menu trái và Header quản trị.
-        bool isBackEndSession = Request.IsAuthenticated && Request.QueryString["frontend"] != "1";
-        Layout = isBackEndSession ? "~/Views/Shared/BackEnd/_PageContent.cshtml" : "~/Views/Shared/_PageContent.cshtml";
-    }
+﻿@{
+    Layout = "~/Views/Shared/BackEnd/_PageContent.cshtml";
 }
