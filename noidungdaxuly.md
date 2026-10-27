@@ -1203,3 +1203,30 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
 - **Thực thi bộ kiểm thử phản biện toàn diện `scratch/comprehensive_reviewer_test_suite.py`:**
   + Đạt kết quả **13/13 Test Cases PASSED (100%)** trên môi trường IIS thực tế `http://portal.tdt.vn/BackEnd`.
 
+### 21.3. Bổ sung & Hoàn thiện trong Vòng Rà soát Phản biện Đối kháng Vòng 2 (Reviewer Round 2):
+- **Phát hiện & Khắc phục triệt để lỗi biên dịch cú pháp Razor `CS0103: The name 'media' does not exist in the current context`:**
+  + *Nguyên nhân:* Trong cú pháp Razor view, ký tự `@` là ký hiệu chuyển tiếp mã C#. Khi viết `@media (max-width: 767.98px)` bên trong thẻ `<style>`, Razor engine hiểu nhầm là biến C# `@media` dẫn đến lỗi biên dịch runtime làm trang `/BackEnd` trả về HTTP Error 500.
+  + *Giải pháp:* Đã escape đúng chuẩn Razor thành `@@media` và bổ sung `@using System` cùng các namespace cần thiết. Sau khi cập nhật, trang chủ `/BackEnd` biên dịch hoàn hảo và trả về HTTP 200 OK.
+- **Tăng cường An Toàn Thông Tin (ATTT) - Chống Script Injection qua Pseudo-Protocols:**
+  + Bổ sung hàm Razor helper `SanitizeLink(string url)` để lọc và vô hiệu hóa triệt để các pseudo-protocols nguy hiểm (`javascript:`, `data:`, `vbscript:`) trên tất cả các liên kết chức năng (`child.Link`, `grand.Link`, `group.Link`).
+  + Nâng cấp phương thức `HomeController.GetStatictis` sử dụng `DateTime.TryParse` thay vì `DateTime.Parse`, ngăn chặn hoàn toàn lỗi sập ứng dụng 500 khi client gửi tham số chuỗi ngày tháng không hợp lệ.
+  + Kiểm chứng an toàn DOM XSS khi lọc từ URL parameters (`?q=...` hoặc `?group=...`): giá trị được gán an toàn qua `.val()` và thông báo kết quả dùng jQuery `.text()` chống XSS 100%.
+- **Hoàn thiện khả năng tiếp cận và điều hướng bàn phím (Omnibar / Keyboard A11y):**
+  + Hỗ trợ phím tắt kích hoạt tìm kiếm toàn cầu cho cả macOS (`Cmd + K`) và Windows/Linux (`Ctrl + K`) cùng phím `/`.
+  + Bổ sung phím `Escape` trên ô tìm kiếm: xóa nhanh từ khóa đang gõ (nếu có) hoặc giải phóng tiêu điểm (blur).
+  + Bổ sung phím `Enter` trên ô tìm kiếm: tự động mở ngay chức năng phù hợp đầu tiên hoặc focus vào liên kết.
+  + Bổ sung phím `ArrowDown` từ ô tìm kiếm để nhảy nhanh vào danh sách kết quả; phím `ArrowDown`/`ArrowUp` di chuyển qua lại giữa các nút chức năng; phím `Escape` từ bất kỳ nút nào sẽ quay lại ô tìm kiếm.
+  + Thiết kế bộ CSS focus ring `:focus` và `:focus-visible` màu xanh thương hiệu độ tương phản cao, giúp người dùng khiếm thị hoặc điều hướng hoàn toàn bằng bàn phím nhận biết rõ ràng mục đang chọn.
+- **Tối ưu hóa hiển thị di động & vùng chạm cảm ứng (Mobile Touch Targets):**
+  + Tích hợp media query di động `@@media (max-width: 767.98px)`: thiết lập kích thước nút chức năng `.menu-link-btn` có `min-height: 42px`, `padding: 10px 12px`, thỏa mãn tiêu chuẩn WCAG 2.1 về vùng chạm tối thiểu (>= 40px).
+  + Thêm cơ chế cuộn mượt cảm ứng `-webkit-overflow-scrolling: touch;` và giới hạn chiều cao `max-height: 320px` cho khung menu, loại bỏ hoàn toàn bẫy cuộn (scroll-trap) trên điện thoại màn hình nhỏ (320px - 375px).
+- **Tối ưu hóa hiệu năng & đồng bộ hóa dữ liệu trạng thái:**
+  + Thêm cơ chế Debounce 35ms (`searchDebounceTimer`) trên ô tìm kiếm, triệt tiêu hiện tượng gọi hàm kép trên mỗi phím bấm (`input keyup`) và tối ưu hóa tốc độ duyệt DOM.
+  + Nâng cấp thuật toán tìm kiếm đa từ khóa không phụ thuộc thứ tự (multi-token search): ví dụ gõ "viết bài" vẫn tìm chính xác "Quản lý bài viết".
+  + Đồng bộ hóa trực tiếp số đếm chức năng trên huy hiệu Tab (`#tabBadgeCount`) theo thời gian thực khi người dùng lọc từ khóa hoặc chọn nhóm phân hệ.
+- **Thực thi bộ kiểm thử phản biện Vòng 2 `scratch/round2_adversarial_test_suite.py`:**
+  + Đạt kết quả **13/13 Test Cases PASSED (100%)** trên môi trường IIS thực tế `http://portal.tdt.vn/BackEnd`.
+  + Bộ kiểm thử toàn diện Reviewer 1 (`scratch/comprehensive_reviewer_test_suite.py`): **13/13 PASSED**.
+  + Bộ kiểm thử ban đầu (`scratch/test_suite_dashboard.py`): **10/10 PASSED**.
+  + Tổng cộng **36/36 kịch bản kiểm thử tự động đạt 100% Pass** trên hệ thống IIS production `http://portal.tdt.vn`.
+

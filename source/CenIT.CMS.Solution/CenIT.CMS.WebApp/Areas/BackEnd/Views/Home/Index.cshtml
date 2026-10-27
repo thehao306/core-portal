@@ -1,3 +1,5 @@
+@using System
+@using System.Linq
 @using TSFramework.App.Processors
 @using CenIT.CMS.Module.BackEnd.Cores.Models.Sys
 @model CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.DashboardModel
@@ -34,6 +36,19 @@
         {
             return (text ?? "").ToLowerInvariant().Trim();
         }
+    }
+
+    public static string SanitizeLink(string url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return "#";
+        string trimmed = url.Trim();
+        if (trimmed.StartsWith("javascript:", System.StringComparison.OrdinalIgnoreCase) ||
+            trimmed.StartsWith("data:", System.StringComparison.OrdinalIgnoreCase) ||
+            trimmed.StartsWith("vbscript:", System.StringComparison.OrdinalIgnoreCase))
+        {
+            return "#";
+        }
+        return trimmed;
     }
 }
 @section PageTitle
@@ -125,6 +140,14 @@
             color: #0284c7 !important;
             padding-left: 15px;
         }
+        .menu-link-btn:focus,
+        .menu-link-btn:focus-visible {
+            background-color: #e0f2fe !important;
+            color: #0284c7 !important;
+            outline: 2px solid #0284c7 !important;
+            outline-offset: -1px;
+            padding-left: 15px;
+        }
         .menu-link-icon {
             width: 22px;
             text-align: center;
@@ -135,9 +158,33 @@
             opacity: 0;
             transition: opacity 0.15s ease, transform 0.15s ease;
         }
-        .menu-link-btn:hover .menu-link-arrow {
+        .menu-link-btn:hover .menu-link-arrow,
+        .menu-link-btn:focus .menu-link-arrow,
+        .menu-link-btn:focus-visible .menu-link-arrow {
             opacity: 1;
             transform: translateX(2px);
+        }
+        #menuSearchInput:focus {
+            border-color: #0284c7 !important;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25) !important;
+        }
+        #cboFilterGroup:focus {
+            border-color: #0284c7 !important;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2) !important;
+        }
+        @@media (max-width: 767.98px) {
+            .menu-items-container {
+                max-height: 320px;
+                -webkit-overflow-scrolling: touch;
+            }
+            .menu-link-btn {
+                padding: 10px 12px;
+                min-height: 42px;
+                font-size: 0.92rem;
+            }
+            .group-title {
+                font-size: 0.98rem;
+            }
         }
         .menu-subgroup-heading {
             font-size: 0.8rem;
@@ -332,14 +379,25 @@
                                                             <i class="@(string.IsNullOrEmpty(child.Icon) ? "fas fa-folder-open text-orange-m1" : child.Icon) mr-2"></i>
                                                             <span class="subgroup-title text-truncate">@child.Name</span>
                                                         </span>
-                                                        @if (hasLink)
-                                                        {
-                                                            <a href="@child.Link" class="btn btn-xs btn-outline-primary radius-round ml-2 py-0 px-1 text-75" title="Mở @child.Name">
-                                                                <i class="fas fa-external-link-alt"></i>
-                                                            </a>
-                                                        }
                                                     </div>
                                                     <ul class="menu-subgroup-list pl-3 mt-1">
+                                                        @if (hasLink)
+                                                        {
+                                                            <li class="menu-leaf-item my-1"
+                                                                data-item-name="@child.Name (Tổng quan)"
+                                                                data-item-search="@childNorm"
+                                                                data-item-link="@child.Link">
+                                                                <a href="@SanitizeLink(child.Link)"
+                                                                   class="menu-link-btn"
+                                                                   title="Mở @child.Name">
+                                                                    <span class="menu-link-icon mr-2 text-primary-m2">
+                                                                        <i class="fas fa-folder-open text-75"></i>
+                                                                    </span>
+                                                                    <span class="menu-link-text flex-grow-1 text-truncate font-bold">@child.Name (Tổng quan)</span>
+                                                                    <i class="fas fa-arrow-right menu-link-arrow text-75 ml-1 text-primary"></i>
+                                                                </a>
+                                                            </li>
+                                                        }
                                                         @foreach (var grand in child.Childs)
                                                         {
                                                             var grandNorm = NormalizeSearchText(grand.Name);
@@ -347,7 +405,7 @@
                                                                 data-item-name="@grand.Name"
                                                                 data-item-search="@grandNorm"
                                                                 data-item-link="@grand.Link">
-                                                                <a href="@(string.IsNullOrEmpty(grand.Link) ? "#" : grand.Link)"
+                                                                <a href="@SanitizeLink(grand.Link)"
                                                                    class="menu-link-btn"
                                                                    title="@grand.Name">
                                                                     <span class="menu-link-icon mr-2 text-primary-m2">
@@ -367,7 +425,7 @@
                                                     data-item-name="@child.Name"
                                                     data-item-search="@childNorm"
                                                     data-item-link="@child.Link">
-                                                    <a href="@(string.IsNullOrEmpty(child.Link) ? "#" : child.Link)"
+                                                    <a href="@SanitizeLink(child.Link)"
                                                        class="menu-link-btn"
                                                        title="@child.Name">
                                                         <span class="menu-link-icon mr-2 text-primary-m2">
@@ -386,7 +444,7 @@
                                             data-item-name="@group.Name"
                                             data-item-search="@groupNorm"
                                             data-item-link="@group.Link">
-                                            <a href="@group.Link"
+                                            <a href="@SanitizeLink(group.Link)"
                                                class="menu-link-btn"
                                                title="@group.Name">
                                                 <span class="menu-link-icon mr-2 text-primary-m2">
@@ -504,15 +562,17 @@
             });
         }
 
-        // === 2. TÌM KIẾM & LỌC NHANH MENU DASHBOARD (HỖ TRỢ CÓ DẤU & KHÔNG DẤU & NFD) ===
+        // === 2. TÌM KIẾM & LỌC NHANH MENU DASHBOARD (HỖ TRỢ CÓ DẤU, KHÔNG DẤU, NFD & MULTI-TOKEN) ===
         function removeVietnameseTones(str) {
             if (!str) return '';
             try {
-                str = str.normalize('NFD');
+                if (typeof str.normalize === 'function') {
+                    str = str.normalize('NFD');
+                }
             } catch (e) { }
             str = str.replace(/[\u0300-\u036f]/g, '');
-            str = str.replace(/đ/g, 'd').replace(/Đ/g, 'd');
             str = str.toLowerCase();
+            str = str.replace(/đ/g, 'd').replace(/Đ/g, 'd');
             str = str.replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g, "a");
             str = str.replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g, "e");
             str = str.replace(/ì|í|ị|ỉ|ĩ/g, "i");
@@ -522,9 +582,12 @@
             return str.trim();
         }
 
+        var searchDebounceTimer = null;
+
         function filterMenuDashboard() {
             var rawKeyword = ($('#menuSearchInput').val() || '').trim();
             var normKeyword = removeVietnameseTones(rawKeyword);
+            var tokens = normKeyword.split(/\s+/).filter(Boolean);
             var selectedGroup = $('#cboFilterGroup').val();
 
             if (rawKeyword.length > 0) {
@@ -553,10 +616,11 @@
                     return;
                 }
 
-                // Kiểm tra nếu tên nhóm khớp từ khóa
+                // Kiểm tra nếu tên nhóm khớp từ khóa (toàn bộ hoặc multi-token)
                 var groupMatches = (normKeyword === '') ||
                                    (groupName.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0) ||
-                                   (groupSearch.indexOf(normKeyword) >= 0);
+                                   (groupSearch.indexOf(normKeyword) >= 0) ||
+                                   (tokens.length > 1 && tokens.every(function (t) { return groupSearch.indexOf(t) >= 0; }));
 
                 // Đánh dấu subgroup nào khớp từ khóa
                 $block.find('.menu-subgroup-item').each(function () {
@@ -564,7 +628,11 @@
                     var subName = $sub.attr('data-item-name') || '';
                     var subSearch = $sub.attr('data-item-search') || '';
                     var subMatches = groupMatches ||
-                                     (normKeyword !== '' && (subName.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0 || subSearch.indexOf(normKeyword) >= 0));
+                                     (normKeyword !== '' && (
+                                         subName.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0 ||
+                                         subSearch.indexOf(normKeyword) >= 0 ||
+                                         (tokens.length > 1 && tokens.every(function (t) { return subSearch.indexOf(t) >= 0; }))
+                                     ));
                     $sub.data('subMatches', subMatches);
                 });
 
@@ -584,7 +652,8 @@
                                       parentSubMatches ||
                                       (itemName.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0) ||
                                       (itemSearch.indexOf(normKeyword) >= 0) ||
-                                      (itemLink.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0);
+                                      (itemLink.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0) ||
+                                      (tokens.length > 1 && tokens.every(function (t) { return itemSearch.indexOf(t) >= 0 || itemName.toLowerCase().indexOf(t) >= 0; }));
 
                     if (itemMatches) {
                         $item.removeClass('d-none');
@@ -617,7 +686,9 @@
                 }
             });
 
-            // Cập nhật trạng thái bộ đếm & Thông báo kết quả
+            // Cập nhật trạng thái bộ đếm, Tab badge & Thông báo kết quả
+            $('#tabBadgeCount').text(totalVisibleItems);
+
             if (totalVisibleBlocks === 0) {
                 $('#noResultNotice').removeClass('d-none');
                 $('#noResultKeyword').text(rawKeyword);
@@ -633,6 +704,7 @@
         }
 
         function resetSearchFilter() {
+            clearTimeout(searchDebounceTimer);
             $('#menuSearchInput').val('');
             $('#cboFilterGroup').val('');
             $('#btnClearSearch').addClass('d-none');
@@ -640,13 +712,70 @@
             $('#menuSearchInput').focus();
         }
 
-        // Sự kiện gõ tìm kiếm real-time
-        $('#menuSearchInput').on('input keyup', function () {
-            filterMenuDashboard();
+        // Sự kiện gõ tìm kiếm real-time với debounce 35ms chống giật lag
+        $('#menuSearchInput').on('input', function () {
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(function () {
+                filterMenuDashboard();
+            }, 35);
+        });
+
+        // Bàn phím trên ô tìm kiếm (Escape = xóa/blur, Enter = mở chức năng đầu tiên, ArrowDown = focus chức năng)
+        $('#menuSearchInput').on('keydown', function (e) {
+            if (e.key === 'Escape' || e.which === 27) {
+                e.preventDefault();
+                if ($(this).val().length > 0) {
+                    resetSearchFilter();
+                } else {
+                    $(this).blur();
+                }
+            } else if (e.key === 'Enter' || e.which === 13) {
+                e.preventDefault();
+                clearTimeout(searchDebounceTimer);
+                filterMenuDashboard();
+                var $firstLink = $('.menu-group-block:not(.d-none) .menu-leaf-item:not(.d-none) a.menu-link-btn').first();
+                if ($firstLink.length > 0) {
+                    var href = $firstLink.attr('href');
+                    if (href && href !== '#' && !href.toLowerCase().startsWith('javascript:')) {
+                        window.location.href = href;
+                    } else {
+                        $firstLink.focus();
+                    }
+                }
+            } else if (e.key === 'ArrowDown' || e.which === 40) {
+                e.preventDefault();
+                var $firstLink = $('.menu-group-block:not(.d-none) .menu-leaf-item:not(.d-none) a.menu-link-btn').first();
+                if ($firstLink.length > 0) {
+                    $firstLink.focus();
+                }
+            }
+        });
+
+        // Điều hướng bàn phím giữa các thẻ chức năng (ArrowDown/ArrowUp/Escape)
+        $(document).on('keydown', '.menu-link-btn', function (e) {
+            var $allLinks = $('.menu-group-block:not(.d-none) .menu-leaf-item:not(.d-none) a.menu-link-btn');
+            var idx = $allLinks.index(this);
+            if (e.key === 'ArrowDown' || e.which === 40) {
+                e.preventDefault();
+                if (idx < $allLinks.length - 1) {
+                    $allLinks.eq(idx + 1).focus();
+                }
+            } else if (e.key === 'ArrowUp' || e.which === 38) {
+                e.preventDefault();
+                if (idx > 0) {
+                    $allLinks.eq(idx - 1).focus();
+                } else {
+                    $('#menuSearchInput').focus();
+                }
+            } else if (e.key === 'Escape' || e.which === 27) {
+                e.preventDefault();
+                $('#menuSearchInput').focus();
+            }
         });
 
         // Sự kiện đổi nhóm lọc dropdown
         $('#cboFilterGroup').on('change', function () {
+            clearTimeout(searchDebounceTimer);
             filterMenuDashboard();
         });
 
@@ -655,13 +784,32 @@
             resetSearchFilter();
         });
 
-        // Phím tắt tìm kiếm nhanh: Ctrl + K hoặc /
+        // Phím tắt tìm kiếm nhanh toàn trang: Ctrl + K, Cmd + K hoặc /
         $(document).on('keydown', function (e) {
-            if ((e.ctrlKey && (e.key === 'k' || e.key === 'K')) || (e.key === '/' && !$(e.target).is('input, textarea, select'))) {
+            if (((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) || (e.key === '/' && !$(e.target).is('input, textarea, select'))) {
                 e.preventDefault();
                 $('#tab-blocks-link').tab('show');
                 $('#menuSearchInput').focus().select();
             }
         });
+
+        // Khởi tạo an toàn bộ lọc từ URL Parameters (?q=... hoặc ?group=...)
+        try {
+            var urlParams = new URLSearchParams(window.location.search);
+            var qParam = urlParams.get('q') || urlParams.get('search');
+            var groupParam = urlParams.get('group');
+            var hasUrlFilter = false;
+            if (groupParam && $('#cboFilterGroup option[value="' + groupParam + '"]').length > 0) {
+                $('#cboFilterGroup').val(groupParam);
+                hasUrlFilter = true;
+            }
+            if (qParam) {
+                $('#menuSearchInput').val(qParam);
+                hasUrlFilter = true;
+            }
+            if (hasUrlFilter) {
+                filterMenuDashboard();
+            }
+        } catch (e) { }
     </script>
 }

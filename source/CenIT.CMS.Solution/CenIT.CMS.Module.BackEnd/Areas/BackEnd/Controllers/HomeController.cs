@@ -30,7 +30,12 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         public ActionResult GetStatictis(string forMonth)
         {
             DashboardModel model = new DashboardModel();
-            model.Thang = DateTime.Parse(forMonth);
+            DateTime parsedDate;
+            if (!DateTime.TryParse(forMonth, out parsedDate))
+            {
+                parsedDate = DateTime.Now;
+            }
+            model.Thang = parsedDate;
             model.DateStart = model.Thang;
             model.DateEnd = model.Thang.AddMonths(1).AddDays(-1);
             model.Writer = "";
