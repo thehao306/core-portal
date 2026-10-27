@@ -1,4 +1,5 @@
-﻿using CenIT.CMS.Module.BackEnd.Cores.Models.Home;
+using CenIT.CMS.Module.BackEnd.Cores.Models.Home;
+using CenIT.CMS.Module.BackEnd.Cores.Models.Sys;
 using System;
 using System.Collections.Generic;
 using TSFramework.App.Attributes;
@@ -17,6 +18,8 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models
         public List<TK_Author_CalMoneyModel> ListAuthors = new List<TK_Author_CalMoneyModel>();
         public List<TK_Category_CalNewsModel> ListCategorys = new List<TK_Category_CalNewsModel>();
         public List<TK_LoaiVanBan_CalVanBansModel> ListLoaiVanBans = new List<TK_LoaiVanBan_CalVanBansModel>();
+
+        public List<SysMenuViewModel> MenuGroups { get; set; } = new List<SysMenuViewModel>();
     }
 
     /*

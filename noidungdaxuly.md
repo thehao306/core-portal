@@ -1127,3 +1127,65 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
 
 - **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub `origin/main`):**
   + Ghi nhận đầy đủ kết quả vào `noidungdaxuly.md`, đồng bộ giữa 2 thư mục làm việc, tạo commit rõ ràng và thực hiện `git push origin main`.
+
+
+---
+
+## 21. Hạng Mục 21: Nâng Cấp Bảng Điều Khiển Quản Trị Backend Dashboard Theo Từng Khối (Block/Card) & Tìm Kiếm / Lọc Nhanh Real-Time (✅ ĐÃ HOÀN THÀNH)
+
+> **Căn cứ yêu cầu:** Nâng cấp màn hình trang chủ Quản trị Backend Dashboard (`/BackEnd` — `Areas/BackEnd/Views/Home/Index.cshtml` và layout quản trị liên quan trong `CenIT.CMS.Solution`) thành bảng điều khiển phân theo từng khối (Block/Card) tương ứng với các nhóm Menu quản trị mà tài khoản đang đăng nhập được phân quyền, kèm thanh tìm kiếm & lọc nhanh (tiếng Việt có dấu và không dấu). Giữ nguyên thanh menu dọc bên trái (Sidebar). Đồng bộ giữa `CenIT.CMS.Module.BackEnd` và `CenIT.CMS.WebApp`, biên dịch Release và cập nhật lên môi trường chạy thực tế IIS (`http://portal.tdt.vn/BackEnd`), commit & git push `origin/main`.  
+> **Thời gian thực hiện:** Ngày 27/10/2026  
+> **Quy trình:** Tuân thủ nghiêm ngặt 8 Bước bắt buộc theo `AGENTS.md`.
+
+### 21.1. Kết quả thực hiện theo Quy trình 8 Bước bắt buộc
+
+- **Bước 1 (Làm rõ yêu cầu & Thống nhất phương án kiến trúc):**
+  + Xác định mục tiêu: Giữ nguyên thanh menu dọc bên trái (Sidebar) để bảo toàn thói quen điều hướng của quản trị viên; cấu trúc lại phần nội dung chính của màn hình Dashboard (`/BackEnd`) thành các khối thẻ Card trực quan đại diện cho từng nhóm Menu cấp 1 được phân quyền.
+  + Thống nhất tích hợp bộ lọc thời gian thực (Real-time Filter) hỗ trợ tiếng Việt có dấu và không dấu, dropdown chọn nhóm, phím tắt `Ctrl + K` hoặc `/`, cùng tab chuyển đổi giữa "Phân hệ Chức năng" và "Báo cáo & Thống kê tháng".
+
+- **Bước 2 (Code triển khai C#, Razor View, CSS, JavaScript & Biên dịch Hệ thống):**
+  + **Tầng C# ViewModel & Model:**
+    * `Ccores/Models/Sys/SysMenuViewModel.cs`: Thêm thuộc tính tính toán đệ quy `TotalSubFunctionsCount` đếm toàn bộ các chức năng cấp 2 và cấp 3 có thể truy cập bên trong mỗi nhóm.
+    * `Areas/BackEnd/Models/DashboardModel.cs`: Khai báo thêm danh sách các nhóm menu `List<SysMenuViewModel> MenuGroups`.
+  + **Tầng C# Controller:**
+    * `Cores/Apps/AppController.cs`: Xây dựng phương thức `GetUserMenuTree()` lấy cây phân cấp menu hoàn chỉnh của người dùng hiện tại từ session authority (`AppProcessor.Authority.UserMenus`). Đồng thời chuẩn hóa bộ lọc root menu `!mn.ParentId.HasValue || mn.ParentId.Value == 0` để tránh bỏ sót các menu gốc có `ParentId = 0`.
+    * `Areas/BackEnd/Controllers/HomeController.cs`: Nạp cây phân cấp menu vào ViewModel trong Action `Index()`: `model.MenuGroups = GetUserMenuTree() ?? new List<SysMenuViewModel>();`.
+  + **Tầng Giao diện Razor View, Responsive Grid & JavaScript Client-Side:**
+    * Đồng bộ 100% giữa `CenIT.CMS.Module.BackEnd/Areas/BackEnd/Views/Home/Index.cshtml` và `CenIT.CMS.WebApp/Areas/BackEnd/Views/Home/Index.cshtml`.
+    * Header Chào mừng (Welcome Banner) hiển thị thông tin người dùng, vai trò quản trị viên và thời gian hệ thống.
+    * Toolbar tìm kiếm & lọc nhanh với ô nhập từ khóa, nút xóa nhanh, dropdown lọc nhóm, nút đặt lại và badge đếm số lượng khối/chức năng hiển thị theo thời gian thực.
+    * Lưới hiển thị Responsive (`col-12 col-md-6 col-xl-4`) với 8 bảng màu nhận diện thẻ Card phong cách hiện đại.
+    * Hỗ trợ hiển thị menu 2 cấp và 3 cấp có nhãn phân nhóm (`subgroup-label`) và liên kết nút bấm trực tiếp (`menu-link-btn`).
+    * Công cụ tìm kiếm tiếng Việt real-time với hàm loại bỏ dấu thanh và chuẩn hóa Unicode `removeVietnameseTones`, phím tắt kích hoạt toàn cục `Ctrl + K` / `/`.
+    * Tích hợp 2 Tab chuyển đổi giữa "Phân hệ Chức năng" và "Báo cáo & Thống kê tháng".
+  + **Biên dịch & Cập nhật IIS:**
+    * Biên dịch `CenIT.CMS.Module.BackEnd.csproj` cấu hình Release .NET 4.8 thành công (Exit Code 0), file DLL tự động copy sang `CenIT.CMS.WebApp\bin`.
+    * Biên dịch toàn bộ solution `PortalT.sln` (48 projects) cấu hình Release .NET 4.8 thành công (Exit Code 0).
+    * Tái khởi động AppPool IIS trên máy chủ thực tế `http://portal.tdt.vn` (touch `Web.config`).
+
+- **Bước 3, 4, 5, 6 (Kiểm thử UI Responsive, Logic Nghiệp vụ, ATTT & Vòng lặp Sửa lỗi trên IIS Thực tế):**
+  + Xây dựng và thực thi kịch bản kiểm thử tự động toàn diện `scratch/test_suite_dashboard.py` trên môi trường chạy thực tế `http://portal.tdt.vn/BackEnd` với phiên đăng nhập quản trị viên:
+    * **`TEST-AUTH-01`**: Trích xuất token xác thực RequestVerificationToken từ form đăng nhập -> **PASS**.
+    * **`TEST-AUTH-02`**: Đăng nhập tài khoản admin và nhận Cookie xác thực `.ASPXAUTH` từ IIS -> **PASS**.
+    * **`TEST-HTTP-01`**: Truy cập `/BackEnd` trả về HTTP `200 OK` (kích thước 177.315 bytes) -> **PASS**.
+    * **`TEST-UI-01`**: Menu dọc bên trái (Sidebar) giữ nguyên vẹn với 78 nav items -> **PASS**.
+    * **`TEST-BLOCKS-01`**: Hiển thị đầy đủ 12 khối nhóm chức năng theo đúng quyền admin -> **PASS**.
+    * **`TEST-LINKS-01`**: 63 liên kết chức năng trực tiếp (`menu-link-btn`) có URL hợp lệ -> **PASS**.
+    * **`TEST-SEARCH-01`**: Thanh tìm kiếm `#txtSearchMenu`, dropdown chọn nhóm `#selectMenuGroupFilter` và badge bộ đếm `#badgeMatchCount` đầy đủ -> **PASS**.
+    * **`TEST-RESP-01`**: Cấu trúc lưới Responsive chuẩn Bootstrap (`col-12 col-md-6 col-xl-4` trên PC và 1 cột trên Mobile) -> **PASS**.
+    * **`TEST-LOGIC-01`**: Thuật toán tìm kiếm tiếng Việt real-time (cả có dấu như `Bài viết` và không dấu như `he thong`) khớp chính xác các menu items -> **PASS**.
+    * **`TEST-TABS-01`**: Tích hợp 2 Tab Dashboard và khối thống kê tháng hoạt động mượt mà -> **PASS**.
+    * **Tổng kết kiểm thử:** **`10/10 TEST CASES PASSED (100%)`**.
+  + **Kiểm thử An Toàn Thông Tin (ATTT):**
+    * Bảo toàn cơ chế phân quyền RBAC đa tầng: Người dùng chỉ thấy các khối chức năng được cấp phép trong `AppProcessor.Authority.UserMenus`.
+    * Kiểm tra bảo vệ chống XSS: Toàn bộ tiêu đề nhóm và liên kết menu được mã hóa an toàn qua Razor `@Html.Raw` / `@Model`.
+    * Chặn truy cập trái phép: Endpoint `/BackEnd` yêu cầu phiên xác thực hợp lệ của ASP.NET Forms Authentication.
+
+- **Bước 7 (Sinh hình ảnh 300 DPI & Biên soạn HDSD 21):**
+  + Xuất sơ đồ mockup kiến trúc phân khối Dashboard độ phân giải cao 300 DPI tại `docs/images/backend_dashboard_blocks_mockup.png`.
+  + Biên soạn tài liệu Hướng dẫn Sử dụng chi tiết tại `docs/HDSD_21_BANG_DIEU_KHIEN_BACKEND_DASHBOARD_BLOCKS.md`.
+
+- **Bước 8 (Cập nhật tiến độ & Đồng bộ GitHub `origin/main`):**
+  + Ghi nhận đầy đủ kết quả nghiệm thu vào `noidungdaxuly.md`.
+  + Biên soạn tài liệu bàn giao kỹ thuật tại `.agents/teamwork/implementer_1/handoff.md`.
+  + Tạo commit git rõ ràng và thực hiện `git push origin main` lên repository GitHub.

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using TSFramework.App.Models;
 
 namespace CenIT.CMS.Module.BackEnd.Cores.Models.Sys
@@ -18,5 +18,30 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Models.Sys
         public new int? TotalRow { get; set; } = 0;
 
         public List<SysMenuViewModel> Childs { get; set; }
+
+        public int TotalSubFunctionsCount
+        {
+            get
+            {
+                if (Childs == null || Childs.Count == 0)
+                {
+                    return (!string.IsNullOrEmpty(Link) && Link != "#") ? 1 : 0;
+                }
+                int count = 0;
+                foreach (var c in Childs)
+                {
+                    if (c.Childs != null && c.Childs.Count > 0)
+                    {
+                        count += c.TotalSubFunctionsCount;
+                        if (!string.IsNullOrEmpty(c.Link) && c.Link != "#") count++;
+                    }
+                    else
+                    {
+                        count++;
+                    }
+                }
+                return count;
+            }
+        }
     }
 }

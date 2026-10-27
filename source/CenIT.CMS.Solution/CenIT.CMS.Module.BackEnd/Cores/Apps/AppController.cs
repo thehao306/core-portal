@@ -1,4 +1,4 @@
-﻿using CenIT.CMS.Core.Models;
+using CenIT.CMS.Core.Models;
 using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls;
 using CenIT.CMS.Module.BackEnd.Cores.Biz.ManagerHTML;
 using CenIT.CMS.Module.BackEnd.Cores.Caches.ManagerMenuHeader;
@@ -306,13 +306,20 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Apps
         }
 
         [NonAction]
+        public List<SysMenuViewModel> GetUserMenuTree()
+        {
+            var appMenus = _sysMenuCache.GetByUserName(User?.UserName);
+            return GetViewMenus(appMenus);
+        }
+
+        [NonAction]
         public List<SysMenuViewModel> GetViewMenus(List<SysMenuModel> data, int menuParentId = 0)
         {
             var viewMenus = new List<SysMenuViewModel>();
 
             if (data == null) return viewMenus;
             var appMenus = menuParentId == 0
-                ? data.Where(mn => !mn.ParentId.HasValue).ToList()
+                ? data.Where(mn => !mn.ParentId.HasValue || mn.ParentId.Value == 0).ToList()
                 : data.Where(mn => mn.ParentId == menuParentId).ToList();
 
             foreach (var item in appMenus)

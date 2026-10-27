@@ -1,4 +1,4 @@
-﻿using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models;
+using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models;
 using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using CenIT.CMS.Module.BackEnd.Cores.Biz.Home;
 using System;
@@ -19,6 +19,7 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         public ActionResult Index()
         {
             var model = new DashboardModel();
+            model.MenuGroups = GetUserMenuTree() ?? new System.Collections.Generic.List<CenIT.CMS.Module.BackEnd.Cores.Models.Sys.SysMenuViewModel>();
             return View(model);
         }
 

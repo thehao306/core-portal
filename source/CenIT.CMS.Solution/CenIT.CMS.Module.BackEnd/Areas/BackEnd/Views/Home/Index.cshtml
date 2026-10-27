@@ -1,143 +1,459 @@
-﻿@using TSFramework.App.Processors
+@using TSFramework.App.Processors
+@using CenIT.CMS.Module.BackEnd.Cores.Models.Sys
 @model CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.DashboardModel
 @{
-    ViewBag.Title = "Bảng thống kê";
+    ViewBag.Title = "Bảng điều khiển Quản trị Backend";
+    var userPrincipal = HttpContext.Current.User as TSFramework.App.Principals.AppPrincipal;
+    var totalGroups = Model.MenuGroups != null ? Model.MenuGroups.Count : 0;
+    var totalFunctions = Model.MenuGroups != null ? Model.MenuGroups.Sum(g => g.TotalSubFunctionsCount) : 0;
+
+    string[] themeClasses = new string[] {
+        "theme-blue", "theme-green", "theme-orange", "theme-purple",
+        "theme-teal", "theme-danger", "theme-indigo", "theme-amber"
+    };
+}
+@functions {
+    public static string NormalizeSearchText(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return string.Empty;
+        string normalized = text.ToLowerInvariant();
+        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[àáạảãâầấậẩẫăằắặẳẵ]", "a");
+        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[èéẹẻẽêềếệểễ]", "e");
+        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[ìíịỉĩ]", "i");
+        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[òóọỏõôồốộổỗơờớợởỡ]", "o");
+        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[ùúụủũưừứựửữ]", "u");
+        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[ỳýỵỷỹ]", "y");
+        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, "[đ]", "d");
+        return normalized.Trim();
+    }
 }
 @section PageTitle
 {
-    @ViewBag.Title
+    <i class="fas fa-th-large text-primary-m1 mr-2"></i> Bảng điều khiển Quản trị Backend
 }
 
-@*@section HeadCss{
-    <link rel="stylesheet" type="text/css" href="~/Contents/Base/plugins/ace_v4/node_mod/fullcalendar/main.css">
+@section HeadCss{
     <style>
-        .fc-list-event-time {
-            display: none !important;
-        }
-        .fc-list-event-dot {
-            display: none !important;
-        }
-        .fc-header-toolbar .fc-toolbar-title {
-            font-size: 1em !important;
-        }
+        /* Card Theme Accents */
+        .theme-blue .card-header-accent { border-top: 4px solid #1976d2 !important; }
+        .theme-blue .group-icon-circle { background-color: #e3f2fd !important; color: #1976d2 !important; }
+        .theme-blue .count-badge { background-color: #1976d2 !important; color: #fff !important; }
 
-        #calendar .fc-header-toolbar .btn {
-            font-size: 13px !important;
-            padding: 7px 10px !important;
-            line-height: 1 !important;
-            height: auto !important;
-            min-height: unset !important;
-        }
+        .theme-green .card-header-accent { border-top: 4px solid #2e7d32 !important; }
+        .theme-green .group-icon-circle { background-color: #e8f5e9 !important; color: #2e7d32 !important; }
+        .theme-green .count-badge { background-color: #2e7d32 !important; color: #fff !important; }
 
-        #calendar .fc-header-toolbar .btn .fa {
-            font-size: 12px !important;
-            vertical-align: middle;
-        }
-        #calendar .fc-header-toolbar .btn-group > .btn {
-            margin: 0 !important;
-        }
-        .fc-list-table {
-            width: 100% !important;
-            table-layout: fixed !important;
-        }
+        .theme-orange .card-header-accent { border-top: 4px solid #e65100 !important; }
+        .theme-orange .group-icon-circle { background-color: #fff3e0 !important; color: #e65100 !important; }
+        .theme-orange .count-badge { background-color: #e65100 !important; color: #fff !important; }
 
+        .theme-purple .card-header-accent { border-top: 4px solid #6a1b9a !important; }
+        .theme-purple .group-icon-circle { background-color: #f3e5f5 !important; color: #6a1b9a !important; }
+        .theme-purple .count-badge { background-color: #6a1b9a !important; color: #fff !important; }
 
-        .fc-scroller {
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
-        }
-        .fc-list-table,
-        .fc-list-table tbody,
-        .fc-list-table tr,
-        .fc-list-table th,
-        .fc-list-table td {
-            display: block !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-            border: none !important;
-        }
+        .theme-teal .card-header-accent { border-top: 4px solid #00695c !important; }
+        .theme-teal .group-icon-circle { background-color: #e0f2f1 !important; color: #00695c !important; }
+        .theme-teal .count-badge { background-color: #00695c !important; color: #fff !important; }
 
-        .fc-list-event-graphic,
-        .fc-list-event-time {
-            display: none !important;
-            padding: 0px;
-        }
+        .theme-danger .card-header-accent { border-top: 4px solid #c2185b !important; }
+        .theme-danger .group-icon-circle { background-color: #fce4ec !important; color: #c2185b !important; }
+        .theme-danger .count-badge { background-color: #c2185b !important; color: #fff !important; }
 
-        .fc-list-event {
-            border-bottom: 1px solid #f0f0f0 !important;
-            margin: 0 !important;
-        }
-        .fc-list-event-title {
-            padding: 0 !important;
-        }
+        .theme-indigo .card-header-accent { border-top: 4px solid #283593 !important; }
+        .theme-indigo .group-icon-circle { background-color: #e8eaf6 !important; color: #283593 !important; }
+        .theme-indigo .count-badge { background-color: #283593 !important; color: #fff !important; }
 
-        .fc-list-day th {
-            background-color: #f8f9fa !important;
-            border-bottom: 1px solid #e9ecef !important;
-        }
+        .theme-amber .card-header-accent { border-top: 4px solid #f57f17 !important; }
+        .theme-amber .group-icon-circle { background-color: #fffde7 !important; color: #f57f17 !important; }
+        .theme-amber .count-badge { background-color: #f57f17 !important; color: #fff !important; }
 
-        .fc-event-custom {
-            white-space: normal;
-            line-height: 1.3;
-            font-size: 13px;
-            padding: 4px;
+        /* Block Cards & Items */
+        .menu-card {
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 10px !important;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-
-        .fc-event-school {
-            font-weight: 600;
-            margin-bottom: 2px;
+        .menu-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important;
         }
-
-        .fc-event-status {
-            font-size: 11px;
+        .group-icon-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
         }
-
-        .fc-daygrid-event {
-            cursor: pointer;
-            transition: all .15s ease;
+        .group-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #1e293b;
+            letter-spacing: -0.2px;
         }
-
-        .fc-daygrid-event:hover {
-            transform: scale(1.02);
-            opacity: 0.9;
+        .menu-items-container {
+            max-height: 380px;
+            overflow-y: auto;
+            scrollbar-width: thin;
         }
-
-        .bg-duyet-custom {
-            background-color: #9a4912 !important;
-            color: #fff !important;
+        .menu-link-btn {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: #334155;
+            text-decoration: none !important;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
         }
-        .bg-lock-custom {
-            background-color: #dc3545 !important;
-            color: #fff !important;
+        .menu-link-btn:hover {
+            background-color: #f0f7ff;
+            color: #0284c7 !important;
+            padding-left: 15px;
+        }
+        .menu-link-icon {
+            width: 22px;
+            text-align: center;
+            flex-shrink: 0;
+            font-size: 0.95rem;
+        }
+        .menu-link-arrow {
+            opacity: 0;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        .menu-link-btn:hover .menu-link-arrow {
+            opacity: 1;
+            transform: translateX(2px);
+        }
+        .menu-subgroup-heading {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            padding: 6px 10px;
+            margin-top: 6px;
+            border-top: 1px dashed #e2e8f0;
+        }
+        .menu-subgroup-list {
+            padding-left: 12px;
+            border-left: 2px solid #e2e8f0;
+            margin-left: 12px;
+            list-style: none;
+        }
+        .search-shortcut-kbd {
+            font-family: monospace;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.75rem;
+        }
+        .highlight-match {
+            background-color: #fef08a !important;
+            color: #854d0e !important;
+            font-weight: 700;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        .nav-tabs-simple .nav-link {
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+        .nav-tabs-simple .nav-link.active {
+            border-bottom-color: #0284c7;
+            color: #0284c7;
+            background: transparent;
         }
     </style>
+}
 
-}*@
-
-<div class="row">
-    <div class="col-12 mb-3">
-        <div>
-            <div class="d-flex align-items-center ml-auto">
-                <label class="mb-0 text-secondary-d1 text-90 mr-2 font-bold"><i class="fas fa-chart-pie text-blue-m1 mr-2"></i>Thống kê tháng:</label>
-                <div class="d-inline-block position-relative" style="width: 160px;">
-                    @Html.TextBoxFor(model => model.Thang, "{0:MM/yyyy}", new { @class = "form-control form-control-sm radius-round border-2 brc-primary-m2 text-center text-primary-d2 font-bold shadow-none", placeholder = "MM/yyyy" })
-                    <i class="far fa-calendar-alt text-primary-m2 position-absolute" style="right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none;"></i>
-                </div>
+<!-- Welcome / Header Banner -->
+<div class="card border-0 shadow-sm radius-2 mb-3 bgc-primary-l4 border-l-4 brc-primary-m1">
+    <div class="card-body p-3 py-lg-3 px-lg-4 d-flex flex-wrap align-items-center justify-content-between">
+        <div class="d-flex align-items-center my-1">
+            <div class="mr-3">
+                <img alt="@(userPrincipal?.FullName ?? "Admin")" src="@(userPrincipal?.Avatar ?? "/Contents/Base/imgs/avatar.png")" width="46" height="46" class="p-1px border-2 brc-primary-m2 radius-round" onerror="this.src='/Contents/Base/imgs/avatar.png'" />
             </div>
+            <div>
+                <h5 class="mb-0 text-dark-m1 font-bold">
+                    Xin chào, @(userPrincipal?.FullName ?? userPrincipal?.UserName ?? "Quản trị viên")!
+                </h5>
+                <span class="text-secondary-d2 text-85">
+                    Hệ thống bảng điều khiển phân hệ & chức năng theo phân quyền tài khoản
+                </span>
+            </div>
+        </div>
+        <div class="d-flex align-items-center my-1 flex-wrap">
+            <span class="badge badge-light border brc-primary-m3 text-primary-d2 px-3 py-2 radius-round mr-2 font-bold mb-1 mb-sm-0">
+                <i class="fas fa-layer-group mr-1"></i> @totalGroups Nhóm phân hệ
+            </span>
+            <span class="badge badge-success text-white px-3 py-2 radius-round font-bold">
+                <i class="fas fa-check-circle mr-1"></i> @totalFunctions Chức năng khả dụng
+            </span>
         </div>
     </div>
 </div>
-<div class="row" id="dvDashboard">
-    <!-- Partial("_Dashboard") -->
+
+<!-- Navigation Tabs -->
+<ul class="nav nav-tabs nav-tabs-simple border-b-2 brc-grey-l2 mb-3" role="tablist">
+    <li class="nav-item">
+        <a class="nav-link active font-bold text-95 px-3 py-2" id="tab-blocks-link" data-toggle="tab" href="#tab-blocks" role="tab" aria-selected="true">
+            <i class="fas fa-th-large text-primary-m1 mr-1"></i> Phân hệ Chức năng
+            <span class="badge badge-primary badge-pill ml-1" id="tabBadgeCount">@totalFunctions</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link font-bold text-95 px-3 py-2" id="tab-stats-link" data-toggle="tab" href="#tab-stats" role="tab" aria-selected="false">
+            <i class="fas fa-chart-pie text-success-m1 mr-1"></i> Báo cáo & Thống kê tháng
+        </a>
+    </li>
+</ul>
+
+<div class="tab-content border-0 p-0">
+    <!-- TAB 1: MENU BLOCKS DASHBOARD -->
+    <div class="tab-pane fade show active" id="tab-blocks" role="tabpanel">
+        <!-- Search & Filter Toolbar -->
+        <div class="card border-0 shadow-sm mb-4 bg-white radius-2">
+            <div class="card-body p-3 p-lg-4">
+                <div class="row align-items-center">
+                    <div class="col-12 col-lg-7 mb-2 mb-lg-0">
+                        <div class="position-relative">
+                            <i class="fas fa-search text-primary-m2 position-absolute" style="left: 16px; top: 50%; transform: translateY(-50%); font-size: 1.15rem;"></i>
+                            <input type="text" id="menuSearchInput" class="form-control form-control-lg pl-5 pr-5 border-2 brc-primary-m3 radius-round shadow-none"
+                                   placeholder="Tìm nhanh chức năng (gõ tiếng Việt có dấu hoặc không dấu, ví dụ: tin bài, văn bản, cấu hình...)..."
+                                   autocomplete="off" />
+                            <button type="button" id="btnClearSearch" class="btn btn-xs btn-link text-secondary position-absolute d-none"
+                                    style="right: 15px; top: 50%; transform: translateY(-50%); font-size: 1.25rem; text-decoration: none; padding: 0;">
+                                <i class="fas fa-times-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3 mb-2 mb-sm-0">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-white border-2 brc-grey-m2"><i class="fas fa-filter text-secondary"></i></span>
+                            </div>
+                            <select id="cboFilterGroup" class="form-control border-2 brc-grey-m2 shadow-none font-bold text-dark-m2">
+                                <option value="">-- Tất cả nhóm chức năng --</option>
+                                @if (Model.MenuGroups != null)
+                                {
+                                    foreach (var g in Model.MenuGroups)
+                                    {
+                                        <option value="@g.Id">@g.Name (@g.TotalSubFunctionsCount)</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-2 text-right">
+                        <button type="button" id="btnResetFilter" class="btn btn-outline-secondary btn-bold btn-block px-3 radius-round shadow-none">
+                            <i class="fas fa-redo-alt mr-1"></i> Đặt lại
+                        </button>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center justify-content-between mt-3 pt-2 border-t-1 brc-grey-l3">
+                    <div id="searchCounterText" class="text-secondary-d2 text-90">
+                        <i class="fas fa-layer-group text-primary mr-1"></i>
+                        Đang hiển thị <strong>@totalGroups</strong> nhóm và <strong>@totalFunctions</strong> chức năng khả dụng
+                    </div>
+                    <div class="text-grey-m1 text-85 d-none d-md-block">
+                        <span class="search-shortcut-kbd mr-1">Ctrl + K</span> hoặc <span class="search-shortcut-kbd">/</span> để tìm nhanh
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Blocks Grid -->
+        <div class="row" id="menuBlocksContainer">
+            @if (Model.MenuGroups != null && Model.MenuGroups.Count > 0)
+            {
+                for (int i = 0; i < Model.MenuGroups.Count; i++)
+                {
+                    var group = Model.MenuGroups[i];
+                    var themeClass = themeClasses[i % themeClasses.Length];
+                    var groupNorm = NormalizeSearchText(group.Name);
+
+                    <div class="col-12 col-md-6 col-xl-4 mb-4 menu-group-block @themeClass"
+                         data-group-id="@group.Id"
+                         data-group-name="@group.Name"
+                         data-group-search="@groupNorm">
+                        <div class="card h-100 menu-card card-header-accent overflow-hidden">
+                            <!-- Card Header -->
+                            <div class="card-header bg-white border-b-1 brc-grey-l3 py-3 px-3 d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center flex-grow-1 overflow-hidden pr-2">
+                                    <div class="group-icon-circle mr-2">
+                                        <i class="@(string.IsNullOrEmpty(group.Icon) ? "fas fa-folder" : group.Icon)"></i>
+                                    </div>
+                                    <h6 class="mb-0 group-title text-truncate" title="@group.Name">
+                                        @group.Name
+                                    </h6>
+                                </div>
+                                <span class="badge badge-pill count-badge font-bold px-2 py-1 text-85 flex-shrink-0" title="Số lượng chức năng con">
+                                    <span class="visible-count">@group.TotalSubFunctionsCount</span>
+                                </span>
+                            </div>
+
+                            <!-- Card Body: Child Functions List -->
+                            <div class="card-body p-2 menu-items-container">
+                                <ul class="list-unstyled mb-0 menu-items-list">
+                                    @if (group.Childs != null && group.Childs.Count > 0)
+                                    {
+                                        foreach (var child in group.Childs)
+                                        {
+                                            var hasGrandChildren = child.Childs != null && child.Childs.Count > 0;
+                                            var hasLink = !string.IsNullOrEmpty(child.Link) && child.Link != "#";
+                                            var childNorm = NormalizeSearchText(child.Name);
+
+                                            if (hasGrandChildren && !hasLink)
+                                            {
+                                                <li class="menu-subgroup-item"
+                                                    data-item-name="@child.Name"
+                                                    data-item-search="@childNorm">
+                                                    <div class="menu-subgroup-heading d-flex align-items-center">
+                                                        <i class="@(string.IsNullOrEmpty(child.Icon) ? "fas fa-folder-open text-orange-m1" : child.Icon) mr-2"></i>
+                                                        <span class="subgroup-title text-truncate">@child.Name</span>
+                                                    </div>
+                                                    <ul class="menu-subgroup-list">
+                                                        @foreach (var grand in child.Childs)
+                                                        {
+                                                            var grandNorm = NormalizeSearchText(grand.Name);
+                                                            <li class="menu-leaf-item my-1"
+                                                                data-item-name="@grand.Name"
+                                                                data-item-search="@grandNorm"
+                                                                data-item-link="@grand.Link">
+                                                                <a href="@(string.IsNullOrEmpty(grand.Link) ? "#" : grand.Link)"
+                                                                   class="menu-link-btn"
+                                                                   title="@grand.Name">
+                                                                    <span class="menu-link-icon mr-2 text-primary-m2">
+                                                                        <i class="@(string.IsNullOrEmpty(grand.Icon) ? "fas fa-chevron-right text-70" : grand.Icon)"></i>
+                                                                    </span>
+                                                                    <span class="menu-link-text flex-grow-1 text-truncate">@grand.Name</span>
+                                                                    <i class="fas fa-arrow-right menu-link-arrow text-75 ml-1 text-primary"></i>
+                                                                </a>
+                                                            </li>
+                                                        }
+                                                    </ul>
+                                                </li>
+                                            }
+                                            else
+                                            {
+                                                <li class="menu-leaf-item my-1"
+                                                    data-item-name="@child.Name"
+                                                    data-item-search="@childNorm"
+                                                    data-item-link="@child.Link">
+                                                    <a href="@(string.IsNullOrEmpty(child.Link) ? "#" : child.Link)"
+                                                       class="menu-link-btn"
+                                                       title="@child.Name">
+                                                        <span class="menu-link-icon mr-2 text-primary-m2">
+                                                            <i class="@(string.IsNullOrEmpty(child.Icon) ? "far fa-circle text-80" : child.Icon)"></i>
+                                                        </span>
+                                                        <span class="menu-link-text flex-grow-1 text-truncate">@child.Name</span>
+                                                        <i class="fas fa-arrow-right menu-link-arrow text-75 ml-1 text-primary"></i>
+                                                    </a>
+                                                    @if (hasGrandChildren)
+                                                    {
+                                                        <ul class="menu-subgroup-list">
+                                                            @foreach (var grand in child.Childs)
+                                                            {
+                                                                var grandNorm = NormalizeSearchText(grand.Name);
+                                                                <li class="menu-leaf-item my-1"
+                                                                    data-item-name="@grand.Name"
+                                                                    data-item-search="@grandNorm"
+                                                                    data-item-link="@grand.Link">
+                                                                    <a href="@(string.IsNullOrEmpty(grand.Link) ? "#" : grand.Link)"
+                                                                       class="menu-link-btn"
+                                                                       title="@grand.Name">
+                                                                        <span class="menu-link-icon mr-2 text-primary-m2">
+                                                                            <i class="@(string.IsNullOrEmpty(grand.Icon) ? "fas fa-chevron-right text-70" : grand.Icon)"></i>
+                                                                        </span>
+                                                                        <span class="menu-link-text flex-grow-1 text-truncate">@grand.Name</span>
+                                                                        <i class="fas fa-arrow-right menu-link-arrow text-75 ml-1 text-primary"></i>
+                                                                    </a>
+                                                                </li>
+                                                            }
+                                                        </ul>
+                                                    }
+                                                </li>
+                                            }
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <li class="text-muted text-center py-3 text-90">
+                                            <i class="fas fa-info-circle mr-1"></i> Chưa có chức năng nào
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="alert alert-info bgc-info-l4 border-1 brc-info-m3 text-info-d3 p-4 radius-2 text-center shadow-sm">
+                        <i class="fas fa-info-circle fa-2x mb-2 text-info-m1"></i>
+                        <h5 class="font-bold">Chưa có phân quyền menu cho tài khoản</h5>
+                        <p class="mb-0 text-secondary-d1">Vui lòng liên hệ Quản trị viên để được cấp quyền vào các phân hệ nghiệp vụ.</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Empty search result alert -->
+        <div id="noResultNotice" class="alert alert-warning bgc-warning-l4 border-1 brc-warning-m3 text-warning-d3 py-4 text-center radius-2 shadow-sm d-none mt-3">
+            <div class="mb-2"><i class="fas fa-search-minus fa-3x text-warning-m1"></i></div>
+            <h5 class="font-bold">Không tìm thấy chức năng phù hợp!</h5>
+            <p class="mb-3 text-secondary-d1">Không có chức năng hoặc nhóm phân hệ nào khớp với từ khóa "<span id="noResultKeyword" class="font-bold text-danger"></span>".</p>
+            <button type="button" class="btn btn-warning btn-bold px-4 radius-round shadow-none" onclick="resetSearchFilter()">
+                <i class="fas fa-sync-alt mr-1"></i> Hiển thị lại tất cả chức năng
+            </button>
+        </div>
+    </div>
+
+    <!-- TAB 2: MONTHLY STATISTICS -->
+    <div class="tab-pane fade" id="tab-stats" role="tabpanel">
+        <div class="row align-items-center mb-3">
+            <div class="col-12 col-sm-6">
+                <h5 class="text-primary-d2 font-bold mb-0">
+                    <i class="fas fa-chart-pie text-blue-m1 mr-2"></i>Số liệu thống kê tháng
+                </h5>
+            </div>
+            <div class="col-12 col-sm-6 text-sm-right mt-2 mt-sm-0">
+                <div class="d-inline-flex align-items-center">
+                    <label class="mb-0 text-secondary-d1 text-90 mr-2 font-bold">Tháng:</label>
+                    <div class="d-inline-block position-relative" style="width: 160px;">
+                        @Html.TextBoxFor(model => model.Thang, "{0:MM/yyyy}", new { @class = "form-control form-control-sm radius-round border-2 brc-primary-m2 text-center text-primary-d2 font-bold shadow-none", placeholder = "MM/yyyy" })
+                        <i class="far fa-calendar-alt text-primary-m2 position-absolute" style="right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none;"></i>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-primary radius-round ml-2 shadow-none font-bold" onclick="ReloadDashboard()">
+                        <i class="fas fa-sync-alt mr-1"></i> Xem
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="dvDashboard">
+            <!-- Loaded via AJAX GetStatictis -->
+        </div>
+    </div>
 </div>
 
 @section BottomScript
 {
-    <!--<script src="~/Contents/Base/plugins/ace_v4/node_mod/fullcalendar/main.js"></script>
-    <script src="~/Contents/Base/plugins/ace_v4/node_mod/bootbox/bootbox.all.js"></script>-->
     <script src="@Url.Content("~/Areas/BackEnd/Views/Home/Home.js")"></script>
     <script>
-        ///// cấu hình lại datepicker: begin /////
+        // === 1. DATEPICKER CHO THỐNG KÊ ===
         $.fn.datepicker.dates["vi"] = {
             days: ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy", "Chủ nhật"],
             daysShort: ["CN", "T2", "T3", "T4", "T5", "T6", "T7", "CN"],
@@ -160,28 +476,160 @@
             orientation: "bottom",
             language: "vi"
         }).on('changeDate', function (e) {
-            //changeMonth(e.date);
             ReloadDashboard();
         });
-        ///// cấu hình lại datepicker: end /////
 
-        // khởi chạy thống kê lần đầu
+        // Tải trước thống kê ở chế độ nền
         ReloadDashboard();
 
         function ReloadDashboard() {
-            //console.log("vô ReloadDashboard");
             let mon = $("#Thang").datepicker('getDate');
             if (mon == undefined) mon = new Date();
             var urlStatisticForMonth = "@Url.Action("GetStatictis", "Home")" + "?forMonth=" + moment(mon).format("YYYY-MM");
             $("div#dvDashboard").load(urlStatisticForMonth, function (data, textStatus, xhr) {
-                if (textStatus == "success") {
-                    console.log("HTML đã load xong: " + mon);
-                    //initCalendar(mon);
-                } else {
-                    console.error("Lỗi tải dashboard");
+                if (textStatus != "success") {
+                    console.error("Lỗi tải số liệu dashboard");
                 }
             });
         }
 
+        // === 2. TÌM KIẾM & LỌC NHANH MENU DASHBOARD (HỖ TRỢ CÓ DẤU & KHÔNG DẤU) ===
+        function removeVietnameseTones(str) {
+            if (!str) return '';
+            str = str.toLowerCase();
+            str = str.replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g, "a");
+            str = str.replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g, "e");
+            str = str.replace(/ì|í|ị|ỉ|ĩ/g, "i");
+            str = str.replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g, "o");
+            str = str.replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g, "u");
+            str = str.replace(/ỳ|ý|ỵ|ỷ|ỹ/g, "y");
+            str = str.replace(/đ/g, "d");
+            str = str.replace(/\u0300|\u0301|\u0303|\u0309|\u0323/g, "");
+            str = str.replace(/\u02C6|\u0306|\u031B/g, "");
+            return str.trim();
+        }
+
+        function filterMenuDashboard() {
+            var rawKeyword = ($('#menuSearchInput').val() || '').trim();
+            var normKeyword = removeVietnameseTones(rawKeyword);
+            var selectedGroup = $('#cboFilterGroup').val();
+
+            if (rawKeyword.length > 0) {
+                $('#btnClearSearch').removeClass('d-none');
+            } else {
+                $('#btnClearSearch').addClass('d-none');
+            }
+
+            var totalVisibleBlocks = 0;
+            var totalVisibleItems = 0;
+
+            $('.menu-group-block').each(function () {
+                var $block = $(this);
+                var groupId = $block.attr('data-group-id');
+                var groupName = $block.attr('data-group-name') || '';
+                var groupSearch = $block.attr('data-group-search') || '';
+
+                // Lọc theo nhóm đã chọn trong dropdown
+                if (selectedGroup && selectedGroup !== '' && selectedGroup !== groupId) {
+                    $block.addClass('d-none');
+                    return;
+                }
+
+                // Kiểm tra nếu tên nhóm khớp từ khóa
+                var groupMatches = (normKeyword === '') ||
+                                   (groupName.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0) ||
+                                   (groupSearch.indexOf(normKeyword) >= 0);
+
+                var visibleInBlock = 0;
+
+                $block.find('.menu-leaf-item').each(function () {
+                    var $item = $(this);
+                    var itemName = $item.attr('data-item-name') || '';
+                    var itemSearch = $item.attr('data-item-search') || '';
+                    var itemLink = $item.attr('data-item-link') || '';
+
+                    var itemMatches = (normKeyword === '') ||
+                                      groupMatches ||
+                                      (itemName.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0) ||
+                                      (itemSearch.indexOf(normKeyword) >= 0) ||
+                                      (itemLink.toLowerCase().indexOf(rawKeyword.toLowerCase()) >= 0);
+
+                    if (itemMatches) {
+                        $item.removeClass('d-none');
+                        visibleInBlock++;
+                    } else {
+                        $item.addClass('d-none');
+                    }
+                });
+
+                // Cập nhật trạng thái hiển thị nhóm phụ cấp 2 (nếu có)
+                $block.find('.menu-subgroup-item').each(function () {
+                    var $sub = $(this);
+                    var hasVisibleLeaves = $sub.find('.menu-leaf-item:not(.d-none)').length > 0;
+                    if (hasVisibleLeaves) {
+                        $sub.removeClass('d-none');
+                    } else {
+                        $sub.addClass('d-none');
+                    }
+                });
+
+                // Cập nhật số đếm badge của Block
+                $block.find('.visible-count').text(visibleInBlock);
+
+                if (visibleInBlock > 0) {
+                    $block.removeClass('d-none');
+                    totalVisibleBlocks++;
+                    totalVisibleItems += visibleInBlock;
+                } else {
+                    $block.addClass('d-none');
+                }
+            });
+
+            // Cập nhật trạng thái bộ đếm & Thông báo kết quả
+            if (totalVisibleBlocks === 0) {
+                $('#noResultNotice').removeClass('d-none');
+                $('#noResultKeyword').text(rawKeyword);
+                $('#searchCounterText').html('<span class="text-danger font-bold"><i class="fas fa-exclamation-triangle mr-1"></i>Không tìm thấy chức năng nào phù hợp!</span>');
+            } else {
+                $('#noResultNotice').addClass('d-none');
+                if (rawKeyword !== '' || (selectedGroup && selectedGroup !== '')) {
+                    $('#searchCounterText').html('<i class="fas fa-filter text-primary mr-1"></i>Tìm thấy <strong>' + totalVisibleItems + '</strong> chức năng trong <strong>' + totalVisibleBlocks + '</strong> nhóm');
+                } else {
+                    $('#searchCounterText').html('<i class="fas fa-layer-group text-primary mr-1"></i>Đang hiển thị <strong>' + totalVisibleBlocks + '</strong> nhóm và <strong>' + totalVisibleItems + '</strong> chức năng khả dụng');
+                }
+            }
+        }
+
+        function resetSearchFilter() {
+            $('#menuSearchInput').val('');
+            $('#cboFilterGroup').val('');
+            $('#btnClearSearch').addClass('d-none');
+            filterMenuDashboard();
+            $('#menuSearchInput').focus();
+        }
+
+        // Sự kiện gõ tìm kiếm real-time
+        $('#menuSearchInput').on('input keyup', function () {
+            filterMenuDashboard();
+        });
+
+        // Sự kiện đổi nhóm lọc dropdown
+        $('#cboFilterGroup').on('change', function () {
+            filterMenuDashboard();
+        });
+
+        // Nút xóa từ khóa & Nút đặt lại
+        $('#btnClearSearch, #btnResetFilter').on('click', function () {
+            resetSearchFilter();
+        });
+
+        // Phím tắt tìm kiếm nhanh: Ctrl + K hoặc /
+        $(document).on('keydown', function (e) {
+            if ((e.ctrlKey && (e.key === 'k' || e.key === 'K')) || (e.key === '/' && !$(e.target).is('input, textarea, select'))) {
+                e.preventDefault();
+                $('#tab-blocks-link').tab('show');
+                $('#menuSearchInput').focus().select();
+            }
+        });
     </script>
 }
