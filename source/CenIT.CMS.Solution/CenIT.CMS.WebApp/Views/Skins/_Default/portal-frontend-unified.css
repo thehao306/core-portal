@@ -1,4 +1,4 @@
-﻿@charset "utf-8";
+@charset "utf-8";
 
 /* ==========================================================================
    PORTAL FRONTEND UNIFIED STYLESHEET
@@ -2278,5 +2278,54 @@ body.portal-high-contrast h4 {
     }
     .gov-quicksearch-input {
         width: 160px;
+    }
+}
+
+
+/* ==========================================================================
+   SECTION 10: SINGLE-ROW HORIZONTAL MENU & OVERFLOW "XEM THÊM" MEGA-DROPDOWN
+   ========================================================================== */
+@media (min-width: 992px) {
+    #sidebar ul.nav {
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        justify-content: space-between;
+    }
+
+    #sidebar ul.nav > .nav-link,
+    #sidebar ul.nav > .nav-item-group > .nav-link {
+        padding: 10px 9px !important;
+        font-size: 14.5px !important;
+        white-space: nowrap !important;
+    }
+
+    #sidebar .nav-item-group.submenu-reverse > .modern-submenu {
+        left: auto !important;
+        right: 0 !important;
+    }
+
+    #sidebar .submenu-item-wrapper.submenu-reverse > .modern-submenu.side {
+        left: auto !important;
+        right: calc(100% + 4px) !important;
+    }
+
+    #sidebar .nav-item-group.nav-item-more:hover > .modern-submenu.more-submenu,
+    #sidebar .nav-item-group.nav-item-more:focus-within > .modern-submenu.more-submenu {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(210px, 1fr));
+        min-width: 460px !important;
+        max-width: 540px !important;
+        left: auto !important;
+        right: 0 !important;
+        padding: 8px !important;
+        gap: 2px 8px;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1240px) {
+    #sidebar ul.nav > .nav-link,
+    #sidebar ul.nav > .nav-item-group > .nav-link {
+        padding: 10px 5px !important;
+        font-size: 12.8px !important;
     }
 }

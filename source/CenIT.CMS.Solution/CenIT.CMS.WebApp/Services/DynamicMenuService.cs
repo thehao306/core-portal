@@ -127,13 +127,16 @@ namespace CenIT.CMS.WebApp.Services
 
             // Äá»“ng bá»™ 2 chiá»u (Auto-Sync): Náº¿u cÃ³ trang nÃ o trong Sys_Pages Ä‘Æ°á»£c báº­t ShowInMenu mÃ  chÆ°a cÃ³ trong TU_Menu_Header -> Tá»± Ä‘á»™ng Ä‘Æ°a lÃªn Menu
             var topPagesInMenu = accessiblePages.Where(p => p.ShowInMenu && (!p.ParentId.HasValue || p.ParentId.Value == Guid.Empty)).OrderBy(p => p.MenuOrder).ToList();
+            var overflowItems = new List<MenuItemModel>();
+
             foreach (var page in topPagesInMenu)
             {
                 string pageUrl = NormalizePageUrl(page.UrlPath, page.PageKey, culture);
-                bool alreadyExists = result.Any(m => string.Equals(m.Url, pageUrl, StringComparison.OrdinalIgnoreCase)
-                                                  || string.Equals(m.Title, page.PageName, StringComparison.OrdinalIgnoreCase));
+                bool alreadyExists = ContainsUrlOrTitle(result, pageUrl, page.PageName);
                 if (!alreadyExists)
                 {
+                    bool putInOverflow = location.Equals("HORIZONTAL", StringComparison.OrdinalIgnoreCase) && result.Count > 0;
+                    int itemLevel = putInOverflow ? 1 : 0;
                     var pageItem = new MenuItemModel
                     {
                         Id = "page_" + page.PageId.Value.ToString("N"),
@@ -142,16 +145,57 @@ namespace CenIT.CMS.WebApp.Services
                         Url = pageUrl,
                         Icon = page.IconClass,
                         Position = page.MenuOrder,
-                        Level = 0,
+                        Level = itemLevel,
                         PageType = page.PageType,
                         ShowInMenu = true,
-                        Children = BuildMenuFromPages(accessiblePages, page.PageId, culture, 1)
+                        Children = BuildMenuFromPages(accessiblePages, page.PageId, culture, itemLevel + 1)
                     };
-                    result.Add(pageItem);
+
+                    if (putInOverflow)
+                    {
+                        overflowItems.Add(pageItem);
+                    }
+                    else
+                    {
+                        result.Add(pageItem);
+                    }
                 }
             }
 
+            if (overflowItems.Count > 0)
+            {
+                result.Add(new MenuItemModel
+                {
+                    Id = "menu_more",
+                    Title = culture.Equals("en-us", StringComparison.OrdinalIgnoreCase) ? "More" : "Xem thêm",
+                    Url = "#",
+                    Icon = "fa fa-th-large",
+                    Position = 9999,
+                    Level = 0,
+                    ShowInMenu = true,
+                    Children = overflowItems
+                });
+            }
+
             return result;
+        }
+
+        private static bool ContainsUrlOrTitle(List<MenuItemModel> items, string url, string title)
+        {
+            if (items == null || items.Count == 0) return false;
+            foreach (var item in items)
+            {
+                if (string.Equals(item.Url, url, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(item.Title, title, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+                if (item.HasChildren && ContainsUrlOrTitle(item.Children, url, title))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static List<MenuItemModel> LoadChildMenuItems(int parentId, string location, string dbLangKey, string culture, List<SysPageModel> accessiblePages, int level)
@@ -386,15 +430,38 @@ namespace CenIT.CMS.WebApp.Services
         {
             if (items == null || items.Count == 0) return string.Empty;
 
+            var displayItems = new List<MenuItemModel>(items);
+            const int maxPrimaryItems = 7;
+            if (displayItems.Count > maxPrimaryItems + 1 && !displayItems.Any(x => x.Id == "menu_more"))
+            {
+                var primary = displayItems.Take(maxPrimaryItems).ToList();
+                var extra = displayItems.Skip(maxPrimaryItems).ToList();
+                primary.Add(new MenuItemModel
+                {
+                    Id = "menu_more",
+                    Title = "Xem thêm",
+                    Url = "#",
+                    Icon = "fa fa-th-large",
+                    Position = 9999,
+                    Level = 0,
+                    ShowInMenu = true,
+                    Children = extra
+                });
+                displayItems = primary;
+            }
+
             var sb = new StringBuilder();
-            int total = items.Count;
+            int total = displayItems.Count;
             int midMenu = total >= 6 ? total / 2 + 1 : (total > 3 ? total - 2 : -1);
             int idx = 0;
 
-            foreach (var item in items)
+            foreach (var item in displayItems)
             {
-                bool isReverse = midMenu > 0 && idx >= midMenu && item.HasChildren;
+                bool isMoreGroup = string.Equals(item.Id, "menu_more", StringComparison.OrdinalIgnoreCase);
+                bool isReverse = isMoreGroup || (midMenu > 0 && idx >= midMenu && item.HasChildren);
                 string dirClass = isReverse ? "submenu-reverse" : "";
+                string moreGroupClass = isMoreGroup ? "nav-item-more" : "";
+                string moreSubmenuClass = isMoreGroup ? "more-submenu" : "";
                 bool isActive = IsItemActive(item, currentUrl);
                 string activeClass = isActive ? "active" : "";
 
@@ -405,11 +472,11 @@ namespace CenIT.CMS.WebApp.Services
                 if (item.HasChildren)
                 {
                     sb.AppendLine($@"
-                    <div class='nav-item-group {dirClass} {activeClass}'>
+                    <div class='nav-item-group {moreGroupClass} {dirClass} {activeClass}'>
                         <a href='{HttpUtility.HtmlAttributeEncode(item.Url)}' class='nav-link dropdown-toggle' {(item.IsExternal ? "target='_blank' rel='noopener noreferrer'" : "")}>
                             {contentHtml} <i class='fa fa-angle-down ml-1' style='font-size:0.8em'></i>
                         </a>
-                        <div class='modern-submenu'>
+                        <div class='modern-submenu {moreSubmenuClass}'>
                             {RenderHorizontalSubmenu(item.Children, currentUrl, dirClass, 1)}
                         </div>
                     </div>");
