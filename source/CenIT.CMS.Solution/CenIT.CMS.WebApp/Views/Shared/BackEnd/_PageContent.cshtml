@@ -1,5 +1,105 @@
-﻿@{
+@using CenIT.CMS.Module.BackEnd.Cores.Caches.Sys
+@using CenIT.CMS.Module.BackEnd.Cores.Models.Sys
+@{
     Layout = "~/Views/Shared/BackEnd/_Main.cshtml";
+
+    string currentController = (ViewContext.RouteData.Values["controller"] as string ?? "").Trim();
+    string currentAction = (ViewContext.RouteData.Values["action"] as string ?? "Index").Trim();
+    string currentPath = (Request?.Url?.AbsolutePath ?? "").TrimEnd('/');
+    bool isDashboardHome = string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase)
+                           && string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
+
+    List<SysMenuModel> allUserMenus = new List<SysMenuModel>();
+    List<SysMenuModel> breadcrumbChain = new List<SysMenuModel>();
+    SysMenuModel rootGroupMenu = null;
+    SysMenuModel matchedMenu = null;
+    List<SysMenuModel> siblingMenus = new List<SysMenuModel>();
+
+    if (!isDashboardHome)
+    {
+        try
+        {
+            allUserMenus = new SysMenuCache().GetByUserName(User?.UserName) ?? new List<SysMenuModel>();
+            if (allUserMenus.Count > 0)
+            {
+                // 1. Tìm menu khớp chính xác theo đường dẫn hiện tại
+                matchedMenu = allUserMenus.FirstOrDefault(m =>
+                    !string.IsNullOrWhiteSpace(m.Link) &&
+                    m.Link != "#" &&
+                    string.Equals(m.Link.TrimEnd('/'), currentPath, StringComparison.OrdinalIgnoreCase));
+
+                // 2. Fallback theo tên Controller (/BackEnd/{controller})
+                if (matchedMenu == null && !string.IsNullOrEmpty(currentController))
+                {
+                    string ctrlPath = "/BackEnd/" + currentController;
+                    matchedMenu = allUserMenus.FirstOrDefault(m =>
+                        !string.IsNullOrWhiteSpace(m.Link) &&
+                        (string.Equals(m.Link.TrimEnd('/'), ctrlPath, StringComparison.OrdinalIgnoreCase) ||
+                         m.Link.StartsWith(ctrlPath + "/", StringComparison.OrdinalIgnoreCase)));
+
+                    // Ánh xạ các màn hình con đặc thù về menu cha tương ứng
+                    if (matchedMenu == null)
+                    {
+                        string mappedCtrl = null;
+                        if (string.Equals(currentController, "DetailNews", StringComparison.OrdinalIgnoreCase))
+                        {
+                            mappedCtrl = "/BackEnd/ManagerNews";
+                        }
+                        else if (string.Equals(currentController, "AppPanel", StringComparison.OrdinalIgnoreCase))
+                        {
+                            mappedCtrl = "/BackEnd/AppLayout";
+                        }
+
+                        if (!string.IsNullOrEmpty(mappedCtrl))
+                        {
+                            matchedMenu = allUserMenus.FirstOrDefault(m =>
+                                !string.IsNullOrWhiteSpace(m.Link) &&
+                                string.Equals(m.Link.TrimEnd('/'), mappedCtrl, StringComparison.OrdinalIgnoreCase));
+                        }
+                    }
+                }
+
+                // 3. Truy ngược chuỗi cha - con để dựng Breadcrumb phân cấp
+                if (matchedMenu != null)
+                {
+                    var cursor = matchedMenu;
+                    int safety = 0;
+                    while (cursor != null && safety < 10)
+                    {
+                        breadcrumbChain.Insert(0, cursor);
+                        if (!cursor.ParentId.HasValue || cursor.ParentId.Value == 0)
+                        {
+                            break;
+                        }
+                        cursor = allUserMenus.FirstOrDefault(m => m.MenuId == cursor.ParentId.Value);
+                        safety++;
+                    }
+
+                    rootGroupMenu = breadcrumbChain.FirstOrDefault();
+                    if (rootGroupMenu != null)
+                    {
+                        // Lấy danh sách chức năng cùng nhóm để người dùng chuyển nhanh ngay trên Breadcrumb
+                        var level2Ids = allUserMenus
+                            .Where(m => m.ParentId == rootGroupMenu.MenuId)
+                            .Select(m => m.MenuId)
+                            .ToList();
+
+                        siblingMenus = allUserMenus
+                            .Where(m => (m.ParentId == rootGroupMenu.MenuId || (m.ParentId.HasValue && level2Ids.Contains(m.ParentId.Value)))
+                                        && !string.IsNullOrWhiteSpace(m.Link) && m.Link != "#")
+                            .OrderBy(m => m.Position ?? 0)
+                            .ToList();
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // Bỏ qua lỗi nếu cache menu chưa sẵn sàng
+        }
+    }
+
+    string pageTitleText = (ViewBag.Title as string ?? "").Trim();
 }
 
 @section HeadJs{
@@ -8,7 +108,174 @@
 }
 
 @section HeadCss{
+    <style>
+        .backend-breadcrumb-bar {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 14px;
+            margin-top: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+        .backend-breadcrumb-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 0.88rem;
+        }
+        .backend-breadcrumb-item {
+            display: inline-flex;
+            align-items: center;
+            color: #64748b;
+        }
+        .backend-breadcrumb-item + .backend-breadcrumb-item::before {
+            content: "\f105";
+            font-family: "Font Awesome 5 Free" !important;
+            font-weight: 900 !important;
+            color: #94a3b8;
+            margin: 0 10px;
+            font-size: 0.8rem;
+        }
+        .backend-breadcrumb-link {
+            color: #475569;
+            font-weight: 500;
+            text-decoration: none !important;
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 8px;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+        }
+        .backend-breadcrumb-link:hover {
+            color: #0284c7;
+            background-color: #f0f9ff;
+        }
+        .backend-breadcrumb-current {
+            color: #0f172a;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 8px;
+            background-color: #f1f5f9;
+            border-radius: 6px;
+        }
+        .backend-breadcrumb-dropdown {
+            min-width: 240px;
+            max-height: 340px;
+            overflow-y: auto;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+            padding: 6px 0;
+        }
+        .backend-breadcrumb-dropdown .dropdown-item {
+            font-size: 0.86rem;
+            padding: 7px 14px;
+            color: #334155;
+            display: flex;
+            align-items: center;
+        }
+        .backend-breadcrumb-dropdown .dropdown-item:hover {
+            background-color: #f0f9ff;
+            color: #0284c7;
+        }
+        .backend-breadcrumb-dropdown .dropdown-item.active {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-weight: 700;
+        }
+    </style>
     @RenderSection("HeadCss", false)
+}
+
+@if (!isDashboardHome)
+{
+    <nav aria-label="breadcrumb" class="backend-breadcrumb-bar">
+        <ol class="backend-breadcrumb-list">
+            <li class="backend-breadcrumb-item">
+                <a href="/BackEnd" class="backend-breadcrumb-link" title="Quay về Bảng điều khiển Quản trị">
+                    <i class="fas fa-th-large text-primary mr-1"></i>
+                    <span>Bảng điều khiển</span>
+                </a>
+            </li>
+
+            @if (breadcrumbChain.Count > 0)
+            {
+                for (int i = 0; i < breadcrumbChain.Count; i++)
+                {
+                    var node = breadcrumbChain[i];
+                    bool isLastNode = (i == breadcrumbChain.Count - 1);
+                    string nodeIcon = !string.IsNullOrWhiteSpace(node.Icon) ? node.Icon : "fas fa-folder";
+
+                    if (i == 0 && breadcrumbChain.Count > 1 && siblingMenus.Count > 0)
+                    {
+                        <li class="backend-breadcrumb-item dropdown">
+                            <a href="/BackEnd?group=@node.MenuId" class="backend-breadcrumb-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Chuyển nhanh chức năng trong nhóm @node.Name">
+                                <i class="@nodeIcon text-primary-m1 mr-1"></i>
+                                <span>@node.Name</span>
+                            </a>
+                            <div class="dropdown-menu backend-breadcrumb-dropdown">
+                                <a class="dropdown-item font-bold text-primary border-b-1 brc-grey-l3 pb-2 mb-1" href="/BackEnd?group=@node.MenuId">
+                                    <i class="fas fa-layer-group mr-2"></i>Xem nhóm "@node.Name" trên Dashboard
+                                </a>
+                                @foreach (var sib in siblingMenus)
+                                {
+                                    bool isCurrentSib = matchedMenu != null && sib.MenuId == matchedMenu.MenuId;
+                                    string sibIcon = !string.IsNullOrWhiteSpace(sib.Icon) ? sib.Icon : "fas fa-angle-right";
+                                    <a class="dropdown-item @(isCurrentSib ? "active" : "")" href="@sib.Link">
+                                        <i class="@sibIcon mr-2 text-85" style="width: 16px; text-align: center;"></i>
+                                        <span>@sib.Name</span>
+                                    </a>
+                                }
+                            </div>
+                        </li>
+                    }
+                    else if (!isLastNode)
+                    {
+                        string nodeHref = (!string.IsNullOrWhiteSpace(node.Link) && node.Link != "#") ? node.Link : ("/BackEnd?group=" + node.MenuId);
+                        <li class="backend-breadcrumb-item">
+                            <a href="@nodeHref" class="backend-breadcrumb-link">
+                                <i class="@nodeIcon text-primary-m1 mr-1"></i>
+                                <span>@node.Name</span>
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="backend-breadcrumb-item" aria-current="page">
+                            <span class="backend-breadcrumb-current">
+                                <i class="@nodeIcon text-primary mr-1"></i>
+                                <span>@node.Name</span>
+                            </span>
+                        </li>
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(pageTitleText) && matchedMenu != null &&
+                    !string.Equals(pageTitleText, matchedMenu.Name, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(currentController, "DetailNews", StringComparison.OrdinalIgnoreCase))
+                {
+                    <li class="backend-breadcrumb-item" aria-current="page">
+                        <span class="backend-breadcrumb-current">
+                            <span>@pageTitleText</span>
+                        </span>
+                    </li>
+                }
+            }
+            else if (!string.IsNullOrEmpty(pageTitleText))
+            {
+                <li class="backend-breadcrumb-item" aria-current="page">
+                    <span class="backend-breadcrumb-current">
+                        <span>@pageTitleText</span>
+                    </span>
+                </li>
+            }
+        </ol>
+    </nav>
 }
 
 <!-- page header and toolbox -->
