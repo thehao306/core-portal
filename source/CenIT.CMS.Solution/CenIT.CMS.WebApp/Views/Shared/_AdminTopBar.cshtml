@@ -231,9 +231,51 @@
     /* Layout Mode: Đầy đủ các viền nét đứt, kéo thả, resize */
     body.portal-mode-layout .panel {
         outline: 1px dashed #20a8d8;
+        align-self: flex-start !important;
+        height: auto !important;
     }
     body.portal-mode-layout .controls {
         min-height: 120px;
+        align-content: flex-start !important;
+        align-items: flex-start !important;
+        flex: 0 0 auto !important;
+        height: auto !important;
+    }
+
+    /* Chuẩn hóa khoảng cách dọc giữa các Control = 20px và chống giãn dòng Flexbox ở cột phải */
+    .main-panels-row,
+    .panels-sortable,
+    #PanelsInPage {
+        align-items: flex-start !important;
+    }
+    .portal-pane,
+    .panel {
+        align-self: flex-start !important;
+        height: auto !important;
+    }
+    .portal-pane > .controls.row,
+    .panel > .controls.row,
+    .controls.card-body {
+        align-content: flex-start !important;
+        align-items: flex-start !important;
+        flex: 0 0 auto !important;
+        height: auto !important;
+    }
+    .portal-pane .control,
+    .panel .control {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        margin-bottom: 20px !important;
+    }
+    .portal-pane .control > .card,
+    .panel .control > .card,
+    .portal-pane .control > .container-default-box,
+    .portal-pane .control > .container-gov-accent,
+    .portal-pane .control > .container-blank {
+        margin-bottom: 0 !important;
+    }
+    #select-box-lct {
+        margin: 4px 0 !important;
     }
 </style>
 
