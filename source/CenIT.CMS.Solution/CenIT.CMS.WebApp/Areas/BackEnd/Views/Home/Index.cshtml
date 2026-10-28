@@ -229,6 +229,14 @@
             color: #0284c7;
             background: transparent;
         }
+        .tab-content > .tab-pane {
+            display: none;
+        }
+        .tab-content > .tab-pane.active,
+        .tab-content > .active {
+            display: block !important;
+            opacity: 1 !important;
+        }
     </style>
 }
 
@@ -276,7 +284,7 @@
 
 <div class="tab-content border-0 p-0">
     <!-- TAB 1: MENU BLOCKS DASHBOARD -->
-    <div class="tab-pane fade show active" id="tab-blocks" role="tabpanel">
+    <div class="tab-pane show active" id="tab-blocks" role="tabpanel">
         <!-- Search & Filter Toolbar -->
         <div class="card border-0 shadow-sm mb-4 bg-white radius-2">
             <div class="card-body p-3 p-lg-4">
@@ -298,7 +306,7 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text bg-white border-2 brc-grey-m2"><i class="fas fa-filter text-secondary"></i></span>
                             </div>
-                            <select id="cboFilterGroup" class="form-control border-2 brc-grey-m2 shadow-none font-bold text-dark-m2">
+                            <select id="cboFilterGroup" class="form-control none-select2 border-2 brc-grey-m2 shadow-none font-bold text-dark-m2">
                                 <option value="">-- Tất cả nhóm chức năng --</option>
                                 @if (Model.MenuGroups != null)
                                 {
@@ -491,7 +499,7 @@
     </div>
 
     <!-- TAB 2: MONTHLY STATISTICS -->
-    <div class="tab-pane fade" id="tab-stats" role="tabpanel">
+    <div class="tab-pane" id="tab-stats" role="tabpanel">
         <div class="row align-items-center mb-3">
             <div class="col-12 col-sm-6">
                 <h5 class="text-primary-d2 font-bold mb-0">
