@@ -14,9 +14,9 @@
 }
 
 <div class="container-default-box card bgc-white border-1 brc-default-l2 shadow-sm mb-2 @(Model.CustomCssClass)">
-    @if (!string.IsNullOrEmpty(title) || isEditMode || isPalette)
+    @if (isEditMode || isPalette)
     {
-        <div class="card-header bgc-grey-l4 brc-primary-m3 border-b-2 py-2 px-2 d-flex align-items-center justify-content-between @(isEditMode || isPalette ? "ui-sortable-handle" : "")" style="@(isEditMode || isPalette ? "cursor: move;" : "")" title="@(string.IsNullOrWhiteSpace(Model.ControlDesc) ? title : Model.ControlDesc)">
+        <div class="card-header bgc-grey-l4 brc-primary-m3 border-b-2 py-2 px-2 d-flex align-items-center justify-content-between ui-sortable-handle" style="cursor: move;" title="@(string.IsNullOrWhiteSpace(Model.ControlDesc) ? title : Model.ControlDesc)">
             <h5 class="card-title text-primary-d2 text-600 text-95 m-0 d-flex align-items-center" style="display: flex !important; visibility: visible !important; opacity: 1 !important; min-width: 0; flex: 1 1 auto;">
                 <i class="fa fa-th-list text-primary mr-2 text-90" style="flex-shrink: 0;"></i>
                 <span class="control-display-name" style="color: #1e293b !important; font-weight: 600 !important; font-size: 13.5px !important; line-height: 1.35 !important; white-space: normal !important; word-break: break-word !important;">@title</span>

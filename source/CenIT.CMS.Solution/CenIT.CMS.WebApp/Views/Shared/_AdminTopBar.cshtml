@@ -25,13 +25,13 @@
 
         <!-- Giữa: Nút chuyển 3 chế độ trực quan (UI-08) -->
         <div class="btn-group btn-group-toggle d-flex align-items-center mx-2" data-toggle="buttons">
-            <button type="button" class="btn btn-xs btn-outline-light px-2" id="btnModeView" title="Xem như khách vãng lai, ẩn toàn bộ viền và công cụ quản trị">
+            <button type="button" class="btn btn-xs btn-primary active px-2" id="btnModeView" title="Xem như khách vãng lai, ẩn toàn bộ viền và công cụ quản trị">
                 <i class="fa fa-eye mr-1"></i>View Mode
             </button>
             <button type="button" class="btn btn-xs btn-outline-light px-2" id="btnModeEdit" title="Sửa nội dung và cấu hình nhanh các Module mà không làm đổi bố cục">
                 <i class="fa fa-pencil-alt mr-1"></i>Edit Mode
             </button>
-            <button type="button" class="btn btn-xs btn-primary active px-2" id="btnModeLayout" title="Bật kéo thả, thay đổi kích thước và thêm/xóa Panel/Module">
+            <button type="button" class="btn btn-xs btn-outline-light px-2" id="btnModeLayout" title="Bật kéo thả, thay đổi kích thước và thêm/xóa Panel/Module">
                 <i class="fa fa-th-large mr-1"></i>Layout Mode
             </button>
         </div>
@@ -41,7 +41,7 @@
             <!-- Chọn Skin Layout -->
             <div class="d-none d-lg-flex align-items-center mr-2">
                 <span class="text-80 text-grey-l2 mr-1">Bố cục:</span>
-                <select id="selectSkinLayout" class="form-control form-control-sm py-0 h-auto bgc-dark-d3 text-white border-0 text-85" style="width: 135px;" onchange="_onChangeSkinLayout(this.value)">
+                <select id="selectSkinLayout" class="form-control form-control-sm none-select2 py-0 h-auto bgc-dark-d3 text-white border-0 text-85" style="width: 135px;" onchange="_onChangeSkinLayout(this.value)">
                     <option value="HomeLayout" @(currentLayout == "HomeLayout" ? "selected" : "")>HomeLayout</option>
                     <option value="TwoColRight" @(currentLayout == "TwoColRight" ? "selected" : "")>TwoColRight (9:3)</option>
                     <option value="TwoColLeft" @(currentLayout == "TwoColLeft" ? "selected" : "")>TwoColLeft (3:9)</option>
@@ -51,8 +51,8 @@
             </div>
 
             <!-- Nút mở Drawer Thêm Module -->
-            <button type="button" id="btnAddPanelTopBar" class="btn btn-xs btn-warning text-dark mr-2 font-bolder" onclick="$('#btnAddPanel').click();" title="Thêm một Panel mới vào trang"><i class="fa fa-plus mr-1"></i>Thêm Panel</button>
-            <button type="button" id="btnOpenControlsModalTopBar" class="btn btn-xs btn-info mr-2 font-bolder" onclick="$('#btnOpenControlsDrawer').click();" title="Mở Kho Control để kéo thả vào Panel"><i class="fa fa-arrows-alt mr-1"></i>Kéo thả Control</button>
+            <button type="button" id="btnAddPanelTopBar" class="btn btn-xs btn-warning text-dark mr-2 font-bolder" onclick="if(window._setPortalBuilderMode){_setPortalBuilderMode('layout');} $('#btnAddPanel').click();" title="Thêm một Panel mới vào trang"><i class="fa fa-plus mr-1"></i>Thêm Panel</button>
+            <button type="button" id="btnOpenControlsModalTopBar" class="btn btn-xs btn-info mr-2 font-bolder" onclick="if(window._setPortalBuilderMode){_setPortalBuilderMode('layout');} $('#btnOpenControlsDrawer').click();" title="Mở Kho Control để kéo thả vào Panel"><i class="fa fa-arrows-alt mr-1"></i>Kéo thả Control</button>
             <button type="button" id="btnToggleModuleDrawer" class="btn btn-xs btn-success mr-2 font-bolder">
                 <i class="fa fa-plus-circle mr-1"></i>Thêm Module
             </button>
@@ -174,17 +174,28 @@
     }
 
     /* 3 Chế độ trực quan (UI-08) */
-    /* View Mode: Ẩn toàn bộ công cụ chỉnh sửa */
-    body.portal-mode-view .ui-sortable-handle,
+    /* View Mode: Ẩn toàn bộ thanh tiêu đề Panel/Control và công cụ chỉnh sửa để hiển thị chuẩn giao diện khách */
+    body.portal-mode-view .panel > .card-header,
+    body.portal-mode-view .panel > .card-header.d-flex,
+    body.portal-mode-view .panel .control .card-header,
+    body.portal-mode-view .panel .control .card-header.d-flex,
+    body.portal-mode-view #HeaderToolbar,
     body.portal-mode-view .card-toolbar,
     body.portal-mode-view .ResizePanel,
-    body.portal-mode-view .border-dashed,
+    body.portal-mode-view .empty-pane-placeholder-wrap,
     body.portal-mode-view .empty-pane-placeholder,
     body.portal-mode-view .admin-blank-toolbar {
         display: none !important;
     }
-    body.portal-mode-view .panel {
+    body.portal-mode-view .panel,
+    body.portal-mode-view .panel.border-dashed,
+    body.portal-mode-view .admin-blank-editable.border-dashed {
         border: none !important;
+        outline: none !important;
+        background-color: transparent !important;
+    }
+    body.portal-mode-view .controls {
+        min-height: 0 !important;
     }
 
     /* Edit Mode: Hiện nút cấu hình, ẩn kéo thả và khung dashed (nhưng LUÔN hiển thị tên Control) */
@@ -227,6 +238,7 @@
 </style>
 
 <script type="text/javascript">
+    try { document.body.classList.add("is-editor", "portal-mode-view"); } catch (e) { }
     document.addEventListener("DOMContentLoaded", function () {
         document.body.classList.add("is-editor");
 
@@ -266,8 +278,11 @@
         btnEdit.addEventListener("click", function () { setBuilderMode("edit"); });
         btnLayout.addEventListener("click", function () { setBuilderMode("layout"); });
 
-        // Mặc định bật Layout Mode để người dùng luôn thấy đầy đủ thanh kéo thả Panel & Control
-        setBuilderMode("layout");
+        // Mặc định bật View Mode trên trang Frontend để ẩn các thanh tiêu đề Control/Panel;
+        // khi cần kéo thả hoặc cấu hình, người dùng bấm Edit Mode / Layout Mode hoặc nút Thêm Module.
+        var urlParams = new URLSearchParams(window.location.search);
+        var initMode = urlParams.get("mode") || "view";
+        setBuilderMode(initMode);
 
         // Drawer toggle
         var drawer = document.getElementById("moduleDrawer");
@@ -277,6 +292,7 @@
 
         function toggleDrawer(open) {
             if (open) {
+                setBuilderMode("layout");
                 if (typeof window._refreshPanelIdBadges === "function") {
                     window._refreshPanelIdBadges();
                 }

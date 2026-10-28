@@ -14,9 +14,9 @@
 }
 
 <div class="container-gov-accent card bgc-white border-1 brc-red-m3 shadow-sm mb-2 @(Model.CustomCssClass)">
-    @if (!string.IsNullOrEmpty(title) || isEditMode || isPalette)
+    @if (isEditMode || isPalette)
     {
-        <div class="card-header bgc-white border-b-2 brc-red-m2 py-2 px-2 d-flex align-items-center justify-content-between position-relative @(isEditMode || isPalette ? "ui-sortable-handle" : "")" style="border-bottom: 2px solid #b71c1c !important; @(isEditMode || isPalette ? "cursor: move;" : "")" title="@(string.IsNullOrWhiteSpace(Model.ControlDesc) ? title : Model.ControlDesc)">
+        <div class="card-header bgc-white border-b-2 brc-red-m2 py-2 px-2 d-flex align-items-center justify-content-between position-relative ui-sortable-handle" style="border-bottom: 2px solid #b71c1c !important; cursor: move;" title="@(string.IsNullOrWhiteSpace(Model.ControlDesc) ? title : Model.ControlDesc)">
             <div class="gov-title-wrapper d-flex align-items-center" style="min-width: 0; flex: 1 1 auto;">
                 <span class="gov-accent-bar bgc-red mr-2" style="display:inline-block; width: 4px; height: 18px; background-color: #b71c1c; flex-shrink: 0;"></span>
                 <i class="fa fa-star text-warning-d2 mr-2 text-90" style="flex-shrink: 0;"></i>
