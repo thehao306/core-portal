@@ -19,6 +19,10 @@ namespace CenIT.CMS.WebApp.Models.Navigation
         public string Title { get; set; }
         public string Url { get; set; }
         public string Icon { get; set; }
+        /// <summary>
+        /// 1: Only Icon, 2: Only Text (ẩn icon), 3: Both Icon & Text
+        /// </summary>
+        public int? IsShowIcon { get; set; } = 2;
         public string Target { get; set; } = "_self";
         public double Position { get; set; }
         public int Level { get; set; }

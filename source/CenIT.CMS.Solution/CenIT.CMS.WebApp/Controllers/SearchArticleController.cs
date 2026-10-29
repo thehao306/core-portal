@@ -38,23 +38,39 @@ namespace CenIT.CMS.WebApp.Controllers
 
         // GET: SearchArticle
         // tim-kiem?id=0&tg={tag_id}&q={noi_dung_tim_kiem}&m={cat_id}
+        [ValidateInput(false)]
         public ActionResult Index(int id = 0, string tg = "", string q = "", string m = "")
         {
+            q = (q ?? "").Trim();
+            // Lọc an toàn chống XSS & script injection
+            if (!string.IsNullOrEmpty(q))
+            {
+                q = System.Text.RegularExpressions.Regex.Replace(q, @"[<>""']", "").Trim();
+            }
+            m = (m ?? "").Trim();
+            tg = (tg ?? "").Trim();
+
             var search = new SearchArticleModel
             {
                 id = id, // ID
                 tg = tg, // Tag
-                q = q, // questione
+                q = q, // question
                 m = m // CatID
             };
-            if (q.Length <= 3)
+
+            // Hỗ trợ từ khóa từ 2 ký tự trở lên theo yêu cầu
+            if (string.IsNullOrEmpty(q) || q.Length < 2)
             {
-                ViewBag.Title = $"Tìm kiếm - {q}";
+                ViewBag.Title = string.IsNullOrEmpty(q) ? "Tìm kiếm tin bài" : $"Tìm kiếm - {q}";
+                ViewBag.SearchNotice = string.IsNullOrEmpty(q) 
+                    ? "Vui lòng nhập từ khóa để tìm kiếm bài viết." 
+                    : "Bạn cần nhập từ khóa tìm kiếm có số ký tự tối thiểu là 2.";
+                search.lsCats = new List<CatModel>();
                 return View(search);
             }
 
             // ds tin bài theo từ khóa tìm kiếm
-            var listTin = _newsCache.SearchArticle(search.q, search.m);
+            var listTin = _newsCache.SearchArticle(search.q, search.m) ?? new List<ArticleGroupByCat>();
             // ds chuyên mục
             search.lsCats = DSCat(listTin, m);
             ViewBag.Title = $"Tìm kiếm - {q}";
@@ -86,6 +102,8 @@ namespace CenIT.CMS.WebApp.Controllers
         {
             List<string> list = new List<string>();
             List<CatModel> listCat = new List<CatModel>();
+            if (lsTin == null) return listCat;
+            catId = catId ?? "";
 
             // Khi tìm kiếm theo chuyên mục 
             if (catId.Length > 0)

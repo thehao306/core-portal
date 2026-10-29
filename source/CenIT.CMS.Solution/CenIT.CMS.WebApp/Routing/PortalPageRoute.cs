@@ -20,7 +20,7 @@ namespace CenIT.CMS.WebApp.Routing
         {
             "contents", "portals", "scripts", "bundles", "backend", "account", "controls",
             "api", "rss", "sitemap", "favicon.ico", "error", "redirect",
-            "verifyauth", "login", "app_data", "bin", "images", "fonts", "__browserlink"
+            "verifyauth", "login", "app_data", "bin", "images", "fonts", "__browserlink", "tim-kiem"
         };
 
         private readonly SysPageCache _pageCache;

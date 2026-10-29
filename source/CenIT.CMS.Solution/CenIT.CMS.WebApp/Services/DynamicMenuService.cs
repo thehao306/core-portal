@@ -248,6 +248,7 @@ namespace CenIT.CMS.WebApp.Services
                 Title = raw.NameMenu,
                 Url = formattedUrl,
                 Icon = raw.Icon,
+                IsShowIcon = raw.IsShowIcon ?? 2,
                 Position = raw.Position.GetValueOrDefault(0),
                 Level = 0,
                 ParentId = raw.ParentID.HasValue ? raw.ParentID.Value.ToString() : null,
@@ -465,8 +466,10 @@ namespace CenIT.CMS.WebApp.Services
                 bool isActive = IsItemActive(item, currentUrl);
                 string activeClass = isActive ? "active" : "";
 
-                string iconHtml = !string.IsNullOrEmpty(item.Icon) ? $"<i class='nav-icon {HttpUtility.HtmlAttributeEncode(item.Icon)} mr-1'></i>" : "";
-                string titleHtml = $"<span class='nav-text'><span>{HttpUtility.HtmlEncode(item.Title)}</span></span>";
+                bool showIcon = item.IsShowIcon == 1 || item.IsShowIcon == 3;
+                bool showText = item.IsShowIcon != 1;
+                string iconHtml = (showIcon && !string.IsNullOrEmpty(item.Icon)) ? $"<i class='nav-icon {HttpUtility.HtmlAttributeEncode(item.Icon)} mr-1'></i>" : "";
+                string titleHtml = showText ? $"<span class='nav-text'><span>{HttpUtility.HtmlEncode(item.Title)}</span></span>" : "";
                 string contentHtml = $"{iconHtml}{titleHtml}";
 
                 if (item.HasChildren)
@@ -499,8 +502,10 @@ namespace CenIT.CMS.WebApp.Services
             {
                 bool isActive = IsItemActive(item, currentUrl);
                 string activeClass = isActive ? "active" : "";
-                string iconHtml = !string.IsNullOrEmpty(item.Icon) ? $"<i class='nav-icon {HttpUtility.HtmlAttributeEncode(item.Icon)} mr-1'></i>" : "";
-                string titleHtml = $"<span class='nav-text'><span>{HttpUtility.HtmlEncode(item.Title)}</span></span>";
+                bool showIcon = item.IsShowIcon == 1 || item.IsShowIcon == 3;
+                bool showText = item.IsShowIcon != 1;
+                string iconHtml = (showIcon && !string.IsNullOrEmpty(item.Icon)) ? $"<i class='nav-icon {HttpUtility.HtmlAttributeEncode(item.Icon)} mr-1'></i>" : "";
+                string titleHtml = showText ? $"<span class='nav-text'><span>{HttpUtility.HtmlEncode(item.Title)}</span></span>" : "";
                 string contentHtml = $"{iconHtml}{titleHtml}";
 
                 if (item.HasChildren)

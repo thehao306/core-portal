@@ -342,8 +342,7 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.QuanTriTinBai
         /// <returns></returns>
         public List<ArticleGroupByCat> SearchArticle(string SearchData, string CatId)
         {
-            string catConvert = null;
-            if (CatId.Length != 0) catConvert = CatId;
+            string catConvert = !string.IsNullOrEmpty(CatId) ? CatId : null;
             var lst = AppProcessor.ProcedureProvider.ExecuteTypedList<ArticleGroupByCat>(
                 News_News_SearchData,
                 DATA_PROVIDER_NAME,

@@ -2119,47 +2119,146 @@ a.news-title-badge:focus {
     background: #ff0000;
 }
 
-/* 9.3. Lớp Kế Thừa Cỡ Chữ (Font Size Accessibility Modifiers) */
+/* 9.3. Lớp Kế Thừa Cỡ Chữ (Font Size Accessibility Modifiers - 3 Cấp Tăng / 3 Cấp Giảm) */
 /* Chỉ áp dụng tăng giảm cỡ chữ cho vùng nội dung thông tin / bài viết / tin tức */
+
+/* Cấp -3: Giảm tối đa (~ 11.5px / -25%) */
+body.portal-font-sm-3 .page-content,
+body.portal-font-sm-3 .box-article,
+body.portal-font-sm-3 .dnn-pane,
+body.portal-font-sm-3 article,
+body.portal-font-sm-3 .detail-content,
+body.portal-font-sm-3 .card-body {
+    font-size: 11.5px !important;
+}
+body.portal-font-sm-3 .page-content p,
+body.portal-font-sm-3 .page-content span:not([class*="fa-"]):not([class*="badge"]),
+body.portal-font-sm-3 .page-content a,
+body.portal-font-sm-3 .page-content li {
+    font-size: 11px !important;
+}
+
+/* Cấp -2: Giảm vừa (~ 12.5px / -17%) */
+body.portal-font-sm-2 .page-content,
+body.portal-font-sm-2 .box-article,
+body.portal-font-sm-2 .dnn-pane,
+body.portal-font-sm-2 article,
+body.portal-font-sm-2 .detail-content,
+body.portal-font-sm-2 .card-body {
+    font-size: 12.5px !important;
+}
+body.portal-font-sm-2 .page-content p,
+body.portal-font-sm-2 .page-content span:not([class*="fa-"]):not([class*="badge"]),
+body.portal-font-sm-2 .page-content a,
+body.portal-font-sm-2 .page-content li {
+    font-size: 12px !important;
+}
+
+/* Cấp -1: Giảm nhẹ (~ 13.5px / -10%) */
 body.portal-font-sm .page-content,
+body.portal-font-sm-1 .page-content,
 body.portal-font-sm .box-article,
+body.portal-font-sm-1 .box-article,
 body.portal-font-sm .dnn-pane,
+body.portal-font-sm-1 .dnn-pane,
 body.portal-font-sm article,
+body.portal-font-sm-1 article,
 body.portal-font-sm .detail-content,
-body.portal-font-sm .card-body {
+body.portal-font-sm-1 .detail-content,
+body.portal-font-sm .card-body,
+body.portal-font-sm-1 .card-body {
     font-size: 13.5px !important;
 }
 body.portal-font-sm .page-content p,
+body.portal-font-sm-1 .page-content p,
 body.portal-font-sm .page-content span:not([class*="fa-"]):not([class*="badge"]),
+body.portal-font-sm-1 .page-content span:not([class*="fa-"]):not([class*="badge"]),
 body.portal-font-sm .page-content a,
-body.portal-font-sm .page-content li {
+body.portal-font-sm-1 .page-content a,
+body.portal-font-sm .page-content li,
+body.portal-font-sm-1 .page-content li {
     font-size: 13px !important;
 }
 
+/* Cấp 0: Chuẩn mặc định (100% / 15px) */
 body.portal-font-md .page-content,
+body.portal-font-lvl-0 .page-content,
 body.portal-font-md .box-article,
-body.portal-font-md .dnn-pane {
+body.portal-font-lvl-0 .box-article,
+body.portal-font-md .dnn-pane,
+body.portal-font-lvl-0 .dnn-pane {
     font-size: 15px !important;
 }
 
+/* Cấp +1: Tăng nhẹ (~ 16.5px / +10%) */
 body.portal-font-lg .page-content,
+body.portal-font-lg-1 .page-content,
 body.portal-font-lg .box-article,
+body.portal-font-lg-1 .box-article,
 body.portal-font-lg .dnn-pane,
+body.portal-font-lg-1 .dnn-pane,
 body.portal-font-lg article,
+body.portal-font-lg-1 article,
 body.portal-font-lg .detail-content,
-body.portal-font-lg .card-body {
-    font-size: 17px !important;
+body.portal-font-lg-1 .detail-content,
+body.portal-font-lg .card-body,
+body.portal-font-lg-1 .card-body {
+    font-size: 16.5px !important;
 }
 body.portal-font-lg .page-content p,
+body.portal-font-lg-1 .page-content p,
 body.portal-font-lg .page-content span:not([class*="fa-"]):not([class*="badge"]),
+body.portal-font-lg-1 .page-content span:not([class*="fa-"]):not([class*="badge"]),
 body.portal-font-lg .page-content a,
-body.portal-font-lg .page-content li {
-    font-size: 16.5px !important;
-    line-height: 1.65 !important;
+body.portal-font-lg-1 .page-content a,
+body.portal-font-lg .page-content li,
+body.portal-font-lg-1 .page-content li {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
 }
-body.portal-font-lg .page-content h1 { font-size: 24px !important; }
-body.portal-font-lg .page-content h2 { font-size: 20px !important; }
-body.portal-font-lg .page-content h3 { font-size: 18px !important; }
+body.portal-font-lg .page-content h1, body.portal-font-lg-1 .page-content h1 { font-size: 24px !important; }
+body.portal-font-lg .page-content h2, body.portal-font-lg-1 .page-content h2 { font-size: 20px !important; }
+body.portal-font-lg .page-content h3, body.portal-font-lg-1 .page-content h3 { font-size: 18px !important; }
+
+/* Cấp +2: Tăng vừa (~ 18px / +20%) */
+body.portal-font-lg-2 .page-content,
+body.portal-font-lg-2 .box-article,
+body.portal-font-lg-2 .dnn-pane,
+body.portal-font-lg-2 article,
+body.portal-font-lg-2 .detail-content,
+body.portal-font-lg-2 .card-body {
+    font-size: 18px !important;
+}
+body.portal-font-lg-2 .page-content p,
+body.portal-font-lg-2 .page-content span:not([class*="fa-"]):not([class*="badge"]),
+body.portal-font-lg-2 .page-content a,
+body.portal-font-lg-2 .page-content li {
+    font-size: 17.5px !important;
+    line-height: 1.7 !important;
+}
+body.portal-font-lg-2 .page-content h1 { font-size: 26px !important; }
+body.portal-font-lg-2 .page-content h2 { font-size: 22px !important; }
+body.portal-font-lg-2 .page-content h3 { font-size: 20px !important; }
+
+/* Cấp +3: Tăng lớn (~ 19.5px / +30%) */
+body.portal-font-lg-3 .page-content,
+body.portal-font-lg-3 .box-article,
+body.portal-font-lg-3 .dnn-pane,
+body.portal-font-lg-3 article,
+body.portal-font-lg-3 .detail-content,
+body.portal-font-lg-3 .card-body {
+    font-size: 19.5px !important;
+}
+body.portal-font-lg-3 .page-content p,
+body.portal-font-lg-3 .page-content span:not([class*="fa-"]):not([class*="badge"]),
+body.portal-font-lg-3 .page-content a,
+body.portal-font-lg-3 .page-content li {
+    font-size: 19px !important;
+    line-height: 1.8 !important;
+}
+body.portal-font-lg-3 .page-content h1 { font-size: 28px !important; }
+body.portal-font-lg-3 .page-content h2 { font-size: 24px !important; }
+body.portal-font-lg-3 .page-content h3 { font-size: 22px !important; }
 
 /* BẢO VỆ TUYỆT ĐỐI HEADER, THANH MENU VÀ FOOTER KHÔNG BỊ CO GIÃN CỠ CHỮ */
 #sidebar,

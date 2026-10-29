@@ -1278,3 +1278,41 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
   3. **Kiểm thử nghiệm thu:**
      - Kiểm thử tải trang trên IIS Production `http://portal.tdt.vn/` đạt HTTP 200 OK.
      - Đã xuất tài liệu HDSD và sơ đồ trực quan 300 DPI.
+
+
+---
+
+## 23. Hạng Mục 23: Nâng Cấp Co Giãn Cỡ Chữ 3 Cấp, Kiểm Soát Icon Menu Theo `IsShowIcon` & Khắc Phục Lỗi Màn Hình Tìm Kiếm Tin Bài (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+
+- **Các file đã cập nhật:**
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Models/Navigation/MenuItemModel.cs` (Bổ sung thuộc tính `IsShowIcon`)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Services/DynamicMenuService.cs` (Nhận diện `IsShowIcon` từ CSDL và điều khiển render icon/text)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/Skins/_Default/portal-frontend-unified.css` (Bổ sung 7 cấp độ co giãn font từ -3 đến +3)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/Skins/_Default/_Header.cshtml` (Triển khai cụm 3 nút A-, A, A+ với hàm `stepPortalFontSize` tăng/giảm 3 cấp)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Routing/PortalPageRoute.cs` (Đưa `tim-kiem` vào `SystemPrefixes` để không cướp quyền route tìm kiếm)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Controllers/SearchArticleController.cs` (Hỗ trợ từ khóa >= 2 ký tự, an toàn XSS/SQLi, chống lỗi 500)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.Module.BackEnd/Cores/Biz/QuanTriTinBai/QTTBNewsBiz.cs` (Khắc phục kiểm tra rỗng CatId)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/SearchArticle/Index.cshtml` (Tái thiết kế giao diện tìm kiếm hiện đại chuẩn Portal)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/SearchArticle/_ArticlesInCate.cshtml` (Tái thiết kế thẻ chuyên mục và liên kết bài viết)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/SearchArticle/searchArticle.css` & `minify-searchArticleStyle.css` (Chuẩn hóa font chữ `--tnt-font`)
+  - `CSDL SQL Server (10.57.30.16)`: Tạo Stored Procedure `News_News_SearchData`, cập nhật `IsShowIcon=3` cho Trang chủ và giữ `IsShowIcon=2` cho các mục menu khác.
+  - `scratch/test_suite_menu_font_search.py` (Kịch bản kiểm thử tự động 5/5 Pass 100%)
+  - `docs/images/menu_font_search_architecture.png` (Sơ đồ kiến trúc kỹ thuật độ phân giải cao 300 DPI)
+  - `docs/HDSD_22_TUY_CHINH_CO_CHU_MENU_ICON_VA_TIM_KIEM.md` (Tài liệu Hướng dẫn Quản trị & Vận hành chi tiết)
+
+- **Chi tiết kết quả xử lý:**
+  1. **Khắc phục lỗi Menu hiển thị toàn bộ icon trái tim (`fas fa-heart`):**
+     - Đã phát hiện nguyên nhân do `DynamicMenuService.cs` bỏ qua cờ `IsShowIcon` trong bảng `TU_Menu_Header`.
+     - Sau khi cập nhật, toàn bộ menu tuân thủ đúng cấu hình `IsShowIcon = 2` (Only Text), loại bỏ sạch 100% icon thừa; giữ lại icon ngôi nhà `fas fa-home` trang nhã cho mục "Trang chủ" (`IsShowIcon = 3`).
+  2. **Nâng cấp tính năng Co giãn Cỡ chữ 3 Cấp (Phương án 1):**
+     - Giữ nguyên cụm 3 nút tinh gọn `[A-]`, `[A]`, `[A+]` trên Header bar.
+     - Hỗ trợ tăng 3 cấp (+1 ~ 16.5px, +2 ~ 18px, +3 ~ 19.5px) và giảm 3 cấp (-1 ~ 13.5px, -2 ~ 12.5px, -3 ~ 11.5px), nút `[A]` đưa về cỡ chuẩn mặc định 100% (15px).
+     - Lưu trạng thái vào `localStorage` và cách ly bảo vệ tuyệt đối Header, Thanh menu ngang, Footer.
+  3. **Khắc phục lỗi Màn hình tìm kiếm & Tính năng tìm kiếm tin bài:**
+     - Tạo Stored Procedure `News_News_SearchData` tối ưu trên SQL Server `10.57.30.16`, quét qua Tiêu đề (`Headline`) và Tóm tắt (`Description`).
+     - Đưa `"tim-kiem"` vào `SystemPrefixes` trong `PortalPageRoute.cs` để nhường quyền xử lý hoàn toàn cho `SearchArticleController`.
+     - Cho phép tìm kiếm từ khóa từ 2 ký tự trở lên (ví dụ: "Đô", "xe", "tết", "Nha Trang").
+     - Chuẩn hóa toàn bộ giao diện và font chữ trang tìm kiếm kế thừa font chuẩn `--tnt-font`, loại bỏ các class rác Ace Admin cũ, hiển thị thông báo thân thiện và ngăn chặn triệt để lỗ hổng XSS & SQL Injection.
+  4. **Kiểm thử nghiệm thu:**
+     - Toàn bộ solution `PortalT.sln` biên dịch thành công 100% (`MSBuild Exit Code: 0`).
+     - Bộ test tự động `scratch/test_suite_menu_font_search.py` đạt **5/5 Tests PASSED (100%)** trên hệ thống IIS production `http://portal.tdt.vn`.

@@ -1,102 +1,58 @@
-﻿@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.CatModel
+@model CenIT.CMS.Module.BackEnd.Cores.Models.QuanTriTinBai.CatModel
 @using TSFramework.Core.Utils
 @{ 
     var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
-
+    string keyword = Model.q ?? "";
 }
 
-<div class="card bcard">
-    <div class="border-t-3 w-100 brc-danger-m1 radius-t-1"></div>
-    <div class="card-header">
-        <h5 class="card-title">
-            <a href="@Model.ActionViewAll" class="font-bolder catName">
+<div class="search-cate-card mb-4">
+    <div class="search-cate-header">
+        <h3 class="search-cate-title">
+            <i class="fa fa-folder-open text-primary mr-2"></i>
+            <a href="@Model.ActionViewAll" class="text-dark font-weight-bold" title="Xem chuyên mục @Model.CatName">
                 @Model.CatName
             </a>
-            <span class="badge btn-light-success text-success float-right font-bolder">
-                @Model.SoLuong kết quả
-            </span>
-        </h5>
+        </h3>
+        <span class="search-cate-badge">
+            @Model.SoLuong bài viết
+        </span>
+    </div>
 
-        <div class="card-toolbar">
-            @if ((Model.SoLuong > 3) && (Model.m.Length == 0))
+    <div class="search-cate-body">
+        @if (Model.lsArticles != null && Model.lsArticles.Count > 0)
+        {
+            foreach (var tinbai in Model.lsArticles)
             {
-                <a href="@Model.ActionViewAll" class="card-toolbar-btn text-primary-d1" title="Xem tất cả" data-toggle="tooltip">
-                    <i class="far fa-eye"></i> Xem tất cả
-                </a>
+                var articleSlug = EString.ConvertToUnSign(tinbai.Headline ?? "").Replace(" ", "-").ToLower();
+                var urlArticle = $"/{culture}/tin-bai/{tinbai.CatID}/{articleSlug}-{tinbai.ID}";
 
-                <a href="#" data-action="expand" class="card-toolbar-btn text-orange-d3 d-style" title="Thu nhỏ/Mở rộng" data-toggle="tooltip">
-                    <i class="fa fa-expand d-n-active"></i>
-                    <i class="fa fa-compress d-active"></i>
-                </a>
-            }
-
-            <a href="#" data-action="toggle" class="card-toolbar-btn text-grey-d1" title="Ẩn" data-toggle="tooltip">
-                <i class="fa fa-chevron-up"></i>
-            </a>
-
-            @if ((Model.SoLuong > 3) && (Model.m.Length == 0))
-            {
-                <a href="#" data-action="close" class="card-toolbar-btn text-danger" title="Đóng" data-toggle="tooltip">
-                    <i class="fa fa-times"></i>
-                </a>
-            }
-        </div>
-    </div><!-- /.card-header -->
-
-    <div class="card-body p-0">
-        <div class="table-responsive-md" id="articles">
-            @if (Model.lsArticles.Count > 3)
-            {
-                //id = "datatableArticles" class="table table-striped-primary table-borderless border-0 mb-0 w-100"
-                <table id="datatableArticles" class="w-100">
-                    <thead class="sticky-nav text-secondary-m1 text-uppercase text-85 d-none"><tr><th></th><th></th><th></th></tr></thead>
-                    <tbody class="pos-rel">
-                        @foreach (var tinbai in Model.lsArticles)
-                        {
-                            var articleName = EString.ConvertToUnSign(tinbai.Headline.Replace(" ", "-"));
-                            var urlArticle = $"tin-bai/{tinbai.CatID}/{articleName}-{tinbai.ID}";
-
-                            if (tinbai.CatID == "di-san-van-hoa")
-                            {
-                                urlArticle = $"{culture}/disan-vanhoa/disanvanhoa/{tinbai.Headline.Replace(" ", "-")}-{tinbai.ID}";
-                            }
-                            <tr>
-                                <td class="d-none"></td>
-                                <td class="d-none"></td>
-                                <td>
-                                    <div style="background-color: #f2f4f6 !important;" class="px-2 pt-3 mb-2">
-                                        <a id="tieu_de_tin_bai" href="@urlArticle" title="@tinbai.Headline">@tinbai.Headline</a>
-                                        <p class="alert bgc-secondary-l4 radius-0 text-dark-tp2" id="trich_dan_tin_bai">
-                                            @tinbai.DESCRIPTION
-                                        </p>
-                                    </div>
-                                </td>
-
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-
-            }
-            else
-            {
-                foreach (var tinbai in Model.lsArticles)
+                if (tinbai.CatID == "di-san-van-hoa")
                 {
-                    var articleName = EString.ConvertToUnSign(tinbai.Headline.Replace(" ", "-"));
-                    var urlArticle = $"tin-bai/{tinbai.CatID}/{articleName}-{tinbai.ID}";
+                    urlArticle = $"/{culture}/disan-vanhoa/disanvanhoa/{articleSlug}-{tinbai.ID}";
+                }
 
-                    if (tinbai.CatID == "di-san-van-hoa")
+                <div class="search-article-item">
+                    <a class="search-article-title" href="@urlArticle" title="@tinbai.Headline">
+                        <i class="fa fa-newspaper text-muted mr-1"></i>
+                        @tinbai.Headline
+                    </a>
+                    @if (!string.IsNullOrWhiteSpace(tinbai.DESCRIPTION))
                     {
-                        urlArticle = $"{culture}/disan-vanhoa/disanvanhoa/{tinbai.Headline.Replace(" ", "-")}-{tinbai.ID}";
-                    }
-                    <div class="task-item mb-25 radius-3px bgc-secondary-l4 px-2 pt-3 pos-rel">
-                        <a id="tieu_de_tin_bai" href="@urlArticle" title="@tinbai.Headline">@tinbai.Headline</a>
-                        <p class="alert bgc-secondary-l4 radius-0 text-dark-tp2" id="trich_dan_tin_bai">
+                        <p class="search-article-desc">
                             @tinbai.DESCRIPTION
                         </p>
-                    </div>
-                }
+                    }
+                </div>
             }
-        </div>
-    </div><!-- /.card-body -->
+
+            if (Model.SoLuong > 10 && string.IsNullOrEmpty(Model.m))
+            {
+                <div class="p-2 text-center bg-light border-top">
+                    <a href="@Model.ActionViewAll" class="btn btn-sm btn-outline-primary px-3 font-weight-bold">
+                        <i class="fa fa-eye mr-1"></i>Xem tất cả @Model.SoLuong bài viết trong chuyên mục @Model.CatName
+                    </a>
+                </div>
+            }
+        }
+    </div>
 </div>
