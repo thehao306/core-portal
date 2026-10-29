@@ -60,14 +60,14 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Caches.ManagerMenuHeader
         }
 
         [DataObjectMethod(DataObjectMethodType.Select, true)]
-        public List<MenuHeaderModel> GetMenuViaType(int? parenId = null, string userFor = null, string languageKey = "vi-VN")
+        public List<MenuHeaderModel> GetMenuViaType(int? parenId = null, string userFor = null, string languageKey = "vi-VN", int portalId = 0)
         {
-            var rawKey = $"HeadMenus-{parenId}-{userFor}-{languageKey}";
+            var rawKey = $"HeadMenus-{parenId}-{userFor}-{languageKey}-{portalId}";
             // See if the item is in the cache
             var headMenus = GetCacheItem(rawKey) as List<MenuHeaderModel>;
             if (headMenus != null) return headMenus;
             // Item not found in cache - retrieve it and insert it into the cache
-            headMenus = Api.GetMenuViaType(parenId, userFor,languageKey);
+            headMenus = Api.GetMenuViaType(parenId, userFor, languageKey, portalId);
             if (headMenus == null) return null;
             AddCacheItem(rawKey, headMenus);
             return headMenus;

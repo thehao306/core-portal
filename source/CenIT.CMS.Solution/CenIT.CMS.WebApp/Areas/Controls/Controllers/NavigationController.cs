@@ -43,9 +43,11 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
             string culture = RouteData.Values["culture"]?.ToString() ?? "vi-vn";
             int userId = User != null ? User.UserId : 0;
 
+            int currentPortalId = TSFramework.App.Portal.PortalContext.Current != null ? TSFramework.App.Portal.PortalContext.Current.PortalId : 0;
+
             // Nạp cây Menu từ DynamicMenuService
             var items = DynamicMenuService.GetMenuTree(
-                portalId: 0,
+                portalId: currentPortalId,
                 culture: culture,
                 location: config.MenuLocation ?? "VERTICAL",
                 userId: userId,
@@ -121,7 +123,8 @@ namespace CenIT.CMS.WebApp.Areas.Controls.Controllers
             bool success = SaveControlConfig(model.ControlId.Value, model, User.Identity.Name, out err);
             if (success)
             {
-                DynamicMenuService.ClearCache(0);
+                int currentPortalId = TSFramework.App.Portal.PortalContext.Current != null ? TSFramework.App.Portal.PortalContext.Current.PortalId : 0;
+                DynamicMenuService.ClearCache(currentPortalId);
                 return Json(new { status = true, message = "Lưu cấu hình Module Điều hướng thành công!" });
             }
 

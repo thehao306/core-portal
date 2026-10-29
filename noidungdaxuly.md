@@ -1316,3 +1316,43 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
   4. **Kiểm thử nghiệm thu:**
      - Toàn bộ solution `PortalT.sln` biên dịch thành công 100% (`MSBuild Exit Code: 0`).
      - Bộ test tự động `scratch/test_suite_menu_font_search.py` đạt **5/5 Tests PASSED (100%)** trên hệ thống IIS production `http://portal.tdt.vn`.
+
+
+---
+
+## 24. Hạng Mục 24: Làm Rõ Dữ Liệu Đa Cổng & Nâng Cấp Kiến Trúc Menu Tách Biệt Theo Từng Portal (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+
+- **Các file đã cập nhật:**
+  - `source/CenIT.CMS.Solution/CenIT.CMS.Module.BackEnd/Cores/Models/ManagerMenuHeader/MenuHeaderModel.cs` (Bổ sung thuộc tính `PortalId`)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Models/Navigation/MenuItemModel.cs` (Bổ sung thuộc tính `PortalId`)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.Module.BackEnd/Cores/Biz/ManagerMenuHeader/MenuHeaderBiz.cs` (Truyền `portalId` vào Stored Procedure `tu_MenuHeader_GetForMenu` và `tu_MenuHeader_Save`)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.Module.BackEnd/Cores/Caches/ManagerMenuHeader/MenuHeaderCache.cs` (Cập nhật cache key phân tách theo `portalId`: `HeadMenus-{parentId}-{userFor}-{languageKey}-{portalId}`)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Services/DynamicMenuService.cs` (Nhận diện `portalId`, truyền vào `BuildHybridMenu`, `LoadChildMenuItems` và `BuildMenuFromCategories`)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/Skins/_Default/_Menu.cshtml` (Lấy động `PortalContext.Current.PortalId` thay vì gán tĩnh số 0; cập nhật mobile panel logo và title theo portal)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/Skins/_Default/_Header.cshtml` (Hiển thị động Logo và Tên portal theo `PortalContext.Current`, duy trì `portalId` trong form tìm kiếm)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/Skins/_Default/_Default.cshtml` (Đồng bộ `currentPortalId` vào `BreadcrumbService`)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Areas/Controls/Controllers/NavigationController.cs` (Đồng bộ `currentPortalId` vào `DynamicMenuService.GetMenuTree` và `ClearCache`)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Global.asax.cs` (Chặn an toàn `HttpRequestValidationException` trả về HTTP 400 kèm cảnh báo bảo mật, chống sập HTTP 500)
+  - `CSDL SQL Server (10.57.30.16)`:
+    + Thêm cột `PortalId INT NULL DEFAULT 0` vào bảng `dbo.TU_Menu_Header`.
+    + Cập nhật toàn bộ 334 menu hiện có gán `PortalId = 0` (thuộc Portal chính).
+    + Cập nhật Stored Procedure `tu_MenuHeader_GetForMenu` và `tu_MenuHeader_Save` nhận tham số `@PortalId INT = 0`.
+    + Khởi tạo bộ menu đặc thù độc lập cho Portal 1 (Sở KH&CN - 7 menu) và Portal 2 (UBND Phường TT - 7 menu).
+  - `scratch/test_multi_portal_menu.py` & `scratch/test_responsive_multiportal.py` (Kịch bản kiểm thử tự động đạt 100% PASS)
+  - `docs/images/multi_portal_menu_architecture.png` (Sơ đồ kiến trúc kỹ thuật đa cổng độ phân giải cao 300 DPI)
+  - `docs/HDSD_23_KIEN_TRUC_MENU_DA_CONG_MULTI_PORTAL.md` (Tài liệu Hướng dẫn Quản trị & Vận hành chi tiết)
+
+- **Chi tiết kết quả xử lý:**
+  1. **Làm rõ dữ liệu trên site hiện tại:**
+     - Xác nhận chính xác: Dữ liệu đang load trên domain `http://portal.tdt.vn` là của **Portal chính (PortalId = 0)** ("Portal T - Cổng Thông Tin Điện Tử Trung Tâm").
+     - Các Portal con hiện có trong hệ thống gồm: Portal 1 (Sở KH&CN - `skhcn.portal.tdt.vn`) và Portal 2 (UBND Phường Trung Tâm - `phuongtrungtam.portal.tdt.vn`).
+  2. **Tách biệt và động hoá Menu theo từng Portal (Phương án A):**
+     - Đã loại bỏ hoàn toàn việc gán cứng `portalId = 0` trong Razor views.
+     - Nâng cấp toàn diện chuỗi xử lý Menu từ CSDL (`TU_Menu_Header` -> Stored Procedure `tu_MenuHeader_GetForMenu`) đến tầng Biz, Cache RAM, Service và Razor Views.
+     - Khi truy cập Portal chính (`PortalId = 0`), hiển thị đầy đủ 29 mục menu của Cổng Trung Tâm.
+     - Khi truy cập Portal 1 (Sở KH&CN), hiển thị 7 mục menu đặc thù của Sở KH&CN ("Trang chủ", "Giới thiệu Sở", "Hoạt động KH&CN", "Quản lý Khoa học", "Sở hữu trí tuệ", "Dịch vụ công", "Liên hệ").
+     - Khi truy cập Portal 2 (UBND Phường TT), hiển thị 7 mục menu đặc thù của Phường ("Trang chủ", "Giới thiệu Phường", "Tin tức - Sự kiện", "Cải cách hành chính", "Đô thị & Môi trường", "Thủ tục hành chính", "Phản ánh kiến nghị").
+  3. **Kiểm thử nghiệm thu:**
+     - Toàn bộ solution `PortalT.sln` biên dịch thành công 100% (`MSBuild Exit Code: 0`).
+     - Bộ test tự động `scratch/test_multi_portal_menu.py` đạt **100% Tests PASSED** trên cả 3 Portal và các kịch bản kiểm thử bảo mật ATTT.
+     - Bộ test responsive `scratch/test_responsive_multiportal.py` xác thực giao diện chuẩn xác trên cả PC và Mobile.

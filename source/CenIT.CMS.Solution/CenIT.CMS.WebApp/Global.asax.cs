@@ -151,6 +151,18 @@ namespace CenIT.CMS.WebApp
         {
             Exception exception = Server.GetLastError();
 
+            // [ATTT SEC] Chặn an toàn HttpRequestValidationException (XSS trên QueryString/Form) tránh lỗi sập 500
+            if (exception is HttpRequestValidationException)
+            {
+                Server.ClearError();
+                Response.Clear();
+                Response.StatusCode = 400;
+                Response.ContentType = "text/html; charset=utf-8";
+                Response.Write("<!DOCTYPE html><html><head><meta charset='utf-8'><title>400 - Yêu cầu không hợp lệ</title></head><body style='font-family:sans-serif;padding:40px;text-align:center;'><h2>Cảnh báo An toàn thông tin (ATTT)</h2><p>Tham số yêu cầu chứa chuỗi ký tự tiềm ẩn nguy cơ XSS. Yêu cầu đã bị hệ thống chặn an toàn.</p><a href='/'>Quay lại Trang chủ</a></body></html>");
+                Context.ApplicationInstance.CompleteRequest();
+                return;
+            }
+
             // Kiểm tra nếu lỗi đúng là do AntiForgeryToken hết hạn/không khớp
             if (exception is HttpAntiForgeryException)
             {

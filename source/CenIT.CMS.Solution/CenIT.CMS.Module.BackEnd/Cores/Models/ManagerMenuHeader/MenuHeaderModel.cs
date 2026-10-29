@@ -62,5 +62,8 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Models.ManagerMenuHeader
 
         [CustomDisplayName("HeadMenu_LanguageKey")]
         public string LanguageKey { get; set; } = "vi-VN";
+
+        [CustomDisplayName("HeadMenu_PortalId")]
+        public int? PortalId { get; set; } = 0;
     }
 }

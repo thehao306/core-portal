@@ -4,17 +4,27 @@
 @{
     var currentCulture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
     int currentUserId = User != null && User.Identity.IsAuthenticated ? ((TSFramework.App.Principals.AppPrincipal)User).UserId : 0;
-    var dynamicMenuItems = DynamicMenuService.GetMenuTree(0, currentCulture, "HORIZONTAL", currentUserId, "Hybrid");
+    int currentPortalId = TSFramework.App.Portal.PortalContext.Current != null ? TSFramework.App.Portal.PortalContext.Current.PortalId : 0;
+    var dynamicMenuItems = DynamicMenuService.GetMenuTree(currentPortalId, currentCulture, "HORIZONTAL", currentUserId, "Hybrid");
     string renderedMenuHtml = DynamicMenuService.RenderHorizontalMenu(dynamicMenuItems, Request.RawUrl);
 }
 <div id="sidebar" class="sidebar sidebar-fixed sidebar-hover sidebar-h sidebar-top" data-swipe="true" data-backdrop="true" data-dismiss="true">
     <div class="sidebar-inner">
         @* Tieu de panel: chi hien tren mobile, kem nut dong. *@
         <div class="gov-panel-head d-xl-none">
-            <img class="gov-panel-logo" src="~/Contents/imgs/phuong/huyhieu.png" alt="" />
+            @{
+                var currentPortalMobile = TSFramework.App.Portal.PortalContext.Current;
+                var portalLogoMobile = (currentPortalMobile != null && !string.IsNullOrEmpty(currentPortalMobile.LogoFile))
+                    ? currentPortalMobile.LogoFile
+                    : Url.Content("~/Contents/imgs/phuong/huyhieu.png");
+                var portalNameMobile = (currentPortalMobile != null && currentPortalMobile.PortalId > 0 && !string.IsNullOrEmpty(currentPortalMobile.PortalName))
+                    ? currentPortalMobile.PortalName
+                    : Lang.T("Header_Title_2");
+            }
+            <img class="gov-panel-logo" src="@portalLogoMobile" alt="" />
             <span class="gov-panel-title">
                 <span class="t1">@Lang.T("Header_Title_1")</span>
-                <span class="t2">@Lang.T("Header_Title_2")</span>
+                <span class="t2">@portalNameMobile</span>
             </span>
             <button type="button" class="gov-panel-close" aria-label="@Lang.T("Menu_Title")"
                     data-toggle-mobile="sidebar" data-target="#sidebar">&times;</button>

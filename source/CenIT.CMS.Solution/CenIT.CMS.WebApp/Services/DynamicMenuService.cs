@@ -70,7 +70,7 @@ namespace CenIT.CMS.WebApp.Services
             else if (sourceType.Equals("Categories", StringComparison.OrdinalIgnoreCase))
             {
                 // Nguá»“n ChuyÃªn má»¥c tin tá»©c
-                menuTree = BuildMenuFromCategories(culture);
+                menuTree = BuildMenuFromCategories(culture, portalId);
             }
             else if (sourceType.Equals("QuickLinks", StringComparison.OrdinalIgnoreCase))
             {
@@ -111,7 +111,7 @@ namespace CenIT.CMS.WebApp.Services
             string dbLangKey = culture.Equals("en-us", StringComparison.OrdinalIgnoreCase) ? "en-US" : "vi-VN";
 
             // Náº¡p menu tÃ¹y biáº¿n tá»« TU_Menu_Header
-            var rawList = _menuHeaderCache.GetMenuViaType(null, location, dbLangKey) ?? new List<MenuHeaderModel>();
+            var rawList = _menuHeaderCache.GetMenuViaType(null, location, dbLangKey, portalId) ?? new List<MenuHeaderModel>();
             var topMenuItems = rawList.Where(m => m.ParentID == 0 || m.ParentID == null).OrderBy(m => m.Position).ToList();
 
             foreach (var rawItem in topMenuItems)
@@ -119,8 +119,8 @@ namespace CenIT.CMS.WebApp.Services
                 var menuItem = ConvertToMenuItem(rawItem, culture, accessiblePages);
                 if (menuItem != null)
                 {
-                    // Äá»‡ quy náº¡p menu con
-                    menuItem.Children = LoadChildMenuItems(rawItem.Menu_ID, location, dbLangKey, culture, accessiblePages, 1);
+                    menuItem.PortalId = portalId;
+                    menuItem.Children = LoadChildMenuItems(rawItem.Menu_ID, location, dbLangKey, culture, accessiblePages, 1, portalId);
                     result.Add(menuItem);
                 }
             }
@@ -198,10 +198,10 @@ namespace CenIT.CMS.WebApp.Services
             return false;
         }
 
-        private static List<MenuItemModel> LoadChildMenuItems(int parentId, string location, string dbLangKey, string culture, List<SysPageModel> accessiblePages, int level)
+        private static List<MenuItemModel> LoadChildMenuItems(int parentId, string location, string dbLangKey, string culture, List<SysPageModel> accessiblePages, int level, int portalId = 0)
         {
             var children = new List<MenuItemModel>();
-            var rawChildList = _menuHeaderCache.GetMenuViaType(parentId, location, dbLangKey) ?? new List<MenuHeaderModel>();
+            var rawChildList = _menuHeaderCache.GetMenuViaType(parentId, location, dbLangKey, portalId) ?? new List<MenuHeaderModel>();
 
             foreach (var childRaw in rawChildList.OrderBy(m => m.Position))
             {
@@ -209,7 +209,8 @@ namespace CenIT.CMS.WebApp.Services
                 if (childItem != null)
                 {
                     childItem.Level = level;
-                    childItem.Children = LoadChildMenuItems(childRaw.Menu_ID, location, dbLangKey, culture, accessiblePages, level + 1);
+                    childItem.PortalId = portalId;
+                    childItem.Children = LoadChildMenuItems(childRaw.Menu_ID, location, dbLangKey, culture, accessiblePages, level + 1, portalId);
                     children.Add(childItem);
                 }
             }
@@ -286,12 +287,13 @@ namespace CenIT.CMS.WebApp.Services
             return result;
         }
 
-        private static List<MenuItemModel> BuildMenuFromCategories(string culture)
+        private static List<MenuItemModel> BuildMenuFromCategories(string culture, int portalId = 0)
         {
             var result = new List<MenuItemModel>();
             try
             {
                 var cats = _catBiz.GetAll();
+                if (portalId > 0 && cats != null) { cats = cats.Where(x => x.PortalID == portalId).ToList(); }
                 if (cats != null)
                 {
                     foreach (var c in cats.Where(x => string.IsNullOrEmpty(x.ParentID) || x.ParentID == "0").OrderBy(x => x.OrderNumber))

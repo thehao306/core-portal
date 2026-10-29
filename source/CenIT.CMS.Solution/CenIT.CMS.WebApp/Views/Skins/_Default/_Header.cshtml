@@ -45,6 +45,13 @@
 
             <div class="gov-quicksearch-wrap">
                 <form action="/@culture/tim-kiem" method="get" class="gov-quicksearch-form" role="search">
+                    @{
+                        var qSearchPortal = TSFramework.App.Portal.PortalContext.Current;
+                        if (qSearchPortal != null && qSearchPortal.PortalId > 0)
+                        {
+                            <input type="hidden" name="portalId" value="@qSearchPortal.PortalId" />
+                        }
+                    }
                     <input type="text" name="q" class="gov-quicksearch-input" placeholder="@Lang.T("Header_QuickSearch_Placeholder")" required />
                     <button type="submit" class="gov-quicksearch-btn" title="@Lang.T("Header_QuickSearch_Button")">
                         <i class="fa fa-search"></i>
@@ -83,14 +90,23 @@
             @* Lớp vàng: đặc bên trái, tan dần sang phải để lộ ảnh. *@
             <div class="gov-bg"></div>
 
+            @{
+                var currentPortalHeader = TSFramework.App.Portal.PortalContext.Current;
+                var headerLogo = (currentPortalHeader != null && !string.IsNullOrEmpty(currentPortalHeader.LogoFile))
+                    ? currentPortalHeader.LogoFile
+                    : Url.Content("~/Contents/imgs/phuong/huyhieu.png");
+                var headerTitle2 = (currentPortalHeader != null && currentPortalHeader.PortalId > 0 && !string.IsNullOrEmpty(currentPortalHeader.PortalName))
+                    ? currentPortalHeader.PortalName
+                    : Lang.T("Header_Title_2");
+            }
             @* Huy hiệu + tiêu đề, nổi trên cùng. *@
             <div class="gov-hero">
-                <a class="gov-logo" href="/@culture" title="@Lang.T("App_Title")">
-                    <img src="~/Contents/imgs/phuong/huyhieu.png" alt="@Lang.T("App_Title")" />
+                <a class="gov-logo" href="/@culture" title="@headerTitle2">
+                    <img src="@headerLogo" alt="@headerTitle2" />
                 </a>
                 <div class="gov-desc">
                     <div class="gov-title-1">@Lang.T("Header_Title_1")</div>
-                    <h1 class="gov-title-2">@Lang.T("Header_Title_2")</h1>
+                    <h1 class="gov-title-2">@headerTitle2</h1>
                 </div>
 
                 @* Nut mo menu: nam cuoi hang nay nen tren mobile no can phai,

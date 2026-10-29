@@ -79,10 +79,10 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.ManagerMenuHeader
             return listHeadMenus;
         }
 
-        public List<MenuHeaderModel> GetMenuViaType(int? parenId = null, string userFor = null, string languageKey = "vi-VN")
+        public List<MenuHeaderModel> GetMenuViaType(int? parenId = null, string userFor = null, string languageKey = "vi-VN", int portalId = 0)
         {
             var dataHeadMenus = AppProcessor.ProcedureProvider.ExecuteTypedList<MenuHeaderModel>(_tuMenuHeaderGetForMenu,
-                DATA_PROVIDER_NAME, parenId, userFor, languageKey);
+                DATA_PROVIDER_NAME, parenId, userFor, languageKey, portalId);
             return dataHeadMenus;
         }
 
@@ -120,7 +120,8 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.ManagerMenuHeader
                 model.LinkURL,
                 model.Position,
                 model.UseFor,
-                model.LanguageKey
+                model.LanguageKey,
+                model.PortalId ?? 0
             );
 
             return idHeader.GetValueOrDefault(0);

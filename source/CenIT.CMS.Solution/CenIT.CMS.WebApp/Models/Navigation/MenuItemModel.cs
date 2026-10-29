@@ -36,5 +36,6 @@ namespace CenIT.CMS.WebApp.Models.Navigation
         public string CssClass { get; set; }
         public bool IsExternal { get; set; }
         public bool ShowInMenu { get; set; } = true;
+        public int PortalId { get; set; } = 0;
     }
 }
