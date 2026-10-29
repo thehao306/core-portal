@@ -1162,7 +1162,7 @@ a.news-title-badge:focus {
 }
 
 .gov-breadcrumb-nav .breadcrumb-item + .breadcrumb-item::before {
-    content: "â€º";
+    content: "\203A";
     font-size: 15px;
     color: #94a3b8;
     padding: 0 8px;

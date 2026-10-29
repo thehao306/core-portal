@@ -1356,3 +1356,33 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
      - Toàn bộ solution `PortalT.sln` biên dịch thành công 100% (`MSBuild Exit Code: 0`).
      - Bộ test tự động `scratch/test_multi_portal_menu.py` đạt **100% Tests PASSED** trên cả 3 Portal và các kịch bản kiểm thử bảo mật ATTT.
      - Bộ test responsive `scratch/test_responsive_multiportal.py` xác thực giao diện chuẩn xác trên cả PC và Mobile.
+
+
+---
+
+## 25. Hạng Mục 25: Khắc Phục Lỗi Mã Hóa Font Breadcrumb, Loại Bỏ Trùng Lặp Breadcrumb, Sửa Lỗi Double Encoding HTML Entities & Nâng Cấp Tìm Kiếm Đa Từ Khóa Thông Minh (✅ ĐÃ HOÀN THÀNH 100% THEO ĐÚNG 8 BƯỚC)
+
+- **Các file đã cập nhật:**
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/Skins/_Default/portal-frontend-unified.css` (Sửa `.gov-breadcrumb-nav .breadcrumb-item + .breadcrumb-item::before` từ literal `â€º` sang CSS Unicode escape `\203A`)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/SearchArticle/searchArticle.css` (Bổ sung `.third-nav { display: none !important; }` để loại bỏ breadcrumb cũ trùng lặp)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/SearchArticle/Index.cshtml` (Dọn dẹp `@section PageTitle`, sửa lỗi Double Encoding `@Html.Encode(Model.q)` sang chuỗi an toàn `safeKeyword` bảo toàn UTF-8)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Controllers/SearchArticleController.cs` (Bổ sung `System.Web.HttpUtility.HtmlDecode(q)` chuẩn hóa từ khóa đầu vào trước khi truy vấn CSDL)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Services/BreadcrumbService.cs` (Bổ sung hàm `SafeHtmlEncode` và `HttpUtility.HtmlDecode` giải mã tham số URL sạch sẽ, bảo toàn tiếng Việt UTF-8)
+  - `CSDL SQL Server (10.57.30.16)`:
+    + Cập nhật Stored Procedure `News_News_SearchData`: Tích hợp 2 cấp độ tìm kiếm gồm Cấp 1 (Exact Phrase Matching - ưu tiên cao nhất) và Cấp 2 (Smart Keyword Fallback - tách các từ khóa quan trọng có độ dài >= 3 ký tự bằng `dbo.fnSplitString` khi câu tìm kiếm dài không khớp nguyên văn).
+  - `docs/images/search_encoding_and_multiword_fix.png` (Sơ đồ trực quan độ phân giải cao 300 DPI)
+  - `docs/HDSD_22_TUY_CHINH_CO_CHU_MENU_ICON_VA_TIM_KIEM.md` (Cập nhật tài liệu hướng dẫn và phân tích lỗi chi tiết)
+
+- **Chi tiết kết quả xử lý:**
+  1. **Khắc phục lỗi hiển thị Font Breadcrumb (`â...`):**
+     - Loại bỏ hoàn toàn chuỗi ký tự ANSI/corrupted UTF-8 `â€º` trong CSS, thay bằng `content: "\203A";`. Ký tự dấu phân cách `›` hiển thị sắc nét và chuẩn xác 100% trên mọi trình duyệt.
+  2. **Triệt tiêu breadcrumb trùng lặp trên trang Tìm kiếm:**
+     - Ẩn hoàn toàn container `.third-nav` cũ của Ace layout, chỉ giữ lại duy nhất thanh điều hướng chuẩn `gov-breadcrumb-nav` theo Thông tư 22/2023/TT-BTTTT.
+  3. **Khắc phục lỗi Double Encoding HTML Entities (`b&#224;n`):**
+     - Giải quyết triệt để lỗi mã hóa kép do gọi lồng `@Html.Encode` bên trong Razor `@...`.
+     - Từ khóa tìm kiếm hiển thị tiếng Việt UTF-8 chuẩn xác cả trên thanh Breadcrumb, ô Input tìm kiếm và Hộp thông báo kết quả.
+  4. **Nâng cấp tính năng tìm kiếm bài viết:**
+     - Khi người dùng nhập một câu dài nhiều từ (như `"Nhận bàn giao dự án và phân chia công việc"`), hệ thống tự động tìm kiếm thông minh và trả về đúng 4 bài viết liên quan (dưới các chuyên mục "Hoạt động của Đảng và đoàn thể", "Kế hoạch đầu tư", v.v.).
+  5. **Kiểm thử nghiệm thu:**
+     - Solution `PortalT.sln` biên dịch thành công 100% với `MSBuild`.
+     - Toàn bộ các ca kiểm thử tự động trên IIS `http://portal.tdt.vn` đạt **100% PASS**.

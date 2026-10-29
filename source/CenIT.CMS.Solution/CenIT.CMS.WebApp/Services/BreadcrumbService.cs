@@ -138,6 +138,11 @@ namespace CenIT.CMS.WebApp.Services
                 {
                     // Tìm kiếm
                     string query = httpContext.Request.QueryString["q"] ?? "";
+                    query = HttpUtility.HtmlDecode(query).Trim();
+                    if (!string.IsNullOrEmpty(query))
+                    {
+                        query = System.Text.RegularExpressions.Regex.Replace(query, @"[<>""']", "").Trim();
+                    }
                     string searchLabel = string.IsNullOrEmpty(query) ? "Tìm kiếm" : $"Tìm kiếm: \"{query}\"";
                     items.Add(new BreadcrumbItem
                     {
@@ -382,6 +387,16 @@ namespace CenIT.CMS.WebApp.Services
             return title;
         }
 
+        private static string SafeHtmlEncode(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return string.Empty;
+            return text.Replace("&", "&amp;")
+                       .Replace("<", "&lt;")
+                       .Replace(">", "&gt;")
+                       .Replace("\"", "&quot;")
+                       .Replace("'", "&#39;");
+        }
+
         private static string RenderHtml(List<BreadcrumbItem> items)
         {
             if (items == null || items.Count <= 1) return string.Empty;
@@ -393,7 +408,7 @@ namespace CenIT.CMS.WebApp.Services
             for (int i = 0; i < items.Count; i++)
             {
                 var item = items[i];
-                string title = HttpUtility.HtmlEncode(item.Title);
+                string title = SafeHtmlEncode(item.Title);
                 string url = HttpUtility.HtmlAttributeEncode(item.Url);
 
                 if (i == items.Count - 1)

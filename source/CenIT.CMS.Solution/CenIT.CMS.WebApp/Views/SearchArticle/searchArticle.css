@@ -1,3 +1,8 @@
+/* Ẩn breadcrumb cũ của _PageLayout để tránh trùng lặp với gov-breadcrumb-nav chuẩn TT22 */
+.third-nav {
+    display: none !important;
+}
+
 /* Giao diện tìm kiếm tin bài chuẩn Cổng Thông Tin Điện Tử (Portal Design System) */
 .search-page-wrapper {
     font-family: var(--tnt-font, 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif) !important;

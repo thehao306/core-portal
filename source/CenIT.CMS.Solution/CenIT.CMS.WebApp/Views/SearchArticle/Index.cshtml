@@ -10,8 +10,6 @@
 }
 
 @section PageTitle{
-    <li id="brcr_0"><a href="/@culture"><i class="fa fa-lg fa-home mr-1"></i><span>Trang chủ</span></a></li>
-    <li id="brcr_1"><a href="/@culture/tim-kiem"><span>Tìm kiếm bài viết</span></a></li>
 }
 
 @section PageAction{
@@ -58,9 +56,10 @@
     }
     else if (Model.lsCats == null || Model.lsCats.Count == 0)
     {
+        var safeKeyword = (Model.q ?? "").Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;").Replace("'", "&#39;");
         <div class="alert alert-warning border-0 shadow-sm search-notice-box">
             <i class="fa fa-exclamation-triangle fa-lg mr-2 text-warning"></i>
-            Không tìm thấy bài viết nào phù hợp với từ khóa: "<strong>@Html.Encode(Model.q)</strong>". Vui lòng thử lại với từ khóa khác.
+            Không tìm thấy bài viết nào phù hợp với từ khóa: "<strong>@Html.Raw(safeKeyword)</strong>". Vui lòng thử lại với từ khóa khác.
         </div>
     }
     else

@@ -41,7 +41,8 @@ namespace CenIT.CMS.WebApp.Controllers
         [ValidateInput(false)]
         public ActionResult Index(int id = 0, string tg = "", string q = "", string m = "")
         {
-            q = (q ?? "").Trim();
+            // Giải mã HTML entities nếu có (ví dụ &#224; -> à) để truy vấn CSDL chính xác
+            q = System.Web.HttpUtility.HtmlDecode(q ?? "").Trim();
             // Lọc an toàn chống XSS & script injection
             if (!string.IsNullOrEmpty(q))
             {

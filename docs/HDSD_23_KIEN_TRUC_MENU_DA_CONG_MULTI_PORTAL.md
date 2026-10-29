@@ -123,3 +123,4 @@ Khi ban quản trị thêm một Portal thành viên mới vào hệ thống:
 2. **Bước 2:** Thêm tên miền hoặc HTTP alias trong bảng `dbo.Sys_PortalAliases` (ví dụ: `gddt.portal.tdt.vn`).
 3. **Bước 3:** Tạo các mục menu cho Portal mới trong bảng `dbo.TU_Menu_Header` với cột `PortalId = 3` (hoặc thông qua giao diện quản trị Menu ở Backend).
 4. **Bước 4:** Xóa bộ nhớ đệm RAM bằng cách gọi `PortalContext.InvalidateCache()` và `DynamicMenuService.ClearCache(3)`. Menu của Portal mới sẽ lập tức hoạt động độc lập và hoàn toàn tách biệt.
+
