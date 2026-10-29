@@ -1386,3 +1386,7 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
   5. **Kiểm thử nghiệm thu:**
      - Solution `PortalT.sln` biên dịch thành công 100% với `MSBuild`.
      - Toàn bộ các ca kiểm thử tự động trên IIS `http://portal.tdt.vn` đạt **100% PASS**.
+
+- **Bổ sung khắc phục triệt để lỗi FontAwesome Chevron cho Breadcrumb:**
+  - Chuyển hẳn ký hiệu phân cách breadcrumb sang icon Font Awesome 5 Free chuẩn (`\f105` - `fa-angle-right`).
+  - Nhúng định nghĩa CSS trực tiếp trong block scoped của `BreadcrumbService.cs` kết hợp nâng cache-buster `portal-frontend-unified.css?v=20261029_v14_fixed` trong `_Default.cshtml` để vô hiệu hóa hoàn toàn cache cũ trên trình duyệt người dùng.

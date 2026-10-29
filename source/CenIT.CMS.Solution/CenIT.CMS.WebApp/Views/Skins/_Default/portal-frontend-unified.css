@@ -1162,11 +1162,14 @@ a.news-title-badge:focus {
 }
 
 .gov-breadcrumb-nav .breadcrumb-item + .breadcrumb-item::before {
-    content: "\203A";
-    font-size: 15px;
-    color: #94a3b8;
-    padding: 0 8px;
-    font-weight: 600;
+    content: "\f105" !important;
+    font-family: "Font Awesome 5 Free" !important;
+    font-weight: 900 !important;
+    font-size: 11px !important;
+    color: #94a3b8 !important;
+    padding: 0 8px !important;
+    display: inline-block !important;
+    vertical-align: middle;
 }
 
 .gov-breadcrumb-nav .breadcrumb-item a {

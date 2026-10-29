@@ -402,6 +402,7 @@ namespace CenIT.CMS.WebApp.Services
             if (items == null || items.Count <= 1) return string.Empty;
 
             var sb = new StringBuilder();
+            sb.AppendLine("<style>.gov-breadcrumb-nav .breadcrumb-item + .breadcrumb-item::before { content: \"\\f105\" !important; font-family: \"Font Awesome 5 Free\" !important; font-weight: 900 !important; font-size: 11px !important; color: #94a3b8 !important; padding: 0 8px !important; display: inline-block !important; vertical-align: middle; }</style>");
             sb.AppendLine("<nav aria-label='breadcrumb' class='gov-breadcrumb-nav my-2'>");
             sb.AppendLine("  <ol class='breadcrumb bg-transparent p-0 m-0 d-flex align-items-center flex-wrap'>");
 
