@@ -1,4 +1,4 @@
-﻿@using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls
+@using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models.Xmls
 @using TSFramework.App.Processors
 
 @{
@@ -124,6 +124,8 @@
         var savedContrast = localStorage.getItem('portal_high_contrast');
         if (savedContrast === 'true') {
             document.body.classList.add('portal-high-contrast');
+            var btn = document.getElementById('btn-contrast');
+            if (btn) btn.classList.add('active');
         }
     })();
 
@@ -144,6 +146,8 @@
     function togglePortalHighContrast() {
         var isContrast = document.body.classList.toggle('portal-high-contrast');
         localStorage.setItem('portal_high_contrast', isContrast ? 'true' : 'false');
+        var btn = document.getElementById('btn-contrast');
+        if (btn) btn.classList.toggle('active', isContrast);
     }
 
     var isSpeaking = false;

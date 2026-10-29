@@ -1254,3 +1254,27 @@ oidungdaxuly.md, commit rõ ràng và BẮT BUỘC thực hiện git push origin
   + **TỔNG CỘNG 50/50 KỊCH BẢN KIỂM THỬ ĐẠT CHUẨN 100% PASS TRÊN PRODUCTION IIS.**
 
 
+
+
+---
+
+## 22. Hạng Mục 22: Chuẩn Hóa Tiện Ích Trợ Năng (A11Y) — Cách Ly Cỡ Chữ & Chế Độ Tương Phản Chuẩn Cổng TTĐT (✅ ĐÃ HOÀN THÀNH)
+
+- **Các file đã cập nhật:**
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/Skins/_Default/portal-frontend-unified.css` (Cập nhật quy tắc scoped font-size và high contrast)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/Skins/_Default/_Header.cshtml` (Đồng bộ trạng thái active cho nút bấm tương phản)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/Shared/_AccessibilityToolbar.cshtml` (Đồng bộ style tương phản và cách ly co giãn cỡ chữ)
+  - `source/CenIT.CMS.Solution/CenIT.CMS.WebApp/Views/Skins/_Default/_Default.cshtml` (Cập nhật cache-busting `?v=20261029_v11`)
+  - `docs/images/accessibility_layout_isolation.png` (Sơ đồ kiến trúc cách ly 300 DPI)
+  - `docs/HDSD_21_TIEN_ICH_TRO_NANG_VA_TUONG_PHAN_A11Y.md` (Tài liệu hướng dẫn vận hành)
+- **Nội dung xử lý:**
+  1. **Khắc phục triệt để lỗi vỡ layout khi tăng cỡ chữ (`A-`, `A`, `A+`):**
+     - Giới hạn phạm vi co giãn cỡ chữ chỉ tác động vào vùng đọc tin tức / văn bản (`.page-content`, `.box-article`, `article`, `.dnn-pane`, `.card-body`).
+     - Bảo vệ bất biến 100% kích thước font của Thanh Menu ngang (giữ chuẩn 1 hàng duy nhất), Header, Quốc huy, Banner, Thanh tìm kiếm và Footer.
+  2. **Chuẩn hóa chế độ Tương Phản Cao Chuẩn Cổng TTĐT:**
+     - Loại bỏ hoàn toàn bảng màu vàng neon trên nền đen (`#ffff00` / `#121212`) gây biến dạng và sai lệch mã màu nhận diện thương hiệu chính quyền.
+     - Triển khai chế độ tương phản đọc sáng đạt chuẩn WCAG AAA: Nền trắng tinh `#ffffff`, chữ đen tuyền đậm nét `#000000`, liên kết xanh đậm `#002d9c` có gạch chân, đường viền sắc nét `#334155`.
+     - Bảo toàn nguyên vẹn 100% màu sắc cờ hoa, quốc huy, logo, banner phong cảnh và thanh menu điều hướng.
+  3. **Kiểm thử nghiệm thu:**
+     - Kiểm thử tải trang trên IIS Production `http://portal.tdt.vn/` đạt HTTP 200 OK.
+     - Đã xuất tài liệu HDSD và sơ đồ trực quan 300 DPI.

@@ -2119,69 +2119,136 @@ a.news-title-badge:focus {
     background: #ff0000;
 }
 
-/* 9.3. Lá»›p Káº¿ Thá»«a Cá»¡ Chá»¯ (Font Size Accessibility Modifiers) */
-body.portal-font-sm {
+/* 9.3. Lớp Kế Thừa Cỡ Chữ (Font Size Accessibility Modifiers) */
+/* Chỉ áp dụng tăng giảm cỡ chữ cho vùng nội dung thông tin / bài viết / tin tức */
+body.portal-font-sm .page-content,
+body.portal-font-sm .box-article,
+body.portal-font-sm .dnn-pane,
+body.portal-font-sm article,
+body.portal-font-sm .detail-content,
+body.portal-font-sm .card-body {
     font-size: 13.5px !important;
 }
-body.portal-font-sm p, body.portal-font-sm span, body.portal-font-sm a, body.portal-font-sm li {
+body.portal-font-sm .page-content p,
+body.portal-font-sm .page-content span:not([class*="fa-"]):not([class*="badge"]),
+body.portal-font-sm .page-content a,
+body.portal-font-sm .page-content li {
     font-size: 13px !important;
 }
 
-body.portal-font-md {
+body.portal-font-md .page-content,
+body.portal-font-md .box-article,
+body.portal-font-md .dnn-pane {
     font-size: 15px !important;
 }
 
-body.portal-font-lg {
-    font-size: 17.5px !important;
-}
-body.portal-font-lg p, body.portal-font-lg span, body.portal-font-lg a, body.portal-font-lg li {
+body.portal-font-lg .page-content,
+body.portal-font-lg .box-article,
+body.portal-font-lg .dnn-pane,
+body.portal-font-lg article,
+body.portal-font-lg .detail-content,
+body.portal-font-lg .card-body {
     font-size: 17px !important;
-    line-height: 1.7 !important;
 }
-body.portal-font-lg h1 { font-size: 26px !important; }
-body.portal-font-lg h2 { font-size: 22px !important; }
-body.portal-font-lg h3 { font-size: 19px !important; }
+body.portal-font-lg .page-content p,
+body.portal-font-lg .page-content span:not([class*="fa-"]):not([class*="badge"]),
+body.portal-font-lg .page-content a,
+body.portal-font-lg .page-content li {
+    font-size: 16.5px !important;
+    line-height: 1.65 !important;
+}
+body.portal-font-lg .page-content h1 { font-size: 24px !important; }
+body.portal-font-lg .page-content h2 { font-size: 20px !important; }
+body.portal-font-lg .page-content h3 { font-size: 18px !important; }
 
-/* 9.4. Cháº¿ Äá»™ TÆ°Æ¡ng Pháº£n Cao (WCAG High Contrast Theme) */
+/* BẢO VỆ TUYỆT ĐỐI HEADER, THANH MENU VÀ FOOTER KHÔNG BỊ CO GIÃN CỠ CHỮ */
+#sidebar,
+#sidebar.sidebar,
+#sidebar ul.nav,
+#sidebar ul.nav > .nav-link,
+#sidebar ul.nav > .nav-item-group > .nav-link,
+#sidebar .nav-text,
+#sidebar .nav-text > span,
+.gov-header,
+.gov-topbar-accessibility,
+.gov-banner,
+.site-footer,
+.site-footer p,
+.site-footer span,
+.site-footer a {
+    font-size: unset;
+}
+
+/* 9.4. Chế Độ Tương Phản Cao Chuẩn Cổng TTĐT (High Contrast Reading Mode - WCAG AAA Compliant) */
 body.portal-high-contrast {
-    background-color: #000000 !important;
-    color: #ffff00 !important;
+    background-color: #f1f5f9 !important;
+    color: #000000 !important;
 }
 
-body.portal-high-contrast .gov-header,
-body.portal-high-contrast .site-footer,
-body.portal-high-contrast .gov-banner,
 body.portal-high-contrast .page-content,
-body.portal-high-contrast .container,
 body.portal-high-contrast .box-article,
-body.portal-high-contrast .card {
-    background-color: #121212 !important;
-    color: #ffff00 !important;
-    border-color: #ffff00 !important;
+body.portal-high-contrast .card,
+body.portal-high-contrast .card-body,
+body.portal-high-contrast .dnn-pane,
+body.portal-high-contrast article {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #334155 !important;
 }
 
-body.portal-high-contrast a,
-body.portal-high-contrast a:visited {
-    color: #00ffff !important;
+body.portal-high-contrast .page-content p,
+body.portal-high-contrast .page-content span:not([class*="fa-"]):not([class*="badge"]),
+body.portal-high-contrast .page-content li,
+body.portal-high-contrast .page-content td,
+body.portal-high-contrast .page-content th,
+body.portal-high-contrast .page-content h1,
+body.portal-high-contrast .page-content h2,
+body.portal-high-contrast .page-content h3,
+body.portal-high-contrast .page-content h4,
+body.portal-high-contrast .card-title,
+body.portal-high-contrast #tieu_de_tin_bai {
+    color: #000000 !important;
+    font-weight: 500;
+}
+
+body.portal-high-contrast .page-content a,
+body.portal-high-contrast .box-article a,
+body.portal-high-contrast .card a {
+    color: #002d9c !important;
     text-decoration: underline !important;
+    font-weight: 600;
 }
 
-body.portal-high-contrast a:hover {
-    color: #ffffff !important;
-    background-color: #333333 !important;
+body.portal-high-contrast .page-content a:hover,
+body.portal-high-contrast .box-article a:hover {
+    color: #b91c1c !important;
 }
 
-body.portal-high-contrast p,
-body.portal-high-contrast span,
-body.portal-high-contrast div,
-body.portal-high-contrast li,
-body.portal-high-contrast td,
+body.portal-high-contrast .card,
+body.portal-high-contrast .box-article,
+body.portal-high-contrast .border,
+body.portal-high-contrast table,
 body.portal-high-contrast th,
-body.portal-high-contrast h1,
-body.portal-high-contrast h2,
-body.portal-high-contrast h3,
-body.portal-high-contrast h4 {
-    color: #ffff00 !important;
+body.portal-high-contrast td {
+    border-color: #475569 !important;
+}
+
+/* BẢO TOÀN NGUYÊN VẸN MÃ MÀU THƯƠNG HIỆU / HEADER / BANNER / MENU CHÍNH */
+body.portal-high-contrast .gov-header,
+body.portal-high-contrast .gov-banner,
+body.portal-high-contrast .gov-hero,
+body.portal-high-contrast .gov-desc,
+body.portal-high-contrast .gov-title-1,
+body.portal-high-contrast .gov-title-2,
+body.portal-high-contrast #sidebar,
+body.portal-high-contrast #sidebar.sidebar,
+body.portal-high-contrast #sidebar ul.nav,
+body.portal-high-contrast #sidebar ul.nav > .nav-link,
+body.portal-high-contrast #sidebar ul.nav > .nav-item-group > .nav-link,
+body.portal-high-contrast .gov-topbar-accessibility {
+    color: inherit;
+    background-color: inherit;
+    border-color: inherit;
 }
 
 /* 9.5. Huy Hiá»‡u GiÃ¡m SÃ¡t EMC & ThÃ´ng Tin PhÃ¡p LÃ½ ChÃ¢n Trang */

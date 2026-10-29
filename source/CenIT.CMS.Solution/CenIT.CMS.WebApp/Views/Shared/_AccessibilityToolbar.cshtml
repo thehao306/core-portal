@@ -1,4 +1,4 @@
-@* [WP-1.3 / Thông tư 22/2023/TT-BTTTT & WCAG 2.1] Thanh công cụ hỗ trợ tiếp cận dành cho người khuyết tật *@
+﻿@* [WP-1.3 / Thông tư 22/2023/TT-BTTTT & WCAG 2.1] Thanh công cụ hỗ trợ tiếp cận dành cho người khuyết tật *@
 <div id="govAccessibilityWidget" class="gov-a11y-widget gov-a11y-toolbar" aria-label="Công cụ hỗ trợ tiếp cận (WCAG 2.1)">
     <button type="button" id="govA11yToggleBtn" class="btn btn-info rounded-circle shadow-lg d-flex align-items-center justify-content-center"
             title="Hỗ trợ người khuyết tật & Tùy chỉnh hiển thị (WCAG 2.1)"
@@ -51,21 +51,36 @@
 
 <style>
     body.gov-a11y-high-contrast {
-        background-color: #000000 !important;
-        color: #ffff00 !important;
-        filter: contrast(135%);
+        background-color: #f1f5f9 !important;
+        color: #000000 !important;
     }
-    body.gov-a11y-high-contrast a {
-        color: #00ffff !important;
+    body.gov-a11y-high-contrast .page-content,
+    body.gov-a11y-high-contrast .box-article,
+    body.gov-a11y-high-contrast .card {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border-color: #334155 !important;
+    }
+    body.gov-a11y-high-contrast .page-content p,
+    body.gov-a11y-high-contrast .page-content span:not([class*="fa-"]),
+    body.gov-a11y-high-contrast .page-content li {
+        color: #000000 !important;
+        font-weight: 500;
+    }
+    body.gov-a11y-high-contrast .page-content a {
+        color: #002d9c !important;
         text-decoration: underline !important;
+        font-weight: 600;
     }
     body.gov-a11y-grayscale {
         filter: grayscale(100%);
     }
-    body.gov-a11y-dyslexia {
-        letter-spacing: 0.06em !important;
-        word-spacing: 0.14em !important;
-        line-height: 1.85 !important;
+    body.gov-a11y-dyslexia .page-content,
+    body.gov-a11y-dyslexia .box-article,
+    body.gov-a11y-dyslexia article {
+        letter-spacing: 0.05em !important;
+        word-spacing: 0.12em !important;
+        line-height: 1.8 !important;
     }
 </style>
 
@@ -78,7 +93,14 @@
 
         var fontScale = parseInt(localStorage.getItem("gov_a11y_font") || "100", 10);
         function applyState() {
-            document.documentElement.style.fontSize = fontScale + "%";
+            var contentArea = document.querySelector(".page-content, .dnn-pane, article, main");
+            if (contentArea) {
+                if (fontScale === 100) {
+                    contentArea.style.fontSize = "";
+                } else {
+                    contentArea.style.fontSize = fontScale + "%";
+                }
+            }
             document.body.classList.toggle("gov-a11y-high-contrast", localStorage.getItem("gov_a11y_contrast") === "1");
             document.body.classList.toggle("gov-a11y-grayscale", localStorage.getItem("gov_a11y_grayscale") === "1");
             document.body.classList.toggle("gov-a11y-dyslexia", localStorage.getItem("gov_a11y_dyslexia") === "1");
