@@ -28,17 +28,17 @@ cd core-portal
 
 ## 3. Bước 2: Khôi phục Cơ sở dữ liệu (SQL Server)
 
+File backup đầy đủ của CSDL đã được đóng gói sẵn trong repo tại **`database/coreportal.cenit.vn_full.sql`** (~75 MB, gồm toàn bộ `140` bảng, `597` stored procedure, `39` function, `125` synonym, `39` user-defined table type và dữ liệu của `127` bảng).
+
 1. Tạo một database rỗng trên SQL Server (ví dụ `coreportal.cenit.vn`):
    ```sql
    CREATE DATABASE [coreportal.cenit.vn];
    ```
-2. Nạp file backup CSDL (`.sql` hoặc `.bak`) vào database vừa tạo:
-   - **Nếu dùng file `.sql`** (khuyên dùng `sqlcmd` với `-f 65001` để giữ chuẩn tiếng Việt UTF-8):
-     ```powershell
-     sqlcmd -S "<TEN_SERVER_SQL>" -d "coreportal.cenit.vn" -E -f 65001 -i "<duong_dan_toi_file_db>.sql" -o "db_restore.log"
-     ```
-     *(Nếu đăng nhập bằng SQL Login thay vì Windows Authentication `-E`, đổi `-E` thành `-U "<sql_user>" -P "<sql_password>"`.)*
-   - **Nếu dùng file `.bak`**: mở **SSMS** → chuột phải **Databases** → **Restore Database...** → chọn file `.bak` và khôi phục vào database đích.
+2. Nạp file backup CSDL vào database vừa tạo bằng `sqlcmd` với `-f 65001` để giữ chuẩn tiếng Việt UTF-8 (khuyên dùng thay vì mở file 75 MB trực tiếp trong SSMS để tránh tràn RAM):
+   ```powershell
+   sqlcmd -S "<TEN_SERVER_SQL>" -d "coreportal.cenit.vn" -E -f 65001 -i "database\coreportal.cenit.vn_full.sql" -o "db_restore.log"
+   ```
+   *(Nếu đăng nhập bằng SQL Login thay vì Windows Authentication `-E`, đổi `-E` thành `-U "<sql_user>" -P "<sql_password>"`.)*
 3. Kiểm tra lại số lượng bảng sau khi khôi phục:
    ```sql
    SELECT COUNT(*) AS TableCount FROM sys.tables WHERE is_ms_shipped = 0;
@@ -112,3 +112,4 @@ Mở trình duyệt truy cập: `http://localhost:8088/`
 - `docs/HDSD_04_CAU_HINH_VA_TRIEN_KHAI_IIS.md` — Chi tiết cấu hình và kiểm thử IIS.
 - `docs/HDSD_01_AN_TOAN_THONG_TIN.md` — Các cấu hình & chốt chặn an toàn thông tin.
 - `docs/HDSD_17_HUONG_DAN_CODE_TOAN_DIEN_CORE_PORTAL.md` — Kiến trúc phát triển module, Skin và Control.
+
