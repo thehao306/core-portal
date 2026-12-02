@@ -1,9 +1,10 @@
-﻿@using TSFramework.App.Processors
+﻿@using System.Collections.Generic
+@using TSFramework.App.Processors
 @model CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.Cate_TinTaiChinhModel
 
 @Html.AntiForgeryToken()
 @Html.HiddenFor(model => model.TinTaiChinh_ID)
-@Html.HiddenFor(model => model.UrlFileOrLink)
+@Html.HiddenFor(model => model.UrlFileOrLink, new { id = "hdnUrlFileOrLink" })
 <div class="form-group row">
     @Html.TitleFor(model => model.TieuDe, new { @class = "col-md-2 col-form-label text-sm-right pr-0 font-bold" })
     <div class="col-md-9">
@@ -28,7 +29,7 @@
 <div class="form-group row">
     @Html.TitleFor(model => model.NgayCongKhai, new { @class = "col-md-2 col-form-label text-sm-right pr-0 font-bold" })
     <div class="col-md-9">
-        @Html.TextBoxFor(model => model.NgayCongKhai, new { @class = "form-control", placeholder = "Thời gian đăng", min = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") })
+        @Html.TextBoxFor(model => model.NgayCongKhai, "{0:dd/MM/yyyy HH:mm:ss}", new { @class = "form-control", placeholder = "Thời gian đăng" })
         @Html.ValidationMessageFor(model => model.NgayCongKhai, "", new { @class = "text-danger" })
     </div>
 </div>
@@ -42,7 +43,8 @@
 <div class="form-group row">
     @Html.TitleFor(model => model.LoaiTaiChinh_ID, new { @class = "col-md-2 col-form-label text-sm-right pr-0 font-bold" })
     <div class="col-md-9">
-        @Html.DropDownListFor(model => model.LoaiTaiChinh_ID, new SelectList(Model.ListLoaiTaiChinh, "Value", "Text"), "", new { @class = "col form-control" })
+        @Html.DropDownListFor(model => model.LoaiTaiChinh_ID, new SelectList(Model.ListLoaiTaiChinh ?? new List<SelectListItem>(), "Value", "Text"), "-- Chọn loại tài chính --", new { @class = "col form-control" })
+        @Html.ValidationMessageFor(model => model.LoaiTaiChinh_ID, "", new { @class = "text-danger" })
     </div>
 </div>
 <div class="form-group row">
@@ -78,12 +80,6 @@
         </label>
     </div>
 </div>
-@*<div class="form-group row" id="fileInputGroup">
-        <div class="col-md-2"></div>
-        <div class="col-md-9">
-            <input type="file" name="FileUpload" class="form-control col-md-10" />
-        </div>
-    </div>*@
 <div id="fileInputGroup">
     <div class="form-group row">
         <div class="col-md-2"></div>
@@ -98,7 +94,7 @@
         <div class="form-group row">
             <div class="col-md-2"></div>
             <div class="col-md-9" style="margin-top: 5px">
-                <a href="@Model.UrlFileOrLink" target="_blank">
+                <a href="@Model.UrlFileOrLink" target="_blank" rel="noopener noreferrer">
                     <i class="fa fa-download" aria-hidden="true"></i>
                     &nbsp;<span role="button"><u>@System.IO.Path.GetFileName(Model.UrlFileOrLink)</u></span>
                 </a>
@@ -110,7 +106,7 @@
     <div class="col-md-2"></div>
     <div class="col-md-9">
         @Html.TextBoxFor(model => model.UrlFileOrLink,
-            new { @class = "form-control", placeholder = "Nhập link..." })
+            new { id = "txtUrlFileOrLink", @class = "form-control", placeholder = "Nhập link..." })
         @Html.ValidationMessageFor(model => model.UrlFileOrLink, "", new { @class = "text-danger" })
     </div>
 </div>
@@ -137,13 +133,18 @@
         if (value == "1") {
             $('#fileInputGroup').show();
             $('#linkInputGroup').hide();
+            $('#hdnUrlFileOrLink').prop('disabled', false);
+            $('#txtUrlFileOrLink').prop('disabled', true);
         } else if (value == "2") {
             $('#fileInputGroup').hide();
             $('#linkInputGroup').show();
+            $('#hdnUrlFileOrLink').prop('disabled', true);
+            $('#txtUrlFileOrLink').prop('disabled', false);
         }
     }
 
     function reloadCKEditor() {
+        if (typeof CKEDITOR === 'undefined') return;
         var editor = CKEDITOR.instances['Content'];
         if (editor) { editor.destroy(true); }
         editor = CKEDITOR.replace('Content', {
@@ -158,27 +159,25 @@
     $(document).ready(function () {
         toggleFileLink();
         $('input[name="FileOrLink"]').change(toggleFileLink);
-        $("#NgayCongKhai").datetimepicker({
-            icons: {
-                time: "far fa-clock text-green-d1 text-120",
-                date: "far fa-calendar text-blue-d1 text-120",
-                up: "fa fa-chevron-up text-secondary",
-                down: "fa fa-chevron-down text-secondary",
-                previous: "fa fa-chevron-left text-secondary",
-                next: "fa fa-chevron-right text-secondary",
-                today: "far fa-calendar-check text-purple-d1 text-120",
-                clear: "fa fa-trash-alt text-orange-d2 text-120",
-                close: "fa fa-times text-danger text-120"
-            },
-            // sideBySide: true,
-            toolbarPlacement: "top",
-            allowInputToggle: true,
-            // showClose: true,
-            // showClear: true,
-            showTodayButton: true,
-            "format": "DD/MM/YYYY HH:mm:ss",
-            //minDate: new Date(),
-        });
+        if ($.fn.datetimepicker) {
+            $("#NgayCongKhai").datetimepicker({
+                icons: {
+                    time: "far fa-clock text-green-d1 text-120",
+                    date: "far fa-calendar text-blue-d1 text-120",
+                    up: "fa fa-chevron-up text-secondary",
+                    down: "fa fa-chevron-down text-secondary",
+                    previous: "fa fa-chevron-left text-secondary",
+                    next: "fa fa-chevron-right text-secondary",
+                    today: "far fa-calendar-check text-purple-d1 text-120",
+                    clear: "fa fa-trash-alt text-orange-d2 text-120",
+                    close: "fa fa-times text-danger text-120"
+                },
+                toolbarPlacement: "top",
+                allowInputToggle: true,
+                showTodayButton: true,
+                "format": "DD/MM/YYYY HH:mm:ss"
+            });
+        }
     });
     reloadCKEditor();
 

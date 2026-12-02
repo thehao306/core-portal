@@ -1,101 +1,105 @@
 ﻿@model List<CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.Cate_TinTaiChinhModel>
+@using System.Linq
 @using TSFramework.App.Processors
 
 @{
     var culture = (string)ViewContext.RouteData.Values["culture"] ?? "vi-vn";
+    var items = Model ?? new List<CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa.Cate_TinTaiChinhModel>();
+    int pageIndex = ViewBag.PageIndex ?? 0;
+    int pageSize = 10;
+    int totalRow = items.Any() ? (items[0].TotalRow ?? items.Count) : 0;
+    int totalPages = totalRow > 0 ? (int)Math.Ceiling((double)totalRow / pageSize) : 0;
+    int pageWindow = 3;
+    int startPage = Math.Max(0, pageIndex - pageWindow);
+    int endPage = Math.Min(totalPages - 1, pageIndex + pageWindow);
 }
 
 <div class="tin-tai-chinh">
-    <!-- DANH SÁCH -->
-    <div class="tin-tai-chinh-list">
-        @foreach (var item in Model)
-        {
-            var article = $"{item.MaLoaiTaiChinh}-{item.TinTaiChinh_ID}";
-
-            <div class="tin-tai-chinh-item">
-                <div class="news-thumb">
-                    <a href="@culture/tin-tai-chinh/tintaichinh/@article">
-                        <span class="thumb-border">
-                            <img src="~/Contents/imgs/default-ttc.gif"
-                                 class="news-thumb-img"
-                                 alt="images" />
-                        </span>
-                    </a>
-                </div>
-
-                <div class="news-content">
-                    <h6>
-                        <a href="@culture/tin-tai-chinh/tintaichinh/@article" title="@item.TieuDe">
-                            @item.TieuDe
-                        </a>
-                    </h6>
-                    <hr />
-                    <div class="news-date">
-                        @item.NgayTao.ToString("dd/MM/yyyy")
-                    </div>
-                    <hr />
-                    <div class="news-description">
-                        @item.TrichDan
-                    </div>
-                </div>
-            </div>
-        }
-    </div>
-
-    <!-- PHÂN TRANG -->
-    @{
-        int pageIndex = ViewBag.PageIndex ?? 0; // 0-based
-        int pageSize = 10;
-
-        int totalPages = (int)Math.Ceiling(
-            (double)Model[0].TotalRow / pageSize
-        );
-
-        int pageWindow = 3;
-
-        int startPage = Math.Max(0, pageIndex - pageWindow);
-        int endPage = Math.Min(totalPages - 1, pageIndex + pageWindow);
-    }
-
-    @if (totalPages > 1)
+    @if (!items.Any())
     {
-        <div class="tin-tai-chinh-pagination">
-
-            @* Trang đầu & Trang trước *@
-            @if (pageIndex > 0)
+        <div class="alert alert-info text-center my-3" role="alert">
+            Hiện chưa có dữ liệu tin tài chính.
+        </div>
+    }
+    else
+    {
+        <!-- DANH SÁCH -->
+        <div class="tin-tai-chinh-list">
+            @foreach (var item in items)
             {
-                <a onclick="loadTinTaiChinh(0)">««</a>
-                <a onclick="loadTinTaiChinh(@(pageIndex - 1))">«</a>
-            }
+                var article = $"{item.MaLoaiTaiChinh}-{item.TinTaiChinh_ID}";
 
-            @if (startPage > 0)
-            {
-                <span>...</span>
-            }
+                <div class="tin-tai-chinh-item">
+                    <div class="news-thumb">
+                        <a href="/@culture/tin-tai-chinh/tintaichinh/@article">
+                            <span class="thumb-border">
+                                <img src="~/Contents/imgs/default-ttc.gif"
+                                     class="news-thumb-img"
+                                     alt="@item.TieuDe" />
+                            </span>
+                        </a>
+                    </div>
 
-            @for (int i = startPage; i <= endPage; i++)
-            {
-                if (i == pageIndex)
-                {
-                    <span class="active">@(i + 1)</span>
-                }
-                else
-                {
-                    <a onclick="loadTinTaiChinh(@i)">@(i + 1)</a>
-                }
-            }
-
-            @if (endPage < totalPages - 1)
-            {
-                <span>...</span>
-            }
-
-            @* Trang sau & Trang cuối *@
-            @if (pageIndex < totalPages - 1)
-            {
-                <a onclick="loadTinTaiChinh(@(pageIndex + 1))">»</a>
-                <a onclick="loadTinTaiChinh(@(totalPages - 1))">»»</a>
+                    <div class="news-content">
+                        <h6>
+                            <a href="/@culture/tin-tai-chinh/tintaichinh/@article" title="@item.TieuDe">
+                                @item.TieuDe
+                            </a>
+                        </h6>
+                        <hr />
+                        <div class="news-date">
+                            @item.NgayTao.ToString("dd/MM/yyyy")
+                        </div>
+                        <hr />
+                        <div class="news-description">
+                            @item.TrichDan
+                        </div>
+                    </div>
+                </div>
             }
         </div>
+
+        <!-- PHÂN TRANG -->
+        if (totalPages > 1)
+        {
+            <div class="tin-tai-chinh-pagination">
+
+                @* Trang đầu & Trang trước *@
+                @if (pageIndex > 0)
+                {
+                    <a onclick="loadTinTaiChinh(0)">««</a>
+                    <a onclick="loadTinTaiChinh(@(pageIndex - 1))">«</a>
+                }
+
+                @if (startPage > 0)
+                {
+                    <span>...</span>
+                }
+
+                @for (int i = startPage; i <= endPage; i++)
+                {
+                    if (i == pageIndex)
+                    {
+                        <span class="active">@(i + 1)</span>
+                    }
+                    else
+                    {
+                        <a onclick="loadTinTaiChinh(@i)">@(i + 1)</a>
+                    }
+                }
+
+                @if (endPage < totalPages - 1)
+                {
+                    <span>...</span>
+                }
+
+                @* Trang sau & Trang cuối *@
+                @if (pageIndex < totalPages - 1)
+                {
+                    <a onclick="loadTinTaiChinh(@(pageIndex + 1))">»</a>
+                    <a onclick="loadTinTaiChinh(@(totalPages - 1))">»»</a>
+                }
+            </div>
+        }
     }
 </div>

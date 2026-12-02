@@ -5,6 +5,7 @@ using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using CenIT.CMS.Module.BackEnd.Cores.Caches.Sys;
 using TSFramework.App.Models;
 using CenIT.CMS.Module.BackEnd.Cores.Caches.DiSanVanHoa;
+using CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa;
 
 namespace CenIT.CMS.WebApp.Controllers
 {
@@ -32,33 +33,50 @@ namespace CenIT.CMS.WebApp.Controllers
             var search = new BaseSearchModel
             {
                 Search = null,
-                Order = "4",
+                Order = "0",
                 OrderDir = "DESC",
                 StartIndex = 0,
                 PageSize = 10
             };
 
-            int total;
-            var listNews = _tintcCache.Get(out total, culture, search);
+            List<Cate_TinTaiChinhModel> listNews;
+            try
+            {
+                int total;
+                listNews = _tintcCache.Get(out total, culture, search) ?? new List<Cate_TinTaiChinhModel>();
+            }
+            catch (Exception)
+            {
+                listNews = new List<Cate_TinTaiChinhModel>();
+            }
 
             return View("Index", listNews);
         }
 
         [HttpGet]
-        public ActionResult LoadTinTaiChinh(int pageIndex)
+        public ActionResult LoadTinTaiChinh(int pageIndex = 0)
         {
+            if (pageIndex < 0) pageIndex = 0;
+
             var search = new BaseSearchModel
             {
                 Search = null,
-                Order = "4",
+                Order = "0",
                 OrderDir = "DESC",
                 StartIndex = pageIndex * 10,
                 PageSize = 10
             };
 
-            int total;
-
-            var listNews = _tintcCache.Get(out total, culture, search);
+            List<Cate_TinTaiChinhModel> listNews;
+            try
+            {
+                int total;
+                listNews = _tintcCache.Get(out total, culture, search) ?? new List<Cate_TinTaiChinhModel>();
+            }
+            catch (Exception)
+            {
+                listNews = new List<Cate_TinTaiChinhModel>();
+            }
 
             ViewBag.PageIndex = pageIndex;
 

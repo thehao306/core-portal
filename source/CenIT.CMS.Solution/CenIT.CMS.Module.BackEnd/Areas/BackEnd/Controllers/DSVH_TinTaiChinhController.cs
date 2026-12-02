@@ -1,21 +1,19 @@
-﻿using CenIT.CMS.Module.BackEnd.Cores.Apps;
+﻿using CenIT.CMS.Core.Helper;
+using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models;
+using CenIT.CMS.Module.BackEnd.Cores.Apps;
 using CenIT.CMS.Module.BackEnd.Cores.Caches.DiSanVanHoa;
 using CenIT.CMS.Module.BackEnd.Cores.Models.DiSanVanHoa;
 using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
+using System.Linq;
+using System.Web.Hosting;
 using System.Web.Mvc;
 using TSFramework.App.Attributes;
 using TSFramework.App.Models;
 using TSFramework.App.Processors;
 using TSFramework.Core.Enums;
-using CenIT.CMS.Module.BackEnd.Areas.BackEnd.Models;
-using System.Linq;
-using System.Configuration;
-using System.Web.Hosting;
-using System.IO;
-using System.Globalization;
-using System.Text.RegularExpressions;
-using System.Text;
-using CenIT.CMS.Core.Helper;
 
 namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
 {
@@ -23,9 +21,68 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
     {
         private readonly Cate_TinTaiChinhCache _TinTaiChinhCache = new Cate_TinTaiChinhCache();
         private readonly Cate_LoaiTaiChinhCache _LoaiTaiChinhCache = new Cate_LoaiTaiChinhCache();
-        private readonly string _tinTaiChinhFolderPath = ConfigurationManager.AppSettings["AppFileTinTaiChinhFolder_Path"];
+        private readonly string _tinTaiChinhFolderPath = ConfigurationManager.AppSettings["AppFileTinTaiChinhFolder_Path"] ?? "/Contents/files/TinTaiChinh";
 
         private readonly string _TinTaiChinhTitle = AppProcessor.Messagor.GetMessage("TinTaiChinh_Title");
+
+        private List<SelectListItem> GetSelectListLoaiTaiChinh()
+        {
+            try
+            {
+                var list = _LoaiTaiChinhCache.GetAll() ?? new List<Cate_LoaiTaiChinhModel>();
+                return list.Select(d => new SelectListItem
+                {
+                    Text = d.TenLoaiTaiChinh,
+                    Value = d.LoaiTaiChinh_ID.ToString()
+                }).ToList();
+            }
+            catch (Exception)
+            {
+                return new List<SelectListItem>();
+            }
+        }
+
+        private static bool IsSafeExternalOrRelativeUrl(string url)
+        {
+            if (string.IsNullOrWhiteSpace(url)) return true;
+            var trimmed = url.Trim();
+            if (trimmed.StartsWith("/", StringComparison.Ordinal)) return true;
+            Uri uri;
+            if (Uri.TryCreate(trimmed, UriKind.Absolute, out uri))
+            {
+                return string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
+            }
+            return false;
+        }
+
+        private void TryDeleteOldLocalFile(string oldVirtualUrl)
+        {
+            if (string.IsNullOrWhiteSpace(oldVirtualUrl)) return;
+            var trimmed = oldVirtualUrl.Trim();
+            if (!trimmed.StartsWith(_tinTaiChinhFolderPath.TrimEnd('/') + "/", StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            try
+            {
+                var baseDir = HostingEnvironment.MapPath(_tinTaiChinhFolderPath);
+                var oldFilePath = HostingEnvironment.MapPath(trimmed);
+                if (string.IsNullOrEmpty(baseDir) || string.IsNullOrEmpty(oldFilePath)) return;
+
+                var fullBase = Path.GetFullPath(baseDir);
+                var fullOld = Path.GetFullPath(oldFilePath);
+                if (fullOld.StartsWith(fullBase, StringComparison.OrdinalIgnoreCase) && System.IO.File.Exists(fullOld))
+                {
+                    System.IO.File.Delete(fullOld);
+                }
+            }
+            catch
+            {
+                // Bỏ qua nếu đường dẫn file cũ không hợp lệ hoặc đã bị xóa
+            }
+        }
 
         [ActionType(Type = EnumActionType.View)]
         [HttpGet]
@@ -41,25 +98,41 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         public ActionResult Get(SearchDiSanVanHoaModel model)
         {
             var search = Request.Form.GetValues("search[value]")?[0];
-            var draw = Request.Form.GetValues("draw")?[0];
+            int draw;
+            int.TryParse(Request.Form.GetValues("draw")?[0], out draw);
             var order = Request.Form.GetValues("order[0][column]")?[0];
             var orderDir = Request.Form.GetValues("order[0][dir]")?[0];
-            var startRec = Convert.ToInt32(Request.Form.GetValues("start")?[0]);
-            var pageSize = Convert.ToInt32(Request.Form.GetValues("length")?[0]);
+            int startRec;
+            int.TryParse(Request.Form.GetValues("start")?[0], out startRec);
+            int pageSize;
+            int.TryParse(Request.Form.GetValues("length")?[0], out pageSize);
+            if (startRec < 0) startRec = 0;
+            if (pageSize <= 0) pageSize = 10;
+
+            var tuKhoa = model?.TuKhoa;
             var dataSearch = new BaseSearchModel
             {
-                Search = string.IsNullOrEmpty(model.TuKhoa) ? (string.IsNullOrEmpty(search) ? null : search) : model.TuKhoa,
-                Order = order,
-                OrderDir = orderDir,
+                Search = string.IsNullOrWhiteSpace(tuKhoa) ? (string.IsNullOrWhiteSpace(search) ? null : search.Trim()) : tuKhoa.Trim(),
+                Order = string.IsNullOrWhiteSpace(order) ? "0" : order,
+                OrderDir = string.Equals(orderDir, "asc", StringComparison.OrdinalIgnoreCase) ? "ASC" : "DESC",
                 StartIndex = startRec,
-                PageSize = pageSize,
+                PageSize = pageSize
             };
-            int total;
-            var data = _TinTaiChinhCache.Get(out total, null, dataSearch, model.LanguageKey);
-            var result = Json(
-                new { draw = Convert.ToInt32(draw), recordsTotal = total, recordsFiltered = total, data },
-                JsonRequestBehavior.AllowGet);
-            return result;
+
+            try
+            {
+                int total;
+                var data = _TinTaiChinhCache.Get(out total, null, dataSearch, model?.LanguageKey) ?? new List<Cate_TinTaiChinhModel>();
+                return Json(
+                    new { draw, recordsTotal = total, recordsFiltered = total, data },
+                    JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception)
+            {
+                return Json(
+                    new { draw, recordsTotal = 0, recordsFiltered = 0, data = new List<Cate_TinTaiChinhModel>(), error = "Không thể tải dữ liệu tin tài chính." },
+                    JsonRequestBehavior.AllowGet);
+            }
         }
 
         [AjaxOnly]
@@ -67,86 +140,110 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         [HttpGet]
         public ActionResult Add()
         {
-            var model = new Cate_TinTaiChinhModel();
-            model.FileOrLink = 1;
-            model.NgayCongKhai = DateTime.Now;
-            model.ListLoaiTaiChinh = _LoaiTaiChinhCache.GetAll()
-                    .Select(d => new SelectListItem
-                    {
-                        Text = d.TenLoaiTaiChinh,
-                        Value = d.LoaiTaiChinh_ID.ToString()
-                    }).ToList();
+            var model = new Cate_TinTaiChinhModel
+            {
+                FileOrLink = 1,
+                NgayCongKhai = DateTime.Now,
+                ListLoaiTaiChinh = GetSelectListLoaiTaiChinh()
+            };
             return PartialView("_Add", model);
         }
 
         [AjaxOnly]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Add)]
         [ValidateInput(false)]
         public ActionResult Add(Cate_TinTaiChinhModel model)
         {
+            if (model == null)
+            {
+                return Json(new
+                {
+                    status = false,
+                    message = CreateMessage($"{_TinTaiChinhTitle}", EnumProcessType.Add, EnumMsgIcon.Error)
+                }, JsonRequestBehavior.AllowGet);
+            }
+
+            if (model.NgayCongKhai < new DateTime(1900, 1, 1))
+            {
+                model.NgayCongKhai = DateTime.Now;
+                ModelState.Remove("NgayCongKhai");
+            }
+
             if (!ModelState.IsValid)
             {
-                model.FileOrLink = 1;
-                model.ListLoaiTaiChinh = _LoaiTaiChinhCache.GetAll()
-                    .Select(d => new SelectListItem
-                    {
-                        Text = d.TenLoaiTaiChinh,
-                        Value = d.LoaiTaiChinh_ID.ToString()
-                    }).ToList();
+                if (model.FileOrLink != 1 && model.FileOrLink != 2) model.FileOrLink = 1;
+                model.ListLoaiTaiChinh = GetSelectListLoaiTaiChinh();
                 return PartialView("_TinTaiChinh", model);
             }
 
-            if (model.FileDinhKem != null && model.FileDinhKem.ContentLength > 0)
+            if (model.FileOrLink == 2 && !IsSafeExternalOrRelativeUrl(model.UrlFileOrLink))
             {
-                var allowedExtensions = new[] { ".pdf" };
-                var extension = Path.GetExtension(model.FileDinhKem.FileName).ToLower();
-
-                // Check đuôi file
-                if (!allowedExtensions.Contains(extension))
+                return Json(new
                 {
-                    return Json(new
-                    {
-                        status = false,
-                        message = "Chỉ cho phép upload file PDF"
-                    }, JsonRequestBehavior.AllowGet);
-                }
-
-                var fileName = NormalizeFileNameHelper.NormalizeFileName(model.FileDinhKem.FileName);
-
-                // Lấy đường dẫn vật lý
-                var absoluteFolderPath = HostingEnvironment.MapPath(_tinTaiChinhFolderPath);
-                if (!Directory.Exists(absoluteFolderPath))
-                {
-                    Directory.CreateDirectory(absoluteFolderPath);
-                }
-
-                // Lưu file
-                var fullPath = Path.Combine(absoluteFolderPath, fileName);
-                model.FileDinhKem.SaveAs(fullPath);
-
-                // Gán URL để lưu DB
-                model.UrlFileOrLink = $"{_tinTaiChinhFolderPath}/{fileName}";
+                    status = false,
+                    message = CreateMessage("Đường dẫn không hợp lệ (chỉ chấp nhận http://, https:// hoặc đường dẫn nội bộ).", EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                }, JsonRequestBehavior.AllowGet);
             }
 
-            string response;
+            try
+            {
+                if (model.FileOrLink == 1 && model.FileDinhKem != null && model.FileDinhKem.ContentLength > 0)
+                {
+                    string uploadError;
+                    if (!IsSafeUpload(model.FileDinhKem, ".pdf", out uploadError))
+                    {
+                        return Json(new
+                        {
+                            status = false,
+                            message = CreateMessage(uploadError ?? "Chỉ cho phép upload file PDF hợp lệ.", EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                        }, JsonRequestBehavior.AllowGet);
+                    }
 
-            var result = _TinTaiChinhCache.Save(model, User.UserName);
+                    var fileName = NormalizeFileNameHelper.NormalizeFileName(model.FileDinhKem.FileName);
+                    var absoluteFolderPath = HostingEnvironment.MapPath(_tinTaiChinhFolderPath);
+                    if (!string.IsNullOrEmpty(absoluteFolderPath))
+                    {
+                        if (!Directory.Exists(absoluteFolderPath))
+                        {
+                            Directory.CreateDirectory(absoluteFolderPath);
+                        }
 
-            if (result == 0)
-                response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
+                        var fullPath = Path.Combine(absoluteFolderPath, fileName);
+                        model.FileDinhKem.SaveAs(fullPath);
+                        model.UrlFileOrLink = $"{_tinTaiChinhFolderPath.TrimEnd('/')}/{fileName}";
+                    }
+                }
+
+                model.TieuDe = model.TieuDe?.Trim();
+                model.UrlFileOrLink = model.UrlFileOrLink?.Trim();
+
+                string response;
+                var result = _TinTaiChinhCache.Save(model, User?.UserName);
+
+                if (result == -9)
+                    response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
+                        EnumProcessType.DataExisted,
+                        EnumMsgIcon.Error);
+                else if (result <= 0)
+                    response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
+                        EnumProcessType.Add,
+                        EnumMsgIcon.Error);
+                else
+                    response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
+                        EnumProcessType.Add,
+                        EnumMsgIcon.Success);
+
+                return Json(new { status = true, message = response }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception)
+            {
+                var errResponse = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
                     EnumProcessType.Add,
                     EnumMsgIcon.Error);
-
-            else if (result == -9)
-                response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
-                    EnumProcessType.DataExisted,
-                    EnumMsgIcon.Error);
-            else
-                response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
-                    EnumProcessType.Add,
-                    EnumMsgIcon.Success);
-            return Json(new { status = true, message = response }, JsonRequestBehavior.AllowGet);
+                return Json(new { status = false, message = errResponse }, JsonRequestBehavior.AllowGet);
+            }
         }
 
         [AjaxOnly]
@@ -154,21 +251,31 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         [ActionType(Type = EnumActionType.Edit)]
         public ActionResult Edit(int id)
         {
-            var model = _TinTaiChinhCache.GetById(id);
-            model.ListLoaiTaiChinh = _LoaiTaiChinhCache.GetAll()
-                    .Select(d => new SelectListItem
+            try
+            {
+                var model = _TinTaiChinhCache.GetById(id);
+                if (model == null)
+                    return Json(new
                     {
-                        Text = d.TenLoaiTaiChinh,
-                        Value = d.LoaiTaiChinh_ID.ToString()
-                    }).ToList();
-            if (model == null)
+                        status = true,
+                        message = CreateMessage($"{_TinTaiChinhTitle}",
+                            EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                    }, JsonRequestBehavior.AllowGet);
+
+                if (model.FileOrLink != 1 && model.FileOrLink != 2) model.FileOrLink = 1;
+                if (model.NgayCongKhai < new DateTime(1900, 1, 1)) model.NgayCongKhai = DateTime.Now;
+                model.ListLoaiTaiChinh = GetSelectListLoaiTaiChinh();
+                return PartialView("_Edit", model);
+            }
+            catch (Exception)
+            {
                 return Json(new
                 {
                     status = true,
                     message = CreateMessage($"{_TinTaiChinhTitle}",
                         EnumProcessType.DataNotExist, EnumMsgIcon.Error)
-                });
-            return PartialView("_Edit", model);
+                }, JsonRequestBehavior.AllowGet);
+            }
         }
 
         [AjaxOnly]
@@ -178,76 +285,96 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         [ValidateInput(false)]
         public ActionResult Edit(Cate_TinTaiChinhModel model)
         {
+            if (model == null)
+            {
+                return Json(new
+                {
+                    status = false,
+                    message = CreateMessage($"{_TinTaiChinhTitle}", EnumProcessType.Edit, EnumMsgIcon.Error)
+                }, JsonRequestBehavior.AllowGet);
+            }
+
+            if (model.NgayCongKhai < new DateTime(1900, 1, 1))
+            {
+                model.NgayCongKhai = DateTime.Now;
+                ModelState.Remove("NgayCongKhai");
+            }
+
             if (!ModelState.IsValid)
             {
-                model.ListLoaiTaiChinh = _LoaiTaiChinhCache.GetAll()
-                    .Select(d => new SelectListItem
-                    {
-                        Text = d.TenLoaiTaiChinh,
-                        Value = d.LoaiTaiChinh_ID.ToString()
-                    }).ToList();
+                if (model.FileOrLink != 1 && model.FileOrLink != 2) model.FileOrLink = 1;
+                model.ListLoaiTaiChinh = GetSelectListLoaiTaiChinh();
                 return PartialView("_TinTaiChinh", model);
             }
 
-            if (model.FileDinhKem != null && model.FileDinhKem.ContentLength > 0)
+            if (model.FileOrLink == 2 && !IsSafeExternalOrRelativeUrl(model.UrlFileOrLink))
             {
-                var allowedExtensions = new[] { ".pdf" };
-                var extension = Path.GetExtension(model.FileDinhKem.FileName).ToLower();
-
-                if (!allowedExtensions.Contains(extension))
+                return Json(new
                 {
-                    return Json(new
+                    status = false,
+                    message = CreateMessage("Đường dẫn không hợp lệ (chỉ chấp nhận http://, https:// hoặc đường dẫn nội bộ).", EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                }, JsonRequestBehavior.AllowGet);
+            }
+
+            try
+            {
+                if (model.FileOrLink == 1 && model.FileDinhKem != null && model.FileDinhKem.ContentLength > 0)
+                {
+                    string uploadError;
+                    if (!IsSafeUpload(model.FileDinhKem, ".pdf", out uploadError))
                     {
-                        status = false,
-                        message = "Chỉ cho phép upload file PDF"
-                    }, JsonRequestBehavior.AllowGet);
-                }
+                        return Json(new
+                        {
+                            status = false,
+                            message = CreateMessage(uploadError ?? "Chỉ cho phép upload file PDF hợp lệ.", EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                        }, JsonRequestBehavior.AllowGet);
+                    }
 
-                // Tạo tên file mới
-                var fileName = NormalizeFileNameHelper.NormalizeFileName(model.FileDinhKem.FileName);
-
-                var absoluteFolderPath = HostingEnvironment.MapPath(_tinTaiChinhFolderPath);
-                if (!Directory.Exists(absoluteFolderPath))
-                {
-                    Directory.CreateDirectory(absoluteFolderPath);
-                }
-
-                // ===== XOÁ FILE CŨ (NẾU CÓ) =====
-                if (!string.IsNullOrEmpty(model.UrlFileOrLink))
-                {
-                    var oldFilePath = HostingEnvironment.MapPath(model.UrlFileOrLink);
-                    if (System.IO.File.Exists(oldFilePath))
+                    var fileName = NormalizeFileNameHelper.NormalizeFileName(model.FileDinhKem.FileName);
+                    var absoluteFolderPath = HostingEnvironment.MapPath(_tinTaiChinhFolderPath);
+                    if (!string.IsNullOrEmpty(absoluteFolderPath))
                     {
-                        System.IO.File.Delete(oldFilePath);
+                        if (!Directory.Exists(absoluteFolderPath))
+                        {
+                            Directory.CreateDirectory(absoluteFolderPath);
+                        }
+
+                        TryDeleteOldLocalFile(model.UrlFileOrLink);
+
+                        var fullPath = Path.Combine(absoluteFolderPath, fileName);
+                        model.FileDinhKem.SaveAs(fullPath);
+                        model.UrlFileOrLink = $"{_tinTaiChinhFolderPath.TrimEnd('/')}/{fileName}";
                     }
                 }
 
-                // Lưu file mới
-                var fullPath = Path.Combine(absoluteFolderPath, fileName);
-                model.FileDinhKem.SaveAs(fullPath);
+                model.TieuDe = model.TieuDe?.Trim();
+                model.UrlFileOrLink = model.UrlFileOrLink?.Trim();
 
-                // Gán URL mới
-                model.UrlFileOrLink = $"{_tinTaiChinhFolderPath}/{fileName}";
+                string response;
+                var result = _TinTaiChinhCache.Save(model, User?.UserName);
+
+                if (result == -9)
+                    response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
+                        EnumProcessType.DataExisted,
+                        EnumMsgIcon.Error);
+                else if (result <= 0)
+                    response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
+                        EnumProcessType.Edit,
+                        EnumMsgIcon.Error);
+                else
+                    response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
+                        EnumProcessType.Edit,
+                        EnumMsgIcon.Success);
+
+                return Json(new { status = true, message = response }, JsonRequestBehavior.AllowGet);
             }
-
-            string response;
-
-            var result = _TinTaiChinhCache.Save(model, User.UserName);
-
-            if (result == 0)
-                response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
+            catch (Exception)
+            {
+                var errResponse = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
                     EnumProcessType.Edit,
                     EnumMsgIcon.Error);
-
-            else if (result == -9)
-                response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
-                    EnumProcessType.DataExisted,
-                    EnumMsgIcon.Error);
-            else
-                response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
-                    EnumProcessType.Edit,
-                    EnumMsgIcon.Success);
-            return Json(new { status = true, message = response }, JsonRequestBehavior.AllowGet);
+                return Json(new { status = false, message = errResponse }, JsonRequestBehavior.AllowGet);
+            }
         }
 
         [AjaxOnly]
@@ -255,36 +382,70 @@ namespace CenIT.CMS.Module.BackEnd.Areas.BackEnd.Controllers
         [ActionType(Type = EnumActionType.Delete)]
         public ActionResult Delete(int id)
         {
-            var model = _TinTaiChinhCache.GetById(id);
-            if (model == null)
+            try
+            {
+                var model = _TinTaiChinhCache.GetById(id);
+                if (model == null)
+                    return Json(new
+                    {
+                        status = true,
+                        message = CreateMessage($"{_TinTaiChinhTitle}", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
+                    }, JsonRequestBehavior.AllowGet);
+
+                ViewBag.ConfirmMessage = string.Format(AppProcessor.Messagor.GetMessage("Message_Confirm_Delete"),
+                    $"{_TinTaiChinhTitle} [{model.TieuDe}]");
+
+                return PartialView("_Delete", model);
+            }
+            catch (Exception)
+            {
                 return Json(new
                 {
                     status = true,
                     message = CreateMessage($"{_TinTaiChinhTitle}", EnumProcessType.DataNotExist, EnumMsgIcon.Error)
-                });
-            ViewBag.ConfirmMessage = string.Format(AppProcessor.Messagor.GetMessage("Message_Confirm_Delete"),
-                $"{_TinTaiChinhTitle} [{model.TieuDe}]");
-
-            return PartialView("_Delete", model);
+                }, JsonRequestBehavior.AllowGet);
+            }
         }
 
         [AjaxOnly]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionType(Type = EnumActionType.Delete)]
         public ActionResult Delete(Cate_TinTaiChinhModel model)
         {
-            var deleted = _TinTaiChinhCache.Delete(model, User.UserName);
-
-            if (deleted == -8)
+            if (model == null || model.TinTaiChinh_ID <= 0)
             {
-                return Json(new { status = true, message = CreateMessage($"Không thể xóa. {_TinTaiChinhTitle} [{model.TieuDe}] đã được sử dụng",
-                    EnumProcessType.NonFormat, EnumMsgIcon.Error)
-                });
+                return Json(new
+                {
+                    status = true,
+                    message = CreateMessage($"{_TinTaiChinhTitle}", EnumProcessType.Delete, EnumMsgIcon.Error)
+                }, JsonRequestBehavior.AllowGet);
             }
-            var response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
-                EnumProcessType.Delete, deleted > 0 ? EnumMsgIcon.Success : EnumMsgIcon.Error);
-            return Json(new { status = true, message = response });
+
+            try
+            {
+                var deleted = _TinTaiChinhCache.Delete(model, User?.UserName);
+
+                if (deleted == -8)
+                {
+                    return Json(new
+                    {
+                        status = true,
+                        message = CreateMessage($"Không thể xóa. {_TinTaiChinhTitle} [{model.TieuDe}] đã được sử dụng",
+                            EnumProcessType.NonFormat, EnumMsgIcon.Error)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                var response = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
+                    EnumProcessType.Delete, deleted > 0 ? EnumMsgIcon.Success : EnumMsgIcon.Error);
+                return Json(new { status = true, message = response }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception)
+            {
+                var errResponse = CreateMessage($"{_TinTaiChinhTitle} [{model.TieuDe}]",
+                    EnumProcessType.Delete, EnumMsgIcon.Error);
+                return Json(new { status = true, message = errResponse }, JsonRequestBehavior.AllowGet);
+            }
         }
-  
     }
 }

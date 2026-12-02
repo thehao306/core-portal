@@ -6,6 +6,16 @@ $(document).ready(function () {
     initTableLoaiTaiChinh();
 });
 
+function escapeHtmlLoaiTaiChinh(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 function initTableLoaiTaiChinh() {
     _tableLoaiTaiChinh = $("#DSLoaiTaiChinh").DataTable({
         "Responsive": true,
@@ -37,11 +47,17 @@ function initTableLoaiTaiChinh() {
             },
             {
                 "data": "MaLoaiTaiChinh",
-                "defaultContent": ""
+                "defaultContent": "",
+                "render": function (data) {
+                    return escapeHtmlLoaiTaiChinh(data);
+                }
             },
             {
                 "data": "TenLoaiTaiChinh",
-                "defaultContent": ""
+                "defaultContent": "",
+                "render": function (data) {
+                    return escapeHtmlLoaiTaiChinh(data);
+                }
             },
             {
                 "data": "ThuTu",
@@ -93,7 +109,6 @@ function LoaiTaiChinh_OnProcessSuccess(response, formId) {
                 eval(response.message);
                 _tableLoaiTaiChinh.ajax.reload(null, false);
                 response.status = undefined;
-                //$("#ModalContent #modal_" + formId + " form")[0].reset();
                 var urlAction = $("#ModalContent #modal_" + formId + " form").attr("action");
                 $("#ModalContent #modal_" + formId + " #modal-content").load(urlAction, function (data, textStatus, xhr) {
                     _initElement();
