@@ -35,8 +35,8 @@ namespace CenIT.CMS.Module.BackEnd.Cores.Biz.DiSanVanHoa
                 DATA_PROVIDER_NAME, search.Search, search.Order, search.OrderDir, search.StartIndex, search.PageSize, culture, LanguageKey);
             total = 0;
             if (data != null && data.Count > 0)
-                total = int.Parse(data.First()?.TotalRow.ToString() ?? "0");
-            return data;
+                total = data.First()?.TotalRow ?? 0;
+            return data ?? new List<Cate_TinTaiChinhModel>();
         }
 
         /// <summary>

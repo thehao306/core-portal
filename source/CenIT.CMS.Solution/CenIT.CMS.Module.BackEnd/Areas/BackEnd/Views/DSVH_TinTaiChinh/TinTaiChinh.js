@@ -6,6 +6,22 @@ $(document).ready(function () {
     initTableTinTaiChinh();
 });
 
+function escapeHtmlTinTaiChinh(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function isSafeUrlTinTaiChinh(url) {
+    if (!url) return false;
+    var trimmed = String(url).trim();
+    return /^(\/|https?:\/\/)/i.test(trimmed);
+}
+
 function initTableTinTaiChinh() {
     _tableTinTaiChinh = $("#DSTinTaiChinh").DataTable({
         "Responsive": true,
@@ -39,43 +55,47 @@ function initTableTinTaiChinh() {
             },
             {
                 "data": "TieuDe",
-                "defaultContent": ""
+                "defaultContent": "",
+                "render": function (data) {
+                    return escapeHtmlTinTaiChinh(data);
+                }
             },
             {
                 "data": "TrichDan",
-                "defaultContent": ""
+                "defaultContent": "",
+                "render": function (data) {
+                    return escapeHtmlTinTaiChinh(data);
+                }
             },
             {
                 "data": "TuKhoa",
-                "defaultContent": ""
+                "defaultContent": "",
+                "render": function (data) {
+                    return escapeHtmlTinTaiChinh(data);
+                }
             },
             {
                 "data": "TenLoaiTaiChinh",
-                "defaultContent": ""
+                "defaultContent": "",
+                "render": function (data) {
+                    return escapeHtmlTinTaiChinh(data);
+                }
             },
-            //{
-            //    "data": "FileOrLink",
-            //    "defaultContent": "",
-            //    "render": function (data, type, row, meta) {
-            //        return data == 1 ? `<span>File</span>` : `<span>Link</span>`;
-            //    }
-            //},
             {
                 data: "UrlFileOrLink",
                 defaultContent: "",
                 render: function (data, type, row) {
+                    if (!data || !isSafeUrlTinTaiChinh(data)) return "";
 
-                    if (!data) return "";
-
-                    // Lấy tên file từ full path
-                    var fileName = data.split('/').pop();
+                    var safeHref = escapeHtmlTinTaiChinh(data);
+                    var fileName = escapeHtmlTinTaiChinh(String(data).split('/').pop() || data);
 
                     if (row.FileOrLink === 1) {
-                        return `<a href="${data}" download>${fileName}</a>`;
+                        return `<a href="${safeHref}" download>${fileName}</a>`;
                     }
 
                     if (row.FileOrLink === 2) {
-                        return `<a href="${data}" target="_blank">${fileName}</a>`;
+                        return `<a href="${safeHref}" target="_blank" rel="noopener noreferrer">${fileName}</a>`;
                     }
 
                     return "";
@@ -127,7 +147,6 @@ function TinTaiChinh_OnProcessSuccess(response, formId) {
                 eval(response.message);
                 _tableTinTaiChinh.ajax.reload(null, false);
                 response.status = undefined;
-                //$("#ModalContent #modal_" + formId + " form")[0].reset();
                 var urlAction = $("#ModalContent #modal_" + formId + " form").attr("action");
                 $("#ModalContent #modal_" + formId + " #modal-content").load(urlAction, function (data, textStatus, xhr) {
                     _initElement();
